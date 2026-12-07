@@ -2798,7 +2798,6 @@ button {
   }
 }
 
-
 /* Notebook customizer CTA — light, paper-inspired replacement */
 .customize-cta-section {
   position: relative;
@@ -2811,7 +2810,11 @@ button {
   border-top: 1px solid #eee5d9;
   border-bottom: 1px solid #eee5d9;
   background:
-    radial-gradient(ellipse at 50% 115%, rgba(217, 37, 43, 0.09), transparent 48%),
+    radial-gradient(
+      ellipse at 50% 115%,
+      rgba(217, 37, 43, 0.09),
+      transparent 48%
+    ),
     linear-gradient(115deg, #fffdf9 0%, #fbf6ed 48%, #fffaf5 100%);
 }
 .customize-cta-content {
@@ -2841,16 +2844,23 @@ button {
   border: 1px solid #c51f27;
   border-radius: 999px;
   background: linear-gradient(135deg, #e33238 0%, #c91f28 100%);
-  box-shadow: 0 10px 24px rgba(177, 28, 35, 0.2), inset 0 1px 0 rgba(255,255,255,0.22);
+  box-shadow:
+    0 10px 24px rgba(177, 28, 35, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
   color: #fff;
   font-size: 16px;
   font-weight: 800;
   letter-spacing: 0.01em;
-  transition: transform 220ms ease, box-shadow 220ms ease, background 220ms ease;
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    background 220ms ease;
 }
 .customize-cta-button:hover {
   transform: translateY(-3px);
-  box-shadow: 0 15px 30px rgba(177, 28, 35, 0.27), inset 0 1px 0 rgba(255,255,255,0.22);
+  box-shadow:
+    0 15px 30px rgba(177, 28, 35, 0.27),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 .customize-cta-button:focus-visible {
   outline: 3px solid rgba(212, 168, 74, 0.75);
@@ -2861,16 +2871,18 @@ button {
   width: 40px;
   height: 40px;
   place-items: center;
-  border: 1px solid rgba(255,255,255,0.36);
+  border: 1px solid rgba(255, 255, 255, 0.36);
   border-radius: 50%;
-  background: rgba(255,255,255,0.14);
+  background: rgba(255, 255, 255, 0.14);
   font-size: 20px;
   line-height: 1;
-  transition: transform 220ms ease, background 220ms ease;
+  transition:
+    transform 220ms ease,
+    background 220ms ease;
 }
 .customize-cta-button:hover .customize-cta-arrow {
   transform: rotate(45deg);
-  background: rgba(255,255,255,0.23);
+  background: rgba(255, 255, 255, 0.23);
 }
 .customize-cta-caption {
   color: #81766d;
@@ -2886,7 +2898,10 @@ button {
   border-radius: 50%;
   pointer-events: none;
 }
-.customize-cta-orbit-one { left: -105px; top: -165px; }
+.customize-cta-orbit-one {
+  left: -105px;
+  top: -165px;
+}
 .customize-cta-orbit-two {
   right: -105px;
   bottom: -175px;
@@ -2895,9 +2910,17 @@ button {
   border-color: rgba(217, 37, 43, 0.1);
 }
 @media (max-width: 760px) {
-  .customize-cta-section { min-height: 205px; padding: 35px 18px; }
-  .customize-cta-content { gap: 13px; }
-  .customize-cta-kicker { font-size: 9px; letter-spacing: 0.16em; }
+  .customize-cta-section {
+    min-height: 205px;
+    padding: 35px 18px;
+  }
+  .customize-cta-content {
+    gap: 13px;
+  }
+  .customize-cta-kicker {
+    font-size: 9px;
+    letter-spacing: 0.16em;
+  }
   .customize-cta-button {
     min-width: 224px;
     min-height: 56px;
@@ -2905,9 +2928,17 @@ button {
     padding-left: 23px;
     font-size: 14px;
   }
-  .customize-cta-arrow { width: 36px; height: 36px; }
-  .customize-cta-caption { font-size: 11px; }
+  .customize-cta-arrow {
+    width: 36px;
+    height: 36px;
+  }
+  .customize-cta-caption {
+    font-size: 11px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .customize-cta-button, .customize-cta-arrow { transition: none; }
+  .customize-cta-button,
+  .customize-cta-arrow {
+    transition: none;
+  }
 }
