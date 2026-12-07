@@ -2943,13 +2943,12 @@ button {
   }
 }
 
-
 /* ---------- Dwarkadhish brand styling: trust, reviews and FAQ ---------- */
 .why-section {
   position: relative;
   padding: 78px 0 84px;
   background:
-    radial-gradient(ellipse at 8% 8%, rgba(212, 168, 74, 0.10), transparent 32%),
+    radial-gradient(ellipse at 8% 8%, rgba(212, 168, 74, 0.1), transparent 32%),
     linear-gradient(180deg, #fbf8f2 0%, #f8f3e9 100%);
   border-top: 1px solid #eee5d9;
   border-bottom: 1px solid #eee5d9;
@@ -2975,7 +2974,10 @@ button {
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.94);
   box-shadow: 0 5px 18px rgba(49, 35, 24, 0.035);
-  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    border-color 220ms ease;
 }
 .why-card:after {
   position: absolute;
@@ -2994,7 +2996,9 @@ button {
   border-color: #e3cfc0;
   box-shadow: 0 15px 30px rgba(49, 35, 24, 0.08);
 }
-.why-card:hover:after { opacity: 1; }
+.why-card:hover:after {
+  opacity: 1;
+}
 .why-card-top > span {
   width: 44px;
   height: 44px;
@@ -3027,7 +3031,9 @@ button {
 }
 .reviews-link {
   color: var(--red);
-  transition: color 180ms ease, gap 180ms ease;
+  transition:
+    color 180ms ease,
+    gap 180ms ease;
 }
 .reviews-link:hover {
   color: var(--red-dark);
@@ -3039,7 +3045,11 @@ button {
   border: 1px solid #3b3431;
   border-radius: 13px;
   background:
-    radial-gradient(circle at 100% 0%, rgba(212, 168, 74, 0.18), transparent 38%),
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(212, 168, 74, 0.18),
+      transparent 38%
+    ),
     linear-gradient(135deg, #292524 0%, #1d1a19 100%);
   box-shadow: 0 16px 36px rgba(33, 31, 31, 0.12);
 }
@@ -3066,7 +3076,11 @@ button {
   position: relative;
   padding: 78px 0 86px;
   background:
-    radial-gradient(ellipse at 95% 90%, rgba(217, 37, 43, 0.045), transparent 34%),
+    radial-gradient(
+      ellipse at 95% 90%,
+      rgba(217, 37, 43, 0.045),
+      transparent 34%
+    ),
     #fbf8f2;
   border-top: 1px solid #eee5d9;
 }
@@ -3077,7 +3091,9 @@ button {
   color: var(--red);
   transition: color 180ms ease;
 }
-.faq-contact:hover { color: var(--red-dark); }
+.faq-contact:hover {
+  color: var(--red-dark);
+}
 .faq-list {
   display: grid;
   gap: 10px;
@@ -3089,7 +3105,9 @@ button {
   border-radius: 10px;
   background: #fff;
   box-shadow: 0 3px 12px rgba(49, 35, 24, 0.025);
-  transition: border-color 180ms ease, box-shadow 180ms ease;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
 }
 .faq-item[open] {
   border-color: #e7c5bb;
@@ -3120,12 +3138,20 @@ button {
 }
 
 @media (max-width: 900px) {
-  .why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .reviews-inner { gap: 35px; }
-  .faq-layout { gap: 35px; }
+  .why-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .reviews-inner {
+    gap: 35px;
+  }
+  .faq-layout {
+    gap: 35px;
+  }
 }
 @media (max-width: 760px) {
-  .why-section, .reviews-section, .faq-section {
+  .why-section,
+  .reviews-section,
+  .faq-section {
     padding: 46px 0 50px;
   }
   .why-grid {
@@ -3138,7 +3164,10 @@ button {
     padding: 15px 13px 18px;
     border-radius: 10px;
   }
-  .why-card:after { left: 13px; right: 13px; }
+  .why-card:after {
+    left: 13px;
+    right: 13px;
+  }
   .why-card-top > span {
     width: 35px;
     height: 35px;
@@ -3153,7 +3182,8 @@ button {
     font-size: 11px;
     line-height: 1.6;
   }
-  .reviews-inner, .faq-layout {
+  .reviews-inner,
+  .faq-layout {
     grid-template-columns: 1fr;
     gap: 23px;
   }
@@ -3162,10 +3192,19 @@ button {
     padding: 25px 22px;
     border-radius: 11px;
   }
-  .reviews-panel h3 { margin-top: 17px; font-size: 20px; }
-  .reviews-panel p { font-size: 12px; }
-  .faq-list { gap: 8px; }
-  .faq-item { border-radius: 9px; }
+  .reviews-panel h3 {
+    margin-top: 17px;
+    font-size: 20px;
+  }
+  .reviews-panel p {
+    font-size: 12px;
+  }
+  .faq-list {
+    gap: 8px;
+  }
+  .faq-item {
+    border-radius: 9px;
+  }
   .faq-item summary {
     min-height: 60px;
     padding: 0 13px;
@@ -3183,7 +3222,10 @@ button {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .why-card, .why-card:after, .reviews-link, .faq-item {
+  .why-card,
+  .why-card:after,
+  .reviews-link,
+  .faq-item {
     transition: none;
   }
 }
