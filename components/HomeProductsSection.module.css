@@ -292,21 +292,26 @@
     height: 73%;
   }
   .thumbnails {
+    left: 0;
     right: 0;
     bottom: 0;
+    display: flex;
+    justify-content: flex-start;
     gap: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 2px 4px 7px;
+    scrollbar-width: none;
   }
-  .thumb {
-    flex-basis: 21vw;
-    width: 21vw;
-    height: 23vw;
-    max-height: 105px;
+  .thumbnails::-webkit-scrollbar {
+    display: none;
   }
+  .thumb,
   .thumb:first-child {
-    flex-basis: 27vw;
-    width: 27vw;
-    height: 29vw;
-    max-height: 130px;
+    flex: 0 0 clamp(68px, 21vw, 112px);
+    width: clamp(68px, 21vw, 112px);
+    height: clamp(72px, 23vw, 120px);
+    max-height: 120px;
   }
   .thumbImage {
     padding: 5px;
