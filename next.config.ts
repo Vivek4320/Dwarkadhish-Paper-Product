@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  /* Keep hero and product imagery crisp after Next.js image optimization. */
+  images: {
+    qualities: [75, 90, 100],
+  },
   experimental: {
     agentUpgrade: "security",
   },
