@@ -1,285 +1,224 @@
 .section {
+  position: relative;
+  isolation: isolate;
   width: 100%;
-  padding: 76px 0 88px;
-  background: #fbf8f2;
-  color: #211f1f;
+  min-height: 690px;
+  overflow: hidden;
+  padding: 66px 0 72px;
+  background: #fff;
+  color: #171717;
 }
-.container {
-  width: min(1280px, calc(100% - 64px));
+.watermark {
+  position: absolute;
+  z-index: -1;
+  top: -45px;
+  right: 2.5%;
+  color: #f5f5f5;
+  font-size: clamp(120px, 21vw, 330px);
+  font-weight: 900;
+  letter-spacing: -.075em;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(390px, .82fr) minmax(0, 1.5fr);
+  align-items: start;
+  gap: clamp(55px, 8vw, 140px);
+  width: min(1510px, calc(100% - 11.5%));
+  min-height: 550px;
   margin: 0 auto;
 }
-.heading {
+.visualColumn {
+  position: relative;
+  min-width: 0;
+  height: 550px;
+  margin-top: 18px;
+}
+.yellowFrame {
+  position: absolute;
+  top: 22px;
+  left: 0;
+  width: 88%;
+  height: 78%;
+  background: #ffc629;
+}
+.heroProduct {
+  position: absolute;
+  top: 48px;
+  left: -30px;
+  width: 82%;
+  height: 76%;
+  overflow: hidden;
+  background: #fff;
+}
+.heroImage {
+  object-fit: contain;
+  padding: 10px;
+}
+.thumbnails {
+  position: absolute;
+  z-index: 2;
+  right: -13%;
+  bottom: 0;
   display: flex;
   align-items: end;
+  gap: 20px;
+}
+.thumb {
+  position: relative;
+  display: block;
+  flex: 0 0 145px;
+  width: 145px;
+  height: 158px;
+  overflow: hidden;
+  border: 1px solid #d4d4d4;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.thumb:first-child { width: 220px; height: 215px; flex-basis: 220px; }
+.thumb:hover { transform: translateY(-5px); border-color: #0b5d89; }
+.selected { box-shadow: 0 0 0 2px #0b5d89; border-color: #0b5d89; }
+.thumbImage { object-fit: contain; padding: 10px; }
+.contentColumn {
+  display: flex;
+  min-width: 0;
+  min-height: 550px;
+  flex-direction: column;
   justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 34px;
+  padding: 52px 0 5px;
+}
+.copy { max-width: 850px; }
+.intro {
+  margin: 0 0 10px;
+  font-size: clamp(18px, 1.55vw, 26px);
+  line-height: 1.4;
 }
 .eyebrow {
-  display: inline-block;
-  margin-bottom: 13px;
-  color: #d9252b;
+  display: none;
+  margin: 0 0 10px;
+  color: #0b5d89;
   font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.13em;
+  letter-spacing: .14em;
 }
-.heading h2 {
+.copy h2 {
+  max-width: 900px;
   margin: 0;
-  color: #211f1f;
-  font-size: clamp(34px, 4vw, 52px);
-  font-weight: 500;
-  line-height: 1.12;
-  letter-spacing: -0.045em;
-}
-.heading p {
-  margin: 13px 0 0;
-  color: #716b65;
-  font-size: 16px;
-  line-height: 1.7;
-}
-.counter {
-  display: flex;
-  align-items: baseline;
-  gap: 7px;
-  padding-bottom: 5px;
-  white-space: nowrap;
-  color: #a59a8d;
-  font-size: 15px;
-}
-.counter strong {
-  color: #d9252b;
-  font-size: 21px;
-}
-.productLayout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(360px, 0.92fr);
-  align-items: center;
-  gap: clamp(42px, 6vw, 86px);
-  padding: clamp(24px, 4vw, 54px);
-  border: 1px solid #ece3d8;
-  background: #fff;
-  box-shadow: 0 18px 48px rgba(44, 34, 24, 0.055);
-}
-.gallery {
-  min-width: 0;
-}
-.mainImage {
-  position: relative;
-  width: 100%;
-  height: clamp(340px, 39vw, 500px);
-  overflow: hidden;
-  background: #f5f0e8;
-}
-.productImage {
-  object-fit: contain;
-  padding: clamp(18px, 3vw, 42px);
-}
-.thumbnailRail {
-  display: flex;
-  gap: 12px;
-  margin-top: 16px;
-  overflow-x: auto;
-  padding: 2px 2px 7px;
-}
-.thumbnail {
-  position: relative;
-  flex: 0 0 82px;
-  height: 74px;
-  overflow: hidden;
-  border: 1px solid #e6ded3;
-  background: #fff;
-  cursor: pointer;
-  transition:
-    border-color 0.2s ease,
-    transform 0.2s ease;
-}
-.thumbnail:hover {
-  transform: translateY(-2px);
-  border-color: #d4a84a;
-}
-.activeThumbnail {
-  border: 2px solid #d9252b;
-}
-.thumbnailImage {
-  object-fit: contain;
-  padding: 5px;
-}
-.productInfo {
-  max-width: 500px;
-  padding: 12px 0;
-}
-.category {
-  display: inline-block;
-  margin-bottom: 17px;
-  color: #d9252b;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-}
-.productInfo h3 {
-  margin: 0;
-  color: #211f1f;
-  font-size: clamp(32px, 3.4vw, 48px);
-  font-weight: 500;
-  line-height: 1.12;
-  letter-spacing: -0.04em;
+  color: #075b88;
+  font-size: clamp(36px, 3.35vw, 59px);
+  font-weight: 750;
+  letter-spacing: -.025em;
+  line-height: 1.15;
 }
 .description {
-  margin: 21px 0 0;
-  color: #5f5953;
-  font-size: 18px;
-  line-height: 1.8;
+  max-width: 800px;
+  margin: 50px 0 0;
+  color: #282828;
+  font-size: clamp(16px, 1.32vw, 22px);
+  line-height: 1.95;
+  letter-spacing: .025em;
 }
-.rule {
-  width: 54px;
-  height: 3px;
-  margin: 25px 0 18px;
-  background: linear-gradient(90deg, #d9252b, #d4a84a);
+.activeProduct {
+  margin-top: 28px;
 }
-.supportingText {
-  margin: 0;
-  color: #847a70;
-  font-size: 14px;
-  line-height: 1.85;
-}
-.pricingButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 34px;
-  min-width: 220px;
-  margin-top: 30px;
-  padding: 16px 20px;
-  background: #d9252b;
-  color: #fff;
+.activeProduct > span {
+  color: #0b5d89;
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.09em;
-  transition:
-    background 0.2s ease,
-    transform 0.2s ease;
+  letter-spacing: .13em;
 }
-.pricingButton:hover {
-  background: #ad171f;
-  transform: translateY(-2px);
+.activeProduct h3 {
+  margin: 7px 0 5px;
+  color: #1d1d1d;
+  font-size: 22px;
+  font-weight: 650;
 }
-.pricingButton span:last-child {
-  font-size: 18px;
+.activeProduct > p {
+  margin: 0;
+  color: #686868;
+  font-size: 15px;
+  line-height: 1.6;
 }
-.navigation {
+.pricingLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  margin-top: 16px;
+  padding: 12px 17px;
+  background: #075b88;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-decoration: none;
+  transition: background .2s ease, transform .2s ease;
+}
+.pricingLink:hover { background: #03456b; transform: translateY(-2px); }
+.pricingLink span:last-child { font-size: 16px; }
+.controls {
   display: flex;
   align-items: center;
-  gap: 16px;
-  margin-top: 44px;
+  justify-content: flex-end;
+  gap: 25px;
+  padding-right: 4px;
 }
-.navigationButtons {
-  display: flex;
-  gap: 8px;
+.counter {
+  margin-right: auto;
+  color: #075b88;
+  font-size: 15px;
+  font-weight: 700;
 }
-.navigationButtons button {
+.counter i { color: #9a9a9a; font-style: normal; font-weight: 400; }
+.arrows { display: flex; gap: 14px; }
+.arrows button {
   display: grid;
-  width: 38px;
-  height: 38px;
+  width: 54px;
+  height: 54px;
   place-items: center;
-  border: 1px solid #e8dfd3;
+  border: 0;
   border-radius: 50%;
-  background: #fff;
-  color: #d9252b;
-  font-size: 20px;
-  cursor: pointer;
-  transition:
-    background 0.2s ease,
-    color 0.2s ease;
-}
-.navigationButtons button:hover {
-  background: #d9252b;
+  background: #075b88;
   color: #fff;
+  font-size: 43px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
 }
-.navigation > span {
-  color: #9a8e80;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.13em;
-}
-@media (max-width: 900px) {
-  .productLayout {
-    grid-template-columns: minmax(0, 1fr) minmax(300px, 0.9fr);
-    gap: 28px;
-    padding: 25px;
-  }
-  .mainImage {
-    height: 340px;
-  }
+.arrows button:hover { background: #043f61; transform: scale(1.06); }
+@media (max-width: 1100px) {
+  .inner { width: calc(100% - 64px); grid-template-columns: minmax(300px, .85fr) minmax(0, 1.2fr); gap: 52px; }
+  .visualColumn { height: 490px; }
+  .contentColumn { min-height: 490px; padding-top: 38px; }
+  .thumb { flex-basis: 112px; width: 112px; height: 128px; }
+  .thumb:first-child { flex-basis: 165px; width: 165px; height: 175px; }
+  .thumbnails { gap: 12px; right: -18%; }
+  .description { margin-top: 32px; }
 }
 @media (max-width: 760px) {
-  .section {
-    padding: 50px 0 56px;
-  }
-  .container {
-    width: min(100% - 32px, 560px);
-  }
-  .heading {
-    align-items: start;
-    margin-bottom: 22px;
-  }
-  .heading h2 {
-    font-size: 34px;
-  }
-  .heading p {
-    max-width: 290px;
-    font-size: 14px;
-  }
-  .counter {
-    font-size: 12px;
-  }
-  .counter strong {
-    font-size: 17px;
-  }
-  .productLayout {
-    grid-template-columns: 1fr;
-    gap: 27px;
-    padding: 14px;
-  }
-  .mainImage {
-    height: clamp(270px, 78vw, 390px);
-  }
-  .thumbnailRail {
-    gap: 9px;
-    margin-top: 11px;
-  }
-  .thumbnail {
-    flex-basis: 67px;
-    height: 61px;
-  }
-  .productInfo {
-    padding: 0 5px 8px;
-  }
-  .category {
-    margin-bottom: 11px;
-  }
-  .productInfo h3 {
-    font-size: 30px;
-  }
-  .description {
-    margin-top: 13px;
-    font-size: 15px;
-  }
-  .supportingText {
-    font-size: 12px;
-  }
-  .pricingButton {
-    width: 100%;
-    min-height: 50px;
-    margin-top: 22px;
-  }
-  .navigation {
-    margin-top: 26px;
-  }
+  .section { min-height: 0; padding: 42px 0 45px; }
+  .watermark { top: 0; right: -5%; font-size: 28vw; }
+  .inner { display: flex; flex-direction: column; gap: 30px; width: calc(100% - 36px); min-height: 0; }
+  .visualColumn { width: 100%; height: min(112vw, 440px); margin-top: 0; }
+  .yellowFrame { top: 15px; left: 8%; width: 78%; height: 77%; }
+  .heroProduct { top: 35px; left: 0; width: 77%; height: 73%; }
+  .thumbnails { right: 0; bottom: 0; gap: 8px; }
+  .thumb { flex-basis: 21vw; width: 21vw; height: 23vw; max-height: 105px; }
+  .thumb:first-child { flex-basis: 27vw; width: 27vw; height: 29vw; max-height: 130px; }
+  .thumbImage { padding: 5px; }
+  .contentColumn { width: 100%; min-height: 0; padding: 0; }
+  .intro { font-size: 17px; margin-bottom: 8px; }
+  .copy h2 { font-size: clamp(31px, 8vw, 42px); }
+  .description { margin-top: 20px; font-size: 15px; line-height: 1.8; }
+  .activeProduct { margin-top: 22px; }
+  .activeProduct h3 { font-size: 20px; }
+  .controls { margin-top: 30px; justify-content: space-between; }
+  .arrows { gap: 10px; }
+  .arrows button { width: 45px; height: 45px; font-size: 36px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .thumbnail,
-  .pricingButton,
-  .navigationButtons button {
-    transition: none;
-  }
+  .thumb, .pricingLink, .arrows button { transition: none; }
 }
