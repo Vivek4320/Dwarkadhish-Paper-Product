@@ -6,6 +6,9 @@ import BenefitsStrip from "../components/BenefitsStrip";
 import HomeProductsSection from "../components/HomeProductsSection";
 import CustomizeSection from "../components/CustomizeSection";
 import OurClients from "../components/OurClients";
+import WhyChooseUs from "../components/WhyChooseUs";
+import CustomerReviews from "../components/CustomerReviews";
+import FAQSection from "../components/FAQSection";
 import SiteFooter from "../components/SiteFooter";
 
 export default function HomePage() {
@@ -19,6 +22,9 @@ export default function HomePage() {
       <OurClients />
       <HomeProductsSection />
       <CustomizeSection />
+      <WhyChooseUs />
+      <CustomerReviews />
+      <FAQSection />
       <SiteFooter />
     </main>
   );
