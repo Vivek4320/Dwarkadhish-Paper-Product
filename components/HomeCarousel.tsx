@@ -126,6 +126,7 @@ export default function HomeCarousel() {
           alt={slide.alt}
           fill
           priority={active === 0}
+          quality={100}
           sizes="(max-width: 760px) 100vw, 92vw"
           className={styles.bannerImage}
         />
