@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { products } from "./site-data";
 import styles from "./HomeProductsSection.module.css";
 
@@ -10,6 +10,16 @@ const WHATSAPP_NUMBER = "919981543499";
 export default function HomeProductsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const product = products[activeIndex];
+
+  useEffect(() => {
+    if (products.length < 2) return;
+
+    const intervalId = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % products.length);
+    }, 2000);
+
+    return () => window.clearInterval(intervalId);
+  }, []);
   const imagePath = `/product${activeIndex + 1}.png`;
   const whatsappMessage = `Hello, I would like to know the pricing for ${product.title}. Please share the details.`;
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
@@ -75,7 +85,7 @@ export default function HomeProductsSection() {
               stationery, made for learning, creativity, business and everyday
               writing.
             </p>
-            <div className={styles.activeProduct}>
+            <div className={styles.activeProduct} key={activeIndex}>
               <span>{product.category}</span>
               <h3>{product.title}</h3>
               <p>{product.description}</p>
