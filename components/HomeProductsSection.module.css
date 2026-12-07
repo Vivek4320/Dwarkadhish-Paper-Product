@@ -13,7 +13,7 @@
   z-index: -1;
   top: -45px;
   right: 2.5%;
-  color: #f5f5f5;
+  color: #f7f3ef;
   font-size: clamp(120px, 21vw, 330px);
   font-weight: 900;
   letter-spacing: -0.075em;
@@ -89,11 +89,11 @@
 }
 .thumb:hover {
   transform: translateY(-5px);
-  border-color: #0b5d89;
+  border-color: #c9232b;
 }
 .selected {
-  box-shadow: 0 0 0 2px #0b5d89;
-  border-color: #0b5d89;
+  box-shadow: 0 0 0 2px #c9232b;
+  border-color: #c9232b;
 }
 .thumbImage {
   object-fit: contain;
@@ -118,7 +118,7 @@
 .eyebrow {
   display: none;
   margin: 0 0 10px;
-  color: #0b5d89;
+  color: #c9232b;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.14em;
@@ -126,7 +126,7 @@
 .copy h2 {
   max-width: 900px;
   margin: 0;
-  color: #075b88;
+  color: #c9232b;
   font-size: clamp(36px, 3.35vw, 59px);
   font-weight: 750;
   letter-spacing: -0.025em;
@@ -144,7 +144,7 @@
   margin-top: 28px;
 }
 .activeProduct > span {
-  color: #0b5d89;
+  color: #c9232b;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.13em;
@@ -167,7 +167,7 @@
   gap: 28px;
   margin-top: 16px;
   padding: 12px 17px;
-  background: #075b88;
+  background: #c9232b;
   color: #fff;
   font-size: 10px;
   font-weight: 800;
@@ -178,7 +178,7 @@
     transform 0.2s ease;
 }
 .pricingLink:hover {
-  background: #03456b;
+  background: #a91c23;
   transform: translateY(-2px);
 }
 .pricingLink span:last-child {
@@ -193,7 +193,7 @@
 }
 .counter {
   margin-right: auto;
-  color: #075b88;
+  color: #c9232b;
   font-size: 15px;
   font-weight: 700;
 }
@@ -213,7 +213,7 @@
   place-items: center;
   border: 0;
   border-radius: 50%;
-  background: #075b88;
+  background: #c9232b;
   color: #fff;
   font-size: 43px;
   line-height: 1;
@@ -223,7 +223,7 @@
     transform 0.2s ease;
 }
 .arrows button:hover {
-  background: #043f61;
+  background: #a91c23;
   transform: scale(1.06);
 }
 @media (max-width: 1100px) {
