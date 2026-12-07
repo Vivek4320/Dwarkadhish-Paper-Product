@@ -15,7 +15,9 @@ export default function HomeProductsSection() {
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
   const changeProduct = (direction: number) => {
-    setActiveIndex((current) => (current + direction + products.length) % products.length);
+    setActiveIndex(
+      (current) => (current + direction + products.length) % products.length,
+    );
   };
 
   return (
@@ -25,7 +27,10 @@ export default function HomeProductsSection() {
           <div>
             <span className={styles.eyebrow}>OUR COLLECTION</span>
             <h2>Stationery for every idea.</h2>
-            <p>Thoughtfully crafted essentials for study, work, gifting and everyday writing.</p>
+            <p>
+              Thoughtfully crafted essentials for study, work, gifting and
+              everyday writing.
+            </p>
           </div>
           <div className={styles.counter}>
             <strong>{String(activeIndex + 1).padStart(2, "0")}</strong>
@@ -74,8 +79,8 @@ export default function HomeProductsSection() {
             <p className={styles.description}>{product.description}</p>
             <div className={styles.rule} />
             <p className={styles.supportingText}>
-              Made with care and attention to detail. Ask our team about available sizes,
-              customisation options and bulk orders.
+              Made with care and attention to detail. Ask our team about
+              available sizes, customisation options and bulk orders.
             </p>
             <a
               href={whatsappUrl}
@@ -88,8 +93,20 @@ export default function HomeProductsSection() {
             </a>
             <div className={styles.navigation}>
               <div className={styles.navigationButtons}>
-                <button type="button" onClick={() => changeProduct(-1)} aria-label="Previous product">←</button>
-                <button type="button" onClick={() => changeProduct(1)} aria-label="Next product">→</button>
+                <button
+                  type="button"
+                  onClick={() => changeProduct(-1)}
+                  aria-label="Previous product"
+                >
+                  ←
+                </button>
+                <button
+                  type="button"
+                  onClick={() => changeProduct(1)}
+                  aria-label="Next product"
+                >
+                  →
+                </button>
               </div>
               <span>EXPLORE OUR COLLECTION</span>
             </div>
