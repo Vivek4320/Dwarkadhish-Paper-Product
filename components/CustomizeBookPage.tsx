@@ -623,7 +623,10 @@ export default function CustomizeBookPage() {
                   className="group mx-auto block w-full max-w-[520px] text-left"
                   aria-label={`Selected ${selectedTemplate.name}`}
                 >
-                  <span className="relative block w-full overflow-hidden rounded-lg bg-white ring-1 ring-[#E8E0D7]" style={{ aspectRatio: "1.44 / 1" }}>
+                  <span
+                    className="relative block w-full overflow-hidden rounded-lg bg-white ring-1 ring-[#E8E0D7]"
+                    style={{ aspectRatio: "1.44 / 1" }}
+                  >
                     <Image
                       src={selectedTemplate.image}
                       alt={selectedTemplate.name + " preview"}
@@ -641,13 +644,20 @@ export default function CustomizeBookPage() {
 
               <div className="mt-5">
                 <div className="mb-3 flex items-center justify-between gap-3">
-                  <p className="text-xs font-bold text-[#302B28]">More cover designs</p>
-                  <p className="text-[10px] text-[#8A817A]">Swipe to explore →</p>
+                  <p className="text-xs font-bold text-[#302B28]">
+                    More cover designs
+                  </p>
+                  <p className="text-[10px] text-[#8A817A]">
+                    Swipe to explore →
+                  </p>
                 </div>
 
-                <div className={showAllTemplates
-                  ? "grid grid-cols-2 gap-3 sm:grid-cols-3"
-                  : "flex gap-3 overflow-x-auto overscroll-x-contain pb-3 snap-x snap-mandatory"}
+                <div
+                  className={
+                    showAllTemplates
+                      ? "grid grid-cols-2 gap-3 sm:grid-cols-3"
+                      : "flex gap-3 overflow-x-auto overscroll-x-contain pb-3 snap-x snap-mandatory"
+                  }
                   style={{ scrollbarWidth: "thin" }}
                 >
                   {(showAllTemplates
@@ -660,7 +670,10 @@ export default function CustomizeBookPage() {
                       onClick={() => selectTemplate(template.id)}
                       className={`group rounded-xl border bg-white p-2 text-left transition snap-start ${showAllTemplates ? "w-full" : "w-[148px] shrink-0 sm:w-[160px]"} ${templateId === template.id ? "border-[#D71920] ring-2 ring-[#D71920]/10" : "border-[#E9E3DD] hover:border-[#D7B4A9]"}`}
                     >
-                      <span className="relative block w-full overflow-hidden rounded-lg bg-[#F5F2ED]" style={{ aspectRatio: "1.12 / 1" }}>
+                      <span
+                        className="relative block w-full overflow-hidden rounded-lg bg-[#F5F2ED]"
+                        style={{ aspectRatio: "1.12 / 1" }}
+                      >
                         <Image
                           src={template.image}
                           alt={template.name}
@@ -670,8 +683,15 @@ export default function CustomizeBookPage() {
                         />
                       </span>
                       <span className="mt-2 flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-semibold text-[#514B47]">{template.name}</span>
-                        <span className="text-xs text-[#D71920]" aria-hidden="true">↗</span>
+                        <span className="text-[11px] font-semibold text-[#514B47]">
+                          {template.name}
+                        </span>
+                        <span
+                          className="text-xs text-[#D71920]"
+                          aria-hidden="true"
+                        >
+                          ↗
+                        </span>
                       </span>
                     </button>
                   ))}
