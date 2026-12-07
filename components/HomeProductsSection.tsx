@@ -11,104 +11,75 @@ export default function HomeProductsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const product = products[activeIndex];
   const imagePath = `/product${activeIndex + 1}.png`;
-  const message = `Hello, I am interested in ${product.title}. Please share the pricing and details.`;
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  const whatsappMessage = `Hello, I would like to know the pricing for ${product.title}. Please share the details.`;
+  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
 
-  const changeProduct = (direction: number) => {
-    setActiveIndex(
-      (current) => (current + direction + products.length) % products.length,
-    );
-  };
+  const selectProduct = (index: number) => setActiveIndex(index);
+  const move = (direction: number) =>
+    setActiveIndex((current) => (current + direction + products.length) % products.length);
 
   return (
-    <section className={styles.section} id="products">
-      <div className={styles.container}>
-        <header className={styles.heading}>
-          <div>
-            <span className={styles.eyebrow}>OUR COLLECTION</span>
-            <h2>Stationery for every idea.</h2>
-            <p>
-              Thoughtfully crafted essentials for study, work, gifting and
-              everyday writing.
-            </p>
+    <section className={styles.section} id="products" aria-label="Our collection">
+      <div className={styles.watermark} aria-hidden="true">DWARKADHISH</div>
+      <div className={styles.inner} aria-live="polite">
+        <div className={styles.visualColumn}>
+          <div className={styles.yellowFrame} />
+          <div className={styles.heroProduct}>
+            <Image
+              key={imagePath}
+              src={imagePath}
+              alt={product.title}
+              fill
+              priority={activeIndex === 0}
+              sizes="(max-width: 760px) 78vw, 27vw"
+              className={styles.heroImage}
+            />
           </div>
-          <div className={styles.counter}>
-            <strong>{String(activeIndex + 1).padStart(2, "0")}</strong>
-            <span>/ {String(products.length).padStart(2, "0")}</span>
+          <div className={styles.thumbnails} aria-label="Choose a product">
+            {products.map((item, index) => (
+              <button
+                key={item.title}
+                type="button"
+                onClick={() => selectProduct(index)}
+                className={`${styles.thumb} ${activeIndex === index ? styles.selected : ""}`}
+                aria-label={`Show ${item.title}`}
+                aria-pressed={activeIndex === index}
+              >
+                <Image
+                  src={`/product${index + 1}.png`}
+                  alt=""
+                  fill
+                  sizes="(max-width: 760px) 24vw, 145px"
+                  className={styles.thumbImage}
+                />
+              </button>
+            ))}
           </div>
-        </header>
+        </div>
 
-        <div className={styles.productLayout} aria-live="polite">
-          <div className={styles.gallery}>
-            <div className={styles.mainImage}>
-              <Image
-                key={imagePath}
-                src={imagePath}
-                alt={product.title}
-                fill
-                priority={activeIndex === 0}
-                sizes="(max-width: 800px) 100vw, 54vw"
-                className={styles.productImage}
-              />
-            </div>
-            <div className={styles.thumbnailRail} aria-label="Select a product">
-              {products.map((item, index) => (
-                <button
-                  key={item.title}
-                  type="button"
-                  onClick={() => setActiveIndex(index)}
-                  className={`${styles.thumbnail} ${index === activeIndex ? styles.activeThumbnail : ""}`}
-                  aria-label={`View ${item.title}`}
-                  aria-pressed={index === activeIndex}
-                >
-                  <Image
-                    src={`/product${index + 1}.png`}
-                    alt=""
-                    fill
-                    sizes="88px"
-                    className={styles.thumbnailImage}
-                  />
-                </button>
-              ))}
+        <div className={styles.contentColumn}>
+          <div className={styles.copy}>
+            <p className={styles.intro}>Thoughtfully made for every idea</p>
+            <p className={styles.eyebrow}>OUR COLLECTION</p>
+            <h2>Discover Our Latest Collection</h2>
+            <p className={styles.description}>
+              Explore our collection of thoughtfully designed notebooks and stationery,
+              made for learning, creativity, business and everyday writing.
+            </p>
+            <div className={styles.activeProduct}>
+              <span>{product.category}</span>
+              <h3>{product.title}</h3>
+              <p>{product.description}</p>
+              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={styles.pricingLink}>
+                <span>ASK FOR PRICING</span><span aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
-
-          <div className={styles.productInfo}>
-            <span className={styles.category}>{product.category}</span>
-            <h3>{product.title}</h3>
-            <p className={styles.description}>{product.description}</p>
-            <div className={styles.rule} />
-            <p className={styles.supportingText}>
-              Made with care and attention to detail. Ask our team about
-              available sizes, customisation options and bulk orders.
-            </p>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.pricingButton}
-            >
-              <span>ASK FOR PRICING</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-            <div className={styles.navigation}>
-              <div className={styles.navigationButtons}>
-                <button
-                  type="button"
-                  onClick={() => changeProduct(-1)}
-                  aria-label="Previous product"
-                >
-                  ←
-                </button>
-                <button
-                  type="button"
-                  onClick={() => changeProduct(1)}
-                  aria-label="Next product"
-                >
-                  →
-                </button>
-              </div>
-              <span>EXPLORE OUR COLLECTION</span>
+          <div className={styles.controls}>
+            <span className={styles.counter}>{String(activeIndex + 1).padStart(2, "0")} <i>/ {String(products.length).padStart(2, "0")}</i></span>
+            <div className={styles.arrows}>
+              <button type="button" onClick={() => move(-1)} aria-label="Previous product">‹</button>
+              <button type="button" onClick={() => move(1)} aria-label="Next product">›</button>
             </div>
           </div>
         </div>
