@@ -16,7 +16,7 @@ export default function HomeProductsSection() {
 
     const intervalId = window.setInterval(() => {
       setActiveIndex((current) => (current + 1) % products.length);
-    }, 2000);
+    }, 5500);
 
     return () => window.clearInterval(intervalId);
   }, []);
