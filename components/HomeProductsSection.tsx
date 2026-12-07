@@ -16,11 +16,19 @@ export default function HomeProductsSection() {
 
   const selectProduct = (index: number) => setActiveIndex(index);
   const move = (direction: number) =>
-    setActiveIndex((current) => (current + direction + products.length) % products.length);
+    setActiveIndex(
+      (current) => (current + direction + products.length) % products.length,
+    );
 
   return (
-    <section className={styles.section} id="products" aria-label="Our collection">
-      <div className={styles.watermark} aria-hidden="true">DWARKADHISH</div>
+    <section
+      className={styles.section}
+      id="products"
+      aria-label="Our collection"
+    >
+      <div className={styles.watermark} aria-hidden="true">
+        DWARKADHISH
+      </div>
       <div className={styles.inner} aria-live="polite">
         <div className={styles.visualColumn}>
           <div className={styles.yellowFrame} />
@@ -63,23 +71,45 @@ export default function HomeProductsSection() {
             <p className={styles.eyebrow}>OUR COLLECTION</p>
             <h2>Discover Our Latest Collection</h2>
             <p className={styles.description}>
-              Explore our collection of thoughtfully designed notebooks and stationery,
-              made for learning, creativity, business and everyday writing.
+              Explore our collection of thoughtfully designed notebooks and
+              stationery, made for learning, creativity, business and everyday
+              writing.
             </p>
             <div className={styles.activeProduct}>
               <span>{product.category}</span>
               <h3>{product.title}</h3>
               <p>{product.description}</p>
-              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={styles.pricingLink}>
-                <span>ASK FOR PRICING</span><span aria-hidden="true">↗</span>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.pricingLink}
+              >
+                <span>ASK FOR PRICING</span>
+                <span aria-hidden="true">↗</span>
               </a>
             </div>
           </div>
           <div className={styles.controls}>
-            <span className={styles.counter}>{String(activeIndex + 1).padStart(2, "0")} <i>/ {String(products.length).padStart(2, "0")}</i></span>
+            <span className={styles.counter}>
+              {String(activeIndex + 1).padStart(2, "0")}{" "}
+              <i>/ {String(products.length).padStart(2, "0")}</i>
+            </span>
             <div className={styles.arrows}>
-              <button type="button" onClick={() => move(-1)} aria-label="Previous product">‹</button>
-              <button type="button" onClick={() => move(1)} aria-label="Next product">›</button>
+              <button
+                type="button"
+                onClick={() => move(-1)}
+                aria-label="Previous product"
+              >
+                ‹
+              </button>
+              <button
+                type="button"
+                onClick={() => move(1)}
+                aria-label="Next product"
+              >
+                ›
+              </button>
             </div>
           </div>
         </div>
