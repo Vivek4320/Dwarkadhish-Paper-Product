@@ -42,7 +42,7 @@ export default function HomeProductsSection() {
       <div className={styles.inner} aria-live="polite">
         <div className={styles.visualColumn}>
           <div className={styles.yellowFrame} />
-          <div className={styles.heroProduct}>
+          <div className={styles.heroProduct} key={activeIndex}>
             <Image
               key={imagePath}
               src={imagePath}
@@ -54,32 +54,24 @@ export default function HomeProductsSection() {
             />
           </div>
           <div className={styles.thumbnails} aria-label="Choose a product">
-            {[
-              activeIndex,
-              ...products
-                .map((_, index) => index)
-                .filter((index) => index !== activeIndex),
-            ].map((index, position) => {
-              const item = products[index];
-              return (
-                <button
-                  key={item.title}
-                  type="button"
-                  onClick={() => selectProduct(index)}
-                  className={`${styles.thumb} ${position === 0 ? styles.featuredThumb : styles.compactThumb}`}
-                  aria-label={`Show ${item.title}`}
-                  aria-pressed={activeIndex === index}
-                >
-                  <Image
-                    src={`/product${index + 1}.png`}
-                    alt=""
-                    fill
-                    sizes="(max-width: 760px) 28vw, 160px"
-                    className={styles.thumbImage}
-                  />
-                </button>
-              );
-            })}
+            {products.map((item, index) => (
+              <button
+                key={item.title}
+                type="button"
+                onClick={() => selectProduct(index)}
+                className={`${styles.thumb} ${activeIndex === index ? styles.selected : ""}`}
+                aria-label={`Show ${item.title}`}
+                aria-pressed={activeIndex === index}
+              >
+                <Image
+                  src={`/product${index + 1}.png`}
+                  alt=""
+                  fill
+                  sizes="(max-width: 760px) 28vw, 150px"
+                  className={styles.thumbImage}
+                />
+              </button>
+            ))}
           </div>
         </div>
 
