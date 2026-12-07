@@ -10,7 +10,8 @@ export default function CustomizeSection() {
         minHeight: "230px",
         padding: "48px 24px",
         overflow: "hidden",
-        background: "linear-gradient(115deg, #fffdf8 0%, #f8f0e3 52%, #fffaf5 100%)",
+        background:
+          "linear-gradient(115deg, #fffdf8 0%, #f8f0e3 52%, #fffaf5 100%)",
         borderTop: "1px solid #eee5d9",
         borderBottom: "1px solid #eee5d9",
         textAlign: "center",
@@ -38,8 +39,24 @@ export default function CustomizeSection() {
         }
       `}</style>
 
-      <div style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", alignItems: "center", gap: "18px" }}>
-        <span style={{ color: "#9a7130", fontSize: "11px", fontWeight: 800, letterSpacing: ".19em" }}>
+      <div
+        style={{
+          position: "relative",
+          zIndex: 2,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          gap: "18px",
+        }}
+      >
+        <span
+          style={{
+            color: "#9a7130",
+            fontSize: "11px",
+            fontWeight: 800,
+            letterSpacing: ".19em",
+          }}
+        >
           MADE TO BE YOURS
         </span>
         <a
@@ -59,7 +76,8 @@ export default function CustomizeSection() {
             fontSize: "16px",
             fontWeight: 750,
             boxShadow: "0 10px 24px rgba(183, 29, 38, .18)",
-            transition: "transform .2s ease, box-shadow .2s ease, background .2s ease",
+            transition:
+              "transform .2s ease, box-shadow .2s ease, background .2s ease",
           }}
         >
           <span>Start designing</span>
@@ -86,8 +104,30 @@ export default function CustomizeSection() {
         </span>
       </div>
 
-      <span aria-hidden="true" style={{ position: "absolute", width: "280px", height: "280px", border: "1px solid rgba(190, 151, 82, .22)", borderRadius: "50%", left: "-150px", top: "-180px" }} />
-      <span aria-hidden="true" style={{ position: "absolute", width: "340px", height: "340px", border: "1px solid rgba(217, 37, 43, .10)", borderRadius: "50%", right: "-190px", bottom: "-230px" }} />
+      <span
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          width: "280px",
+          height: "280px",
+          border: "1px solid rgba(190, 151, 82, .22)",
+          borderRadius: "50%",
+          left: "-150px",
+          top: "-180px",
+        }}
+      />
+      <span
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          width: "340px",
+          height: "340px",
+          border: "1px solid rgba(217, 37, 43, .10)",
+          borderRadius: "50%",
+          right: "-190px",
+          bottom: "-230px",
+        }}
+      />
     </section>
   );
 }
