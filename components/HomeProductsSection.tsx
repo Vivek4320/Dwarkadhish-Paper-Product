@@ -14,7 +14,9 @@ export default function HomeProductsSection() {
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
   const showPrevious = () =>
-    setActiveIndex((current) => (current - 1 + products.length) % products.length);
+    setActiveIndex(
+      (current) => (current - 1 + products.length) % products.length,
+    );
   const showNext = () =>
     setActiveIndex((current) => (current + 1) % products.length);
 
@@ -26,11 +28,13 @@ export default function HomeProductsSection() {
             <p className="section-eyebrow">OUR COLLECTION</p>
             <h2>Stationery for every idea.</h2>
             <p className="section-subtitle">
-              Thoughtfully crafted essentials for study, work, gifting and everyday writing.
+              Thoughtfully crafted essentials for study, work, gifting and
+              everyday writing.
             </p>
           </div>
           <span className="collection-count">
-            {String(activeIndex + 1).padStart(2, "0")} <i>/</i> {String(products.length).padStart(2, "0")}
+            {String(activeIndex + 1).padStart(2, "0")} <i>/</i>{" "}
+            {String(products.length).padStart(2, "0")}
           </span>
         </div>
 
@@ -48,7 +52,10 @@ export default function HomeProductsSection() {
                 className="collection-product-image"
               />
             </div>
-            <div className="collection-thumbnails" aria-label="Choose a product">
+            <div
+              className="collection-thumbnails"
+              aria-label="Choose a product"
+            >
               {products.map((item, index) => (
                 <button
                   key={item.title}
@@ -75,8 +82,8 @@ export default function HomeProductsSection() {
             <h3>{product.title}</h3>
             <p className="collection-description">{product.description}</p>
             <p className="collection-detail-note">
-              Made with care and attention to detail. Ask our team about available sizes,
-              customisation options and bulk orders.
+              Made with care and attention to detail. Ask our team about
+              available sizes, customisation options and bulk orders.
             </p>
             <a
               className="collection-pricing-link"
@@ -89,8 +96,20 @@ export default function HomeProductsSection() {
               <span aria-hidden="true">↗</span>
             </a>
             <div className="collection-controls">
-              <button type="button" onClick={showPrevious} aria-label="Previous product">←</button>
-              <button type="button" onClick={showNext} aria-label="Next product">→</button>
+              <button
+                type="button"
+                onClick={showPrevious}
+                aria-label="Previous product"
+              >
+                ←
+              </button>
+              <button
+                type="button"
+                onClick={showNext}
+                aria-label="Next product"
+              >
+                →
+              </button>
               <span>EXPLORE THE COLLECTION</span>
             </div>
           </div>
