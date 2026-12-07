@@ -21,7 +21,9 @@ export default function HomeProductsSection() {
 
             return (
               <article className="product-card" key={product.title}>
-                <div className={`product-art ${product.artClass} product-art-image`}>
+                <div
+                  className={`product-art ${product.artClass} product-art-image`}
+                >
                   <Image
                     src={imagePath}
                     alt={product.title}
