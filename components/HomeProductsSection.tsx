@@ -54,7 +54,12 @@ export default function HomeProductsSection() {
             />
           </div>
           <div className={styles.thumbnails} aria-label="Choose a product">
-            {[activeIndex, ...products.map((_, index) => index).filter((index) => index !== activeIndex)].map((index, position) => {
+            {[
+              activeIndex,
+              ...products
+                .map((_, index) => index)
+                .filter((index) => index !== activeIndex),
+            ].map((index, position) => {
               const item = products[index];
               return (
                 <button
