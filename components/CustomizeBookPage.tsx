@@ -50,6 +50,16 @@ const templates = [
     text: "",
     textColor: "#202020",
   },
+  {
+    id: "5",
+    name: "Template 5",
+    image: "/Templates/Template-5.png",
+    overlay: "/Templates/Template-5-overlay.png",
+    spine: { start: 48.4, end: 52.3 },
+    color: "#FFFFFF",
+    text: "",
+    textColor: "#202020",
+  },
 ] as const;
 
 const pageOptions = [
