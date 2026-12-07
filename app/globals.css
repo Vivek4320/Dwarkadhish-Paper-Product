@@ -3229,3 +3229,20 @@ button {
     transition: none;
   }
 }
+
+/* Product photography in the homepage collection cards */
+.product-art-image {
+  position: relative;
+  overflow: hidden;
+}
+.product-collection-image {
+  object-fit: contain;
+  padding: 12px;
+  transition: transform 280ms ease;
+}
+.product-card:hover .product-collection-image {
+  transform: scale(1.045);
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-collection-image { transition: none; }
+}
