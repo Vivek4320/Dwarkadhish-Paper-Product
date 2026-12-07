@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { products } from "./site-data";
+import styles from "./HomeProductsSection.module.css";
 
 const WHATSAPP_NUMBER = "919981543499";
 
@@ -13,107 +14,87 @@ export default function HomeProductsSection() {
   const message = `Hello, I am interested in ${product.title}. Please share the pricing and details.`;
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
-  const showPrevious = () =>
-    setActiveIndex(
-      (current) => (current - 1 + products.length) % products.length,
-    );
-  const showNext = () =>
-    setActiveIndex((current) => (current + 1) % products.length);
+  const changeProduct = (direction: number) => {
+    setActiveIndex((current) => (current + direction + products.length) % products.length);
+  };
 
   return (
-    <section className="products-section collection-showcase" id="products">
-      <div className="section-container">
-        <div className="collection-heading">
+    <section className={styles.section} id="products">
+      <div className={styles.container}>
+        <header className={styles.heading}>
           <div>
-            <p className="section-eyebrow">OUR COLLECTION</p>
+            <span className={styles.eyebrow}>OUR COLLECTION</span>
             <h2>Stationery for every idea.</h2>
-            <p className="section-subtitle">
-              Thoughtfully crafted essentials for study, work, gifting and
-              everyday writing.
-            </p>
+            <p>Thoughtfully crafted essentials for study, work, gifting and everyday writing.</p>
           </div>
-          <span className="collection-count">
-            {String(activeIndex + 1).padStart(2, "0")} <i>/</i>{" "}
-            {String(products.length).padStart(2, "0")}
-          </span>
-        </div>
+          <div className={styles.counter}>
+            <strong>{String(activeIndex + 1).padStart(2, "0")}</strong>
+            <span>/ {String(products.length).padStart(2, "0")}</span>
+          </div>
+        </header>
 
-        <article className="collection-feature" aria-live="polite">
-          <div className="collection-visual">
-            <div className={`collection-main-image ${product.artClass}`}>
-              <span className="collection-image-accent" />
+        <div className={styles.productLayout} aria-live="polite">
+          <div className={styles.gallery}>
+            <div className={styles.mainImage}>
               <Image
                 key={imagePath}
                 src={imagePath}
                 alt={product.title}
                 fill
-                priority
-                sizes="(max-width: 760px) 100vw, 50vw"
-                className="collection-product-image"
+                priority={activeIndex === 0}
+                sizes="(max-width: 800px) 100vw, 54vw"
+                className={styles.productImage}
               />
             </div>
-            <div
-              className="collection-thumbnails"
-              aria-label="Choose a product"
-            >
+            <div className={styles.thumbnailRail} aria-label="Select a product">
               {products.map((item, index) => (
                 <button
                   key={item.title}
                   type="button"
-                  className={`collection-thumbnail ${activeIndex === index ? "is-active" : ""}`}
                   onClick={() => setActiveIndex(index)}
-                  aria-label={`Show ${item.title}`}
-                  aria-pressed={activeIndex === index}
+                  className={`${styles.thumbnail} ${index === activeIndex ? styles.activeThumbnail : ""}`}
+                  aria-label={`View ${item.title}`}
+                  aria-pressed={index === activeIndex}
                 >
                   <Image
                     src={`/product${index + 1}.png`}
                     alt=""
                     fill
-                    sizes="90px"
-                    className="collection-thumbnail-image"
+                    sizes="88px"
+                    className={styles.thumbnailImage}
                   />
                 </button>
               ))}
             </div>
           </div>
 
-          <div className="collection-details">
-            <p className="collection-kicker">{product.category}</p>
+          <div className={styles.productInfo}>
+            <span className={styles.category}>{product.category}</span>
             <h3>{product.title}</h3>
-            <p className="collection-description">{product.description}</p>
-            <p className="collection-detail-note">
-              Made with care and attention to detail. Ask our team about
-              available sizes, customisation options and bulk orders.
+            <p className={styles.description}>{product.description}</p>
+            <div className={styles.rule} />
+            <p className={styles.supportingText}>
+              Made with care and attention to detail. Ask our team about available sizes,
+              customisation options and bulk orders.
             </p>
             <a
-              className="collection-pricing-link"
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Ask for pricing for ${product.title} on WhatsApp`}
+              className={styles.pricingButton}
             >
               <span>ASK FOR PRICING</span>
               <span aria-hidden="true">↗</span>
             </a>
-            <div className="collection-controls">
-              <button
-                type="button"
-                onClick={showPrevious}
-                aria-label="Previous product"
-              >
-                ←
-              </button>
-              <button
-                type="button"
-                onClick={showNext}
-                aria-label="Next product"
-              >
-                →
-              </button>
-              <span>EXPLORE THE COLLECTION</span>
+            <div className={styles.navigation}>
+              <div className={styles.navigationButtons}>
+                <button type="button" onClick={() => changeProduct(-1)} aria-label="Previous product">←</button>
+                <button type="button" onClick={() => changeProduct(1)} aria-label="Next product">→</button>
+              </div>
+              <span>EXPLORE OUR COLLECTION</span>
             </div>
           </div>
-        </article>
+        </div>
       </div>
     </section>
   );
