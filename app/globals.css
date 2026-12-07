@@ -3249,13 +3249,16 @@ button {
   }
 }
 
-
 /* DOMS-inspired product spotlight layout for Dwarkadhish collection */
 .collection-showcase {
   min-height: 0;
   padding: 76px 0 84px;
   background:
-    radial-gradient(circle at 9% 18%, rgba(212, 168, 74, 0.11), transparent 29%),
+    radial-gradient(
+      circle at 9% 18%,
+      rgba(212, 168, 74, 0.11),
+      transparent 29%
+    ),
     linear-gradient(180deg, #fbf8f2 0%, #fff 100%);
 }
 .collection-heading {
@@ -3306,9 +3309,15 @@ button {
   border-radius: 12px;
   background: #f6eee2;
 }
-.collection-main-image.art-blue { background: #edf0f2; }
-.collection-main-image.art-pink { background: #f7eeee; }
-.collection-main-image.art-green { background: #eff1e9; }
+.collection-main-image.art-blue {
+  background: #edf0f2;
+}
+.collection-main-image.art-pink {
+  background: #f7eeee;
+}
+.collection-main-image.art-green {
+  background: #eff1e9;
+}
 .collection-image-accent {
   position: absolute;
   top: 0;
@@ -3342,7 +3351,10 @@ button {
   border-radius: 8px;
   background: #fff;
   cursor: pointer;
-  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
 }
 .collection-thumbnail:hover {
   transform: translateY(-2px);
@@ -3401,7 +3413,10 @@ button {
   font-weight: 800;
   letter-spacing: 0.07em;
   box-shadow: 0 8px 18px rgba(183, 23, 32, 0.16);
-  transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  transition:
+    background 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
 }
 .collection-pricing-link:hover {
   transform: translateY(-2px);
@@ -3427,7 +3442,10 @@ button {
   background: #fff;
   color: var(--red);
   font-size: 19px;
-  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
 }
 .collection-controls button:hover {
   border-color: var(--red);
@@ -3446,16 +3464,25 @@ button {
     gap: 30px;
     padding: 26px;
   }
-  .collection-main-image { height: 310px; }
+  .collection-main-image {
+    height: 310px;
+  }
 }
 @media (max-width: 760px) {
-  .collection-showcase { padding: 48px 0 52px; }
+  .collection-showcase {
+    padding: 48px 0 52px;
+  }
   .collection-heading {
     align-items: start;
     margin-bottom: 22px;
   }
-  .collection-heading .section-subtitle { max-width: 290px; }
-  .collection-count { font-size: 12px; padding-top: 3px; }
+  .collection-heading .section-subtitle {
+    max-width: 290px;
+  }
+  .collection-count {
+    font-size: 12px;
+    padding-top: 3px;
+  }
   .collection-feature {
     grid-template-columns: 1fr;
     gap: 26px;
@@ -3467,14 +3494,24 @@ button {
     height: clamp(245px, 72vw, 340px);
     border-radius: 9px;
   }
-  .collection-image-accent { width: 8px; }
-  .collection-thumbnails { gap: 9px; margin-top: 11px; }
+  .collection-image-accent {
+    width: 8px;
+  }
+  .collection-thumbnails {
+    gap: 9px;
+    margin-top: 11px;
+  }
   .collection-thumbnail {
     flex-basis: 65px;
     height: 59px;
   }
-  .collection-details { padding: 0 3px 5px; }
-  .collection-kicker { margin-bottom: 10px; font-size: 10px; }
+  .collection-details {
+    padding: 0 3px 5px;
+  }
+  .collection-kicker {
+    margin-bottom: 10px;
+    font-size: 10px;
+  }
   .collection-details h3 {
     font-size: 28px;
     letter-spacing: -0.7px;
@@ -3484,16 +3521,23 @@ button {
     font-size: 14px;
     line-height: 1.7;
   }
-  .collection-detail-note { font-size: 12px; }
+  .collection-detail-note {
+    font-size: 12px;
+  }
   .collection-pricing-link {
     width: 100%;
     min-height: 48px;
     margin-top: 20px;
   }
-  .collection-controls { margin-top: 23px; }
+  .collection-controls {
+    margin-top: 23px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .collection-product-image, .collection-thumbnail, .collection-pricing-link, .collection-controls button {
+  .collection-product-image,
+  .collection-thumbnail,
+  .collection-pricing-link,
+  .collection-controls button {
     transition: none;
   }
 }
