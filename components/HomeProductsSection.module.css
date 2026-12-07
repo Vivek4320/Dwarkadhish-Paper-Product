@@ -92,8 +92,8 @@
   border-color: #c9232b;
 }
 .selected {
-  box-shadow: 0 0 0 2px #c9232b;
-  border-color: #c9232b;
+  box-shadow: none;
+  border-color: #d4d4d4;
 }
 .thumbImage {
   object-fit: contain;
