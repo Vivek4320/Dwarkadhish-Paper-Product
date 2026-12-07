@@ -3244,5 +3244,7 @@ button {
   transform: scale(1.045);
 }
 @media (prefers-reduced-motion: reduce) {
-  .product-collection-image { transition: none; }
+  .product-collection-image {
+    transition: none;
+  }
 }
