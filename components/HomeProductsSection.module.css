@@ -376,27 +376,29 @@
 }
 
 @keyframes collectionProductEnter {
-  from {
+  0% {
     opacity: 0;
-    transform: translateY(14px) scale(0.985);
+    transform: translate3d(0, 10px, 0) scale(0.99);
   }
-  to {
+  100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
 .heroImage {
-  animation: collectionProductEnter 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: collectionProductEnter 1100ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  will-change: opacity, transform;
 }
 
 .activeProduct {
-  animation: collectionProductEnter 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: collectionProductEnter 900ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .heroImage,
   .activeProduct {
     animation: none;
+    will-change: auto;
   }
 }
