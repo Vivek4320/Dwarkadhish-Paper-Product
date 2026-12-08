@@ -1,8 +1,5 @@
 import { ClerkProvider } from "@clerk/nextjs";
 import type { Metadata } from "next";
-import { Suspense } from "react";
-import InnerPageNav from "../components/InnerPageNav";
-import MobileBottomNav from "../components/MobileBottomNav";
 import CookieConsent from "../components/CookieConsent";
 import "./globals.css";
 
@@ -17,13 +14,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className="h-full antialiased">
       <body className="min-h-full flex flex-col">
         <ClerkProvider>
-          <Suspense fallback={null}>
-            <InnerPageNav />
-          </Suspense>
           {children}
-          <Suspense fallback={null}>
-            <MobileBottomNav />
-          </Suspense>
           <CookieConsent />
         </ClerkProvider>
       </body>
