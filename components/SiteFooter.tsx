@@ -1,5 +1,4 @@
 import Link from "next/link";
-import CookiePreferencesButton from "./CookiePreferencesButton";
 
 export default function SiteFooter() {
   return (
@@ -25,7 +24,7 @@ export default function SiteFooter() {
         </div>
         <div className="footer-column">
           <h3>EXPLORE</h3>
-          <a href="/">Home</a>
+          <Link href="/">Home</Link>
           <a href="/products">Our Products</a>
           <a href="/customize-book">Customize Book</a>
           <a href="/about">About Us</a>

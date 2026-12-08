@@ -11,6 +11,7 @@ export default function ComingSoonPage() {
     const product = params.get("product");
 
     if (product) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setProductName(product);
     }
   }, []);

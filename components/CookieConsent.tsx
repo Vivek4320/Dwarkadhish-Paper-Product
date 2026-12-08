@@ -22,7 +22,10 @@ export default function CookieConsent() {
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (!saved) setVisible(true);
+      if (!saved) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setVisible(true);
+      }
     } catch {
       setVisible(true);
     }

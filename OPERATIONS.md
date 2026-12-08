@@ -1,0 +1,44 @@
+# Backend operations setup
+
+The backend creates and migrates its PostgreSQL tables on first use. Deploy the code, then configure the provider settings below before relying on those integrations in production.
+
+## Payments and order lifecycle
+
+1. Checkout creates a local `pending` order before opening Razorpay Checkout. Amounts are recalculated from the page option, quantity, shipping fee, and an active coupon on the server.
+2. The browser verification route checks Razorpay's signature and payment record, then changes the order to `paid`. The webhook at `/api/razorpay/webhook` is the recovery path if the customer closes the browser after payment.
+3. In Razorpay Dashboard, register `https://<your-domain>/api/razorpay/webhook` and subscribe to `payment.captured` and `refund.processed`. Use the webhook secret in `RAZORPAY_WEBHOOK_SECRET`. Razorpay signs the raw request body; the route verifies it and stores event IDs to ignore retries.
+4. This repository still deliberately accepts Razorpay **test-mode keys only**. Live payment rollout requires a separate reviewed configuration change.
+
+Refund requests use Razorpay's `X-Refund-Idempotency` header. A refund can remain pending until Razorpay sends `refund.processed`; order totals update after that event.
+
+## Inventory, coupons, and admin
+
+Open `/admin/operations` after signing in. Inventory is keyed by notebook page count. A page count with no inventory row is treated as untracked; once a row exists, checkout reserves available units and captured orders decrement stock. Pending reservations expire after 30 minutes and are released when another checkout starts. Coupon fixed discounts are rupee amounts, stored internally in paise. Coupon usage is recorded after payment capture.
+
+Order fulfillment moves through `pending → paid → processing → shipped → delivered`. Add a tracking number to notify the customer and move a processing order to shipped. Admin changes, refunds, coupon edits, inventory edits, and tracking changes are recorded in `audit_logs`.
+
+## Email and customer notifications
+
+Set `RESEND_API_KEY` and `ORDER_EMAIL_FROM` to enable order confirmation, shipment, status, and refund emails. The sender address must be verified with Resend. Without these values, the app does not send email.
+
+## Customer image storage
+
+Set `OBJECT_STORAGE_ENDPOINT`, `OBJECT_STORAGE_BUCKET`, `OBJECT_STORAGE_ACCESS_KEY`, and `OBJECT_STORAGE_SECRET_KEY` for an S3-compatible bucket (Cloudflare R2 works). New uploads are stored in the bucket; existing photos continue to load from PostgreSQL. The default is PostgreSQL storage until all four settings are present.
+
+## Backups
+
+The GitHub Actions workflow `.github/workflows/database-backup.yml` runs daily at 02:17 UTC and can be started manually. The companion `.github/workflows/database-restore-check.yml` restores the newest dump into a temporary PostgreSQL service weekly and checks for the orders table. Add these GitHub Actions repository secrets:
+
+- `DATABASE_URL`
+- `OBJECT_STORAGE_ENDPOINT`
+- `OBJECT_STORAGE_BUCKET`
+- `OBJECT_STORAGE_ACCESS_KEY`
+- `OBJECT_STORAGE_SECRET_KEY`
+
+It writes a compressed `pg_dump` in custom format and uploads it to `database-backups/` in the configured S3-compatible bucket. Runs with missing secrets skip and print a warning. Configure a bucket lifecycle/retention policy and check both scheduled workflows in GitHub Actions. Also enable the database provider's managed backups/PITR where available.
+
+## Monitoring, rate limits, and tests
+
+`/api/health` reports database readiness and whether optional integrations are configured. `ERROR_REPORTING_WEBHOOK_URL` receives JSON reports for unhandled Next.js request errors and explicitly reported integration failures. Connect it to a private error-ingestion endpoint; do not point it at a public URL.
+
+Checkout, payment verification, coupon validation, photo upload, and admin login use PostgreSQL-backed rate limits. `npm run test:backend` runs the built-in Node test suite for order transitions and coupon arithmetic. GitHub Actions runs those tests and ESLint on pushes and pull requests to `main`.

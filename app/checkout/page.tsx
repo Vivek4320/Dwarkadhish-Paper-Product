@@ -79,12 +79,18 @@ export default function CheckoutPage() {
   const [paymentMessage, setPaymentMessage] = useState("");
   const [successOrderId, setSuccessOrderId] = useState("");
   const [successPaymentId, setSuccessPaymentId] = useState("");
+  const [couponInput, setCouponInput] = useState("");
+  const [appliedCoupon, setAppliedCoupon] = useState("");
+  const [couponDiscount, setCouponDiscount] = useState(0);
+  const [couponMessage, setCouponMessage] = useState("");
 
   useEffect(() => {
     const saved = sessionStorage.getItem("dwarkadhish-checkout-item");
     if (!saved) return;
 
     try {
+      // Session storage is only available after hydration.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setItem(JSON.parse(saved) as CheckoutItem);
     } catch {
       setItem(null);
@@ -121,10 +127,34 @@ export default function CheckoutPage() {
     setPaymentMessage("");
 
     try {
+      const checkoutForm = document.getElementById("checkout-details") as HTMLFormElement;
+      const customer = Object.fromEntries(new FormData(checkoutForm).entries());
+      const orderItem = {
+        templateName: item.templateName, templateId: item.templateId || "1",
+        pages: item.pages, quantity: item.quantity,
+        coverColor: item.coverColor, backCoverColor: item.backCoverColor || "#FFFFFF",
+        uploadedImage: item.uploadedImage, backUploadedImage: item.backUploadedImage || null,
+        coverText: item.coverText, backCoverText: item.backCoverText || "",
+        frontTextColor: item.frontTextColor || "#FFFFFF", backTextColor: item.backTextColor || "#FFFFFF",
+        frontBold: item.frontBold ?? true, backBold: item.backBold ?? true,
+        frontItalic: item.frontItalic ?? false, backItalic: item.backItalic ?? false,
+        frontTextPosition: item.frontTextPosition || { x: 75, y: 48 },
+        backTextPosition: item.backTextPosition || { x: 23, y: 48 },
+        frontTextSize: item.frontTextSize || 24, backTextSize: item.backTextSize || 24,
+        frontZoom: item.frontZoom || 1, backZoom: item.backZoom || 1,
+      };
+      const checkoutFingerprint = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify({ customer, item: orderItem, couponCode: appliedCoupon })));
+      const fingerprint = Array.from(new Uint8Array(checkoutFingerprint), (byte) => byte.toString(16).padStart(2, "0")).join("");
+      const keyName = `dwp-checkout-key:${fingerprint}`;
+      let idempotencyKey = sessionStorage.getItem(keyName);
+      if (!idempotencyKey) {
+        idempotencyKey = crypto.randomUUID();
+        sessionStorage.setItem(keyName, idempotencyKey);
+      }
       const orderResponse = await fetch("/api/razorpay/create-order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ pages: item.pages, quantity: item.quantity }),
+        body: JSON.stringify({ pages: item.pages, quantity: item.quantity, customer, item: orderItem, couponCode: appliedCoupon, idempotencyKey }),
       });
       const orderData = await orderResponse.json();
 
@@ -170,12 +200,6 @@ export default function CheckoutPage() {
         order_id: orderData.orderId,
         handler: async (response) => {
           try {
-            const checkoutForm = document.getElementById(
-              "checkout-details",
-            ) as HTMLFormElement;
-            const customer = Object.fromEntries(
-              new FormData(checkoutForm).entries(),
-            );
             const sessionToken = await getToken({ skipCache: true });
             if (!sessionToken) {
               throw new Error(
@@ -192,32 +216,7 @@ export default function CheckoutPage() {
               body: JSON.stringify({
                 ...response,
                 customer,
-                item: {
-                  templateName: item.templateName,
-                  templateId: item.templateId || "1",
-                  pages: item.pages,
-                  quantity: item.quantity,
-                  unitPrice: item.unitPrice,
-                  total: item.total,
-                  coverColor: item.coverColor,
-                  backCoverColor: item.backCoverColor || "#FFFFFF",
-                  uploadedImage: item.uploadedImage,
-                  backUploadedImage: item.backUploadedImage || null,
-                  coverText: item.coverText,
-                  backCoverText: item.backCoverText || "",
-                  frontTextColor: item.frontTextColor || "#FFFFFF",
-                  backTextColor: item.backTextColor || "#FFFFFF",
-                  frontBold: item.frontBold ?? true,
-                  backBold: item.backBold ?? true,
-                  frontItalic: item.frontItalic ?? false,
-                  backItalic: item.backItalic ?? false,
-                  frontTextPosition: item.frontTextPosition || { x: 75, y: 48 },
-                  backTextPosition: item.backTextPosition || { x: 23, y: 48 },
-                  frontTextSize: item.frontTextSize || 24,
-                  backTextSize: item.backTextSize || 24,
-                  frontZoom: item.frontZoom || 1,
-                  backZoom: item.backZoom || 1,
-                },
+                item: orderItem,
               }),
             });
             const verifyData = await verifyResponse.json();
@@ -227,6 +226,7 @@ export default function CheckoutPage() {
               );
             }
             sessionStorage.removeItem("dwarkadhish-checkout-item");
+            sessionStorage.removeItem(keyName);
             setPaymentMessage("");
             setSuccessOrderId(String(verifyData.orderId || orderData.orderId));
             setSuccessPaymentId(
@@ -270,8 +270,21 @@ export default function CheckoutPage() {
 
   const subtotal = item?.total ?? 0;
   const shipping = item ? 50 : 0;
-  const couponDiscount = 0;
   const finalAmount = subtotal - couponDiscount + shipping;
+
+  const applyCoupon = async () => {
+    if (!item || !couponInput.trim()) return;
+    setCouponMessage("");
+    try {
+      const response = await fetch("/api/coupons/validate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: couponInput, pages: item.pages, quantity: item.quantity }) });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Coupon could not be applied.");
+      setAppliedCoupon(data.code); setCouponDiscount(data.discountRupees); setCouponMessage("Coupon applied.");
+    } catch (error) {
+      setAppliedCoupon(""); setCouponDiscount(0);
+      setCouponMessage(error instanceof Error ? error.message : "Coupon could not be applied.");
+    }
+  };
 
   return (
     <main className="min-h-screen bg-[#F8F6F2] font-[Arial,Helvetica,sans-serif] text-[#211F1F]">
@@ -550,15 +563,19 @@ export default function CheckoutPage() {
                 type="text"
                 placeholder="COUPON CODE"
                 aria-label="Coupon code"
+                value={couponInput}
+                onChange={(event) => setCouponInput(event.target.value.toUpperCase())}
                 className="h-11 min-w-0 flex-1 rounded-lg border border-[#E9E3DD] px-3 text-xs outline-none placeholder:text-[#A69B92] focus:border-[#D71920]"
               />
               <button
                 type="button"
+                onClick={() => void applyCoupon()}
                 className="h-11 rounded-lg border border-[#D71920] px-4 text-xs font-semibold text-[#D71920] transition hover:bg-[#FFF5F5]"
               >
                 Apply
               </button>
             </div>
+            {couponMessage && <p role="status" className="mt-2 text-xs text-[#77716E]">{couponMessage}</p>}
 
             <div className="space-y-3 border-b border-[#F0ECE8] py-5 text-xs">
               <div className="flex justify-between text-[#77716E]">
@@ -568,7 +585,7 @@ export default function CheckoutPage() {
                 </span>
               </div>
               <div className="flex justify-between text-[#16803D]">
-                <span>Coupon Discount</span>
+                <span>{appliedCoupon ? `Coupon (${appliedCoupon})` : "Coupon Discount"}</span>
                 <span className="font-semibold">−{money(couponDiscount)}</span>
               </div>
               <div className="flex justify-between text-[#77716E]">

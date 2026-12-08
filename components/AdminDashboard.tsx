@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import AdminOrderDesignDownload from "./AdminOrderDesignDownload";
 import AdminTrackingEditor from "./AdminTrackingEditor";
+import AdminOrderStatus from "./AdminOrderStatus";
 
 type DashboardOrder = {
   id: string;
@@ -385,6 +386,7 @@ export default function AdminDashboard({
                       "Product",
                       "Amount",
                       "Status",
+                      "Order Actions",
                       "Date",
                       "Design File",
                       "Shipment Tracking",
@@ -428,6 +430,9 @@ export default function AdminDashboard({
                           {order.status}
                         </span>
                       </td>
+                      <td className="px-3 py-4">
+                        <AdminOrderStatus orderId={order.id} status={order.status} />
+                      </td>
                       <td className="px-3 py-4 text-[#666]">
                         {dateLabel(order.created_at)}
                       </td>
@@ -445,7 +450,7 @@ export default function AdminDashboard({
                   {filteredOrders.length === 0 && (
                     <tr>
                       <td
-                        colSpan={8}
+                        colSpan={9}
                         className="px-3 py-10 text-center text-[#888]"
                       >
                         {search
@@ -472,6 +477,12 @@ export default function AdminDashboard({
                   className="rounded-lg bg-[#fff0f0] px-4 py-3 text-sm font-semibold text-[#df151d] hover:bg-[#ffe4e4]"
                 >
                   Browse Products <span className="float-right">›</span>
+                </Link>
+                <Link
+                  href="/admin/operations"
+                  className="rounded-lg bg-[#fff9e9] px-4 py-3 text-sm font-semibold text-[#8a6314] hover:bg-[#fff2cd]"
+                >
+                  Inventory &amp; Coupons <span className="float-right">â€º</span>
                 </Link>
                 <a
                   href="#recent-orders"

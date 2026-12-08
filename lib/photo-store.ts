@@ -1,9 +1,9 @@
 import { query } from "./db";
+import { createHash, createHmac, randomUUID } from "node:crypto";
 
 /**
- * Where customer photos live. INTERIM: Postgres (bytea), fine for a demo and
- * the first orders. To move to object storage (Cloudflare R2 / S3), replace
- * the bodies of these functions; nothing else in the app touches photo bytes.
+ * Customer photos use configured S3-compatible storage, with PostgreSQL bytea
+ * as a local-development fallback. Nothing else in the app touches photo bytes.
  */
 
 export const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
@@ -42,9 +42,10 @@ export async function savePhoto(
   mime: string,
   data: Buffer,
 ): Promise<string> {
+  const storageKey = await putObject(data, mime);
   const r = await query<{ id: string }>(
-    "INSERT INTO photos (owner, mime, size, data) VALUES ($1, $2, $3, $4) RETURNING id",
-    [owner, mime, data.length, data],
+    "INSERT INTO photos (owner, mime, size, data, storage_key) VALUES ($1, $2, $3, $4, $5) RETURNING id",
+    [owner, mime, data.length, storageKey ? null : data, storageKey],
   );
   return r.rows[0].id;
 }
@@ -52,11 +53,61 @@ export async function savePhoto(
 export async function loadPhoto(
   id: string,
 ): Promise<{ mime: string; data: Buffer } | null> {
-  const r = await query<{ mime: string; data: Buffer }>(
-    "SELECT mime, data FROM photos WHERE id = $1",
+  const r = await query<{ mime: string; data: Buffer | null; storage_key: string | null }>(
+    "SELECT mime, data, storage_key FROM photos WHERE id = $1",
     [id],
   );
-  return r.rows[0] ?? null;
+  const photo = r.rows[0];
+  if (!photo) return null;
+  if (photo.storage_key) {
+    const data = await getObject(photo.storage_key);
+    return data ? { mime: photo.mime, data } : null;
+  }
+  return photo.data ? { mime: photo.mime, data: photo.data } : null;
+}
+
+function objectConfig() {
+  const endpoint = process.env.OBJECT_STORAGE_ENDPOINT?.replace(/\/$/, "");
+  const bucket = process.env.OBJECT_STORAGE_BUCKET;
+  const accessKey = process.env.OBJECT_STORAGE_ACCESS_KEY;
+  const secretKey = process.env.OBJECT_STORAGE_SECRET_KEY;
+  return endpoint && bucket && accessKey && secretKey ? { endpoint, bucket, accessKey, secretKey } : null;
+}
+
+async function objectRequest(method: "PUT" | "GET" | "DELETE", key: string, data?: Buffer, mime?: string) {
+  const config = objectConfig();
+  if (!config) return null;
+  const date = new Date();
+  const amzDate = date.toISOString().replace(/[:-]|\.\d{3}/g, "");
+  const shortDate = amzDate.slice(0, 8);
+  const url = new URL(`${config.endpoint}/${config.bucket}/${key.split("/").map(encodeURIComponent).join("/")}`);
+  const host = url.host;
+  const payloadHash = createHash("sha256").update(data || Buffer.alloc(0)).digest("hex");
+  const headers: Record<string, string> = { "x-amz-content-sha256": payloadHash, "x-amz-date": amzDate };
+  if (mime) headers["content-type"] = mime;
+  const signedHeaders = [...Object.keys(headers), "host"].sort().join(";");
+  const canonical: Record<string, string> = { ...headers, host };
+  const canonicalHeaders = Object.keys(canonical).sort().map((name) => `${name}:${canonical[name].trim()}\n`).join("");
+  const canonicalRequest = [method, url.pathname, "", canonicalHeaders, signedHeaders, payloadHash].join("\n");
+  const scope = `${shortDate}/auto/s3/aws4_request`;
+  const stringToSign = `AWS4-HMAC-SHA256\n${amzDate}\n${scope}\n${createHash("sha256").update(canonicalRequest).digest("hex")}`;
+  const hmac = (secret: Buffer | string, value: string) => createHmac("sha256", secret).update(value).digest();
+  const signingKey = hmac(hmac(hmac(hmac(`AWS4${config.secretKey}`, shortDate), "auto"), "s3"), "aws4_request");
+  headers.authorization = `AWS4-HMAC-SHA256 Credential=${config.accessKey}/${scope}, SignedHeaders=${signedHeaders}, Signature=${hmac(signingKey, stringToSign).toString("hex")}`;
+  const response = await fetch(url, { method, headers, body: data as unknown as BodyInit | undefined, cache: "no-store" });
+  if (!response.ok) throw new Error(`Object storage returned ${response.status}`);
+  return method === "GET" ? Buffer.from(await response.arrayBuffer()) : true;
+}
+
+async function putObject(data: Buffer, mime: string) {
+  if (!objectConfig()) return null;
+  const key = `customer-photos/${randomUUID()}`;
+  await objectRequest("PUT", key, data, mime);
+  return key;
+}
+
+async function getObject(key: string) {
+  return await objectRequest("GET", key) as Buffer | null;
 }
 
 export async function ownsPhoto(owner: string, id: string): Promise<boolean> {
@@ -70,15 +121,18 @@ export async function ownsPhoto(owner: string, id: string): Promise<boolean> {
 /** Deletes photos that no cart item uses any more. */
 export async function deleteUnusedPhotos(ids: string[]): Promise<void> {
   if (ids.length === 0) return;
-  // When orders exist, also exclude photos used by order items here.
-  await query(
+  const removed = await query<{ storage_key: string | null }>(
     `DELETE FROM photos p
       WHERE p.id = ANY($1::uuid[])
         AND NOT EXISTS (
           SELECT 1 FROM cart_items c
-           WHERE c.front_photo_id = p.id OR c.back_photo_id = p.id)`,
+           WHERE c.front_photo_id = p.id OR c.back_photo_id = p.id)
+        AND NOT EXISTS (
+          SELECT 1 FROM customer_orders o WHERE o.item::text LIKE '%' || p.id::text || '%')
+      RETURNING storage_key`,
     [ids],
   );
+  await deleteObjects(removed.rows.flatMap((row) => row.storage_key ? [row.storage_key] : []));
 }
 
 /**
@@ -90,11 +144,22 @@ export async function cleanup(): Promise<void> {
   await query(
     "DELETE FROM cart_items WHERE updated_at < now() - interval '30 days'",
   );
-  await query(
+  const removed = await query<{ storage_key: string | null }>(
     `DELETE FROM photos p
       WHERE p.created_at < now() - interval '1 day'
         AND NOT EXISTS (
           SELECT 1 FROM cart_items c
-           WHERE c.front_photo_id = p.id OR c.back_photo_id = p.id)`,
+           WHERE c.front_photo_id = p.id OR c.back_photo_id = p.id)
+        AND NOT EXISTS (
+          SELECT 1 FROM customer_orders o WHERE o.item::text LIKE '%' || p.id::text || '%')
+      RETURNING storage_key`,
   );
+  await deleteObjects(removed.rows.flatMap((row) => row.storage_key ? [row.storage_key] : []));
+}
+
+async function deleteObjects(keys: string[]) {
+  await Promise.all(keys.map(async (key) => {
+    try { await objectRequest("DELETE", key); }
+    catch (error) { console.error("Could not delete stored customer photo", error); }
+  }));
 }

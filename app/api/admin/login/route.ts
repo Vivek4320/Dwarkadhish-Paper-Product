@@ -3,8 +3,11 @@ import {
   createAdminSession,
   credentialsMatch,
 } from "../../../../lib/admin-auth";
+import { rateLimit } from "../../../../lib/operations";
 export async function POST(request: Request) {
   try {
+    const remote = request.headers.get("x-real-ip") || "unknown";
+    if (!(await rateLimit(`admin-login:${remote}`, 10, 900))) return NextResponse.json({ error: "Too many login attempts. Please wait before trying again." }, { status: 429 });
     const body = await request.json();
     const email = typeof body.email === "string" ? body.email : "";
     const password = typeof body.password === "string" ? body.password : "";

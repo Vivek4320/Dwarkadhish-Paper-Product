@@ -1,4 +1,5 @@
 import { Pool, type QueryResultRow } from "pg";
+import { createHash } from "node:crypto";
 import { SCHEMA_SQL } from "./schema";
 
 /** Thrown when DATABASE_URL is missing, so routes can answer with a clear 503. */
@@ -12,6 +13,7 @@ export class DbNotConfiguredError extends Error {
 const g = globalThis as unknown as {
   __dwpPool?: Pool;
   __dwpSchema?: Promise<void>;
+  __dwpSchemaVersion?: string;
 };
 
 function getPool(): Pool {
@@ -31,7 +33,10 @@ function getPool(): Pool {
 
 /** Creates the tables once per server instance (idempotent, race-safe). */
 function ensureSchema(pool: Pool): Promise<void> {
-  g.__dwpSchema ??= (async () => {
+  const version = createHash("sha256").update(SCHEMA_SQL).digest("hex");
+  if (g.__dwpSchemaVersion !== version) {
+    g.__dwpSchemaVersion = version;
+    g.__dwpSchema = (async () => {
     const client = await pool.connect();
     try {
       await client.query("BEGIN");
@@ -44,11 +49,13 @@ function ensureSchema(pool: Pool): Promise<void> {
     } finally {
       client.release();
     }
-  })().catch((error) => {
-    g.__dwpSchema = undefined; // retry on the next request
-    throw error;
-  });
-  return g.__dwpSchema;
+    })().catch((error) => {
+      g.__dwpSchemaVersion = undefined; // retry on the next request
+      g.__dwpSchema = undefined;
+      throw error;
+    });
+  }
+  return g.__dwpSchema!;
 }
 
 export async function query<T extends QueryResultRow = QueryResultRow>(
@@ -57,13 +64,23 @@ export async function query<T extends QueryResultRow = QueryResultRow>(
 ) {
   const pool = getPool();
   await ensureSchema(pool);
-
-  // Keep this idempotent migration outside the cached schema bootstrap.
-  // In Next.js dev, hot reload can retain the old global schema promise after
-  // SCHEMA_SQL changes, leaving an existing customer_orders table unaltered.
-  await pool.query(
-    "ALTER TABLE customer_orders ADD COLUMN IF NOT EXISTS tracking_number text",
-  );
-
   return pool.query<T>(text, params);
+}
+
+/** Run a group of database changes atomically. */
+export async function transaction<T>(work: (client: import("pg").PoolClient) => Promise<T>): Promise<T> {
+  const pool = getPool();
+  await ensureSchema(pool);
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const result = await work(client);
+    await client.query("COMMIT");
+    return result;
+  } catch (error) {
+    await client.query("ROLLBACK").catch(() => undefined);
+    throw error;
+  } finally {
+    client.release();
+  }
 }

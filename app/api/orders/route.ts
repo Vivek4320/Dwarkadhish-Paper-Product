@@ -1,9 +1,11 @@
-import { NextResponse } from "next/server";
+import { NextResponse, connection } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { query } from "../../../lib/db";
+import { rateLimit } from "../../../lib/operations";
 
-export async function GET(request: Request) {
+export async function GET() {
   try {
+    await connection();
     // Use the auth context established by Clerk's Next.js proxy middleware.
     const { isAuthenticated, userId } = await auth();
     if (!isAuthenticated || !userId) {
@@ -12,9 +14,10 @@ export async function GET(request: Request) {
         { status: 401, headers: { "Cache-Control": "no-store" } },
       );
     }
+    if (!(await rateLimit(`orders:${userId}`, 120, 3600))) return NextResponse.json({ error: "Too many order-history requests." }, { status: 429 });
 
     const result = await query(
-      "SELECT id, razorpay_order_id, razorpay_payment_id, amount_paise, currency, customer, item, status, tracking_number, created_at FROM customer_orders WHERE owner = $1 ORDER BY created_at DESC",
+      "SELECT id, razorpay_order_id, razorpay_payment_id, amount_paise, refunded_amount_paise, currency, customer, item, status, tracking_number, created_at FROM customer_orders WHERE owner = $1 ORDER BY created_at DESC",
       ["user:" + userId],
     );
 

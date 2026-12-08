@@ -61,7 +61,7 @@ async function AdminDashboardContent() {
     const [summary, recent, sales] = await Promise.all([
       query(
         `SELECT COUNT(*)::int AS total_orders,
-                COALESCE(SUM(amount_paise), 0)::bigint AS total_revenue,
+                COALESCE(SUM(CASE WHEN razorpay_payment_id IS NOT NULL THEN amount_paise-refunded_amount_paise ELSE 0 END), 0)::bigint AS total_revenue,
                 COUNT(DISTINCT COALESCE(NULLIF(LOWER(customer->>'email'), ''), NULLIF(customer->>'phone', ''), id::text))::int AS customer_count
          FROM customer_orders`,
       ),
@@ -69,9 +69,9 @@ async function AdminDashboardContent() {
         "SELECT id, amount_paise, currency, customer, item, status, tracking_number, created_at FROM customer_orders ORDER BY created_at DESC LIMIT 100",
       ),
       query(
-        `SELECT created_at::date AS day, COALESCE(SUM(amount_paise), 0)::bigint AS amount
+        `SELECT created_at::date AS day, COALESCE(SUM(amount_paise-refunded_amount_paise), 0)::bigint AS amount
          FROM customer_orders
-         WHERE created_at >= CURRENT_DATE - INTERVAL '29 days'
+         WHERE created_at >= CURRENT_DATE - INTERVAL '29 days' AND razorpay_payment_id IS NOT NULL
          GROUP BY created_at::date
          ORDER BY day ASC`,
       ),

@@ -1,0 +1,68 @@
+name: Database backup restore check
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "43 3 * * 0"
+
+permissions:
+  contents: read
+
+jobs:
+  restore-check:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: restorecheck
+          POSTGRES_PASSWORD: restorecheck
+          POSTGRES_DB: restorecheck
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U restorecheck -d restorecheck"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - name: Check backup configuration
+        id: config
+        env:
+          OBJECT_STORAGE_ENDPOINT: ${{ secrets.OBJECT_STORAGE_ENDPOINT }}
+          OBJECT_STORAGE_BUCKET: ${{ secrets.OBJECT_STORAGE_BUCKET }}
+          OBJECT_STORAGE_ACCESS_KEY: ${{ secrets.OBJECT_STORAGE_ACCESS_KEY }}
+          OBJECT_STORAGE_SECRET_KEY: ${{ secrets.OBJECT_STORAGE_SECRET_KEY }}
+        run: |
+          if [ -z "$OBJECT_STORAGE_ENDPOINT" ] || [ -z "$OBJECT_STORAGE_BUCKET" ] || [ -z "$OBJECT_STORAGE_ACCESS_KEY" ] || [ -z "$OBJECT_STORAGE_SECRET_KEY" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "Backup storage secrets are not configured; restore check skipped. See OPERATIONS.md."
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install PostgreSQL client and AWS CLI
+        if: steps.config.outputs.configured == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client awscli
+
+      - name: Download latest backup and restore it
+        if: steps.config.outputs.configured == 'true'
+        env:
+          OBJECT_STORAGE_ENDPOINT: ${{ secrets.OBJECT_STORAGE_ENDPOINT }}
+          OBJECT_STORAGE_BUCKET: ${{ secrets.OBJECT_STORAGE_BUCKET }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.OBJECT_STORAGE_ACCESS_KEY }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.OBJECT_STORAGE_SECRET_KEY }}
+          AWS_DEFAULT_REGION: auto
+          RESTORE_DATABASE_URL: postgresql://restorecheck:restorecheck@localhost:5432/restorecheck
+        run: |
+          set -euo pipefail
+          key=$(aws s3api list-objects-v2 --bucket "$OBJECT_STORAGE_BUCKET" --prefix database-backups/ --endpoint-url "$OBJECT_STORAGE_ENDPOINT" --output json | python3 -c 'import json,sys; xs=json.load(sys.stdin).get("Contents",[]); print(max(xs,key=lambda x:x["LastModified"])["Key"] if xs else "")')
+          if [ -z "$key" ]; then echo "No database backup was found." >&2; exit 1; fi
+          file="${RUNNER_TEMP}/latest-dwp-backup.dump"
+          aws s3 cp "s3://${OBJECT_STORAGE_BUCKET}/${key}" "$file" --endpoint-url "$OBJECT_STORAGE_ENDPOINT" --only-show-errors
+          pg_restore --exit-on-error --no-owner --no-privileges --dbname="$RESTORE_DATABASE_URL" "$file"
+          restored=$(psql "$RESTORE_DATABASE_URL" -Atc "SELECT to_regclass('public.customer_orders')")
+          if [ "$restored" != "customer_orders" ]; then echo "Restored database is missing customer_orders." >&2; exit 1; fi
+          rm -f "$file"
