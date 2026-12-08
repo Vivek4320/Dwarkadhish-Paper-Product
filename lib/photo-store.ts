@@ -53,10 +53,11 @@ export async function savePhoto(
 export async function loadPhoto(
   id: string,
 ): Promise<{ mime: string; data: Buffer } | null> {
-  const r = await query<{ mime: string; data: Buffer | null; storage_key: string | null }>(
-    "SELECT mime, data, storage_key FROM photos WHERE id = $1",
-    [id],
-  );
+  const r = await query<{
+    mime: string;
+    data: Buffer | null;
+    storage_key: string | null;
+  }>("SELECT mime, data, storage_key FROM photos WHERE id = $1", [id]);
   const photo = r.rows[0];
   if (!photo) return null;
   if (photo.storage_key) {
@@ -71,31 +72,65 @@ function objectConfig() {
   const bucket = process.env.OBJECT_STORAGE_BUCKET;
   const accessKey = process.env.OBJECT_STORAGE_ACCESS_KEY;
   const secretKey = process.env.OBJECT_STORAGE_SECRET_KEY;
-  return endpoint && bucket && accessKey && secretKey ? { endpoint, bucket, accessKey, secretKey } : null;
+  return endpoint && bucket && accessKey && secretKey
+    ? { endpoint, bucket, accessKey, secretKey }
+    : null;
 }
 
-async function objectRequest(method: "PUT" | "GET" | "DELETE", key: string, data?: Buffer, mime?: string) {
+async function objectRequest(
+  method: "PUT" | "GET" | "DELETE",
+  key: string,
+  data?: Buffer,
+  mime?: string,
+) {
   const config = objectConfig();
   if (!config) return null;
   const date = new Date();
   const amzDate = date.toISOString().replace(/[:-]|\.\d{3}/g, "");
   const shortDate = amzDate.slice(0, 8);
-  const url = new URL(`${config.endpoint}/${config.bucket}/${key.split("/").map(encodeURIComponent).join("/")}`);
+  const url = new URL(
+    `${config.endpoint}/${config.bucket}/${key.split("/").map(encodeURIComponent).join("/")}`,
+  );
   const host = url.host;
-  const payloadHash = createHash("sha256").update(data || Buffer.alloc(0)).digest("hex");
-  const headers: Record<string, string> = { "x-amz-content-sha256": payloadHash, "x-amz-date": amzDate };
+  const payloadHash = createHash("sha256")
+    .update(data || Buffer.alloc(0))
+    .digest("hex");
+  const headers: Record<string, string> = {
+    "x-amz-content-sha256": payloadHash,
+    "x-amz-date": amzDate,
+  };
   if (mime) headers["content-type"] = mime;
   const signedHeaders = [...Object.keys(headers), "host"].sort().join(";");
   const canonical: Record<string, string> = { ...headers, host };
-  const canonicalHeaders = Object.keys(canonical).sort().map((name) => `${name}:${canonical[name].trim()}\n`).join("");
-  const canonicalRequest = [method, url.pathname, "", canonicalHeaders, signedHeaders, payloadHash].join("\n");
+  const canonicalHeaders = Object.keys(canonical)
+    .sort()
+    .map((name) => `${name}:${canonical[name].trim()}\n`)
+    .join("");
+  const canonicalRequest = [
+    method,
+    url.pathname,
+    "",
+    canonicalHeaders,
+    signedHeaders,
+    payloadHash,
+  ].join("\n");
   const scope = `${shortDate}/auto/s3/aws4_request`;
   const stringToSign = `AWS4-HMAC-SHA256\n${amzDate}\n${scope}\n${createHash("sha256").update(canonicalRequest).digest("hex")}`;
-  const hmac = (secret: Buffer | string, value: string) => createHmac("sha256", secret).update(value).digest();
-  const signingKey = hmac(hmac(hmac(hmac(`AWS4${config.secretKey}`, shortDate), "auto"), "s3"), "aws4_request");
+  const hmac = (secret: Buffer | string, value: string) =>
+    createHmac("sha256", secret).update(value).digest();
+  const signingKey = hmac(
+    hmac(hmac(hmac(`AWS4${config.secretKey}`, shortDate), "auto"), "s3"),
+    "aws4_request",
+  );
   headers.authorization = `AWS4-HMAC-SHA256 Credential=${config.accessKey}/${scope}, SignedHeaders=${signedHeaders}, Signature=${hmac(signingKey, stringToSign).toString("hex")}`;
-  const response = await fetch(url, { method, headers, body: data as unknown as BodyInit | undefined, cache: "no-store" });
-  if (!response.ok) throw new Error(`Object storage returned ${response.status}`);
+  const response = await fetch(url, {
+    method,
+    headers,
+    body: data as unknown as BodyInit | undefined,
+    cache: "no-store",
+  });
+  if (!response.ok)
+    throw new Error(`Object storage returned ${response.status}`);
   return method === "GET" ? Buffer.from(await response.arrayBuffer()) : true;
 }
 
@@ -107,7 +142,7 @@ async function putObject(data: Buffer, mime: string) {
 }
 
 async function getObject(key: string) {
-  return await objectRequest("GET", key) as Buffer | null;
+  return (await objectRequest("GET", key)) as Buffer | null;
 }
 
 export async function ownsPhoto(owner: string, id: string): Promise<boolean> {
@@ -132,7 +167,9 @@ export async function deleteUnusedPhotos(ids: string[]): Promise<void> {
       RETURNING storage_key`,
     [ids],
   );
-  await deleteObjects(removed.rows.flatMap((row) => row.storage_key ? [row.storage_key] : []));
+  await deleteObjects(
+    removed.rows.flatMap((row) => (row.storage_key ? [row.storage_key] : [])),
+  );
 }
 
 /**
@@ -154,12 +191,19 @@ export async function cleanup(): Promise<void> {
           SELECT 1 FROM customer_orders o WHERE o.item::text LIKE '%' || p.id::text || '%')
       RETURNING storage_key`,
   );
-  await deleteObjects(removed.rows.flatMap((row) => row.storage_key ? [row.storage_key] : []));
+  await deleteObjects(
+    removed.rows.flatMap((row) => (row.storage_key ? [row.storage_key] : [])),
+  );
 }
 
 async function deleteObjects(keys: string[]) {
-  await Promise.all(keys.map(async (key) => {
-    try { await objectRequest("DELETE", key); }
-    catch (error) { console.error("Could not delete stored customer photo", error); }
-  }));
+  await Promise.all(
+    keys.map(async (key) => {
+      try {
+        await objectRequest("DELETE", key);
+      } catch (error) {
+        console.error("Could not delete stored customer photo", error);
+      }
+    }),
+  );
 }

@@ -1,7 +1,11 @@
 import { query } from "./db";
 
 /** PostgreSQL-backed limiter works across serverless instances. */
-export async function rateLimit(key: string, limit: number, windowSeconds: number) {
+export async function rateLimit(
+  key: string,
+  limit: number,
+  windowSeconds: number,
+) {
   const bucket = `${key}:${Math.floor(Date.now() / (windowSeconds * 1000))}`;
   await query("DELETE FROM api_rate_limits WHERE reset_at < now()");
   const result = await query<{ count: number }>(
@@ -14,7 +18,13 @@ export async function rateLimit(key: string, limit: number, windowSeconds: numbe
   return result.rows[0].count <= limit;
 }
 
-export async function audit(actor: string, action: string, entityType: string, entityId: string | null, details: Record<string, unknown> = {}) {
+export async function audit(
+  actor: string,
+  action: string,
+  entityType: string,
+  entityId: string | null,
+  details: Record<string, unknown> = {},
+) {
   await query(
     "INSERT INTO audit_logs(actor,action,entity_type,entity_id,details) VALUES($1,$2,$3,$4,$5::jsonb)",
     [actor, action, entityType, entityId, JSON.stringify(details)],
@@ -22,7 +32,13 @@ export async function audit(actor: string, action: string, entityType: string, e
 }
 
 /** Optional transactional email. When configured, sends one idempotent order message. */
-export async function sendOrderNotification(orderId: string, email: string, subject: string, message: string, kind = "order") {
+export async function sendOrderNotification(
+  orderId: string,
+  email: string,
+  subject: string,
+  message: string,
+  kind = "order",
+) {
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.ORDER_EMAIL_FROM;
   if (!apiKey || !from || !email) return false;
@@ -36,21 +52,33 @@ export async function sendOrderNotification(orderId: string, email: string, subj
   try {
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
       body: JSON.stringify({ from, to: [email], subject, text: message }),
     });
-    if (!response.ok) throw new Error(`Email provider returned ${response.status}`);
-    await query("UPDATE notification_outbox SET sent_at=now() WHERE id=$1", [claimed.rows[0].id]);
+    if (!response.ok)
+      throw new Error(`Email provider returned ${response.status}`);
+    await query("UPDATE notification_outbox SET sent_at=now() WHERE id=$1", [
+      claimed.rows[0].id,
+    ]);
     return true;
   } catch (error) {
-    await query("UPDATE notification_outbox SET attempts=attempts+1 WHERE id=$1", [claimed.rows[0].id]);
+    await query(
+      "UPDATE notification_outbox SET attempts=attempts+1 WHERE id=$1",
+      [claimed.rows[0].id],
+    );
     await reportError(error, { orderId, kind });
     return false;
   }
 }
 
 /** Optional error reporting via a server-side webhook (Sentry-compatible relay or log sink). */
-export async function reportError(error: unknown, context: Record<string, unknown> = {}) {
+export async function reportError(
+  error: unknown,
+  context: Record<string, unknown> = {},
+) {
   console.error("Application error", error, context);
   const endpoint = process.env.ERROR_REPORTING_WEBHOOK_URL;
   if (!endpoint) return;

@@ -2,7 +2,11 @@ import { NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { query, transaction } from "../../../../lib/db";
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { rateLimit, reportError, sendOrderNotification } from "../../../../lib/operations";
+import {
+  rateLimit,
+  reportError,
+  sendOrderNotification,
+} from "../../../../lib/operations";
 
 export async function POST(request: Request) {
   try {
@@ -34,7 +38,11 @@ export async function POST(request: Request) {
         { status: 401 },
       );
     }
-    if (!(await rateLimit(`verify:${userId}`, 20, 3600))) return NextResponse.json({ error: "Too many verification attempts." }, { status: 429 });
+    if (!(await rateLimit(`verify:${userId}`, 20, 3600)))
+      return NextResponse.json(
+        { error: "Too many verification attempts." },
+        { status: 429 },
+      );
 
     const body = await request.json();
     const orderId = body.razorpay_order_id;
@@ -56,11 +64,19 @@ export async function POST(request: Request) {
     }
 
     // Confirm the signed gateway order belongs to this user before any capture call.
-    const localOrder = await query<{ id: string; amount_paise: number; status: string }>(
+    const localOrder = await query<{
+      id: string;
+      amount_paise: number;
+      status: string;
+    }>(
       "SELECT id,amount_paise,status FROM customer_orders WHERE razorpay_order_id=$1 AND owner=$2",
       [orderId, `user:${userId}`],
     );
-    if (!localOrder.rows[0] || localOrder.rows[0].status !== "pending") return NextResponse.json({ error: "Pending order not found." }, { status: 404 });
+    if (!localOrder.rows[0] || localOrder.rows[0].status !== "pending")
+      return NextResponse.json(
+        { error: "Pending order not found." },
+        { status: 404 },
+      );
 
     const expected = createHmac("sha256", keySecret)
       .update(`${orderId}|${paymentId}`)
@@ -152,32 +168,85 @@ export async function POST(request: Request) {
     }
 
     const state = await transaction(async (client) => {
-      const found = await client.query("SELECT id,status,razorpay_payment_id,amount_paise,customer,item FROM customer_orders WHERE razorpay_order_id=$1 AND owner=$2 FOR UPDATE", [order.id, `user:${userId}`]);
+      const found = await client.query(
+        "SELECT id,status,razorpay_payment_id,amount_paise,customer,item FROM customer_orders WHERE razorpay_order_id=$1 AND owner=$2 FOR UPDATE",
+        [order.id, `user:${userId}`],
+      );
       const row = found.rows[0];
-      if (!row || Number(row.amount_paise) !== confirmedPayment.amount) return { error: "Payment does not match a pending order." };
-      if (row.status === "paid" && row.razorpay_payment_id === confirmedPayment.id) return { id: row.id, customer: row.customer, newlyPaid: false };
-      if (row.status !== "pending") return { error: "Order is already finalized with a different payment." };
-      await client.query("UPDATE customer_orders SET razorpay_payment_id=$2,status='paid',updated_at=now() WHERE id=$1", [row.id, confirmedPayment.id]);
-      const item = typeof row.item === "string" ? JSON.parse(row.item) : row.item;
-      const attempt = await client.query("SELECT coupon_code,coupon_reserved,reservation_sku,reservation_quantity FROM payment_attempts WHERE razorpay_order_id=$1 FOR UPDATE", [order.id]);
+      if (!row || Number(row.amount_paise) !== confirmedPayment.amount)
+        return { error: "Payment does not match a pending order." };
+      if (
+        row.status === "paid" &&
+        row.razorpay_payment_id === confirmedPayment.id
+      )
+        return { id: row.id, customer: row.customer, newlyPaid: false };
+      if (row.status !== "pending")
+        return {
+          error: "Order is already finalized with a different payment.",
+        };
+      await client.query(
+        "UPDATE customer_orders SET razorpay_payment_id=$2,status='paid',updated_at=now() WHERE id=$1",
+        [row.id, confirmedPayment.id],
+      );
+      const item =
+        typeof row.item === "string" ? JSON.parse(row.item) : row.item;
+      const attempt = await client.query(
+        "SELECT coupon_code,coupon_reserved,reservation_sku,reservation_quantity FROM payment_attempts WHERE razorpay_order_id=$1 FOR UPDATE",
+        [order.id],
+      );
       if (item.pages && item.quantity) {
         const sku = String(item.pages);
-        const tracked = await client.query("SELECT sku FROM inventory WHERE sku=$1", [sku]);
+        const tracked = await client.query(
+          "SELECT sku FROM inventory WHERE sku=$1",
+          [sku],
+        );
         if (tracked.rowCount) {
-          const ownsReservation = attempt.rows[0]?.reservation_sku === sku && Number(attempt.rows[0]?.reservation_quantity || 0) >= item.quantity;
-          let consumed = ownsReservation ? await client.query("UPDATE inventory SET stock=stock-$2,reserved=reserved-$2,updated_at=now() WHERE sku=$1 AND stock >= $2 AND reserved >= $2 RETURNING sku", [sku, item.quantity]) : { rowCount: 0 };
-          if (!consumed.rowCount) consumed = await client.query("UPDATE inventory SET stock=stock-$2,updated_at=now() WHERE sku=$1 AND stock-reserved >= $2 RETURNING sku", [sku, item.quantity]);
-          if (!consumed.rowCount) await client.query("INSERT INTO audit_logs(actor,action,entity_type,entity_id,details) VALUES('system','inventory.shortage','order',$1,$2::jsonb)", [row.id, JSON.stringify({ sku, quantity: item.quantity })]);
+          const ownsReservation =
+            attempt.rows[0]?.reservation_sku === sku &&
+            Number(attempt.rows[0]?.reservation_quantity || 0) >= item.quantity;
+          let consumed = ownsReservation
+            ? await client.query(
+                "UPDATE inventory SET stock=stock-$2,reserved=reserved-$2,updated_at=now() WHERE sku=$1 AND stock >= $2 AND reserved >= $2 RETURNING sku",
+                [sku, item.quantity],
+              )
+            : { rowCount: 0 };
+          if (!consumed.rowCount)
+            consumed = await client.query(
+              "UPDATE inventory SET stock=stock-$2,updated_at=now() WHERE sku=$1 AND stock-reserved >= $2 RETURNING sku",
+              [sku, item.quantity],
+            );
+          if (!consumed.rowCount)
+            await client.query(
+              "INSERT INTO audit_logs(actor,action,entity_type,entity_id,details) VALUES('system','inventory.shortage','order',$1,$2::jsonb)",
+              [row.id, JSON.stringify({ sku, quantity: item.quantity })],
+            );
         }
       }
-      if (attempt.rows[0]?.coupon_code) await client.query("UPDATE coupons SET uses=uses+1,reserved_uses=GREATEST(0,reserved_uses-CASE WHEN $2 THEN 1 ELSE 0 END) WHERE code=$1", [attempt.rows[0].coupon_code, attempt.rows[0].coupon_reserved]);
-      await client.query("UPDATE payment_attempts SET status='paid',reservation_quantity=0,coupon_reserved=false WHERE razorpay_order_id=$1", [order.id]);
+      if (attempt.rows[0]?.coupon_code)
+        await client.query(
+          "UPDATE coupons SET uses=uses+1,reserved_uses=GREATEST(0,reserved_uses-CASE WHEN $2 THEN 1 ELSE 0 END) WHERE code=$1",
+          [attempt.rows[0].coupon_code, attempt.rows[0].coupon_reserved],
+        );
+      await client.query(
+        "UPDATE payment_attempts SET status='paid',reservation_quantity=0,coupon_reserved=false WHERE razorpay_order_id=$1",
+        [order.id],
+      );
       return { id: row.id, customer: row.customer, newlyPaid: true };
     });
-    if ("error" in state) return NextResponse.json({ error: state.error }, { status: 409 });
+    if ("error" in state)
+      return NextResponse.json({ error: state.error }, { status: 409 });
     if (state.newlyPaid) {
-      const customer = typeof state.customer === "string" ? JSON.parse(state.customer) : state.customer;
-      if (customer?.email) void sendOrderNotification(state.id, customer.email, "Order confirmed", `Your order ${order.id} is confirmed. We will email you when its status changes.`).catch(console.error);
+      const customer =
+        typeof state.customer === "string"
+          ? JSON.parse(state.customer)
+          : state.customer;
+      if (customer?.email)
+        void sendOrderNotification(
+          state.id,
+          customer.email,
+          "Order confirmed",
+          `Your order ${order.id} is confirmed. We will email you when its status changes.`,
+        ).catch(console.error);
     }
 
     return NextResponse.json({

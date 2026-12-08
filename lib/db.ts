@@ -37,18 +37,18 @@ function ensureSchema(pool: Pool): Promise<void> {
   if (g.__dwpSchemaVersion !== version) {
     g.__dwpSchemaVersion = version;
     g.__dwpSchema = (async () => {
-    const client = await pool.connect();
-    try {
-      await client.query("BEGIN");
-      await client.query("SELECT pg_advisory_xact_lock(727401)");
-      await client.query(SCHEMA_SQL);
-      await client.query("COMMIT");
-    } catch (error) {
-      await client.query("ROLLBACK").catch(() => undefined);
-      throw error;
-    } finally {
-      client.release();
-    }
+      const client = await pool.connect();
+      try {
+        await client.query("BEGIN");
+        await client.query("SELECT pg_advisory_xact_lock(727401)");
+        await client.query(SCHEMA_SQL);
+        await client.query("COMMIT");
+      } catch (error) {
+        await client.query("ROLLBACK").catch(() => undefined);
+        throw error;
+      } finally {
+        client.release();
+      }
     })().catch((error) => {
       g.__dwpSchemaVersion = undefined; // retry on the next request
       g.__dwpSchema = undefined;
@@ -68,7 +68,9 @@ export async function query<T extends QueryResultRow = QueryResultRow>(
 }
 
 /** Run a group of database changes atomically. */
-export async function transaction<T>(work: (client: import("pg").PoolClient) => Promise<T>): Promise<T> {
+export async function transaction<T>(
+  work: (client: import("pg").PoolClient) => Promise<T>,
+): Promise<T> {
   const pool = getPool();
   await ensureSchema(pool);
   const client = await pool.connect();

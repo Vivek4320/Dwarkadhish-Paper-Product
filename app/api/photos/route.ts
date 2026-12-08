@@ -34,7 +34,8 @@ export async function POST(request: Request) {
 
     const owner = await resolveOwner(true);
     if (!owner) return jsonError("Could not identify your cart.", 400);
-    if (!(await rateLimit(`photo:${owner}`, 80, 3600))) return jsonError("Upload limit reached. Please try again later.", 429);
+    if (!(await rateLimit(`photo:${owner}`, 80, 3600)))
+      return jsonError("Upload limit reached. Please try again later.", 429);
     if ((await countPhotos(owner)) >= MAX_PHOTOS_PER_OWNER) {
       return jsonError(
         "Too many photos. Remove some items from your cart.",

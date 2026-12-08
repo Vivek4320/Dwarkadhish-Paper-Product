@@ -431,7 +431,10 @@ export default function AdminDashboard({
                         </span>
                       </td>
                       <td className="px-3 py-4">
-                        <AdminOrderStatus orderId={order.id} status={order.status} />
+                        <AdminOrderStatus
+                          orderId={order.id}
+                          status={order.status}
+                        />
                       </td>
                       <td className="px-3 py-4 text-[#666]">
                         {dateLabel(order.created_at)}
@@ -482,7 +485,8 @@ export default function AdminDashboard({
                   href="/admin/operations"
                   className="rounded-lg bg-[#fff9e9] px-4 py-3 text-sm font-semibold text-[#8a6314] hover:bg-[#fff2cd]"
                 >
-                  Inventory &amp; Coupons <span className="float-right">â€º</span>
+                  Inventory &amp; Coupons{" "}
+                  <span className="float-right">â€º</span>
                 </Link>
                 <a
                   href="#recent-orders"

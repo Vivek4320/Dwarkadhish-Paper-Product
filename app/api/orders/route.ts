@@ -14,7 +14,11 @@ export async function GET() {
         { status: 401, headers: { "Cache-Control": "no-store" } },
       );
     }
-    if (!(await rateLimit(`orders:${userId}`, 120, 3600))) return NextResponse.json({ error: "Too many order-history requests." }, { status: 429 });
+    if (!(await rateLimit(`orders:${userId}`, 120, 3600)))
+      return NextResponse.json(
+        { error: "Too many order-history requests." },
+        { status: 429 },
+      );
 
     const result = await query(
       "SELECT id, razorpay_order_id, razorpay_payment_id, amount_paise, refunded_amount_paise, currency, customer, item, status, tracking_number, created_at FROM customer_orders WHERE owner = $1 ORDER BY created_at DESC",
