@@ -41,97 +41,6 @@
   padding: 0;
 }
 
-.visualColumn::before {
-  content: "";
-  position: absolute;
-  top: 8%;
-  left: 7%;
-  width: 82%;
-  height: 72%;
-  border-radius: 48% 48% 4px 4px;
-  background:
-    radial-gradient(
-      circle at 50% 30%,
-      rgba(255, 255, 255, 0.95),
-      transparent 55%
-    ),
-    linear-gradient(155deg, #f7eeeb 0%, #f0e3df 100%);
-}
-
-.visualColumn::after {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  top: 4%;
-  right: 6%;
-  width: 92px;
-  height: 92px;
-  border: 1px solid rgba(201, 35, 43, 0.22);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 12px rgba(201, 35, 43, 0.035),
-    0 0 0 24px rgba(201, 35, 43, 0.025);
-  pointer-events: none;
-}
-
-.visualTag,
-.visualIndex,
-.visualCaption {
-  position: absolute;
-  z-index: 3;
-  color: #9b2229;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.18em;
-}
-
-.visualTag {
-  top: 1%;
-  left: 2%;
-}
-
-.visualIndex {
-  top: 1%;
-  right: 3%;
-  color: #292525;
-  font-size: 13px;
-  letter-spacing: 0.08em;
-}
-
-.visualIndex i {
-  color: #aaa09c;
-  font-style: normal;
-  font-weight: 500;
-}
-
-.visualCaption {
-  right: 8%;
-  bottom: 9%;
-  color: #8e8581;
-  font-size: 9px;
-  letter-spacing: 0.22em;
-}
-
-.visualOrbit {
-  position: absolute;
-  z-index: 0;
-  right: 3%;
-  bottom: 13%;
-  width: 116px;
-  height: 116px;
-  border: 1px solid rgba(201, 35, 43, 0.16);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.visualOrbit::before,
-.visualOrbit::after {
-  content: "";
-  position: absolute;
-  border: 1px solid rgba(201, 35, 43, 0.12);
-  border-radius: 50%;
-}
-
 .visualOrbit::before {
   inset: 12px;
 }
@@ -144,22 +53,23 @@
 .heroProduct {
   position: absolute;
   z-index: 2;
-  top: 9%;
-  left: 0;
-  width: 88%;
-  height: 70%;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  border-radius: 2px;
-  background: linear-gradient(145deg, #fff 0%, #fcfaf9 100%);
-  box-shadow:
-    0 28px 70px rgba(55, 30, 27, 0.13),
-    0 4px 14px rgba(55, 30, 27, 0.05);
+  top: 0;
+  left: -5%;
+  width: 106%;
+  height: 92%;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .heroImage {
   object-fit: contain;
-  padding: clamp(18px, 3vw, 36px);
+  object-position: center;
+  padding: 0;
+  mix-blend-mode: multiply;
+  transform: scale(1.12);
   animation: heroProductIn 650ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
 
@@ -400,12 +310,6 @@
     height: 480px;
   }
 
-  .visualOrbit {
-    right: 0;
-    width: 94px;
-    height: 94px;
-  }
-
   .contentColumn {
     min-height: 470px;
   }
@@ -459,48 +363,15 @@
     height: clamp(350px, 100vw, 440px);
   }
 
-  .visualColumn::before {
-    top: 9%;
-    left: 6%;
-    width: 88%;
-    height: 70%;
-  }
-
-  .visualColumn::after {
-    top: 4%;
-    right: 4%;
-    width: 62px;
-    height: 62px;
-  }
-
-  .visualTag {
-    top: 1%;
-    font-size: 8px;
-  }
-
-  .visualIndex {
-    top: 1%;
-    font-size: 11px;
-  }
-
   .heroProduct {
-    top: 10%;
-    left: 0;
-    width: 94%;
-    height: 67%;
+    top: 0;
+    left: -3%;
+    width: 106%;
+    height: 88%;
   }
 
-  .visualCaption {
-    right: 7%;
-    bottom: 11%;
-    font-size: 8px;
-  }
-
-  .visualOrbit {
-    right: 0;
-    bottom: 14%;
-    width: 76px;
-    height: 76px;
+  .heroImage {
+    transform: scale(1.08);
   }
 
   .thumbnails {
