@@ -36,9 +36,6 @@ export default function HomeProductsSection() {
       id="products"
       aria-label="Our collection"
     >
-      <div className={styles.watermark} aria-hidden="true">
-        DWARKADHISH
-      </div>
       <div className={styles.inner} aria-live="polite">
         <div className={styles.visualColumn}>
           <span className={styles.visualTag}>THE PAPER EDITION</span>
