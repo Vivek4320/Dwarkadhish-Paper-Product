@@ -15,12 +15,19 @@ export default function InnerPageNav() {
   if (
     HIDDEN_EXACT.includes(pathname) ||
     HIDDEN_PREFIXES.some((prefix) => pathname.startsWith(prefix))
-  ) return null;
+  )
+    return null;
 
   return (
-    <nav className="relative z-20 hidden border-b border-[#e9e3dd] bg-white px-5 py-4 md:block lg:px-10" aria-label="Main navigation">
+    <nav
+      className="relative z-20 hidden border-b border-[#e9e3dd] bg-white px-5 py-4 md:block lg:px-10"
+      aria-label="Main navigation"
+    >
       <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-8">
-        <Link href="/" className="shrink-0 text-sm font-extrabold tracking-tight text-[#211f1f] transition hover:text-[#c9232b]">
+        <Link
+          href="/"
+          className="shrink-0 text-sm font-extrabold tracking-tight text-[#211f1f] transition hover:text-[#c9232b]"
+        >
           Dwarkadhish Paper Products
         </Link>
         <div className="flex items-center gap-5">
@@ -37,7 +44,14 @@ export default function InnerPageNav() {
               </Link>
             );
           })}
-          {isSignedIn && <Link className="text-xs font-semibold text-[#514b47] hover:text-[#c9232b]" href="/orders">My Orders</Link>}
+          {isSignedIn && (
+            <Link
+              className="text-xs font-semibold text-[#514b47] hover:text-[#c9232b]"
+              href="/orders"
+            >
+              My Orders
+            </Link>
+          )}
           {isSignedIn && <CartLink isSignedIn={isSignedIn} />}
         </div>
       </div>
