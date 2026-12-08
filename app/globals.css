@@ -645,87 +645,213 @@ button {
 }
 
 .site-footer {
-  min-height: 460px;
-  background: #1c1a1a;
-  color: #fff;
-  padding: 45px max(32px, calc((100% - 1240px) / 2)) 0;
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  padding: 58px max(32px, calc((100% - 1240px) / 2)) 0;
+  border-top: 1px solid #eee6dc;
+  background: #fbf8f3;
+  color: #282321;
+}
+
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: -145px;
+  right: -90px;
+  width: 330px;
+  height: 330px;
+  border: 1px solid rgba(201, 35, 43, 0.07);
+  border-radius: 50%;
+  box-shadow: 0 0 0 24px rgba(201, 35, 43, 0.025), 0 0 0 48px rgba(201, 35, 43, 0.018);
+  pointer-events: none;
 }
 
 .footer-main {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 1.55fr 0.8fr 0.95fr 1fr;
-  gap: 55px;
-  min-height: 250px;
+  gap: 48px;
+  padding-bottom: 48px;
 }
 
 .footer-brand-row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 15px;
 }
 
 .footer-mark-placeholder {
-  width: 95px;
-  height: 95px;
-}
-
-.footer-brand-row h2 {
-  margin: 0;
-  font-size: 14px;
-  letter-spacing: 0.02em;
-}
-
-.footer-brand-row span {
   display: block;
-  margin-top: 5px;
-  color: var(--gold);
-  font-size: 11px;
+  flex: 0 0 100px;
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}
+
+.footer-brand-copy h2 {
+  max-width: 250px;
+  margin: 0;
+  color: #282321;
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 800;
+  letter-spacing: 0.025em;
+}
+
+.footer-brand-copy span {
+  display: block;
+  margin-top: 6px;
+  color: #b17e2d;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .footer-brand > p {
-  max-width: 330px;
-  margin: 24px 0 0;
-  color: #c7c1bc;
+  max-width: 360px;
+  margin: 19px 0 0;
+  color: #716963;
   font-size: 13px;
-  line-height: 1.65;
+  line-height: 1.8;
+}
+
+.footer-location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 17px;
+  color: #8a7d71;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.footer-location > span:first-child {
+  display: grid;
+  width: 23px;
+  height: 23px;
+  place-items: center;
+  border-radius: 50%;
+  background: #f5e9e4;
+  color: #c9232b;
+  font-size: 15px;
 }
 
 .footer-column {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 15px;
-  padding-top: 9px;
+  gap: 14px;
+  padding-top: 13px;
 }
 
 .footer-column h3 {
-  margin: 0 0 7px;
-  color: var(--gold);
-  font-size: 12px;
-  letter-spacing: 0.06em;
+  margin: 0 0 8px;
+  color: #bd252c;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
 }
 
 .footer-column a,
-.footer-column span {
-  color: #d1cbc6;
+.footer-column > span {
+  color: #6e6660;
   font-size: 12px;
-  line-height: 1.4;
+  line-height: 1.5;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.footer-column a:hover {
+  color: #c9232b;
+  transform: translateX(3px);
+}
+
+.footer-contact > p {
+  max-width: 235px;
+  margin: -2px 0 2px;
+  color: #716963;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.footer-contact a.footer-email {
+  color: #292321;
+  font-weight: 700;
+}
+
+.footer-contact a.footer-email span {
+  margin-left: 5px;
+  color: #c9232b;
+}
+
+.footer-contact a.footer-contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 3px;
+  padding: 11px 15px;
+  border: 1px solid #d9b6a9;
+  border-radius: 4px;
+  color: #b82028;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.footer-contact a.footer-contact-link:hover {
+  background: #c9232b;
+  border-color: #c9232b;
+  color: #fff;
+}
+
+.footer-legal {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid #e9e0d6;
+  border-bottom: 1px solid #e9e0d6;
+  padding: 17px 0;
+}
+
+.footer-legal nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.footer-legal a {
+  color: #857a71;
+  font-size: 10px;
+  transition: color 180ms ease;
+}
+
+.footer-legal a:hover {
+  color: #c9232b;
 }
 
 .footer-bottom {
-  min-height: 85px;
-  border-top: 1px solid #ffffff24;
+  position: relative;
+  z-index: 1;
+  min-height: 70px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  color: #bfbab5;
-  font-size: 11px;
+  gap: 15px;
+  color: #8b8179;
+  font-size: 10px;
 }
 
 .footer-bottom strong {
-  color: var(--gold);
-  font-size: 10px;
-  letter-spacing: 0.05em;
+  color: #a77a37;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.footer-bottom strong i {
+  padding: 0 5px;
+  color: #c9232b;
+  font-style: normal;
 }
 
 .modal-backdrop {
