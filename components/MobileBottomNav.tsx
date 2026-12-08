@@ -14,7 +14,8 @@ const HIDDEN_PREFIXES = ["/admin", "/checkout", "/sign-in", "/sign-up"];
 
 export default function MobileBottomNav() {
   const pathname = usePathname();
-  if (HIDDEN_PREFIXES.some((prefix) => pathname.startsWith(prefix))) return null;
+  if (HIDDEN_PREFIXES.some((prefix) => pathname.startsWith(prefix)))
+    return null;
 
   return (
     <nav
@@ -22,7 +23,8 @@ export default function MobileBottomNav() {
       aria-label="Quick navigation"
     >
       {items.map(({ href, label, icon }) => {
-        const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
+        const active =
+          href === "/" ? pathname === "/" : pathname.startsWith(href);
         return (
           <a
             key={href}
@@ -31,7 +33,12 @@ export default function MobileBottomNav() {
             aria-current={active ? "page" : undefined}
             aria-label={label}
           >
-            <span className={`text-lg leading-none ${active ? "scale-110" : ""}`} aria-hidden="true">{icon}</span>
+            <span
+              className={`text-lg leading-none ${active ? "scale-110" : ""}`}
+              aria-hidden="true"
+            >
+              {icon}
+            </span>
             <small>{label}</small>
           </a>
         );
