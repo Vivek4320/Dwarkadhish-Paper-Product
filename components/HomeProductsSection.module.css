@@ -8,6 +8,29 @@
   color: #171717;
 }
 
+.section::before {
+  content: "DWARKADHISH";
+  position: absolute;
+  z-index: 0;
+  top: -0.22em;
+  left: 50%;
+  width: max-content;
+  max-width: 100%;
+  transform: translateX(-50%);
+  color: #f7f3f1;
+  font-size: clamp(84px, 17vw, 238px);
+  font-weight: 900;
+  letter-spacing: -0.075em;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.inner {
+  z-index: 1;
+}
+
 .inner {
   position: relative;
   display: grid;
