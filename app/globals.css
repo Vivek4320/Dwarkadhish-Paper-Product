@@ -646,36 +646,34 @@ button {
 
 .site-footer {
   position: relative;
-  min-height: 0;
+  isolation: isolate;
   overflow: hidden;
-  padding: 58px max(32px, calc((100% - 1240px) / 2)) 0;
-  border-top: 1px solid #eee6dc;
-  background: #fbf8f3;
-  color: #282321;
+  padding: 0 max(32px, calc((100% - 1240px) / 2));
+  background: #eef1f5;
+  color: #202b3c;
+  border-top: 4px solid #c9232b;
 }
 
 .site-footer::before {
-  content: "";
+  content: "DWARKADHISH";
   position: absolute;
-  top: -145px;
-  right: -90px;
-  width: 330px;
-  height: 330px;
-  border: 1px solid rgba(201, 35, 43, 0.07);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 24px rgba(201, 35, 43, 0.025),
-    0 0 0 48px rgba(201, 35, 43, 0.018);
+  z-index: -1;
+  right: -20px;
+  bottom: 24px;
+  color: rgba(31, 45, 65, 0.035);
+  font-size: clamp(70px, 12vw, 170px);
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -0.075em;
+  white-space: nowrap;
   pointer-events: none;
 }
 
 .footer-main {
-  position: relative;
-  z-index: 1;
   display: grid;
-  grid-template-columns: 1.55fr 0.8fr 0.95fr 1fr;
-  gap: 48px;
-  padding-bottom: 48px;
+  grid-template-columns: 1.45fr 0.75fr 1fr 1.05fr;
+  gap: 42px;
+  padding: 54px 0 46px;
 }
 
 .footer-brand-row {
@@ -684,59 +682,71 @@ button {
   gap: 15px;
 }
 
+.footer-logo-tile {
+  display: grid;
+  flex: 0 0 104px;
+  width: 104px;
+  height: 104px;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 15px;
+  background: #1d1b1b;
+  box-shadow: 0 9px 24px rgba(23, 29, 39, .14);
+}
+
 .footer-mark-placeholder {
   display: block;
-  flex: 0 0 100px;
-  width: 100px;
-  height: 100px;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
 }
 
 .footer-brand-copy h2 {
-  max-width: 250px;
+  max-width: 245px;
   margin: 0;
-  color: #282321;
+  color: #202b3c;
   font-size: 14px;
   line-height: 1.45;
-  font-weight: 800;
-  letter-spacing: 0.025em;
+  font-weight: 850;
+  letter-spacing: .025em;
 }
 
 .footer-brand-copy span {
   display: block;
-  margin-top: 6px;
-  color: #b17e2d;
+  margin-top: 7px;
+  color: #a8792b;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .footer-brand > p {
-  max-width: 360px;
-  margin: 19px 0 0;
-  color: #716963;
+  max-width: 365px;
+  margin: 20px 0 0;
+  color: #687487;
   font-size: 13px;
-  line-height: 1.8;
+  line-height: 1.85;
 }
 
 .footer-location {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   margin-top: 17px;
-  color: #8a7d71;
+  color: #647186;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 650;
 }
 
 .footer-location > span:first-child {
   display: grid;
-  width: 23px;
-  height: 23px;
+  width: 25px;
+  height: 25px;
   place-items: center;
-  border-radius: 50%;
-  background: #f5e9e4;
+  border-radius: 8px;
+  background: #f9e7e8;
   color: #c9232b;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .footer-column {
@@ -744,43 +754,42 @@ button {
   flex-direction: column;
   align-items: flex-start;
   gap: 14px;
-  padding-top: 13px;
+  padding-top: 10px;
 }
 
 .footer-column h3 {
   margin: 0 0 8px;
-  color: #bd252c;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.13em;
+  color: #c9232b;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .15em;
 }
 
 .footer-column a,
 .footer-column > span {
-  color: #6e6660;
+  color: #657186;
   font-size: 12px;
-  line-height: 1.5;
-  transition:
-    color 180ms ease,
-    transform 180ms ease;
+  line-height: 1.55;
+  transition: color 180ms ease, transform 180ms ease;
 }
 
 .footer-column a:hover {
   color: #c9232b;
-  transform: translateX(3px);
+  transform: translateX(4px);
 }
 
 .footer-contact > p {
-  max-width: 235px;
-  margin: -2px 0 2px;
-  color: #716963;
+  max-width: 245px;
+  margin: -2px 0 3px;
+  color: #687487;
   font-size: 12px;
-  line-height: 1.7;
+  line-height: 1.75;
 }
 
 .footer-contact a.footer-email {
-  color: #292321;
-  font-weight: 700;
+  color: #202b3c;
+  font-size: 12px;
+  font-weight: 750;
 }
 
 .footer-contact a.footer-email span {
@@ -791,28 +800,28 @@ button {
 .footer-contact a.footer-contact-link {
   display: inline-flex;
   align-items: center;
-  gap: 18px;
-  margin-top: 3px;
-  padding: 11px 15px;
-  border: 1px solid #d9b6a9;
-  border-radius: 4px;
-  color: #b82028;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
+  gap: 22px;
+  margin-top: 5px;
+  padding: 12px 16px;
+  border: 1px solid #c9232b;
+  border-radius: 5px;
+  background: #c9232b;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .07em;
+  transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
 }
 
 .footer-contact a.footer-contact-link:hover {
-  background: #c9232b;
-  border-color: #c9232b;
-  color: #fff;
+  transform: translateY(-2px);
+  background: #a91e25;
+  box-shadow: 0 8px 18px rgba(201,35,43,.18);
 }
 
 .footer-legal {
-  position: relative;
-  z-index: 1;
-  border-top: 1px solid #e9e0d6;
-  border-bottom: 1px solid #e9e0d6;
+  border-top: 1px solid #d9dfe7;
+  border-bottom: 1px solid #d9dfe7;
   padding: 17px 0;
 }
 
@@ -820,11 +829,11 @@ button {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 24px;
+  gap: 12px 25px;
 }
 
 .footer-legal a {
-  color: #857a71;
+  color: #788396;
   font-size: 10px;
   transition: color 180ms ease;
 }
@@ -834,22 +843,20 @@ button {
 }
 
 .footer-bottom {
-  position: relative;
-  z-index: 1;
-  min-height: 70px;
+  min-height: 68px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 15px;
-  color: #8b8179;
+  color: #7b8798;
   font-size: 10px;
 }
 
 .footer-bottom strong {
-  color: #a77a37;
+  color: #a8792b;
   font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
+  font-weight: 850;
+  letter-spacing: .1em;
 }
 
 .footer-bottom strong i {
@@ -1319,7 +1326,7 @@ button {
 
   .site-footer {
     min-height: 0;
-    padding: 35px 20px 0;
+    padding: 0 20px 0;
   }
 
   .footer-main {
@@ -1332,8 +1339,24 @@ button {
     grid-column: 1/-1;
   }
 
-  .footer-brand-row h2 {
+  .footer-brand-row {
+    align-items: center;
+    gap: 12px;
+  }
+
+  .footer-logo-tile {
+    flex-basis: 82px;
+    width: 82px;
+    height: 82px;
+    border-radius: 12px;
+  }
+
+  .footer-brand-copy h2 {
     font-size: 11px;
+  }
+
+  .footer-brand-copy span {
+    font-size: 10px;
   }
 
   .footer-brand > p {
@@ -1352,6 +1375,14 @@ button {
   .footer-column a,
   .footer-column span {
     font-size: 11px;
+  }
+
+  .footer-legal nav {
+    gap: 11px 16px;
+  }
+
+  .footer-legal a {
+    font-size: 9px;
   }
 
   .footer-bottom {
