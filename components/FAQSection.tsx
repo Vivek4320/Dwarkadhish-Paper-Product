@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const questions = [
   {
     q: "Can I customise my own notebook?",
@@ -23,26 +25,26 @@ const questions = [
 
 export default function FAQSection() {
   return (
-    <section className="faq-section" id="faq">
-      <div className="section-container faq-layout">
-        <div className="faq-heading">
-          <p className="section-eyebrow">NEED A HAND?</p>
-          <h2>Frequently asked questions.</h2>
-          <p className="section-subtitle">
-            A few helpful answers before you get started.
-          </p>
-          <a className="faq-contact" href="/contact">
+    <section className="bg-[#fbf8f2] px-5 py-16 sm:px-8 sm:py-20" id="faq">
+      <div className="mx-auto grid max-w-[1160px] gap-9 md:grid-cols-[.8fr_1.2fr] md:gap-14">
+        <div>
+          <p className="text-[10px] font-extrabold tracking-[0.16em] text-[#c9232b]">NEED A HAND?</p>
+          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#211f1f] sm:text-4xl">
+            Frequently asked questions.
+          </h2>
+          <p className="mt-3 text-sm leading-7 text-[#6e6966]">A few helpful answers before you get started.</p>
+          <Link className="mt-6 inline-flex text-xs font-bold text-[#c9232b] transition hover:underline" href="/contact">
             Still have a question? Contact us ↗
-          </a>
+          </Link>
         </div>
-        <div className="faq-list">
+        <div className="divide-y divide-[#e5ded4] border-y border-[#e5ded4]">
           {questions.map((item, index) => (
-            <details className="faq-item" key={item.q} open={index === 0}>
-              <summary>
+            <details className="group py-5" key={item.q} open={index === 0}>
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-[#211f1f] marker:content-none">
                 <span>{item.q}</span>
-                <b aria-hidden="true">+</b>
+                <b className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white text-base font-normal text-[#c9232b] transition group-open:rotate-45" aria-hidden="true">+</b>
               </summary>
-              <p>{item.a}</p>
+              <p className="max-w-2xl pt-3 pr-8 text-xs leading-6 text-[#6e6966]">{item.a}</p>
             </details>
           ))}
         </div>
