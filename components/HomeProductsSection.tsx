@@ -20,11 +20,11 @@ export default function HomeProductsSection() {
 
     return () => window.clearInterval(intervalId);
   }, []);
+
   const imagePath = `/product${activeIndex + 1}.png`;
   const whatsappMessage = `Hello, I would like to know the pricing for ${product.title}. Please share the details.`;
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
 
-  const selectProduct = (index: number) => setActiveIndex(index);
   const move = (direction: number) =>
     setActiveIndex(
       (current) => (current + direction + products.length) % products.length,
@@ -49,29 +49,9 @@ export default function HomeProductsSection() {
               alt={product.title}
               fill
               priority={activeIndex === 0}
-              sizes="(max-width: 760px) 78vw, 27vw"
+              sizes="(max-width: 760px) 78vw, 40vw"
               className={styles.heroImage}
             />
-          </div>
-          <div className={styles.thumbnails} aria-label="Choose a product">
-            {products.map((item, index) => (
-              <button
-                key={item.title}
-                type="button"
-                onClick={() => selectProduct(index)}
-                className={`${styles.thumb} ${activeIndex === index ? styles.selected : ""}`}
-                aria-label={`Show ${item.title}`}
-                aria-pressed={activeIndex === index}
-              >
-                <Image
-                  src={`/product${index + 1}.png`}
-                  alt=""
-                  fill
-                  sizes="(max-width: 760px) 28vw, 150px"
-                  className={styles.thumbImage}
-                />
-              </button>
-            ))}
           </div>
         </div>
 
