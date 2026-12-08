@@ -689,10 +689,10 @@ button {
   height: 104px;
   place-items: center;
   overflow: hidden;
-  border: 1px solid rgba(255,255,255,.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 15px;
   background: #1d1b1b;
-  box-shadow: 0 9px 24px rgba(23, 29, 39, .14);
+  box-shadow: 0 9px 24px rgba(23, 29, 39, 0.14);
 }
 
 .footer-mark-placeholder {
@@ -709,7 +709,7 @@ button {
   font-size: 14px;
   line-height: 1.45;
   font-weight: 850;
-  letter-spacing: .025em;
+  letter-spacing: 0.025em;
 }
 
 .footer-brand-copy span {
@@ -762,7 +762,7 @@ button {
   color: #c9232b;
   font-size: 10px;
   font-weight: 850;
-  letter-spacing: .15em;
+  letter-spacing: 0.15em;
 }
 
 .footer-column a,
@@ -770,7 +770,9 @@ button {
   color: #657186;
   font-size: 12px;
   line-height: 1.55;
-  transition: color 180ms ease, transform 180ms ease;
+  transition:
+    color 180ms ease,
+    transform 180ms ease;
 }
 
 .footer-column a:hover {
@@ -809,14 +811,17 @@ button {
   color: #fff;
   font-size: 10px;
   font-weight: 850;
-  letter-spacing: .07em;
-  transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  letter-spacing: 0.07em;
+  transition:
+    background 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .footer-contact a.footer-contact-link:hover {
   transform: translateY(-2px);
   background: #a91e25;
-  box-shadow: 0 8px 18px rgba(201,35,43,.18);
+  box-shadow: 0 8px 18px rgba(201, 35, 43, 0.18);
 }
 
 .footer-legal {
@@ -856,7 +861,7 @@ button {
   color: #a8792b;
   font-size: 9px;
   font-weight: 850;
-  letter-spacing: .1em;
+  letter-spacing: 0.1em;
 }
 
 .footer-bottom strong i {
