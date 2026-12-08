@@ -52,20 +52,36 @@ export default function SiteFooter() {
           <h3 className="mb-2 text-[10px] font-extrabold tracking-[0.15em] text-[#c9232b]">
             EXPLORE
           </h3>
-          <Link className={linkClass} href="/">Home</Link>
-          <Link className={linkClass} href="/products">Our Products</Link>
-          <Link className={linkClass} href="/customize-book">Customize Book</Link>
-          <Link className={linkClass} href="/about">About Us</Link>
+          <Link className={linkClass} href="/">
+            Home
+          </Link>
+          <Link className={linkClass} href="/products">
+            Our Products
+          </Link>
+          <Link className={linkClass} href="/customize-book">
+            Customize Book
+          </Link>
+          <Link className={linkClass} href="/about">
+            About Us
+          </Link>
         </div>
 
         <div className="flex flex-col items-start gap-3.5 pt-2.5">
           <h3 className="mb-2 text-[10px] font-extrabold tracking-[0.15em] text-[#c9232b]">
             HELP & SUPPORT
           </h3>
-          <Link className={linkClass} href="/contact">Contact Us</Link>
-          <Link className={linkClass} href="/contact">Bulk Enquiries</Link>
-          <Link className={linkClass} href="/contact">Custom Orders</Link>
-          <Link className={linkClass} href="/contact">Frequently Asked Questions</Link>
+          <Link className={linkClass} href="/contact">
+            Contact Us
+          </Link>
+          <Link className={linkClass} href="/contact">
+            Bulk Enquiries
+          </Link>
+          <Link className={linkClass} href="/contact">
+            Custom Orders
+          </Link>
+          <Link className={linkClass} href="/contact">
+            Frequently Asked Questions
+          </Link>
         </div>
 
         <div className="flex flex-col items-start gap-3.5 pt-2.5">
@@ -79,7 +95,8 @@ export default function SiteFooter() {
             href="mailto:info@dwarkadhishpaper.in"
             className="text-xs font-bold text-[#202b3c] transition-colors hover:text-[#c9232b]"
           >
-            info@dwarkadhishpaper.in <span className="ml-1 text-[#c9232b]">↗</span>
+            info@dwarkadhishpaper.in{" "}
+            <span className="ml-1 text-[#c9232b]">↗</span>
           </a>
           <Link
             href="/contact"
@@ -91,20 +108,54 @@ export default function SiteFooter() {
       </div>
 
       <div className="mx-auto max-w-[1240px] border-y border-slate-300/80 py-4">
-        <nav className="flex flex-wrap items-center gap-x-6 gap-y-3" aria-label="Legal">
-          <Link className="text-[10px] text-slate-500 transition hover:text-[#c9232b]" href="/privacy-policy">Privacy Policy</Link>
-          <Link className="text-[10px] text-slate-500 transition hover:text-[#c9232b]" href="/cookie-policy">Cookie Policy</Link>
-          <Link className="text-[10px] text-slate-500 transition hover:text-[#c9232b]" href="/terms-and-conditions">Terms & Conditions</Link>
-          <Link className="text-[10px] text-slate-500 transition hover:text-[#c9232b]" href="/return-refund-policy">Return & Refund</Link>
-          <Link className="text-[10px] text-slate-500 transition hover:text-[#c9232b]" href="/shipping-policy">Shipping Policy</Link>
-          <a className="text-[10px] text-slate-500 transition hover:text-[#c9232b]" href="/cookie-policy#preferences">Cookie Preferences</a>
+        <nav
+          className="flex flex-wrap items-center gap-x-6 gap-y-3"
+          aria-label="Legal"
+        >
+          <Link
+            className="text-[10px] text-slate-500 transition hover:text-[#c9232b]"
+            href="/privacy-policy"
+          >
+            Privacy Policy
+          </Link>
+          <Link
+            className="text-[10px] text-slate-500 transition hover:text-[#c9232b]"
+            href="/cookie-policy"
+          >
+            Cookie Policy
+          </Link>
+          <Link
+            className="text-[10px] text-slate-500 transition hover:text-[#c9232b]"
+            href="/terms-and-conditions"
+          >
+            Terms & Conditions
+          </Link>
+          <Link
+            className="text-[10px] text-slate-500 transition hover:text-[#c9232b]"
+            href="/return-refund-policy"
+          >
+            Return & Refund
+          </Link>
+          <Link
+            className="text-[10px] text-slate-500 transition hover:text-[#c9232b]"
+            href="/shipping-policy"
+          >
+            Shipping Policy
+          </Link>
+          <a
+            className="text-[10px] text-slate-500 transition hover:text-[#c9232b]"
+            href="/cookie-policy#preferences"
+          >
+            Cookie Preferences
+          </a>
         </nav>
       </div>
 
       <div className="mx-auto flex min-h-[68px] max-w-[1240px] flex-col items-start justify-center gap-3 py-4 text-[10px] text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
         <span>© 2026 Dwarkadhish Paper Products. All rights reserved.</span>
         <strong className="text-[9px] font-extrabold tracking-[0.1em] text-[#a8792b]">
-          QUALITY <i className="px-1.5 not-italic text-[#c9232b]">·</i> TRUST <i className="px-1.5 not-italic text-[#c9232b]">·</i> MADE WITH CARE
+          QUALITY <i className="px-1.5 not-italic text-[#c9232b]">·</i> TRUST{" "}
+          <i className="px-1.5 not-italic text-[#c9232b]">·</i> MADE WITH CARE
         </strong>
       </div>
     </footer>
