@@ -31,7 +31,10 @@ const points = [
 
 export default function WhyChooseUs() {
   return (
-    <section className="bg-[#fbf8f2] px-5 py-16 sm:px-8 sm:py-20" id="why-choose-us">
+    <section
+      className="bg-[#fbf8f2] px-5 py-16 sm:px-8 sm:py-20"
+      id="why-choose-us"
+    >
       <div className="mx-auto max-w-[1160px]">
         <div className="mb-9 flex flex-col justify-between gap-5 md:flex-row md:items-end">
           <div>
