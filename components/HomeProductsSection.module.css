@@ -8,21 +8,6 @@
   color: #171717;
 }
 
-.watermark {
-  position: absolute;
-  z-index: -1;
-  top: -30px;
-  right: 2%;
-  color: #f8f5f2;
-  font-size: clamp(110px, 19vw, 280px);
-  font-weight: 900;
-  letter-spacing: -0.075em;
-  line-height: 1;
-  white-space: nowrap;
-  pointer-events: none;
-  user-select: none;
-}
-
 .inner {
   position: relative;
   display: grid;
@@ -342,12 +327,6 @@
 @media (max-width: 760px) {
   .section {
     padding: 44px 0 48px;
-  }
-
-  .watermark {
-    top: 4px;
-    right: -8%;
-    font-size: 27vw;
   }
 
   .inner {
