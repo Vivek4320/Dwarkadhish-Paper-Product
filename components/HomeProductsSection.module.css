@@ -40,25 +40,41 @@
   height: clamp(470px, 43vw, 560px);
 }
 
-.yellowFrame {
+.visualColumn::before {
+  content: "";
   position: absolute;
-  z-index: -1;
   top: 2%;
-  right: 2%;
-  width: 82%;
-  height: 76%;
-  background: #ffc629;
+  left: 5%;
+  width: 88%;
+  height: 79%;
+  border: 1px solid #f0e5e3;
+  border-radius: 3px;
+  background: linear-gradient(145deg, #fff8f7 0%, #f8f5f2 100%);
+}
+
+.visualColumn::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  width: 64px;
+  height: 4px;
+  background: #c9232b;
+  border-radius: 4px;
 }
 
 .heroProduct {
   position: absolute;
-  top: 7%;
+  top: 6%;
   left: 0;
-  width: 88%;
-  height: 72%;
+  width: 91%;
+  height: 76%;
   overflow: hidden;
+  border: 1px solid #f0ecea;
+  border-radius: 3px;
   background: #fff;
-  box-shadow: 0 16px 42px rgba(25, 20, 16, 0.07);
+  box-shadow: 0 24px 60px rgba(39, 24, 22, 0.09);
 }
 
 .heroImage {
@@ -357,18 +373,23 @@
     height: clamp(350px, 100vw, 440px);
   }
 
-  .yellowFrame {
-    top: 3%;
-    right: 5%;
-    width: 78%;
-    height: 72%;
+  .visualColumn::before {
+    top: 2%;
+    left: 4%;
+    width: 91%;
+    height: 76%;
+  }
+
+  .visualColumn::after {
+    width: 48px;
+    height: 3px;
   }
 
   .heroProduct {
-    top: 7%;
+    top: 6%;
     left: 0;
-    width: 86%;
-    height: 69%;
+    width: 94%;
+    height: 73%;
   }
 
   .thumbnails {
