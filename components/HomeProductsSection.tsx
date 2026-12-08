@@ -41,7 +41,6 @@ export default function HomeProductsSection() {
       </div>
       <div className={styles.inner} aria-live="polite">
         <div className={styles.visualColumn}>
-          <div className={styles.yellowFrame} />
           <div className={styles.heroProduct} key={activeIndex}>
             <Image
               key={imagePath}
