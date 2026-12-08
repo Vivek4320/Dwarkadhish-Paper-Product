@@ -50,7 +50,11 @@
   height: 72%;
   border-radius: 48% 48% 4px 4px;
   background:
-    radial-gradient(circle at 50% 30%, rgba(255,255,255,.95), transparent 55%),
+    radial-gradient(
+      circle at 50% 30%,
+      rgba(255, 255, 255, 0.95),
+      transparent 55%
+    ),
     linear-gradient(155deg, #f7eeeb 0%, #f0e3df 100%);
 }
 
@@ -62,9 +66,11 @@
   right: 6%;
   width: 92px;
   height: 92px;
-  border: 1px solid rgba(201,35,43,.22);
+  border: 1px solid rgba(201, 35, 43, 0.22);
   border-radius: 50%;
-  box-shadow: 0 0 0 12px rgba(201,35,43,.035), 0 0 0 24px rgba(201,35,43,.025);
+  box-shadow:
+    0 0 0 12px rgba(201, 35, 43, 0.035),
+    0 0 0 24px rgba(201, 35, 43, 0.025);
   pointer-events: none;
 }
 
@@ -76,7 +82,7 @@
   color: #9b2229;
   font-size: 10px;
   font-weight: 800;
-  letter-spacing: .18em;
+  letter-spacing: 0.18em;
 }
 
 .visualTag {
@@ -89,7 +95,7 @@
   right: 3%;
   color: #292525;
   font-size: 13px;
-  letter-spacing: .08em;
+  letter-spacing: 0.08em;
 }
 
 .visualIndex i {
@@ -103,7 +109,7 @@
   bottom: 9%;
   color: #8e8581;
   font-size: 9px;
-  letter-spacing: .22em;
+  letter-spacing: 0.22em;
 }
 
 .visualOrbit {
@@ -113,7 +119,7 @@
   bottom: 13%;
   width: 116px;
   height: 116px;
-  border: 1px solid rgba(201,35,43,.16);
+  border: 1px solid rgba(201, 35, 43, 0.16);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -122,7 +128,7 @@
 .visualOrbit::after {
   content: "";
   position: absolute;
-  border: 1px solid rgba(201,35,43,.12);
+  border: 1px solid rgba(201, 35, 43, 0.12);
   border-radius: 50%;
 }
 
@@ -132,7 +138,7 @@
 
 .visualOrbit::after {
   inset: 25px;
-  background: radial-gradient(circle, rgba(201,35,43,.08), transparent 70%);
+  background: radial-gradient(circle, rgba(201, 35, 43, 0.08), transparent 70%);
 }
 
 .heroProduct {
@@ -143,10 +149,12 @@
   width: 88%;
   height: 70%;
   overflow: hidden;
-  border: 1px solid rgba(255,255,255,.9);
+  border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 2px;
   background: linear-gradient(145deg, #fff 0%, #fcfaf9 100%);
-  box-shadow: 0 28px 70px rgba(55, 30, 27, .13), 0 4px 14px rgba(55, 30, 27, .05);
+  box-shadow:
+    0 28px 70px rgba(55, 30, 27, 0.13),
+    0 4px 14px rgba(55, 30, 27, 0.05);
 }
 
 .heroImage {
