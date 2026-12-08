@@ -10,29 +10,28 @@ const items = [
   { href: "/contact", label: "Contact", icon: "✉" },
 ];
 
-// Pages that have their own focused layout and should not show the bar.
 const HIDDEN_PREFIXES = ["/admin", "/checkout", "/sign-in", "/sign-up"];
 
-/** Phone-only bottom navigation with real page links, shown on every page. */
 export default function MobileBottomNav() {
   const pathname = usePathname();
-  if (HIDDEN_PREFIXES.some((prefix) => pathname.startsWith(prefix))) {
-    return null;
-  }
+  if (HIDDEN_PREFIXES.some((prefix) => pathname.startsWith(prefix))) return null;
+
   return (
-    <nav className="mobile-bottom-nav" aria-label="Quick navigation">
+    <nav
+      className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-[#e5ded4] bg-white/95 px-1 pb-[max(7px,env(safe-area-inset-bottom))] pt-2 shadow-[0_-5px_22px_rgba(33,31,31,.08)] backdrop-blur md:hidden"
+      aria-label="Quick navigation"
+    >
       {items.map(({ href, label, icon }) => {
-        const active =
-          href === "/" ? pathname === "/" : pathname.startsWith(href);
+        const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
         return (
           <a
             key={href}
             href={href}
-            className={active ? "active" : undefined}
+            className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-lg py-1.5 text-[9px] font-semibold transition-colors ${active ? "text-[#c9232b]" : "text-[#827b75] hover:text-[#c9232b]"}`}
             aria-current={active ? "page" : undefined}
             aria-label={label}
           >
-            <span aria-hidden="true">{icon}</span>
+            <span className={`text-lg leading-none ${active ? "scale-110" : ""}`} aria-hidden="true">{icon}</span>
             <small>{label}</small>
           </a>
         );
