@@ -38,11 +38,6 @@ export default function HomeProductsSection() {
     >
       <div className={styles.inner} aria-live="polite">
         <div className={styles.visualColumn}>
-          <span className={styles.visualTag}>THE PAPER EDITION</span>
-          <span className={styles.visualIndex}>
-            {String(activeIndex + 1).padStart(2, "0")}
-            <i> / {String(products.length).padStart(2, "0")}</i>
-          </span>
           <div className={styles.heroProduct} key={activeIndex}>
             <Image
               key={imagePath}
@@ -54,7 +49,6 @@ export default function HomeProductsSection() {
               className={styles.heroImage}
             />
           </div>
-          <span className={styles.visualCaption}>CRAFTED FOR EVERY IDEA</span>
           <span className={styles.visualOrbit} aria-hidden="true" />
         </div>
 

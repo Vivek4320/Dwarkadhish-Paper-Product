@@ -34,7 +34,7 @@ export default function SiteHeader({
             aria-label="Dwarkadhish Paper Products home"
           >
             <img
-              src="/Main-Logo.png"
+              src="/Logo.png"
               alt="Dwarkadhish Paper Products"
               className="brand-logo"
             />

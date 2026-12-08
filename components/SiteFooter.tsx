@@ -7,7 +7,7 @@ export default function SiteFooter() {
         <div className="footer-brand" id="about">
           <div className="footer-brand-row">
             <img
-              src="/Logo.jpeg"
+              src="/Logo.png"
               alt="Dwarkadhish Paper Products"
               className="footer-mark-placeholder object-contain"
             />
