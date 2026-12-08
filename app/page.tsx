@@ -1,4 +1,5 @@
 "use client";
+
 import { useUser } from "@clerk/nextjs";
 import SiteHeader from "../components/SiteHeader";
 import HomeCarousel from "../components/HomeCarousel";
@@ -15,7 +16,7 @@ export default function HomePage() {
   const { isSignedIn } = useUser();
 
   return (
-    <main id="home" className="site-shell">
+    <main id="home" className="w-full overflow-x-hidden">
       <SiteHeader isSignedIn={Boolean(isSignedIn)} showAnnouncement />
       <HomeCarousel />
       <BenefitsStrip />
