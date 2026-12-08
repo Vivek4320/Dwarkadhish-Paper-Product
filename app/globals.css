@@ -663,7 +663,9 @@ button {
   height: 330px;
   border: 1px solid rgba(201, 35, 43, 0.07);
   border-radius: 50%;
-  box-shadow: 0 0 0 24px rgba(201, 35, 43, 0.025), 0 0 0 48px rgba(201, 35, 43, 0.018);
+  box-shadow:
+    0 0 0 24px rgba(201, 35, 43, 0.025),
+    0 0 0 48px rgba(201, 35, 43, 0.018);
   pointer-events: none;
 }
 
@@ -758,7 +760,9 @@ button {
   color: #6e6660;
   font-size: 12px;
   line-height: 1.5;
-  transition: color 180ms ease, transform 180ms ease;
+  transition:
+    color 180ms ease,
+    transform 180ms ease;
 }
 
 .footer-column a:hover {

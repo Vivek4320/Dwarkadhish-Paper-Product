@@ -45,7 +45,9 @@ export default function SiteFooter() {
 
         <div className="footer-column footer-contact">
           <h3>LET’S CONNECT</h3>
-          <p>Have a requirement or a custom idea? We’d be happy to hear from you.</p>
+          <p>
+            Have a requirement or a custom idea? We’d be happy to hear from you.
+          </p>
           <a href="mailto:info@dwarkadhishpaper.in" className="footer-email">
             info@dwarkadhishpaper.in <span aria-hidden="true">↗</span>
           </a>
@@ -68,7 +70,9 @@ export default function SiteFooter() {
 
       <div className="footer-bottom">
         <span>© 2026 Dwarkadhish Paper Products. All rights reserved.</span>
-        <strong>QUALITY <i>·</i> TRUST <i>·</i> MADE WITH CARE</strong>
+        <strong>
+          QUALITY <i>·</i> TRUST <i>·</i> MADE WITH CARE
+        </strong>
       </div>
     </footer>
   );
