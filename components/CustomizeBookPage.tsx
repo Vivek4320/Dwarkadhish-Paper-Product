@@ -54,8 +54,67 @@ const templates = [
     id: "5",
     name: "Template 5",
     image: "/Templates/Template-5.png",
-    overlay: "/Templates/Template-5-overlay.png",
-    spine: { start: 48.4, end: 52.3 },
+    overlay: "/Templates/Template-5.png",
+    spine: { start: 48.5, end: 51.5 },
+    color: "#FFFFFF",
+    text: "",
+    textColor: "#202020",
+  },
+    id: "5",
+    name: "Template 5",
+    image: "/Templates/Template-5.png",
+    overlay: "/Templates/Template-5.png",
+    spine: { start: 48.5, end: 51.5 },
+    color: "#FFFFFF",
+    text: "",
+    textColor: "#202020",
+  },
+  {
+    id: "6",
+    name: "Template 6",
+    image: "/Templates/Template-6.png",
+    overlay: "/Templates/Template-6.png",
+    spine: { start: 48.5, end: 51.5 },
+    color: "#FFFFFF",
+    text: "",
+    textColor: "#202020",
+  },
+  {
+    id: "7",
+    name: "Template 7",
+    image: "/Templates/Template-7.png",
+    overlay: "/Templates/Template-7.png",
+    spine: { start: 48.5, end: 51.5 },
+    color: "#FFFFFF",
+    text: "",
+    textColor: "#202020",
+  },
+  {
+    id: "8",
+    name: "Template 8",
+    image: "/Templates/Template-8.png",
+    overlay: "/Templates/Template-8.png",
+    spine: { start: 48.5, end: 51.5 },
+    color: "#FFFFFF",
+    text: "",
+    textColor: "#202020",
+  },
+  {
+    id: "9",
+    name: "Template 9",
+    image: "/Templates/Template-9.png",
+    overlay: "/Templates/Template-9.png",
+    spine: { start: 48.5, end: 51.5 },
+    color: "#FFFFFF",
+    text: "",
+    textColor: "#202020",
+  },
+  {
+    id: "10",
+    name: "Template 10",
+    image: "/Templates/Template-10.png",
+    overlay: "/Templates/Template-10.png",
+    spine: { start: 48.5, end: 51.5 },
     color: "#FFFFFF",
     text: "",
     textColor: "#202020",
@@ -569,7 +628,7 @@ export default function CustomizeBookPage() {
                     src={selectedTemplate.overlay}
                     alt=""
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 z-20 h-full w-full"
+                    className={`pointer-events-none absolute inset-0 z-20 h-full w-full ${Number(selectedTemplate.id) >= 5 ? "mix-blend-multiply" : ""}`}
                   />
 
                   {/* Fixed branding on every template (may sit over the art). */}
