@@ -663,7 +663,7 @@ export default function CustomizeBookPage() {
                     style={{ aspectRatio: "1.44 / 1" }}
                   >
                     <Image
-                      src={selectedTemplate.image}
+                      src={Number(selectedTemplate.id) >= 5 ? selectedTemplate.overlay : selectedTemplate.image}
                       alt={selectedTemplate.name + " preview"}
                       fill
                       priority
@@ -710,7 +710,7 @@ export default function CustomizeBookPage() {
                         style={{ aspectRatio: "1.12 / 1" }}
                       >
                         <Image
-                          src={template.image}
+                          src={Number(template.id) >= 5 ? template.overlay : template.image}
                           alt={template.name}
                           fill
                           sizes="160px"
