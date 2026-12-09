@@ -24,3 +24,34 @@ export const TEMPLATE_ART: Record<
     spine: { start: 48.4, end: 52.3 },
   },
 };
+
+  "5": {
+    image: "/Templates/Template-5.png",
+    overlay: "/Templates/Template-5.png",
+    spine: { start: 48.5, end: 51.5 },
+  },
+  "6": {
+    image: "/Templates/Template-6.png",
+    overlay: "/Templates/Template-6.png",
+    spine: { start: 48.5, end: 51.5 },
+  },
+  "7": {
+    image: "/Templates/Template-7.png",
+    overlay: "/Templates/Template-7.png",
+    spine: { start: 48.5, end: 51.5 },
+  },
+  "8": {
+    image: "/Templates/Template-8.png",
+    overlay: "/Templates/Template-8.png",
+    spine: { start: 48.5, end: 51.5 },
+  },
+  "9": {
+    image: "/Templates/Template-9.png",
+    overlay: "/Templates/Template-9.png",
+    spine: { start: 48.5, end: 51.5 },
+  },
+  "10": {
+    image: "/Templates/Template-10.png",
+    overlay: "/Templates/Template-10.png",
+    spine: { start: 48.5, end: 51.5 },
+  },
