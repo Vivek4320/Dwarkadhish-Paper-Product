@@ -300,7 +300,8 @@ export default function CheckoutPage() {
     }
   };
 
-  const selectedTemplate = TEMPLATE_ART[item?.templateId || "1"] || TEMPLATE_ART["1"];\n  const subtotal = item?.total ?? 0;
+  const selectedTemplate = TEMPLATE_ART[item?.templateId || "1"] || TEMPLATE_ART["1"];
+  const subtotal = item?.total ?? 0;
   const shipping = item ? 50 : 0;
   const finalAmount = subtotal - couponDiscount + shipping;
 
@@ -734,7 +735,10 @@ export default function CheckoutPage() {
               className="relative mx-auto w-full overflow-hidden rounded-md bg-[#c9beb0] shadow-xl"
               style={{
                 aspectRatio: "1.44 / 1",
-                backgroundImage:\n                  Number(item.templateId || "1") >= 5\n                    ? "none"\n                    : `url("${selectedTemplate.image}")`,
+                backgroundImage:
+                  Number(item.templateId || "1") >= 5
+                    ? "none"
+                    : `url("${selectedTemplate.image}")`,
                 backgroundSize: "100% 100%",
                 backgroundPosition: "center",
                 backgroundRepeat: "no-repeat",
