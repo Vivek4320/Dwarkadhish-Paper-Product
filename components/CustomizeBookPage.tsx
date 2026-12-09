@@ -31,25 +31,7 @@ const templates = [
     textColor: "#202020",
   },
   {
-    id: "3",
-    name: "Template 3",
-    image: "/Templates/Template-3.png",
-    overlay: "/Templates/Template-3-overlay.png",
-    spine: { start: 47.8, end: 51.9 },
-    color: "#FFFFFF",
-    text: "",
-    textColor: "#202020",
-  },
   {
-    id: "4",
-    name: "Template 4",
-    image: "/Templates/Template-4.png",
-    overlay: "/Templates/Template-4-overlay.png",
-    spine: { start: 48.4, end: 52.3 },
-    color: "#FFFFFF",
-    text: "",
-    textColor: "#202020",
-  },
   {
     id: "5",
     name: "Template 5",
@@ -81,15 +63,6 @@ const templates = [
     textColor: "#202020",
   },
   {
-    id: "8",
-    name: "Template 8",
-    image: "/Templates/Template-8.png",
-    overlay: "/Templates/Template-8-overlay.png",
-    spine: { start: 48.5, end: 51.5 },
-    color: "#FFFFFF",
-    text: "",
-    textColor: "#202020",
-  },
   {
     id: "9",
     name: "Template 9",
@@ -101,15 +74,6 @@ const templates = [
     textColor: "#202020",
   },
   {
-    id: "10",
-    name: "Template 10",
-    image: "/Templates/Template-10.png",
-    overlay: "/Templates/Template-10-overlay.png",
-    spine: { start: 48.5, end: 51.5 },
-    color: "#FFFFFF",
-    text: "",
-    textColor: "#202020",
-  },
 ] as const;
 
 const pageOptions = [
