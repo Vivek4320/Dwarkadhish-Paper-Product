@@ -33,8 +33,8 @@ const templates = [
   {
     id: "5",
     name: "Template 3",
-    image: "/Templates/Template-6.png",
-    overlay: "/Templates/Template-6-overlay.svg",
+    image: "/Templates/Template-5-clean.svg",
+    overlay: "/Templates/Template-5-overlay.svg",
     spine: { start: 48.4, end: 52.3 },
     color: "#FFFFFF",
     text: "",
@@ -478,7 +478,8 @@ export default function CustomizeBookPage() {
                     aspectRatio: "1.44 / 1",
                     backgroundColor: "#ffffff",
                     backgroundImage:
-                      Number(selectedTemplate.id) >= 5
+                      Number(selectedTemplate.id) >= 5 &&
+                      selectedTemplate.id !== "5"
                         ? "none"
                         : `url("${selectedTemplate.image}")`,
                     backgroundSize: "100% 100%",
