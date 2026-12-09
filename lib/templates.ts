@@ -23,8 +23,6 @@ export const TEMPLATE_ART: Record<
     overlay: "/Templates/Template-4-overlay.png",
     spine: { start: 48.4, end: 52.3 },
   },
-};
-
   "5": {
     image: "/Templates/Template-5.png",
     overlay: "/Templates/Template-5.png",
@@ -55,3 +53,4 @@ export const TEMPLATE_ART: Record<
     overlay: "/Templates/Template-10.png",
     spine: { start: 48.5, end: 51.5 },
   },
+};
