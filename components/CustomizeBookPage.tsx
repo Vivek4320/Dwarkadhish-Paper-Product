@@ -33,8 +33,8 @@ const templates = [
   {
     id: "5",
     name: "Template 3",
-    image: "/Templates/Template-5.png",
-    overlay: "/Templates/Template-6-overlay.svg",
+    image: "/Templates/Template-5-clean.svg",
+    overlay: "/Templates/Template-5-overlay.svg",
     spine: { start: 48.4, end: 52.3 },
     color: "#FFFFFF",
     text: "",
@@ -615,29 +615,13 @@ export default function CustomizeBookPage() {
                     </div>
                   )}
 
-                  {/* Template artwork above the photos: transparent centre. */}
+                  {/* The selected template's own overlay is the only artwork layer.
+                      Brand marks are part of the source artwork where intended. */}
                   <img
                     src={selectedTemplate.overlay}
                     alt=""
                     aria-hidden="true"
-                    className={`pointer-events-none absolute inset-0 z-20 h-full w-full ${Number(selectedTemplate.id) >= 5 ? "mix-blend-multiply" : ""}`}
-                  />
-
-                  {/* Fixed branding on every template (may sit over the art). */}
-                  <img
-                    src="/branding/product-label.png"
-                    alt="Type of ruling, size, pages and M.R.P."
-                    className="pointer-events-none absolute z-[25] h-auto"
-                    style={{
-                      width: `${selectedTemplate.spine.start}%`,
-                      left: 0,
-                      bottom: "3%",
-                    }}
-                  />
-                  <img
-                    src="/branding/warrior-logo.png"
-                    alt="Warrior"
-                    className="pointer-events-none absolute right-[3%] top-[3.5%] z-[25] h-auto w-[11%]"
+                    className="pointer-events-none absolute inset-0 z-20 h-full w-full"
                   />
                 </div>
                 <div className="pointer-events-none absolute -bottom-2 left-[3%] right-[3%] h-3 rounded-b-full bg-[#a99b8a]/70 blur-[2px]" />
