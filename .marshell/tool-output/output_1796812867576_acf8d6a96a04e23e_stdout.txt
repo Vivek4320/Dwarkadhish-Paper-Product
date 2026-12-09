@@ -1,0 +1,15 @@
+origin	https://github.com/Vivek4320/Dwarkadhish-Paper-Product.git (fetch)
+origin	https://github.com/Vivek4320/Dwarkadhish-Paper-Product.git (push)
+---- 
+* main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/main
+---- 
+f346b0e Keep Template 3 artwork consistent in saved designs
+d411f46 Set the approved ocean-wave artwork as Template 3
+795de1d Use matching clean artwork and overlay for Template 3
+d98b82a Fix Template 3 preview artwork and remove duplicate brand overlays
+1c87e67 Add clean Template 3 preview artwork without brand marks
+bcc24ae style: format project files with Prettier
+4947903 Remove white logo and label mask patches from selected template preview
+a87b670 Align saved design thumbnail artwork for Template 3
