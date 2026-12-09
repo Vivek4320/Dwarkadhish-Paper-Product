@@ -1,4 +1,4 @@
-/** Template artwork + where the spine sits (percent of the full wrap-around). */
+/** Template artwork + transparent overlay and spine position for each cover. */
 export const TEMPLATE_ART: Record<
   string,
   { image: string; overlay: string; spine: { start: number; end: number } }
@@ -15,22 +15,32 @@ export const TEMPLATE_ART: Record<
   },
   "5": {
     image: "/Templates/Template-5.png",
-    overlay: "/Templates/Template-5.png",
-    spine: { start: 48.5, end: 51.5 },
+    overlay: "/Templates/Template-5-overlay.svg",
+    spine: { start: 48.4, end: 52.3 },
   },
   "6": {
-    image: "/Templates/Template-6.png",
-    overlay: "/Templates/Template-6.png",
+    image: "/Templates/Template-6.svg",
+    overlay: "/Templates/Template-6-overlay.svg",
     spine: { start: 48.5, end: 51.5 },
   },
   "7": {
-    image: "/Templates/Template-7.png",
-    overlay: "/Templates/Template-7.png",
+    image: "/Templates/Template-7.svg",
+    overlay: "/Templates/Template-7-overlay.svg",
     spine: { start: 48.5, end: 51.5 },
   },
   "9": {
-    image: "/Templates/Template-9.png",
-    overlay: "/Templates/Template-9.png",
+    image: "/Templates/Template-9.svg",
+    overlay: "/Templates/Template-9-overlay.svg",
+    spine: { start: 48.5, end: 51.5 },
+  },
+  "10": {
+    image: "/Templates/Template-10.svg",
+    overlay: "/Templates/Template-10-overlay.svg",
+    spine: { start: 48.5, end: 51.5 },
+  },
+  "11": {
+    image: "/Templates/Template-11.svg",
+    overlay: "/Templates/Template-11-overlay.svg",
     spine: { start: 48.5, end: 51.5 },
   },
 };
