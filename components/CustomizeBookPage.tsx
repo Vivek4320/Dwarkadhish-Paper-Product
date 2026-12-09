@@ -90,6 +90,26 @@ const templates = [
     text: "",
     textColor: "#202020",
   },
+  {
+    id: "12",
+    name: "Template 9",
+    image: "/Templates/Template-12.svg",
+    overlay: "/Templates/Template-12-overlay.svg",
+    spine: { start: 48.5, end: 51.5 },
+    color: "#FFFFFF",
+    text: "",
+    textColor: "#202020",
+  },
+  {
+    id: "13",
+    name: "Template 10",
+    image: "/Templates/Template-13.svg",
+    overlay: "/Templates/Template-13-overlay.svg",
+    spine: { start: 48.5, end: 51.5 },
+    color: "#FFFFFF",
+    text: "",
+    textColor: "#202020",
+  },
 ] as const;
 
 const pageOptions = [
