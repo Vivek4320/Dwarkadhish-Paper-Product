@@ -686,7 +686,6 @@ export default function CustomizeBookPage() {
                       sizes="(max-width: 640px) 90vw, 520px"
                       className="object-contain transition-transform duration-300 group-hover:scale-[1.015]"
                     />
-
                   </span>
                 </button>
                 <p className="mt-2 text-center text-[11px] font-semibold text-[#514B47]">
