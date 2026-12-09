@@ -12,7 +12,7 @@ import { prepareImage } from "../lib/image-client";
 const templates = [
   {
     id: "1",
-    name: "Template 1",,
+    name: "Template 1",
     image: "/Templates/Template-1.png",
     overlay: "/Templates/Template-1-overlay.png",
     spine: { start: 47.1, end: 52.8 },
@@ -22,7 +22,7 @@ const templates = [
   },
   {
     id: "2",
-    name: "Template 2",,
+    name: "Template 2",
     image: "/Templates/Template-2.png",
     overlay: "/Templates/Template-2-overlay.png",
     spine: { start: 48.0, end: 51.8 },
@@ -32,7 +32,7 @@ const templates = [
   },
   {
     id: "5",
-    name: "Template 3",,
+    name: "Template 3",
     image: "/Templates/Template-5.png",
     overlay: "/Templates/Template-5-overlay.svg",
     spine: { start: 48.4, end: 52.3 },
@@ -42,7 +42,7 @@ const templates = [
   },
   {
     id: "6",
-    name: "Template 4",,
+    name: "Template 4",
     image: "/Templates/Template-6.svg",
     overlay: "/Templates/Template-6-overlay.svg",
     spine: { start: 48.5, end: 51.5 },
@@ -52,7 +52,7 @@ const templates = [
   },
   {
     id: "7",
-    name: "Template 5",,
+    name: "Template 5",
     image: "/Templates/Template-7.svg",
     overlay: "/Templates/Template-7-overlay.svg",
     spine: { start: 48.5, end: 51.5 },
@@ -62,7 +62,7 @@ const templates = [
   },
   {
     id: "9",
-    name: "Template 6",,
+    name: "Template 6",
     image: "/Templates/Template-9.svg",
     overlay: "/Templates/Template-9-overlay.svg",
     spine: { start: 48.5, end: 51.5 },
@@ -72,7 +72,7 @@ const templates = [
   },
   {
     id: "10",
-    name: "Template 7",,
+    name: "Template 7",
     image: "/Templates/Template-10.svg",
     overlay: "/Templates/Template-10-overlay.svg",
     spine: { start: 48.5, end: 51.5 },
@@ -82,7 +82,7 @@ const templates = [
   },
   {
     id: "11",
-    name: "Template 8",,
+    name: "Template 8",
     image: "/Templates/Template-11.svg",
     overlay: "/Templates/Template-11-overlay.svg",
     spine: { start: 48.5, end: 51.5 },
