@@ -300,7 +300,8 @@ export default function CheckoutPage() {
     }
   };
 
-  const selectedTemplate = TEMPLATE_ART[item?.templateId || "1"] || TEMPLATE_ART["1"];
+  const selectedTemplate =
+    TEMPLATE_ART[item?.templateId || "1"] || TEMPLATE_ART["1"];
   const subtotal = item?.total ?? 0;
   const shipping = item ? 50 : 0;
   const finalAmount = subtotal - couponDiscount + shipping;
@@ -766,7 +767,16 @@ export default function CheckoutPage() {
                   }}
                 />
               )}
-              <div className="pointer-events-none absolute inset-y-0 z-30 bg-gradient-to-r from-[#6f6255] via-[#e6ddd0] to-[#746759] shadow-lg" style={{ left: selectedTemplate.spine.start + "%", width: selectedTemplate.spine.end - selectedTemplate.spine.start + "%" }} />
+              <div
+                className="pointer-events-none absolute inset-y-0 z-30 bg-gradient-to-r from-[#6f6255] via-[#e6ddd0] to-[#746759] shadow-lg"
+                style={{
+                  left: selectedTemplate.spine.start + "%",
+                  width:
+                    selectedTemplate.spine.end -
+                    selectedTemplate.spine.start +
+                    "%",
+                }}
+              />
               <img
                 src={selectedTemplate.overlay}
                 alt=""
@@ -779,8 +789,7 @@ export default function CheckoutPage() {
                 className="pointer-events-none absolute bottom-[3%] left-0 z-40 h-auto"
                 style={{
                   // full back-cover width: left edge of the page to the spine
-                  width:
-                    selectedTemplate.spine.start + "%",
+                  width: selectedTemplate.spine.start + "%",
                 }}
               />
               <img
@@ -792,8 +801,7 @@ export default function CheckoutPage() {
                 <div
                   className="pointer-events-none absolute inset-y-0 left-0 z-40 overflow-hidden"
                   style={{
-                    width:
-                      selectedTemplate.spine.start + "%",
+                    width: selectedTemplate.spine.start + "%",
                   }}
                 >
                   <span
@@ -819,10 +827,8 @@ export default function CheckoutPage() {
                 <div
                   className="pointer-events-none absolute inset-y-0 z-40 overflow-hidden"
                   style={{
-                    left:
-                      selectedTemplate.spine.end + "%",
-                    width:
-                      100 - selectedTemplate.spine.end + "%",
+                    left: selectedTemplate.spine.end + "%",
+                    width: 100 - selectedTemplate.spine.end + "%",
                   }}
                 >
                   <span
