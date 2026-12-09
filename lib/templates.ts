@@ -15,7 +15,7 @@ export const TEMPLATE_ART: Record<
   },
   "5": {
     image: "/Templates/Template-5.png",
-    overlay: "/Templates/Template-5-overlay.svg",
+    overlay: "/Templates/Template-6-overlay.svg",
     spine: { start: 48.4, end: 52.3 },
   },
   "6": {
