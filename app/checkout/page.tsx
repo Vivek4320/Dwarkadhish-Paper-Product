@@ -63,6 +63,19 @@ type CheckoutItem = {
   backTextSize?: number;
 };
 
+const BOOK_TEMPLATES: Record<string, { image: string; overlay: string; spineStart: number; spineEnd: number }> = {
+  "1": { image: "/Templates/Template-1.png", overlay: "/Templates/Template-1-overlay.png", spineStart: 47.1, spineEnd: 52.8 },
+  "2": { image: "/Templates/Template-2.png", overlay: "/Templates/Template-2-overlay.png", spineStart: 48, spineEnd: 51.8 },
+  "5": { image: "/Templates/Template-6.png", overlay: "/Templates/Template-6-overlay.svg", spineStart: 48.4, spineEnd: 52.3 },
+  "6": { image: "/Templates/Template-6.svg", overlay: "/Templates/Template-6-overlay.svg", spineStart: 48.5, spineEnd: 51.5 },
+  "7": { image: "/Templates/Template-7.svg", overlay: "/Templates/Template-7-overlay.svg", spineStart: 48.5, spineEnd: 51.5 },
+  "9": { image: "/Templates/Template-9.svg", overlay: "/Templates/Template-9-overlay.svg", spineStart: 48.5, spineEnd: 51.5 },
+  "10": { image: "/Templates/Template-10.svg", overlay: "/Templates/Template-10-overlay.svg", spineStart: 48.5, spineEnd: 51.5 },
+  "11": { image: "/Templates/Template-11.svg", overlay: "/Templates/Template-11-overlay.svg", spineStart: 48.5, spineEnd: 51.5 },
+  "12": { image: "/Templates/Template-12.svg", overlay: "/Templates/Template-12-overlay.svg", spineStart: 48.5, spineEnd: 51.5 },
+  "13": { image: "/Templates/Template-13.svg", overlay: "/Templates/Template-13-overlay.svg", spineStart: 48.5, spineEnd: 51.5 },
+};
+
 const money = (value: number) =>
   new Intl.NumberFormat("en-IN", {
     style: "currency",
@@ -299,7 +312,7 @@ export default function CheckoutPage() {
     }
   };
 
-  const subtotal = item?.total ?? 0;
+  const selectedTemplate = BOOK_TEMPLATES[item?.templateId || "1"] || BOOK_TEMPLATES["1"];\n  const subtotal = item?.total ?? 0;
   const shipping = item ? 50 : 0;
   const finalAmount = subtotal - couponDiscount + shipping;
 
@@ -733,10 +746,7 @@ export default function CheckoutPage() {
               className="relative mx-auto w-full overflow-hidden rounded-md bg-[#c9beb0] shadow-xl"
               style={{
                 aspectRatio: "1.44 / 1",
-                backgroundImage:
-                  "url(/Templates/Template-" +
-                  (item.templateId || "1") +
-                  ".png)",
+                backgroundImage:\n                  Number(item.templateId || "1") >= 5\n                    ? "none"\n                    : `url("${selectedTemplate.image}")`,
                 backgroundSize: "100% 100%",
                 backgroundPosition: "center",
                 backgroundRepeat: "no-repeat",
@@ -748,7 +758,7 @@ export default function CheckoutPage() {
                   alt="Back cover artwork"
                   className="pointer-events-none absolute inset-y-0 left-0 z-10 h-full object-cover"
                   style={{
-                    width: "47.1%",
+                    width: selectedTemplate.spineStart + "%",
                     transform: "scale(" + (item.backZoom || 1) + ")",
                   }}
                 />
@@ -759,18 +769,14 @@ export default function CheckoutPage() {
                   alt="Front cover artwork"
                   className="pointer-events-none absolute inset-y-0 right-0 z-10 h-full object-cover"
                   style={{
-                    width: "47.2%",
+                    width: 100 - selectedTemplate.spineEnd + "%",
                     transform: "scale(" + (item.frontZoom || 1) + ")",
                   }}
                 />
               )}
               <div className="pointer-events-none absolute inset-y-0 left-[47.1%] z-30 w-[5.7%] bg-gradient-to-r from-[#6f6255] via-[#e6ddd0] to-[#746759] shadow-lg" />
               <img
-                src={
-                  "/Templates/Template-" +
-                  (item.templateId || "1") +
-                  "-overlay.png"
-                }
+                src={selectedTemplate.overlay}
                 alt=""
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 z-20 h-full w-full"
@@ -782,13 +788,7 @@ export default function CheckoutPage() {
                 style={{
                   // full back-cover width: left edge of the page to the spine
                   width:
-                    (item.templateId === "2"
-                      ? 48
-                      : item.templateId === "3"
-                        ? 47.8
-                        : item.templateId === "4"
-                          ? 48.4
-                          : 47.1) + "%",
+                    selectedTemplate.spineStart + "%",
                 }}
               />
               <img
@@ -801,13 +801,7 @@ export default function CheckoutPage() {
                   className="pointer-events-none absolute inset-y-0 left-0 z-40 overflow-hidden"
                   style={{
                     width:
-                      (item.templateId === "2"
-                        ? 48
-                        : item.templateId === "3"
-                          ? 47.8
-                          : item.templateId === "4"
-                            ? 48.4
-                            : 47.1) + "%",
+                      selectedTemplate.spineStart + "%",
                   }}
                 >
                   <span
@@ -834,23 +828,9 @@ export default function CheckoutPage() {
                   className="pointer-events-none absolute inset-y-0 z-40 overflow-hidden"
                   style={{
                     left:
-                      (item.templateId === "2"
-                        ? 51.8
-                        : item.templateId === "3"
-                          ? 51.9
-                          : item.templateId === "4"
-                            ? 52.3
-                            : 52.8) + "%",
+                      selectedTemplate.spineEnd + "%",
                     width:
-                      100 -
-                      (item.templateId === "2"
-                        ? 51.8
-                        : item.templateId === "3"
-                          ? 51.9
-                          : item.templateId === "4"
-                            ? 52.3
-                            : 52.8) +
-                      "%",
+                      100 - selectedTemplate.spineEnd + "%",
                   }}
                 >
                   <span
