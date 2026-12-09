@@ -479,7 +479,8 @@ export default function CustomizeBookPage() {
                   className="relative flex overflow-hidden rounded-[3px]"
                   style={{
                     aspectRatio: "1.44 / 1",
-                    backgroundImage: `url("${selectedTemplate.image}")`,
+                    backgroundColor: "#ffffff",
+                    backgroundImage: Number(selectedTemplate.id) >= 5 ? "none" : `url("${selectedTemplate.image}")`,
                     backgroundSize: "100% 100%",
                     backgroundPosition: "center",
                     backgroundRepeat: "no-repeat",
