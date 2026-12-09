@@ -13,16 +13,6 @@ export const TEMPLATE_ART: Record<
     overlay: "/Templates/Template-2-overlay.png",
     spine: { start: 48.0, end: 51.8 },
   },
-  "3": {
-    image: "/Templates/Template-3.png",
-    overlay: "/Templates/Template-3-overlay.png",
-    spine: { start: 47.8, end: 51.9 },
-  },
-  "4": {
-    image: "/Templates/Template-4.png",
-    overlay: "/Templates/Template-4-overlay.png",
-    spine: { start: 48.4, end: 52.3 },
-  },
   "5": {
     image: "/Templates/Template-5.png",
     overlay: "/Templates/Template-5.png",
@@ -38,19 +28,9 @@ export const TEMPLATE_ART: Record<
     overlay: "/Templates/Template-7.png",
     spine: { start: 48.5, end: 51.5 },
   },
-  "8": {
-    image: "/Templates/Template-8.png",
-    overlay: "/Templates/Template-8.png",
-    spine: { start: 48.5, end: 51.5 },
-  },
   "9": {
     image: "/Templates/Template-9.png",
     overlay: "/Templates/Template-9.png",
-    spine: { start: 48.5, end: 51.5 },
-  },
-  "10": {
-    image: "/Templates/Template-10.png",
-    overlay: "/Templates/Template-10.png",
     spine: { start: 48.5, end: 51.5 },
   },
 };
