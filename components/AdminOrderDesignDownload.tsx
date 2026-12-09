@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { TEMPLATE_ART } from "../lib/templates";
 
 type DesignOrder = {
   id: string;
@@ -59,20 +60,12 @@ export default function AdminOrderDesignDownload({
   const [busy, setBusy] = useState<"svg" | "pdf" | null>(null);
 
   async function buildSvg() {
-    const id = ["1", "2", "3", "4"].includes(order.item.templateId || "")
-      ? order.item.templateId!
-      : "1";
-    const [start, end] = (
-      {
-        "1": [47.1, 52.8],
-        "2": [48, 51.8],
-        "3": [47.8, 51.9],
-        "4": [48.4, 52.3],
-      } as Record<string, number[]>
-    )[id];
+    const id = order.item.templateId || "1";
+    const template = TEMPLATE_ART[id] || TEMPLATE_ART["1"];
+    const { start, end } = template.spine;
     const [base, overlay, label, logo] = await Promise.all([
-      toDataUrl("/Templates/Template-" + id + ".png"),
-      toDataUrl("/Templates/Template-" + id + "-overlay.png"),
+      Number(id) >= 5 ? Promise.resolve("") : toDataUrl(template.image),
+      toDataUrl(template.overlay),
       toDataUrl("/branding/product-label.png"),
       toDataUrl("/branding/warrior-logo.png"),
     ]);
@@ -122,7 +115,7 @@ export default function AdminOrderDesignDownload({
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="1000" viewBox="0 0 1440 1000">
 <title>Dwarkadhish order ${escapeXml(order.id)}</title>
 <defs><clipPath id="back-clip"><rect width="${backW}" height="1000"/></clipPath><clipPath id="front-clip"><rect x="${frontX}" width="${frontW}" height="1000"/></clipPath></defs>
-<g id="template-background"><image width="1440" height="1000" xlink:href="${base}"/></g>
+<g id="template-background">${base ? '<image width="1440" height="1000" xlink:href="' + base + '"/>' : ""}</g>
 <g id="customer-back-photo">${order.item.backUploadedImage ? '<image width="' + backW + '" height="1000" preserveAspectRatio="xMidYMid slice" clip-path="url(#back-clip)" xlink:href="' + order.item.backUploadedImage + '"/>' : ""}</g>
 <g id="customer-front-photo">${order.item.uploadedImage ? '<image x="' + frontX + '" width="' + frontW + '" height="1000" preserveAspectRatio="xMidYMid slice" clip-path="url(#front-clip)" xlink:href="' + order.item.uploadedImage + '"/>' : ""}</g>
 <g id="template-overlay"><image width="1440" height="1000" xlink:href="${overlay}"/></g>
