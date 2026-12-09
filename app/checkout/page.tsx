@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@clerk/nextjs";
-import { TEMPLATE_ART } from "../../lib/templates";
 
 type RazorpayPaymentResponse = {
   razorpay_payment_id: string;
@@ -300,8 +299,6 @@ export default function CheckoutPage() {
     }
   };
 
-  const selectedTemplate =
-    TEMPLATE_ART[item?.templateId || "1"] || TEMPLATE_ART["1"];
   const subtotal = item?.total ?? 0;
   const shipping = item ? 50 : 0;
   const finalAmount = subtotal - couponDiscount + shipping;
@@ -737,9 +734,9 @@ export default function CheckoutPage() {
               style={{
                 aspectRatio: "1.44 / 1",
                 backgroundImage:
-                  Number(item.templateId || "1") >= 5
-                    ? "none"
-                    : `url("${selectedTemplate.image}")`,
+                  "url(/Templates/Template-" +
+                  (item.templateId || "1") +
+                  ".png)",
                 backgroundSize: "100% 100%",
                 backgroundPosition: "center",
                 backgroundRepeat: "no-repeat",
@@ -751,7 +748,7 @@ export default function CheckoutPage() {
                   alt="Back cover artwork"
                   className="pointer-events-none absolute inset-y-0 left-0 z-10 h-full object-cover"
                   style={{
-                    width: selectedTemplate.spine.start + "%",
+                    width: "47.1%",
                     transform: "scale(" + (item.backZoom || 1) + ")",
                   }}
                 />
@@ -762,23 +759,18 @@ export default function CheckoutPage() {
                   alt="Front cover artwork"
                   className="pointer-events-none absolute inset-y-0 right-0 z-10 h-full object-cover"
                   style={{
-                    width: 100 - selectedTemplate.spine.end + "%",
+                    width: "47.2%",
                     transform: "scale(" + (item.frontZoom || 1) + ")",
                   }}
                 />
               )}
-              <div
-                className="pointer-events-none absolute inset-y-0 z-30 bg-gradient-to-r from-[#6f6255] via-[#e6ddd0] to-[#746759] shadow-lg"
-                style={{
-                  left: selectedTemplate.spine.start + "%",
-                  width:
-                    selectedTemplate.spine.end -
-                    selectedTemplate.spine.start +
-                    "%",
-                }}
-              />
+              <div className="pointer-events-none absolute inset-y-0 left-[47.1%] z-30 w-[5.7%] bg-gradient-to-r from-[#6f6255] via-[#e6ddd0] to-[#746759] shadow-lg" />
               <img
-                src={selectedTemplate.overlay}
+                src={
+                  "/Templates/Template-" +
+                  (item.templateId || "1") +
+                  "-overlay.png"
+                }
                 alt=""
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 z-20 h-full w-full"
@@ -789,7 +781,14 @@ export default function CheckoutPage() {
                 className="pointer-events-none absolute bottom-[3%] left-0 z-40 h-auto"
                 style={{
                   // full back-cover width: left edge of the page to the spine
-                  width: selectedTemplate.spine.start + "%",
+                  width:
+                    (item.templateId === "2"
+                      ? 48
+                      : item.templateId === "3"
+                        ? 47.8
+                        : item.templateId === "4"
+                          ? 48.4
+                          : 47.1) + "%",
                 }}
               />
               <img
@@ -801,7 +800,14 @@ export default function CheckoutPage() {
                 <div
                   className="pointer-events-none absolute inset-y-0 left-0 z-40 overflow-hidden"
                   style={{
-                    width: selectedTemplate.spine.start + "%",
+                    width:
+                      (item.templateId === "2"
+                        ? 48
+                        : item.templateId === "3"
+                          ? 47.8
+                          : item.templateId === "4"
+                            ? 48.4
+                            : 47.1) + "%",
                   }}
                 >
                   <span
@@ -827,8 +833,24 @@ export default function CheckoutPage() {
                 <div
                   className="pointer-events-none absolute inset-y-0 z-40 overflow-hidden"
                   style={{
-                    left: selectedTemplate.spine.end + "%",
-                    width: 100 - selectedTemplate.spine.end + "%",
+                    left:
+                      (item.templateId === "2"
+                        ? 51.8
+                        : item.templateId === "3"
+                          ? 51.9
+                          : item.templateId === "4"
+                            ? 52.3
+                            : 52.8) + "%",
+                    width:
+                      100 -
+                      (item.templateId === "2"
+                        ? 51.8
+                        : item.templateId === "3"
+                          ? 51.9
+                          : item.templateId === "4"
+                            ? 52.3
+                            : 52.8) +
+                      "%",
                   }}
                 >
                   <span
