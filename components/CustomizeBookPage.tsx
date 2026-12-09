@@ -31,8 +31,6 @@ const templates = [
     textColor: "#202020",
   },
   {
-  {
-  {
     id: "5",
     name: "Template 5",
     image: "/Templates/Template-5.png",
@@ -63,7 +61,6 @@ const templates = [
     textColor: "#202020",
   },
   {
-  {
     id: "9",
     name: "Template 9",
     image: "/Templates/Template-9.png",
@@ -73,7 +70,6 @@ const templates = [
     text: "",
     textColor: "#202020",
   },
-  {
 ] as const;
 
 const pageOptions = [
