@@ -73,7 +73,8 @@ async function toDataUrl(path: string): Promise<string> {
 
 async function fetchSvgLayer(path: string): Promise<string> {
   const response = await fetch(path);
-  if (!response.ok) throw new Error("Template vector layer could not be loaded.");
+  if (!response.ok)
+    throw new Error("Template vector layer could not be loaded.");
   const raw = await response.text();
   const openTagMatch = raw.match(/<svg\b([^>]*)>/i);
   const viewBoxMatch = openTagMatch?.[1]?.match(/viewBox=["']([^"']+)["']/i);
@@ -169,7 +170,9 @@ export default function AdminOrderDesignDownload({
       item.backUploadedImage
         ? toDataUrl(item.backUploadedImage)
         : Promise.resolve(null),
-      item.uploadedImage ? toDataUrl(item.uploadedImage) : Promise.resolve(null),
+      item.uploadedImage
+        ? toDataUrl(item.uploadedImage)
+        : Promise.resolve(null),
     ]);
 
     const backFit: PhotoFitMode = item.backPhotoFit ?? "cover";
@@ -192,7 +195,13 @@ export default function AdminOrderDesignDownload({
       position: { x: number; y: number },
     ) => {
       if (!photoData || !photoSize) return "";
-      const placement = computePhotoPlacement(slot, photoSize, fit, zoom, position);
+      const placement = computePhotoPlacement(
+        slot,
+        photoSize,
+        fit,
+        zoom,
+        position,
+      );
       return `<image x="${placement.x.toFixed(2)}" y="${placement.y.toFixed(2)}" width="${placement.width.toFixed(2)}" height="${placement.height.toFixed(2)}" preserveAspectRatio="none" clip-path="url(#${side}-clip)" xlink:href="${photoData}"/>`;
     };
 
