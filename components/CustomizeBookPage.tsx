@@ -480,7 +480,10 @@ export default function CustomizeBookPage() {
                   style={{
                     aspectRatio: "1.44 / 1",
                     backgroundColor: "#ffffff",
-                    backgroundImage: Number(selectedTemplate.id) >= 5 ? "none" : `url("${selectedTemplate.image}")`,
+                    backgroundImage:
+                      Number(selectedTemplate.id) >= 5
+                        ? "none"
+                        : `url("${selectedTemplate.image}")`,
                     backgroundSize: "100% 100%",
                     backgroundPosition: "center",
                     backgroundRepeat: "no-repeat",
