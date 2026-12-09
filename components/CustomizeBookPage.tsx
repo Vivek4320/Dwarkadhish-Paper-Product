@@ -54,58 +54,8 @@ const templates = [
     id: "5",
     name: "Template 5",
     image: "/Templates/Template-5.png",
-    overlay: "/Templates/Template-5.png",
-    spine: { start: 48.5, end: 51.5 },
-    color: "#FFFFFF",
-    text: "",
-    textColor: "#202020",
-  },
-  {
-    id: "6",
-    name: "Template 6",
-    image: "/Templates/Template-6.png",
-    overlay: "/Templates/Template-6.png",
-    spine: { start: 48.5, end: 51.5 },
-    color: "#FFFFFF",
-    text: "",
-    textColor: "#202020",
-  },
-  {
-    id: "7",
-    name: "Template 7",
-    image: "/Templates/Template-7.png",
-    overlay: "/Templates/Template-7.png",
-    spine: { start: 48.5, end: 51.5 },
-    color: "#FFFFFF",
-    text: "",
-    textColor: "#202020",
-  },
-  {
-    id: "8",
-    name: "Template 8",
-    image: "/Templates/Template-8.png",
-    overlay: "/Templates/Template-8.png",
-    spine: { start: 48.5, end: 51.5 },
-    color: "#FFFFFF",
-    text: "",
-    textColor: "#202020",
-  },
-  {
-    id: "9",
-    name: "Template 9",
-    image: "/Templates/Template-9.png",
-    overlay: "/Templates/Template-9.png",
-    spine: { start: 48.5, end: 51.5 },
-    color: "#FFFFFF",
-    text: "",
-    textColor: "#202020",
-  },
-  {
-    id: "10",
-    name: "Template 10",
-    image: "/Templates/Template-10.png",
-    overlay: "/Templates/Template-10.png",
-    spine: { start: 48.5, end: 51.5 },
+    overlay: "/Templates/Template-5-overlay.png",
+    spine: { start: 48.4, end: 52.3 },
     color: "#FFFFFF",
     text: "",
     textColor: "#202020",
@@ -407,9 +357,6 @@ export default function CustomizeBookPage() {
 
   return (
     <main className="customize-page min-h-screen overflow-hidden bg-white font-[Arial,Helvetica,sans-serif] text-[#211F1F]">
-      <div className="bg-[#211F1F] px-5 py-2 text-[10px] font-semibold tracking-wide text-[#D4A84A] sm:px-10">
-        STATIONERY MANUFACTURER · CUSTOM &amp; BULK ORDERS
-      </div>
       <div className="border-b border-[#E9E3DD] bg-white px-5 py-4 sm:px-8 lg:px-10">
         <div className="mx-auto max-w-7xl">
           <Link

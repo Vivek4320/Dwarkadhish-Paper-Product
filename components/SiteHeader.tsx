@@ -16,16 +16,6 @@ export default function SiteHeader({
 }: SiteHeaderProps) {
   return (
     <>
-      {showAnnouncement && (
-        <div className="h-8 bg-[#211f1f] px-4 text-white">
-          <div className="mx-auto flex h-full max-w-[1160px] items-center justify-between gap-4 text-[10px] font-bold tracking-[0.035em] sm:text-[11px]">
-            <span>CRAFTED FOR EVERY NOTE WORTH KEEPING</span>
-            <span className="hidden text-[#d4a84a] sm:inline">
-              STATIONERY MANUFACTURER&nbsp; · &nbsp;CUSTOM & BULK ORDERS
-            </span>
-          </div>
-        </div>
-      )}
       <header className="relative z-20 h-[88px] bg-white">
         <div className="mx-auto flex h-full max-w-[1340px] items-center justify-between px-4 sm:px-6">
           <Link
@@ -36,7 +26,7 @@ export default function SiteHeader({
             <img
               src="/Logo.png"
               alt="Dwarkadhish Paper Products"
-              className="h-[69px] w-[85px] object-contain"
+              className="h-[110px] w-[110px] object-contain"
             />
           </Link>
           <nav

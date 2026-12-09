@@ -5,7 +5,6 @@ import SiteHeader from "../components/SiteHeader";
 import HomeCarousel from "../components/HomeCarousel";
 import BenefitsStrip from "../components/BenefitsStrip";
 import HomeProductsSection from "../components/HomeProductsSection";
-import CustomizeSection from "../components/CustomizeSection";
 import OurClients from "../components/OurClients";
 import WhyChooseUs from "../components/WhyChooseUs";
 import CustomerReviews from "../components/CustomerReviews";
@@ -22,7 +21,6 @@ export default function HomePage() {
       <BenefitsStrip />
       <OurClients />
       <HomeProductsSection />
-      <CustomizeSection />
       <WhyChooseUs />
       <CustomerReviews />
       <FAQSection />
