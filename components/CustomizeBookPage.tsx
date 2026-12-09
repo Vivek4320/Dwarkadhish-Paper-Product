@@ -34,7 +34,7 @@ const templates = [
     id: "5",
     name: "Template 3",
     image: "/Templates/Template-5.png",
-    overlay: "/Templates/Template-5-overlay.svg",
+    overlay: "/Templates/Template-6-overlay.svg",
     spine: { start: 48.4, end: 52.3 },
     color: "#FFFFFF",
     text: "",
@@ -685,6 +685,17 @@ export default function CustomizeBookPage() {
                       priority
                       sizes="(max-width: 640px) 90vw, 520px"
                       className="object-contain transition-transform duration-300 group-hover:scale-[1.015]"
+                    />
+                    {/* Keep the selected-design thumbnail clean: hide baked-in
+                        manufacturer marks here only. The live notebook preview
+                        on the left keeps its full branded artwork. */}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-[2%] top-[2%] z-10 h-[9%] w-[17%] bg-white"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute bottom-[2%] left-[1.5%] z-10 h-[10%] w-[47%] bg-white"
                     />
                   </span>
                 </button>
