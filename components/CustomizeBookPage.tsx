@@ -1,116 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { SignIn, useUser } from "@clerk/nextjs";
-import { ChangeEvent, useRef, useState } from "react";
+import { ChangeEvent, useState } from "react";
 import AuthLoading from "./AuthLoading";
+import BookCoverSpread from "./BookCoverSpread";
 import { addToCart, uploadPhoto } from "../lib/cart-client";
 import { prepareImage } from "../lib/image-client";
-
-const templates = [
-  {
-    id: "1",
-    name: "Template 1",
-    image: "/Templates/Template-1.png",
-    overlay: "/Templates/Template-1-overlay.png",
-    spine: { start: 47.1, end: 52.8 },
-    color: "#FFFFFF",
-    text: "",
-    textColor: "#202020",
-  },
-  {
-    id: "2",
-    name: "Template 2",
-    image: "/Templates/Template-2.png",
-    overlay: "/Templates/Template-2-overlay.png",
-    spine: { start: 48.0, end: 51.8 },
-    color: "#FFFFFF",
-    text: "",
-    textColor: "#202020",
-  },
-  {
-    id: "5",
-    name: "Template 3",
-    image: "/Templates/Template-5-clean.svg",
-    overlay: "/Templates/Template-5-overlay.svg",
-    spine: { start: 48.4, end: 52.3 },
-    color: "#FFFFFF",
-    text: "",
-    textColor: "#202020",
-  },
-  {
-    id: "6",
-    name: "Template 4",
-    image: "/Templates/Template-6.svg",
-    overlay: "/Templates/Template-6-overlay.svg",
-    spine: { start: 48.5, end: 51.5 },
-    color: "#FFFFFF",
-    text: "",
-    textColor: "#202020",
-  },
-  {
-    id: "7",
-    name: "Template 5",
-    image: "/Templates/Template-7.svg",
-    overlay: "/Templates/Template-7-overlay.svg",
-    spine: { start: 48.5, end: 51.5 },
-    color: "#FFFFFF",
-    text: "",
-    textColor: "#202020",
-  },
-  {
-    id: "9",
-    name: "Template 6",
-    image: "/Templates/Template-9.svg",
-    overlay: "/Templates/Template-9-overlay.svg",
-    spine: { start: 48.5, end: 51.5 },
-    color: "#FFFFFF",
-    text: "",
-    textColor: "#202020",
-  },
-  {
-    id: "10",
-    name: "Template 7",
-    image: "/Templates/Template-10.svg",
-    overlay: "/Templates/Template-10-overlay.svg",
-    spine: { start: 48.5, end: 51.5 },
-    color: "#FFFFFF",
-    text: "",
-    textColor: "#202020",
-  },
-  {
-    id: "11",
-    name: "Template 8",
-    image: "/Templates/Template-11.svg",
-    overlay: "/Templates/Template-11-overlay.svg",
-    spine: { start: 48.5, end: 51.5 },
-    color: "#FFFFFF",
-    text: "",
-    textColor: "#202020",
-  },
-  {
-    id: "12",
-    name: "Template 9",
-    image: "/Templates/Template-12.svg",
-    overlay: "/Templates/Template-12-overlay.svg",
-    spine: { start: 48.5, end: 51.5 },
-    color: "#FFFFFF",
-    text: "",
-    textColor: "#202020",
-  },
-  {
-    id: "13",
-    name: "Template 10",
-    image: "/Templates/Template-13.svg",
-    overlay: "/Templates/Template-13-overlay.svg",
-    spine: { start: 48.5, end: 51.5 },
-    color: "#FFFFFF",
-    text: "",
-    textColor: "#202020",
-  },
-] as const;
+import {
+  BOOK_TEMPLATES,
+  getTemplate,
+  type PhotoFitMode,
+} from "../lib/templates";
 
 const pageOptions = [
   { pages: 200, price: 90 },
@@ -119,54 +21,6 @@ const pageOptions = [
   { pages: 144, price: 72 },
   { pages: 104, price: 48 },
 ];
-
-type PhotoSlotProps = {
-  /** Horizontal extent of this cover inside the spread, in % of its width. */
-  bounds: { left: number; width: number };
-  src: string | null;
-  zoom: number;
-  side: "front" | "back";
-  onPick: (event: ChangeEvent<HTMLInputElement>) => void;
-};
-
-/**
- * One full cover (back or front). The photo fills the whole cover and is
- * clipped to it. The template's artwork is drawn above it as a transparent-
- * centre overlay, so the photo never covers the design at any zoom level.
- */
-function PhotoSlot({ bounds, src, zoom, side, onPick }: PhotoSlotProps) {
-  const label = side === "front" ? "front" : "back";
-  return (
-    <div
-      className="absolute inset-y-0 z-10 overflow-hidden"
-      style={{ left: `${bounds.left}%`, width: `${bounds.width}%` }}
-    >
-      {src ? (
-        <img
-          src={src}
-          alt={`${label} cover photo`}
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-          style={{ transform: `scale(${zoom})` }}
-        />
-      ) : (
-        <label className="absolute inset-0 flex cursor-pointer items-center justify-center">
-          <span className="flex flex-col items-center gap-1 rounded-lg border-2 border-dashed border-[#bdb7b1] bg-white/90 px-4 py-5 text-[#77716E] sm:px-8 sm:py-8">
-            <span className="text-2xl leading-none sm:text-3xl">↑</span>
-            <span className="text-[9px] font-semibold sm:text-xs">
-              Upload {label} cover photo
-            </span>
-          </span>
-          <input
-            type="file"
-            accept="image/jpeg,image/png,image/webp"
-            onChange={onPick}
-            className="sr-only"
-          />
-        </label>
-      )}
-    </div>
-  );
-}
 
 export default function CustomizeBookPage() {
   const router = useRouter();
@@ -185,14 +39,23 @@ export default function CustomizeBookPage() {
   const [backBold, setBackBold] = useState(true);
   const [frontItalic, setFrontItalic] = useState(false);
   const [backItalic, setBackItalic] = useState(false);
-  const [frontTextPosition, setFrontTextPosition] = useState({ x: 75, y: 48 });
-  const [backTextPosition, setBackTextPosition] = useState({ x: 23, y: 48 });
-  const dragSide = useRef<"front" | "back" | null>(null);
+  const [frontTextPosition, setFrontTextPosition] = useState({ x: 50, y: 50 });
+  const [backTextPosition, setBackTextPosition] = useState({ x: 50, y: 50 });
   const [backUploadedImage, setBackUploadedImage] = useState<string | null>(
     null,
   );
   const [frontZoom, setFrontZoom] = useState(1);
   const [backZoom, setBackZoom] = useState(1);
+  const [frontPhotoFit, setFrontPhotoFit] = useState<PhotoFitMode>("cover");
+  const [backPhotoFit, setBackPhotoFit] = useState<PhotoFitMode>("cover");
+  const [frontPhotoPosition, setFrontPhotoPosition] = useState({
+    x: 50,
+    y: 50,
+  });
+  const [backPhotoPosition, setBackPhotoPosition] = useState({
+    x: 50,
+    y: 50,
+  });
   const [activeCover, setActiveCover] = useState<"front" | "back">("front");
   const [quantity, setQuantity] = useState(1);
   const [pages, setPages] = useState(200);
@@ -234,24 +97,21 @@ export default function CustomizeBookPage() {
     );
   }
 
-  const selectedTemplate =
-    templates.find((item) => item.id === templateId) ?? templates[0];
+  const selectedTemplate = getTemplate(templateId);
   const unitPrice =
     pageOptions.find((item) => item.pages === pages)?.price ?? 90;
   const total = unitPrice * quantity;
 
   function selectTemplate(id: string) {
-    const template = templates.find((item) => item.id === id);
+    const template = BOOK_TEMPLATES.find((item) => item.id === id);
     if (!template) return;
     setTemplateId(id);
-    setCoverColor(template.color);
-    const nextText = template.text;
     if (activeCover === "front") {
       setCoverColor(template.color);
-      setCoverText(nextText);
+      if (template.text) setCoverText(template.text);
     } else {
       setBackCoverColor(template.color);
-      setBackCoverText(nextText);
+      if (template.text) setBackCoverText(template.text);
     }
     setMessage("");
   }
@@ -275,9 +135,20 @@ export default function CustomizeBookPage() {
     const reader = new FileReader();
     reader.onload = () => {
       const image = typeof reader.result === "string" ? reader.result : null;
-      if (side === "front") setUploadedImage(image);
-      else setBackUploadedImage(image);
-      setMessage(`${side === "front" ? "Front" : "Back"} cover image added.`);
+      if (side === "front") {
+        setUploadedImage(image);
+        setFrontPhotoFit("cover");
+        setFrontZoom(1);
+        setFrontPhotoPosition({ x: 50, y: 50 });
+      } else {
+        setBackUploadedImage(image);
+        setBackPhotoFit("cover");
+        setBackZoom(1);
+        setBackPhotoPosition({ x: 50, y: 50 });
+      }
+      setMessage(
+        `${side === "front" ? "Front" : "Back"} cover image added and fitted to fill the cover.`,
+      );
     };
     reader.readAsDataURL(file);
     // Clear the input so picking the same file again (e.g. after removing it)
@@ -289,16 +160,20 @@ export default function CustomizeBookPage() {
     if (side === "front") {
       setUploadedImage(null);
       setFrontZoom(1);
+      setFrontPhotoFit("cover");
+      setFrontPhotoPosition({ x: 50, y: 50 });
     } else {
       setBackUploadedImage(null);
       setBackZoom(1);
+      setBackPhotoFit("cover");
+      setBackPhotoPosition({ x: 50, y: 50 });
     }
     setMessage(`${side === "front" ? "Front" : "Back"} cover image removed.`);
   }
 
   function resetDesign() {
     setTemplateId("1");
-    setCoverColor(templates[0].color);
+    setCoverColor(BOOK_TEMPLATES[0].color);
     setCoverText("");
     setBackCoverColor("#FFFFFF");
     setBackCoverText("");
@@ -308,11 +183,15 @@ export default function CustomizeBookPage() {
     setBackBold(true);
     setFrontItalic(false);
     setBackItalic(false);
-    setFrontTextPosition({ x: 75, y: 48 });
-    setBackTextPosition({ x: 23, y: 48 });
+    setFrontTextPosition({ x: 50, y: 50 });
+    setBackTextPosition({ x: 50, y: 50 });
     setBackUploadedImage(null);
     setFrontZoom(1);
     setBackZoom(1);
+    setFrontPhotoFit("cover");
+    setBackPhotoFit("cover");
+    setFrontPhotoPosition({ x: 50, y: 50 });
+    setBackPhotoPosition({ x: 50, y: 50 });
     setActiveCover("front");
     setQuantity(1);
     setPages(200);
@@ -353,6 +232,10 @@ export default function CustomizeBookPage() {
           backTextSize,
           frontZoom,
           backZoom,
+          frontPhotoFit,
+          backPhotoFit,
+          frontPhotoPosition,
+          backPhotoPosition,
         },
       });
       setMessage("Added to your cart.");
@@ -393,6 +276,10 @@ export default function CustomizeBookPage() {
       backTextSize,
       frontZoom,
       backZoom,
+      frontPhotoFit,
+      backPhotoFit,
+      frontPhotoPosition,
+      backPhotoPosition,
       pages,
       quantity,
       unitPrice,
@@ -446,8 +333,9 @@ export default function CustomizeBookPage() {
                 <div>
                   <p className="text-sm font-bold">Live open-book preview</p>
                   <p className="mt-1 text-[10px] text-[#77716E]">
-                    Your photo fills the whole cover. Zoom from 100% (default)
-                    up to 250%; the template design always stays on top.
+                    Uploaded photos auto-resize to fill the entire cover
+                    edge-to-edge under the template design. Drag to adjust
+                    framing.
                   </p>
                   <p className="mt-1 text-[10px] text-[#77716E]">
                     A single notebook opened flat on a table
@@ -472,159 +360,50 @@ export default function CustomizeBookPage() {
               </div>
 
               <div className="customize-preview-frame relative mx-auto w-full max-w-[680px] rounded-md bg-[#c9beb0] p-[7px] shadow-[0_18px_35px_rgba(55,42,30,0.18)]">
-                <div
-                  className="relative flex overflow-hidden rounded-[3px]"
-                  style={{
-                    aspectRatio: "1.44 / 1",
-                    backgroundColor: "#ffffff",
-                    backgroundImage:
-                      Number(selectedTemplate.id) >= 5 &&
-                      selectedTemplate.id !== "5"
-                        ? "none"
-                        : `url("${selectedTemplate.image}")`,
-                    backgroundSize: "100% 100%",
-                    backgroundPosition: "center",
-                    backgroundRepeat: "no-repeat",
+                <BookCoverSpread
+                  design={{
+                    templateId,
+                    uploadedImage,
+                    backUploadedImage,
+                    coverText,
+                    backCoverText,
+                    frontTextColor,
+                    backTextColor,
+                    frontBold,
+                    backBold,
+                    frontItalic,
+                    backItalic,
+                    frontTextPosition,
+                    backTextPosition,
+                    frontTextSize,
+                    backTextSize,
+                    frontZoom,
+                    backZoom,
+                    frontPhotoFit,
+                    backPhotoFit,
+                    frontPhotoPosition,
+                    backPhotoPosition,
                   }}
-                  onPointerMove={(event) => {
-                    if (!dragSide.current) return;
-                    const rect = event.currentTarget.getBoundingClientRect();
-                    const py = Math.min(
-                      94,
-                      Math.max(
-                        6,
-                        ((event.clientY - rect.top) / rect.height) * 100,
-                      ),
-                    );
-                    if (dragSide.current === "front") {
-                      const left =
-                        rect.left +
-                        (rect.width * selectedTemplate.spine.end) / 100;
-                      const width =
-                        (rect.width * (100 - selectedTemplate.spine.end)) / 100;
-                      const x = ((event.clientX - left) / width) * 100;
-                      setFrontTextPosition({
-                        x: Math.min(94, Math.max(6, x)),
-                        y: py,
-                      });
-                    } else {
-                      const width =
-                        (rect.width * selectedTemplate.spine.start) / 100;
-                      const x = ((event.clientX - rect.left) / width) * 100;
-                      setBackTextPosition({
-                        x: Math.min(94, Math.max(6, x)),
-                        y: py,
-                      });
-                    }
+                  showUploadPrompts={true}
+                  ariaLabel="Live open-book preview"
+                  className="rounded-[3px]"
+                  interactive={{
+                    activeCover,
+                    onSelectSide: setActiveCover,
+                    onPickPhoto: (side, event) => {
+                      setActiveCover(side);
+                      handleUpload(event, side);
+                    },
+                    onChangeTextPosition: (side, pos) => {
+                      if (side === "front") setFrontTextPosition(pos);
+                      else setBackTextPosition(pos);
+                    },
+                    onChangePhotoPosition: (side, pos) => {
+                      if (side === "front") setFrontPhotoPosition(pos);
+                      else setBackPhotoPosition(pos);
+                    },
                   }}
-                  onPointerUp={() => {
-                    dragSide.current = null;
-                  }}
-                  onPointerCancel={() => {
-                    dragSide.current = null;
-                  }}
-                >
-                  <div
-                    className={`pointer-events-none relative z-40 min-w-0 flex-1 overflow-hidden transition-shadow ${activeCover === "back" ? "ring-2 ring-inset ring-[#D71920]" : ""}`}
-                  ></div>
-
-                  <div className="relative z-30 w-[10px] shrink-0 bg-gradient-to-r from-[#6f6255] via-[#e6ddd0] to-[#746759] shadow-[0_0_9px_rgba(0,0,0,0.28)] sm:w-[14px]">
-                    <div className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-black/20" />
-                  </div>
-
-                  <div
-                    className={`pointer-events-none relative z-40 min-w-0 flex-1 overflow-hidden transition-shadow ${activeCover === "front" ? "ring-2 ring-inset ring-[#D71920]" : ""}`}
-                  ></div>
-
-                  <PhotoSlot
-                    side="back"
-                    bounds={{ left: 0, width: selectedTemplate.spine.start }}
-                    src={backUploadedImage}
-                    zoom={backZoom}
-                    onPick={(event) => {
-                      setActiveCover("back");
-                      handleUpload(event, "back");
-                    }}
-                  />
-                  <PhotoSlot
-                    side="front"
-                    bounds={{
-                      left: selectedTemplate.spine.end,
-                      width: 100 - selectedTemplate.spine.end,
-                    }}
-                    src={uploadedImage}
-                    zoom={frontZoom}
-                    onPick={(event) => {
-                      setActiveCover("front");
-                      handleUpload(event, "front");
-                    }}
-                  />
-
-                  {backCoverText && (
-                    <div
-                      className="pointer-events-none absolute inset-y-0 left-0 z-[24] overflow-hidden"
-                      style={{ width: selectedTemplate.spine.start + "%" }}
-                    >
-                      <span
-                        onPointerDown={(event) => {
-                          event.preventDefault();
-                          dragSide.current = "back";
-                        }}
-                        className={
-                          "pointer-events-auto absolute max-w-[88%] -translate-x-1/2 -translate-y-1/2 cursor-move touch-none select-none break-words text-center " +
-                          (backBold ? "font-extrabold " : "font-medium ") +
-                          (backItalic ? "italic" : "")
-                        }
-                        style={{
-                          left: backTextPosition.x + "%",
-                          top: backTextPosition.y + "%",
-                          color: backTextColor,
-                          fontSize: backTextSize + "px",
-                        }}
-                      >
-                        {backCoverText}
-                      </span>
-                    </div>
-                  )}
-                  {coverText && (
-                    <div
-                      className="pointer-events-none absolute inset-y-0 z-[24] overflow-hidden"
-                      style={{
-                        left: selectedTemplate.spine.end + "%",
-                        width: 100 - selectedTemplate.spine.end + "%",
-                      }}
-                    >
-                      <span
-                        onPointerDown={(event) => {
-                          event.preventDefault();
-                          dragSide.current = "front";
-                        }}
-                        className={
-                          "pointer-events-auto absolute max-w-[88%] -translate-x-1/2 -translate-y-1/2 cursor-move touch-none select-none break-words text-center " +
-                          (frontBold ? "font-extrabold " : "font-medium ") +
-                          (frontItalic ? "italic" : "")
-                        }
-                        style={{
-                          left: frontTextPosition.x + "%",
-                          top: frontTextPosition.y + "%",
-                          color: frontTextColor,
-                          fontSize: frontTextSize + "px",
-                        }}
-                      >
-                        {coverText}
-                      </span>
-                    </div>
-                  )}
-
-                  {/* The selected template's own overlay is the only artwork layer.
-                      Brand marks are part of the source artwork where intended. */}
-                  <img
-                    src={selectedTemplate.overlay}
-                    alt=""
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 z-20 h-full w-full"
-                  />
-                </div>
+                />
                 <div className="pointer-events-none absolute -bottom-2 left-[3%] right-[3%] h-3 rounded-b-full bg-[#a99b8a]/70 blur-[2px]" />
               </div>
 
@@ -640,7 +419,7 @@ export default function CustomizeBookPage() {
               <div className="flex items-center justify-between gap-3">
                 <h2 className="text-base font-bold">01. Select Template</h2>
                 <span className="rounded-full bg-[#FFF2F0] px-3 py-1 text-[10px] font-bold text-[#D71920]">
-                  {templates.length} designs
+                  {BOOK_TEMPLATES.length} designs
                 </span>
               </div>
 
@@ -659,17 +438,11 @@ export default function CustomizeBookPage() {
                   className="group mx-auto block w-full max-w-[520px] text-left"
                   aria-label={`Selected ${selectedTemplate.name}`}
                 >
-                  <span
-                    className="relative block w-full overflow-hidden rounded-lg bg-white ring-1 ring-[#E8E0D7]"
-                    style={{ aspectRatio: "1.44 / 1" }}
-                  >
-                    <Image
-                      src={selectedTemplate.image}
-                      alt={selectedTemplate.name + " preview"}
-                      fill
-                      priority
-                      sizes="(max-width: 640px) 90vw, 520px"
-                      className="object-contain transition-transform duration-300 group-hover:scale-[1.015]"
+                  <span className="relative block w-full overflow-hidden rounded-lg bg-white ring-1 ring-[#E8E0D7]">
+                    <BookCoverSpread
+                      design={{ templateId: selectedTemplate.id }}
+                      ariaLabel={`${selectedTemplate.name} preview`}
+                      className="transition-transform duration-300 group-hover:scale-[1.015]"
                     />
                   </span>
                 </button>
@@ -696,9 +469,8 @@ export default function CustomizeBookPage() {
                   }
                   style={{ scrollbarWidth: "thin" }}
                 >
-                  {(showAllTemplates
-                    ? templates.filter((template) => template.id !== templateId)
-                    : templates.filter((template) => template.id !== templateId)
+                  {BOOK_TEMPLATES.filter(
+                    (template) => template.id !== templateId,
                   ).map((template) => (
                     <button
                       key={template.id}
@@ -706,16 +478,11 @@ export default function CustomizeBookPage() {
                       onClick={() => selectTemplate(template.id)}
                       className={`group rounded-xl border bg-white p-2 text-left transition snap-start ${showAllTemplates ? "w-full" : "w-[148px] shrink-0 sm:w-[160px]"} ${templateId === template.id ? "border-[#D71920] ring-2 ring-[#D71920]/10" : "border-[#E9E3DD] hover:border-[#D7B4A9]"}`}
                     >
-                      <span
-                        className="relative block w-full overflow-hidden rounded-lg bg-[#F5F2ED]"
-                        style={{ aspectRatio: "1.12 / 1" }}
-                      >
-                        <Image
-                          src={template.image}
-                          alt={template.name}
-                          fill
-                          sizes="160px"
-                          className="object-contain transition-transform duration-300 group-hover:scale-[1.04]"
+                      <span className="relative block w-full overflow-hidden rounded-lg bg-[#F5F2ED]">
+                        <BookCoverSpread
+                          design={{ templateId: template.id }}
+                          ariaLabel={template.name}
+                          className="transition-transform duration-300 group-hover:scale-[1.04]"
                         />
                       </span>
                       <span className="mt-2 flex items-center justify-between gap-2">
@@ -936,7 +703,60 @@ export default function CustomizeBookPage() {
               </div>
 
               <div className="mt-5 rounded-lg bg-[#F9F6F2] p-4">
-                <div className="flex items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-semibold text-[#514B47]">
+                    {activeCover === "front" ? "Front" : "Back"} photo fit
+                  </span>
+                  <div className="flex gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (activeCover === "front") {
+                          setFrontPhotoFit("cover");
+                          setFrontZoom((z) => Math.max(1, z));
+                          setFrontPhotoPosition({ x: 50, y: 50 });
+                        } else {
+                          setBackPhotoFit("cover");
+                          setBackZoom((z) => Math.max(1, z));
+                          setBackPhotoPosition({ x: 50, y: 50 });
+                        }
+                      }}
+                      className={`rounded-md border px-2.5 py-1 text-[11px] font-bold transition ${
+                        (activeCover === "front"
+                          ? frontPhotoFit
+                          : backPhotoFit) === "cover"
+                          ? "border-[#D71920] bg-[#FFF0F0] text-[#D71920]"
+                          : "border-[#E9E3DD] bg-white text-[#514B47]"
+                      }`}
+                    >
+                      Fill Cover
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (activeCover === "front") {
+                          setFrontPhotoFit("contain");
+                          setFrontZoom(1);
+                          setFrontPhotoPosition({ x: 50, y: 50 });
+                        } else {
+                          setBackPhotoFit("contain");
+                          setBackZoom(1);
+                          setBackPhotoPosition({ x: 50, y: 50 });
+                        }
+                      }}
+                      className={`rounded-md border px-2.5 py-1 text-[11px] font-bold transition ${
+                        (activeCover === "front"
+                          ? frontPhotoFit
+                          : backPhotoFit) === "contain"
+                          ? "border-[#D71920] bg-[#FFF0F0] text-[#D71920]"
+                          : "border-[#E9E3DD] bg-white text-[#514B47]"
+                      }`}
+                    >
+                      Fit Whole
+                    </button>
+                  </div>
+                </div>
+                <div className="mt-4 flex items-center justify-between gap-3">
                   <label
                     htmlFor="photo-zoom"
                     className="text-xs font-semibold text-[#514B47]"
@@ -954,7 +774,12 @@ export default function CustomizeBookPage() {
                 <input
                   id="photo-zoom"
                   type="range"
-                  min="1"
+                  min={
+                    (activeCover === "front" ? frontPhotoFit : backPhotoFit) ===
+                    "cover"
+                      ? "1"
+                      : "0.5"
+                  }
                   max="2.5"
                   step="0.05"
                   value={activeCover === "front" ? frontZoom : backZoom}
@@ -965,10 +790,25 @@ export default function CustomizeBookPage() {
                   }
                   className="mt-3 w-full accent-[#D71920]"
                 />
-                <p className="mt-1 text-[10px] text-[#77716E]">
-                  Each cover has its own full-page photo. Upload a different
-                  image for the front and back, then adjust each image size
-                  separately.
+                {(activeCover === "front"
+                  ? uploadedImage
+                  : backUploadedImage) && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      activeCover === "front"
+                        ? setFrontPhotoPosition({ x: 50, y: 50 })
+                        : setBackPhotoPosition({ x: 50, y: 50 })
+                    }
+                    className="mt-2 text-[11px] font-semibold text-[#D71920] underline"
+                  >
+                    Center {activeCover} photo
+                  </button>
+                )}
+                <p className="mt-2 text-[10px] text-[#77716E]">
+                  Fill Cover resizes your photo to cover the full page with no
+                  white gaps. Drag the photo on the preview to adjust framing,
+                  or switch to Fit Whole for logos.
                 </p>
               </div>
               <button

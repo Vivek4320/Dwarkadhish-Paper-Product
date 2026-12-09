@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import AdminOrderDesignDownload from "./AdminOrderDesignDownload";
 import AdminTrackingEditor from "./AdminTrackingEditor";
 import AdminOrderStatus from "./AdminOrderStatus";
+import type { PhotoFitMode } from "../lib/templates";
 
 type DashboardOrder = {
   id: string;
@@ -33,6 +34,10 @@ type DashboardOrder = {
     backTextSize?: number;
     frontZoom?: number;
     backZoom?: number;
+    frontPhotoFit?: PhotoFitMode;
+    backPhotoFit?: PhotoFitMode;
+    frontPhotoPosition?: { x: number; y: number };
+    backPhotoPosition?: { x: number; y: number };
   };
   status: string;
   tracking_number?: string | null;

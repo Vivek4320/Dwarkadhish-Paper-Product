@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@clerk/nextjs";
+import BookCoverSpread from "../../components/BookCoverSpread";
+import type { PhotoFitMode } from "../../lib/templates";
 
 type RazorpayPaymentResponse = {
   razorpay_payment_id: string;
@@ -61,6 +63,10 @@ type CheckoutItem = {
   backTextPosition?: { x: number; y: number };
   frontTextSize?: number;
   backTextSize?: number;
+  frontPhotoFit?: PhotoFitMode;
+  backPhotoFit?: PhotoFitMode;
+  frontPhotoPosition?: { x: number; y: number };
+  backPhotoPosition?: { x: number; y: number };
 };
 
 const money = (value: number) =>
@@ -154,6 +160,10 @@ export default function CheckoutPage() {
         backTextSize: item.backTextSize || 24,
         frontZoom: item.frontZoom || 1,
         backZoom: item.backZoom || 1,
+        frontPhotoFit: item.frontPhotoFit || "cover",
+        backPhotoFit: item.backPhotoFit || "cover",
+        frontPhotoPosition: item.frontPhotoPosition || { x: 50, y: 50 },
+        backPhotoPosition: item.backPhotoPosition || { x: 50, y: 50 },
       };
       const checkoutFingerprint = await crypto.subtle.digest(
         "SHA-256",
@@ -537,34 +547,15 @@ export default function CheckoutPage() {
             </p>
 
             {item ? (
-              <div className="mt-5 flex gap-4 border-b border-[#F0ECE8] pb-5">
-                <div
-                  className="relative flex h-32 w-24 shrink-0 items-center justify-center overflow-hidden rounded-md border-l-[5px] border-[#242222] shadow-md"
-                  style={{ backgroundColor: item.coverColor }}
-                >
-                  {item.uploadedImage && (
-                    <img
-                      src={item.uploadedImage}
-                      alt="Custom cover artwork"
-                      className="absolute inset-0 h-full w-full object-cover"
-                      style={{ transform: `scale(${item.frontZoom || 1})` }}
-                    />
-                  )}
-                  <span
-                    className="relative z-10 break-words px-2 text-center text-xs font-extrabold"
-                    style={{
-                      color:
-                        item.templateName === "Minimal" ||
-                        item.coverColor === "#F7E8C8" ||
-                        item.coverColor === "#FAFAFA"
-                          ? "#25211E"
-                          : "#FFFFFF",
-                    }}
-                  >
-                    {item.coverText || item.templateName}
-                  </span>
+              <div className="mt-5 space-y-4 border-b border-[#F0ECE8] pb-5">
+                <div className="overflow-hidden rounded-lg border border-[#E9E3DD] shadow-sm">
+                  <BookCoverSpread
+                    design={item}
+                    defaultFit="cover"
+                    ariaLabel="Customised notebook preview"
+                  />
                 </div>
-                <div className="min-w-0 flex-1">
+                <div className="min-w-0">
                   <h3 className="text-sm font-bold">Customised Notebook</h3>
                   <p className="mt-1 text-xs text-[#77716E]">
                     {item.templateName} cover
@@ -729,149 +720,13 @@ export default function CheckoutPage() {
                 ×
               </button>
             </div>
-            <div
-              className="relative mx-auto w-full overflow-hidden rounded-md bg-[#c9beb0] shadow-xl"
-              style={{
-                aspectRatio: "1.44 / 1",
-                backgroundImage:
-                  "url(/Templates/Template-" +
-                  (item.templateId || "1") +
-                  ".png)",
-                backgroundSize: "100% 100%",
-                backgroundPosition: "center",
-                backgroundRepeat: "no-repeat",
-              }}
-            >
-              {item.backUploadedImage && (
-                <img
-                  src={item.backUploadedImage}
-                  alt="Back cover artwork"
-                  className="pointer-events-none absolute inset-y-0 left-0 z-10 h-full object-cover"
-                  style={{
-                    width: "47.1%",
-                    transform: "scale(" + (item.backZoom || 1) + ")",
-                  }}
-                />
-              )}
-              {item.uploadedImage && (
-                <img
-                  src={item.uploadedImage}
-                  alt="Front cover artwork"
-                  className="pointer-events-none absolute inset-y-0 right-0 z-10 h-full object-cover"
-                  style={{
-                    width: "47.2%",
-                    transform: "scale(" + (item.frontZoom || 1) + ")",
-                  }}
-                />
-              )}
-              <div className="pointer-events-none absolute inset-y-0 left-[47.1%] z-30 w-[5.7%] bg-gradient-to-r from-[#6f6255] via-[#e6ddd0] to-[#746759] shadow-lg" />
-              <img
-                src={
-                  "/Templates/Template-" +
-                  (item.templateId || "1") +
-                  "-overlay.png"
-                }
-                alt=""
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 z-20 h-full w-full"
+            <div className="mx-auto w-full overflow-hidden rounded-md bg-[#c9beb0] p-[6px] shadow-xl">
+              <BookCoverSpread
+                design={item}
+                defaultFit="cover"
+                ariaLabel="Full open-book preview"
+                className="rounded-[3px]"
               />
-              <img
-                src="/branding/product-label.png"
-                alt="Notebook product details"
-                className="pointer-events-none absolute bottom-[3%] left-0 z-40 h-auto"
-                style={{
-                  // full back-cover width: left edge of the page to the spine
-                  width:
-                    (item.templateId === "2"
-                      ? 48
-                      : item.templateId === "3"
-                        ? 47.8
-                        : item.templateId === "4"
-                          ? 48.4
-                          : 47.1) + "%",
-                }}
-              />
-              <img
-                src="/branding/warrior-logo.png"
-                alt="Warrior logo"
-                className="pointer-events-none absolute right-[3%] top-[3.5%] z-40 h-auto w-[11%]"
-              />
-              {item.backCoverText && (
-                <div
-                  className="pointer-events-none absolute inset-y-0 left-0 z-40 overflow-hidden"
-                  style={{
-                    width:
-                      (item.templateId === "2"
-                        ? 48
-                        : item.templateId === "3"
-                          ? 47.8
-                          : item.templateId === "4"
-                            ? 48.4
-                            : 47.1) + "%",
-                  }}
-                >
-                  <span
-                    className={
-                      "pointer-events-auto absolute max-w-[88%] -translate-x-1/2 -translate-y-1/2 break-words text-center " +
-                      (item.backBold === false
-                        ? "font-medium "
-                        : "font-extrabold ") +
-                      (item.backItalic ? "italic" : "")
-                    }
-                    style={{
-                      left: (item.backTextPosition?.x ?? 23) + "%",
-                      top: (item.backTextPosition?.y ?? 48) + "%",
-                      color: item.backTextColor || "#FFFFFF",
-                      fontSize: (item.backTextSize || 24) + "px",
-                    }}
-                  >
-                    {item.backCoverText}
-                  </span>
-                </div>
-              )}
-              {item.coverText && (
-                <div
-                  className="pointer-events-none absolute inset-y-0 z-40 overflow-hidden"
-                  style={{
-                    left:
-                      (item.templateId === "2"
-                        ? 51.8
-                        : item.templateId === "3"
-                          ? 51.9
-                          : item.templateId === "4"
-                            ? 52.3
-                            : 52.8) + "%",
-                    width:
-                      100 -
-                      (item.templateId === "2"
-                        ? 51.8
-                        : item.templateId === "3"
-                          ? 51.9
-                          : item.templateId === "4"
-                            ? 52.3
-                            : 52.8) +
-                      "%",
-                  }}
-                >
-                  <span
-                    className={
-                      "pointer-events-auto absolute max-w-[88%] -translate-x-1/2 -translate-y-1/2 break-words text-center " +
-                      (item.frontBold === false
-                        ? "font-medium "
-                        : "font-extrabold ") +
-                      (item.frontItalic ? "italic" : "")
-                    }
-                    style={{
-                      left: (item.frontTextPosition?.x ?? 75) + "%",
-                      top: (item.frontTextPosition?.y ?? 48) + "%",
-                      color: item.frontTextColor || "#FFFFFF",
-                      fontSize: (item.frontTextSize || 24) + "px",
-                    }}
-                  >
-                    {item.coverText}
-                  </span>
-                </div>
-              )}
             </div>
             <p className="mt-4 text-center text-[11px] leading-5 text-[#77716E]">
               This preview shows your selected template with uploaded front and

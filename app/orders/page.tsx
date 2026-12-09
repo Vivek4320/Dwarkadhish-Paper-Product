@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { SignIn, useAuth } from "@clerk/nextjs";
 import { useEffect, useState } from "react";
+import BookCoverSpread from "../../components/BookCoverSpread";
+import type { PhotoFitMode } from "../../lib/templates";
 
 type OrderItem = {
   templateName?: string;
@@ -28,6 +29,10 @@ type OrderItem = {
   backTextSize?: number;
   frontZoom?: number;
   backZoom?: number;
+  frontPhotoFit?: PhotoFitMode;
+  backPhotoFit?: PhotoFitMode;
+  frontPhotoPosition?: { x: number; y: number };
+  backPhotoPosition?: { x: number; y: number };
 };
 
 type Order = {
@@ -49,116 +54,13 @@ const money = (n: number, c: string) =>
   }).format(n / 100);
 
 function BookPreview({ item }: { item: OrderItem }) {
-  const templateId = ["1", "2", "3", "4"].includes(item.templateId || "")
-    ? item.templateId
-    : "1";
-  const backWidth =
-    templateId === "2"
-      ? 48
-      : templateId === "3"
-        ? 47.8
-        : templateId === "4"
-          ? 48.4
-          : 47.1;
-  const frontLeft =
-    templateId === "2"
-      ? 51.8
-      : templateId === "3"
-        ? 51.9
-        : templateId === "4"
-          ? 52.3
-          : 52.8;
-
   return (
-    <div
-      className="relative w-full overflow-hidden rounded-lg bg-[#e8e0d6] shadow-sm"
-      style={{
-        aspectRatio: "1.44 / 1",
-        backgroundImage: `url(/Templates/Template-${templateId}.png)`,
-        backgroundSize: "100% 100%",
-        backgroundPosition: "center",
-      }}
-      aria-label="Preview of your customised notebook"
-    >
-      {item.backUploadedImage && (
-        <img
-          src={item.backUploadedImage}
-          alt="Your back cover design"
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 h-full object-cover"
-          style={{
-            width: backWidth + "%",
-            transform: `scale(${item.backZoom || 1})`,
-          }}
-        />
-      )}
-      {item.uploadedImage && (
-        <img
-          src={item.uploadedImage}
-          alt="Your front cover design"
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 h-full object-cover"
-          style={{ width: "47.2%", transform: `scale(${item.frontZoom || 1})` }}
-        />
-      )}
-      <div
-        className="pointer-events-none absolute inset-y-0 z-20 bg-gradient-to-r from-[#6f6255] via-[#e6ddd0] to-[#746759]"
-        style={{ left: backWidth + "%", width: "5.7%" }}
-      />
-      <Image
-        src={`/Templates/Template-${templateId}-overlay.png`}
-        alt=""
-        aria-hidden="true"
-        fill
-        sizes="(max-width: 640px) 42vw, 180px"
-        className="pointer-events-none z-30"
-      />
-      <img
-        src="/branding/product-label.png"
-        alt="Dwarkadhish Paper Products notebook details"
-        className="pointer-events-none absolute bottom-[3%] left-0 z-40 h-auto"
-        style={{ width: backWidth + "%" }}
-      />
-      <img
-        src="/branding/warrior-logo.png"
-        alt="Notebook brand logo"
-        className="pointer-events-none absolute right-[3%] top-[3.5%] z-40 h-auto w-[11%]"
-      />
-      {item.backCoverText && (
-        <div
-          className="pointer-events-none absolute inset-y-0 left-0 z-40 overflow-hidden"
-          style={{ width: backWidth + "%" }}
-        >
-          <span
-            className={`absolute max-w-[88%] -translate-x-1/2 -translate-y-1/2 break-words text-center ${item.backBold === false ? "font-medium" : "font-extrabold"} ${item.backItalic ? "italic" : ""}`}
-            style={{
-              left: (item.backTextPosition?.x ?? 23) + "%",
-              top: (item.backTextPosition?.y ?? 48) + "%",
-              color: item.backTextColor || "#FFFFFF",
-              fontSize: `clamp(5px, ${item.backTextSize || 24}px, 13px)`,
-            }}
-          >
-            {item.backCoverText}
-          </span>
-        </div>
-      )}
-      {item.coverText && (
-        <div
-          className="pointer-events-none absolute inset-y-0 z-40 overflow-hidden"
-          style={{ left: frontLeft + "%", width: 100 - frontLeft + "%" }}
-        >
-          <span
-            className={`absolute max-w-[88%] -translate-x-1/2 -translate-y-1/2 break-words text-center ${item.frontBold === false ? "font-medium" : "font-extrabold"} ${item.frontItalic ? "italic" : ""}`}
-            style={{
-              left: (item.frontTextPosition?.x ?? 75) + "%",
-              top: (item.frontTextPosition?.y ?? 48) + "%",
-              color: item.frontTextColor || "#FFFFFF",
-              fontSize: `clamp(5px, ${item.frontTextSize || 24}px, 13px)`,
-            }}
-          >
-            {item.coverText}
-          </span>
-        </div>
-      )}
-    </div>
+    <BookCoverSpread
+      design={item}
+      defaultFit="cover"
+      ariaLabel="Preview of your customised notebook"
+      className="rounded-lg shadow-sm"
+    />
   );
 }
 

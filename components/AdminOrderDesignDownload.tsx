@@ -1,6 +1,19 @@
 "use client";
 
 import { useState } from "react";
+import {
+  CANVAS_HEIGHT,
+  CANVAS_WIDTH,
+  computePhotoPlacement,
+  getBrandingBoxes,
+  getPhotoSlotRect,
+  getTemplate,
+  PRODUCT_LABEL_PATH,
+  WARRIOR_LOGO_PATH,
+  type CoverSide,
+  type PhotoFitMode,
+} from "../lib/templates";
+import { buildPdfFromJpeg } from "../lib/pdf-export";
 
 type DesignOrder = {
   id: string;
@@ -20,6 +33,12 @@ type DesignOrder = {
     backTextPosition?: { x: number; y: number };
     frontTextSize?: number;
     backTextSize?: number;
+    frontZoom?: number;
+    backZoom?: number;
+    frontPhotoFit?: PhotoFitMode;
+    backPhotoFit?: PhotoFitMode;
+    frontPhotoPosition?: { x: number; y: number };
+    backPhotoPosition?: { x: number; y: number };
   };
 };
 
@@ -36,7 +55,8 @@ const escapeXml = (value: string) =>
       })[c] || c,
   );
 
-async function toDataUrl(path: string) {
+async function toDataUrl(path: string): Promise<string> {
+  if (path.startsWith("data:")) return path;
   const response = await fetch(path);
   if (!response.ok) throw new Error("Notebook artwork could not be loaded.");
   const blob = await response.blob();
@@ -51,6 +71,62 @@ async function toDataUrl(path: string) {
   });
 }
 
+async function fetchSvgLayer(path: string): Promise<string> {
+  const response = await fetch(path);
+  if (!response.ok) throw new Error("Template vector layer could not be loaded.");
+  const raw = await response.text();
+  const openTagMatch = raw.match(/<svg\b([^>]*)>/i);
+  const viewBoxMatch = openTagMatch?.[1]?.match(/viewBox=["']([^"']+)["']/i);
+  const viewBox = viewBoxMatch?.[1] || `0 0 ${CANVAS_WIDTH} ${CANVAS_HEIGHT}`;
+  const inner = raw
+    .replace(/^[\s\S]*?<svg\b[^>]*>/i, "")
+    .replace(/<\/svg>\s*$/i, "");
+  return `<svg x="0" y="0" width="${CANVAS_WIDTH}" height="${CANVAS_HEIGHT}" viewBox="${escapeXml(viewBox)}" preserveAspectRatio="none">${inner}</svg>`;
+}
+
+function measureImage(src: string): Promise<{ width: number; height: number }> {
+  return new Promise((resolve, reject) => {
+    const img = new window.Image();
+    img.onload = () =>
+      resolve({
+        width: img.naturalWidth || 1000,
+        height: img.naturalHeight || 1000,
+      });
+    img.onerror = () => reject(new Error("Customer photo could not be read."));
+    img.src = src;
+  });
+}
+
+function wrapCoverText(value: string, maxWidthPx: number, fontSizePx: number) {
+  const maxChars = Math.max(4, Math.floor(maxWidthPx / (fontSizePx * 0.56)));
+  if (value.length <= maxChars) return [value];
+  const words = value.split(/\s+/);
+  const lines: string[] = [];
+  let current = "";
+  for (const word of words) {
+    const candidate = current ? `${current} ${word}` : word;
+    if (candidate.length <= maxChars) {
+      current = candidate;
+    } else {
+      if (current) lines.push(current);
+      current = word;
+    }
+  }
+  if (current) lines.push(current);
+  return lines.length ? lines : [value];
+}
+
+function triggerDownload(blob: Blob, filename: string) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
 export default function AdminOrderDesignDownload({
   order,
 }: {
@@ -59,77 +135,136 @@ export default function AdminOrderDesignDownload({
   const [busy, setBusy] = useState<"svg" | "pdf" | null>(null);
 
   async function buildSvg() {
-    const id = ["1", "2", "3", "4"].includes(order.item.templateId || "")
-      ? order.item.templateId!
-      : "1";
-    const [start, end] = (
-      {
-        "1": [47.1, 52.8],
-        "2": [48, 51.8],
-        "3": [47.8, 51.9],
-        "4": [48.4, 52.3],
-      } as Record<string, number[]>
-    )[id];
-    const [base, overlay, label, logo] = await Promise.all([
-      toDataUrl("/Templates/Template-" + id + ".png"),
-      toDataUrl("/Templates/Template-" + id + "-overlay.png"),
-      toDataUrl("/branding/product-label.png"),
-      toDataUrl("/branding/warrior-logo.png"),
+    const item = order.item || {};
+    const template = getTemplate(item.templateId);
+    const { start, end } = template.spine;
+    const branding = getBrandingBoxes(start);
+
+    const isSvgTemplate = template.overlay.toLowerCase().endsWith(".svg");
+
+    const [
+      baseLayer,
+      overlayLayer,
+      labelData,
+      logoData,
+      backPhotoData,
+      frontPhotoData,
+    ] = await Promise.all([
+      isSvgTemplate
+        ? Promise.resolve(
+            `<rect width="${CANVAS_WIDTH}" height="${CANVAS_HEIGHT}" fill="#ffffff"/>`,
+          )
+        : toDataUrl(template.image).then(
+            (href) =>
+              `<image width="${CANVAS_WIDTH}" height="${CANVAS_HEIGHT}" preserveAspectRatio="none" xlink:href="${href}"/>`,
+          ),
+      isSvgTemplate
+        ? fetchSvgLayer(template.overlay)
+        : toDataUrl(template.overlay).then(
+            (href) =>
+              `<image width="${CANVAS_WIDTH}" height="${CANVAS_HEIGHT}" preserveAspectRatio="none" xlink:href="${href}"/>`,
+          ),
+      toDataUrl(PRODUCT_LABEL_PATH),
+      toDataUrl(WARRIOR_LOGO_PATH),
+      item.backUploadedImage
+        ? toDataUrl(item.backUploadedImage)
+        : Promise.resolve(null),
+      item.uploadedImage ? toDataUrl(item.uploadedImage) : Promise.resolve(null),
     ]);
-    const backW = start * 14.4;
-    const frontX = end * 14.4;
-    const frontW = 1440 - frontX;
-    const makeText = (value: string | undefined, side: "front" | "back") => {
-      if (!value) return "";
-      const front = side === "front";
-      const pos = front
-        ? order.item.frontTextPosition
-        : order.item.backTextPosition;
-      const x = front
-        ? frontX + ((pos?.x ?? 75) / 100) * frontW
-        : ((pos?.x ?? 23) / 100) * backW;
-      const y = ((pos?.y ?? 48) / 100) * 1000;
-      const color = front
-        ? order.item.frontTextColor || "#fff"
-        : order.item.backTextColor || "#fff";
-      const size =
-        (front ? order.item.frontTextSize : order.item.backTextSize) || 24;
-      const bold =
-        (front ? order.item.frontBold : order.item.backBold) !== false;
-      const italic = (front ? order.item.frontItalic : order.item.backItalic)
-        ? "italic"
-        : "normal";
-      return (
-        '<text x="' +
-        x +
-        '" y="' +
-        y +
-        '" text-anchor="middle" dominant-baseline="middle" fill="' +
-        escapeXml(color) +
-        '" font-family="Arial,sans-serif" font-size="' +
-        size * 2.2 +
-        '" font-weight="' +
-        (bold ? 800 : 500) +
-        '" font-style="' +
-        italic +
-        '">' +
-        escapeXml(value) +
-        "</text>"
-      );
+
+    const backFit: PhotoFitMode = item.backPhotoFit ?? "cover";
+    const frontFit: PhotoFitMode = item.frontPhotoFit ?? "cover";
+    const backSlot = getPhotoSlotRect(template, "back", backFit);
+    const frontSlot = getPhotoSlotRect(template, "front", frontFit);
+
+    const [backSize, frontSize] = await Promise.all([
+      backPhotoData ? measureImage(backPhotoData) : Promise.resolve(null),
+      frontPhotoData ? measureImage(frontPhotoData) : Promise.resolve(null),
+    ]);
+
+    const renderPhotoElement = (
+      side: CoverSide,
+      photoData: string | null,
+      photoSize: { width: number; height: number } | null,
+      slot: ReturnType<typeof getPhotoSlotRect>,
+      fit: PhotoFitMode,
+      zoom: number,
+      position: { x: number; y: number },
+    ) => {
+      if (!photoData || !photoSize) return "";
+      const placement = computePhotoPlacement(slot, photoSize, fit, zoom, position);
+      return `<image x="${placement.x.toFixed(2)}" y="${placement.y.toFixed(2)}" width="${placement.width.toFixed(2)}" height="${placement.height.toFixed(2)}" preserveAspectRatio="none" clip-path="url(#${side}-clip)" xlink:href="${photoData}"/>`;
     };
 
+    const backW = (start / 100) * CANVAS_WIDTH;
+    const frontX = (end / 100) * CANVAS_WIDTH;
+    const frontW = CANVAS_WIDTH - frontX;
+
+    const makeText = (value: string | undefined, side: CoverSide) => {
+      if (!value) return "";
+      const front = side === "front";
+      const pos = front ? item.frontTextPosition : item.backTextPosition;
+      const coverWidth = front ? frontW : backW;
+      const x = front
+        ? frontX + ((pos?.x ?? 50) / 100) * frontW
+        : ((pos?.x ?? 50) / 100) * backW;
+      const y = ((pos?.y ?? 50) / 100) * CANVAS_HEIGHT;
+      const color = front
+        ? item.frontTextColor || "#ffffff"
+        : item.backTextColor || "#ffffff";
+      const size = (front ? item.frontTextSize : item.backTextSize) || 24;
+      const fontSize = (size / 666) * CANVAS_WIDTH;
+      const bold = (front ? item.frontBold : item.backBold) !== false;
+      const italic = (front ? item.frontItalic : item.backItalic)
+        ? "italic"
+        : "normal";
+
+      const lines = wrapCoverText(value, coverWidth * 0.88, fontSize);
+      const lineHeight = fontSize * 1.2;
+      const startY = y - ((lines.length - 1) * lineHeight) / 2;
+
+      return lines
+        .map(
+          (line, idx) =>
+            `<text x="${x.toFixed(2)}" y="${(startY + idx * lineHeight).toFixed(2)}" text-anchor="middle" dominant-baseline="central" fill="${escapeXml(color)}" font-family="Arial, Helvetica, sans-serif" font-size="${fontSize.toFixed(2)}" font-weight="${bold ? 800 : 500}" font-style="${italic}">${escapeXml(line)}</text>`,
+        )
+        .join("");
+    };
+
+    const backPhotoSvg = renderPhotoElement(
+      "back",
+      backPhotoData,
+      backSize,
+      backSlot,
+      backFit,
+      item.backZoom ?? 1,
+      item.backPhotoPosition ?? { x: 50, y: 50 },
+    );
+    const frontPhotoSvg = renderPhotoElement(
+      "front",
+      frontPhotoData,
+      frontSize,
+      frontSlot,
+      frontFit,
+      item.frontZoom ?? 1,
+      item.frontPhotoPosition ?? { x: 50, y: 50 },
+    );
+
     return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="1000" viewBox="0 0 1440 1000">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${CANVAS_WIDTH}" height="${CANVAS_HEIGHT}" viewBox="0 0 ${CANVAS_WIDTH} ${CANVAS_HEIGHT}">
 <title>Dwarkadhish order ${escapeXml(order.id)}</title>
-<defs><clipPath id="back-clip"><rect width="${backW}" height="1000"/></clipPath><clipPath id="front-clip"><rect x="${frontX}" width="${frontW}" height="1000"/></clipPath></defs>
-<g id="template-background"><image width="1440" height="1000" xlink:href="${base}"/></g>
-<g id="customer-back-photo">${order.item.backUploadedImage ? '<image width="' + backW + '" height="1000" preserveAspectRatio="xMidYMid slice" clip-path="url(#back-clip)" xlink:href="' + order.item.backUploadedImage + '"/>' : ""}</g>
-<g id="customer-front-photo">${order.item.uploadedImage ? '<image x="' + frontX + '" width="' + frontW + '" height="1000" preserveAspectRatio="xMidYMid slice" clip-path="url(#front-clip)" xlink:href="' + order.item.uploadedImage + '"/>' : ""}</g>
-<g id="template-overlay"><image width="1440" height="1000" xlink:href="${overlay}"/></g>
-<g id="product-label"><image x="0" y="930" width="${backW}" height="70" preserveAspectRatio="xMinYMax meet" xlink:href="${label}"/></g>
-<g id="brand-logo"><image x="1260" y="35" width="145" height="100" preserveAspectRatio="xMidYMin meet" xlink:href="${logo}"/></g>
-<g id="customer-back-text">${makeText(order.item.backCoverText, "back")}</g>
-<g id="customer-front-text">${makeText(order.item.coverText, "front")}</g>
+<defs>
+<clipPath id="back-clip"><rect x="${backSlot.x.toFixed(2)}" y="${backSlot.y.toFixed(2)}" width="${backSlot.width.toFixed(2)}" height="${backSlot.height.toFixed(2)}"/></clipPath>
+<clipPath id="front-clip"><rect x="${frontSlot.x.toFixed(2)}" y="${frontSlot.y.toFixed(2)}" width="${frontSlot.width.toFixed(2)}" height="${frontSlot.height.toFixed(2)}"/></clipPath>
+</defs>
+<g id="template-background">${baseLayer}</g>
+<g id="customer-back-photo">${backPhotoSvg}</g>
+<g id="customer-front-photo">${frontPhotoSvg}</g>
+<g id="template-overlay">${overlayLayer}</g>
+<g id="product-label"><image x="${branding.label.x.toFixed(2)}" y="${branding.label.y.toFixed(2)}" width="${branding.label.width.toFixed(2)}" height="${branding.label.height.toFixed(2)}" preserveAspectRatio="none" xlink:href="${labelData}"/></g>
+<g id="brand-logo"><image x="${branding.logo.x.toFixed(2)}" y="${branding.logo.y.toFixed(2)}" width="${branding.logo.width.toFixed(2)}" height="${branding.logo.height.toFixed(2)}" preserveAspectRatio="none" xlink:href="${logoData}"/></g>
+<g id="customer-back-text">${makeText(item.backCoverText, "back")}</g>
+<g id="customer-front-text">${makeText(item.coverText, "front")}</g>
 </svg>`;
   }
 
@@ -137,17 +272,10 @@ export default function AdminOrderDesignDownload({
     setBusy("svg");
     try {
       const svg = await buildSvg();
-      const url = URL.createObjectURL(
+      triggerDownload(
         new Blob([svg], { type: "image/svg+xml;charset=utf-8" }),
+        `Dwarkadhish-Order-${order.id.slice(0, 8)}-Editable.svg`,
       );
-      const a = document.createElement("a");
-      a.href = url;
-      a.download =
-        "Dwarkadhish-Order-" + order.id.slice(0, 8) + "-Editable.svg";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      window.setTimeout(() => URL.revokeObjectURL(url), 1500);
     } catch (error) {
       window.alert(
         error instanceof Error ? error.message : "SVG export failed.",
@@ -157,18 +285,52 @@ export default function AdminOrderDesignDownload({
     }
   }
 
-  async function savePdf() {
+  async function downloadPdf() {
     setBusy("pdf");
     try {
       const svg = await buildSvg();
-      const printWindow = window.open("", "_blank");
-      if (!printWindow)
-        throw new Error("Please allow pop-ups to create the PDF.");
-      printWindow.document.open();
-      printWindow.document.write(
-        `<!doctype html><html><head><title>Dwarkadhish Order ${escapeXml(order.id)}</title><style>@page{size:landscape;margin:0}html,body{margin:0;width:100%;height:100%}svg{width:100vw;height:100vh;object-fit:contain} .hint{font:14px Arial;padding:12px;text-align:center}@media print{.hint{display:none}}</style></head><body><div class="hint">In the print dialog, choose “Save as PDF”.</div>${svg}<script>window.addEventListener('load',()=>setTimeout(()=>window.print(),400));</script></body></html>`,
+      const svgUrl = URL.createObjectURL(
+        new Blob([svg], { type: "image/svg+xml;charset=utf-8" }),
       );
-      printWindow.document.close();
+      try {
+        const img = new window.Image();
+        await new Promise<void>((resolve, reject) => {
+          img.onload = () => resolve();
+          img.onerror = () =>
+            reject(new Error("Could not render design for PDF export."));
+          img.src = svgUrl;
+        });
+
+        const pdfWidth = CANVAS_WIDTH * 2;
+        const pdfHeight = CANVAS_HEIGHT * 2;
+        const canvas = document.createElement("canvas");
+        canvas.width = pdfWidth;
+        canvas.height = pdfHeight;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) throw new Error("Canvas is unavailable in this browser.");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, pdfWidth, pdfHeight);
+        ctx.drawImage(img, 0, 0, pdfWidth, pdfHeight);
+
+        const jpegBlob = await new Promise<Blob>((resolve, reject) => {
+          canvas.toBlob(
+            (blob) =>
+              blob
+                ? resolve(blob)
+                : reject(new Error("Could not encode PDF image.")),
+            "image/jpeg",
+            0.95,
+          );
+        });
+        const jpegBytes = new Uint8Array(await jpegBlob.arrayBuffer());
+        const pdfBlob = buildPdfFromJpeg(jpegBytes, pdfWidth, pdfHeight);
+        triggerDownload(
+          pdfBlob,
+          `Dwarkadhish-Order-${order.id.slice(0, 8)}-Print.pdf`,
+        );
+      } finally {
+        URL.revokeObjectURL(svgUrl);
+      }
     } catch (error) {
       window.alert(
         error instanceof Error ? error.message : "PDF export failed.",
@@ -190,11 +352,11 @@ export default function AdminOrderDesignDownload({
       </button>
       <button
         type="button"
-        onClick={() => void savePdf()}
+        onClick={() => void downloadPdf()}
         disabled={busy !== null}
         className="whitespace-nowrap rounded-lg bg-[#d71920] px-3 py-2 text-[10px] font-bold text-white hover:bg-[#b9151b] disabled:opacity-50"
       >
-        {busy === "pdf" ? "Preparing..." : "Save Vector PDF"}
+        {busy === "pdf" ? "Preparing..." : "Download Print PDF"}
       </button>
     </div>
   );

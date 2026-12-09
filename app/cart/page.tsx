@@ -13,6 +13,7 @@ import {
   type CartResponse,
 } from "../../lib/cart-client";
 import { MAX_QUANTITY } from "../../lib/pricing";
+import { getTemplate } from "../../lib/templates";
 
 const money = (value: number) =>
   new Intl.NumberFormat("en-IN", {
@@ -53,12 +54,13 @@ export default function CartPage() {
 
   function checkout(item: CartItem) {
     const d = item.design;
+    const template = getTemplate(item.templateId);
     sessionStorage.setItem(
       "dwarkadhish-checkout-item",
       JSON.stringify({
         templateId: item.templateId,
-        templateName: `Template ${item.templateId}`,
-        coverColor: "#FFFFFF",
+        templateName: template.name,
+        coverColor: template.color,
         uploadedImage: item.frontPhotoUrl,
         backCoverColor: "#F7F7F5",
         backUploadedImage: item.backPhotoUrl,
@@ -123,7 +125,7 @@ export default function CartPage() {
                 />
                 <div className="flex flex-col gap-2 text-sm">
                   <p className="font-bold">
-                    Template {item.templateId} · {item.pages} pages
+                    {getTemplate(item.templateId).name} · {item.pages} pages
                   </p>
                   <p className="text-xs text-[#77716E]">
                     {money(item.unitPrice)} each

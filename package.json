@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:backend": "node --experimental-strip-types --test tests/order-rules.test.ts"
+    "test:backend": "node --experimental-strip-types --test tests/order-rules.test.ts tests/template-design.test.ts"
   },
   "dependencies": {
     "@clerk/nextjs": "^7.9.23",
