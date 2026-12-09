@@ -19,11 +19,11 @@ export default function SiteFooter() {
       <div className="mx-auto grid max-w-[1240px] gap-10 py-12 sm:py-14 lg:grid-cols-[1.45fr_.75fr_1fr_1.05fr] lg:gap-[42px]">
         <div id="about">
           <div className="flex items-center pl-10">
-              <img
-                src="/Logo.png"
-                alt="Dwarkadhish Paper Products"
-                className="h-50 w-50 object-contain"
-              />
+            <img
+              src="/Logo.png"
+              alt="Dwarkadhish Paper Products"
+              className="h-50 w-50 object-contain"
+            />
           </div>
           <p className="mt-5 max-w-[365px] text-[14px] leading-[1.85] text-slate-500">
             Thoughtfully made paper products for schools, offices, businesses
