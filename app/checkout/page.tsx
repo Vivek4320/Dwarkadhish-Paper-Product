@@ -776,7 +776,7 @@ export default function CheckoutPage() {
                 style={{
                   // full back-cover width: left edge of the page to the spine
                   width:
-                    selectedTemplate.spineStart + "%",
+                    selectedTemplate.spine.start + "%",
                 }}
               />
               <img
@@ -789,7 +789,7 @@ export default function CheckoutPage() {
                   className="pointer-events-none absolute inset-y-0 left-0 z-40 overflow-hidden"
                   style={{
                     width:
-                      selectedTemplate.spineStart + "%",
+                      selectedTemplate.spine.start + "%",
                   }}
                 >
                   <span
@@ -816,9 +816,9 @@ export default function CheckoutPage() {
                   className="pointer-events-none absolute inset-y-0 z-40 overflow-hidden"
                   style={{
                     left:
-                      selectedTemplate.spineEnd + "%",
+                      selectedTemplate.spine.end + "%",
                     width:
-                      100 - selectedTemplate.spineEnd + "%",
+                      100 - selectedTemplate.spine.end + "%",
                   }}
                 >
                   <span
