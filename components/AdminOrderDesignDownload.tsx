@@ -139,33 +139,29 @@ export default function AdminOrderDesignDownload({
 
     const isSvgTemplate = template.overlay.toLowerCase().endsWith(".svg");
 
-    const [
-      baseLayer,
-      overlayLayer,
-      backPhotoData,
-      frontPhotoData,
-    ] = await Promise.all([
-      isSvgTemplate
-        ? Promise.resolve(
-            `<rect width="${CANVAS_WIDTH}" height="${CANVAS_HEIGHT}" fill="#ffffff"/>`,
-          )
-        : toDataUrl(template.image).then(
-            (href) =>
-              `<image width="${CANVAS_WIDTH}" height="${CANVAS_HEIGHT}" preserveAspectRatio="none" xlink:href="${href}"/>`,
-          ),
-      isSvgTemplate
-        ? fetchSvgLayer(template.overlay)
-        : toDataUrl(template.overlay).then(
-            (href) =>
-              `<image width="${CANVAS_WIDTH}" height="${CANVAS_HEIGHT}" preserveAspectRatio="none" xlink:href="${href}"/>`,
-          ),
-      item.backUploadedImage
-        ? toDataUrl(item.backUploadedImage)
-        : Promise.resolve(null),
-      item.uploadedImage
-        ? toDataUrl(item.uploadedImage)
-        : Promise.resolve(null),
-    ]);
+    const [baseLayer, overlayLayer, backPhotoData, frontPhotoData] =
+      await Promise.all([
+        isSvgTemplate
+          ? Promise.resolve(
+              `<rect width="${CANVAS_WIDTH}" height="${CANVAS_HEIGHT}" fill="#ffffff"/>`,
+            )
+          : toDataUrl(template.image).then(
+              (href) =>
+                `<image width="${CANVAS_WIDTH}" height="${CANVAS_HEIGHT}" preserveAspectRatio="none" xlink:href="${href}"/>`,
+            ),
+        isSvgTemplate
+          ? fetchSvgLayer(template.overlay)
+          : toDataUrl(template.overlay).then(
+              (href) =>
+                `<image width="${CANVAS_WIDTH}" height="${CANVAS_HEIGHT}" preserveAspectRatio="none" xlink:href="${href}"/>`,
+            ),
+        item.backUploadedImage
+          ? toDataUrl(item.backUploadedImage)
+          : Promise.resolve(null),
+        item.uploadedImage
+          ? toDataUrl(item.uploadedImage)
+          : Promise.resolve(null),
+      ]);
 
     const backFit: PhotoFitMode = item.backPhotoFit ?? "cover";
     const frontFit: PhotoFitMode = item.frontPhotoFit ?? "cover";

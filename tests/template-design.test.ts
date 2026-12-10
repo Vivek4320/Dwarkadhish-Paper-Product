@@ -23,9 +23,7 @@ test("all active and legacy templates have existing image and overlay assets", (
   assert.ok(fs.existsSync(path.join(publicDir, PRODUCT_LABEL_PATH)));
   assert.equal(BOOK_TEMPLATES.length, 12);
   assert.ok(
-    BOOK_TEMPLATES.every(
-      (template) => !/^Template \d+$/i.test(template.name),
-    ),
+    BOOK_TEMPLATES.every((template) => !/^Template \d+$/i.test(template.name)),
     "Template names must not be generic numbered labels",
   );
 

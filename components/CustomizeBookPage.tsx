@@ -333,8 +333,8 @@ export default function CustomizeBookPage() {
                 <div>
                   <p className="text-sm font-bold">Live open-book preview</p>
                   <p className="mt-1 text-[10px] text-[#77716E]">
-                    Uploaded photos fill the cover beneath the template
-                    artwork. Drag to adjust framing.
+                    Uploaded photos fill the cover beneath the template artwork.
+                    Drag to adjust framing.
                   </p>
                   <p className="mt-1 text-[10px] text-[#77716E]">
                     A single notebook opened flat on a table
@@ -782,8 +782,8 @@ export default function CustomizeBookPage() {
                   </button>
                 )}
                 <p className="mt-2 text-[10px] text-[#77716E]">
-                  Fill Cover resizes your photo to cover the entire page with
-                  no gaps. Drag the photo on the preview to adjust framing.
+                  Fill Cover resizes your photo to cover the entire page with no
+                  gaps. Drag the photo on the preview to adjust framing.
                 </p>
               </div>
               <button
