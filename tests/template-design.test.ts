@@ -139,7 +139,9 @@ test("sanitizeDesign preserves fit mode, photo position, and clamps zoom", () =>
 });
 
 test("buildPdfFromJpeg emits a valid PDF 1.4 structure with xref and EOF", async () => {
-  const fakeJpeg = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, 0xff, 0xd9]);
+  const fakeJpeg = new Uint8Array([
+    0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, 0xff, 0xd9,
+  ]);
   const blob = buildPdfFromJpeg(fakeJpeg, 2880, 2000);
   const text = await blob.text();
   assert.ok(text.startsWith("%PDF-1.4\n"));
