@@ -3707,3 +3707,25 @@ button {
     transition: none;
   }
 }
+
+/* Use the visible mobile viewport when browser chrome expands or collapses. */
+@supports (min-height: 100dvh) {
+  .min-h-screen {
+    min-height: 100dvh;
+  }
+}
+
+/* Keep product cards readable on narrow phones. */
+@media (max-width: 420px) {
+  .products-amazon-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .product-amazon-image {
+    height: clamp(180px, 56vw, 220px);
+  }
+
+  .product-amazon-copy {
+    min-height: 0;
+  }
+}

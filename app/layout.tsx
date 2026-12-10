@@ -1,6 +1,7 @@
 import { ClerkProvider } from "@clerk/nextjs";
 import type { Metadata } from "next";
 import CookieConsent from "../components/CookieConsent";
+import MobileBottomNav from "../components/MobileBottomNav";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <ClerkProvider>
           {children}
+          <MobileBottomNav />
           <CookieConsent />
         </ClerkProvider>
       </body>

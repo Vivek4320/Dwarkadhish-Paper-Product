@@ -21,7 +21,13 @@ test("all active and legacy templates have existing image and overlay assets", (
   const publicDir = path.join(process.cwd(), "public");
   assert.ok(fs.existsSync(path.join(publicDir, WARRIOR_LOGO_PATH)));
   assert.ok(fs.existsSync(path.join(publicDir, PRODUCT_LABEL_PATH)));
-  assert.equal(BOOK_TEMPLATES.length, 10);
+  assert.equal(BOOK_TEMPLATES.length, 12);
+  assert.ok(
+    BOOK_TEMPLATES.every(
+      (template) => !/^Template \d+$/i.test(template.name),
+    ),
+    "Template names must not be generic numbered labels",
+  );
 
   for (const template of Object.values(TEMPLATE_ART)) {
     assert.ok(
@@ -56,7 +62,7 @@ test("branding boxes stay within back and front cover bounds", () => {
 });
 
 test("auto-fit placement keeps wide and tall photos fully inside the safe slot", () => {
-  const template = getTemplate("5");
+  const template = getTemplate("14");
   const slot = getPhotoSlotRect(template, "front", "contain");
 
   // Wide landscape photo (16:9)
@@ -87,7 +93,7 @@ test("auto-fit placement keeps wide and tall photos fully inside the safe slot",
 });
 
 test("cover placement fills the entire cover slot without white gaps", () => {
-  const template = getTemplate("12");
+  const template = getTemplate("15");
   const slot = getPhotoSlotRect(template, "back", "cover");
 
   // Wide landscape photo (16:9)

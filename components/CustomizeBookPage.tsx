@@ -25,8 +25,8 @@ const pageOptions = [
 export default function CustomizeBookPage() {
   const router = useRouter();
   const { isLoaded, isSignedIn } = useUser();
-  const [templateId, setTemplateId] = useState<string>("1");
-  const [showAllTemplates, setShowAllTemplates] = useState(false);
+  const [templateId, setTemplateId] = useState<string>(BOOK_TEMPLATES[0].id);
+  const [showAllTemplates, setShowAllTemplates] = useState(true);
   const [coverColor, setCoverColor] = useState("#FFFFFF");
   const [coverText, setCoverText] = useState("");
   const [backCoverColor, setBackCoverColor] = useState("#F7F7F5");
@@ -172,7 +172,7 @@ export default function CustomizeBookPage() {
   }
 
   function resetDesign() {
-    setTemplateId("1");
+    setTemplateId(BOOK_TEMPLATES[0].id);
     setCoverColor(BOOK_TEMPLATES[0].color);
     setCoverText("");
     setBackCoverColor("#FFFFFF");
@@ -333,9 +333,8 @@ export default function CustomizeBookPage() {
                 <div>
                   <p className="text-sm font-bold">Live open-book preview</p>
                   <p className="mt-1 text-[10px] text-[#77716E]">
-                    Uploaded photos auto-resize to fill the entire cover
-                    edge-to-edge under the template design. Drag to adjust
-                    framing.
+                    Uploaded photos fill the cover beneath the template
+                    artwork. Drag to adjust framing.
                   </p>
                   <p className="mt-1 text-[10px] text-[#77716E]">
                     A single notebook opened flat on a table
@@ -731,29 +730,6 @@ export default function CustomizeBookPage() {
                     >
                       Fill Cover
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (activeCover === "front") {
-                          setFrontPhotoFit("contain");
-                          setFrontZoom(1);
-                          setFrontPhotoPosition({ x: 50, y: 50 });
-                        } else {
-                          setBackPhotoFit("contain");
-                          setBackZoom(1);
-                          setBackPhotoPosition({ x: 50, y: 50 });
-                        }
-                      }}
-                      className={`rounded-md border px-2.5 py-1 text-[11px] font-bold transition ${
-                        (activeCover === "front"
-                          ? frontPhotoFit
-                          : backPhotoFit) === "contain"
-                          ? "border-[#D71920] bg-[#FFF0F0] text-[#D71920]"
-                          : "border-[#E9E3DD] bg-white text-[#514B47]"
-                      }`}
-                    >
-                      Fit Whole
-                    </button>
                   </div>
                 </div>
                 <div className="mt-4 flex items-center justify-between gap-3">
@@ -806,9 +782,8 @@ export default function CustomizeBookPage() {
                   </button>
                 )}
                 <p className="mt-2 text-[10px] text-[#77716E]">
-                  Fill Cover resizes your photo to cover the full page with no
-                  white gaps. Drag the photo on the preview to adjust framing,
-                  or switch to Fit Whole for logos.
+                  Fill Cover resizes your photo to cover the entire page with
+                  no gaps. Drag the photo on the preview to adjust framing.
                 </p>
               </div>
               <button

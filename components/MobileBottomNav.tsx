@@ -18,31 +18,37 @@ export default function MobileBottomNav() {
     return null;
 
   return (
-    <nav
-      className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-[#e5ded4] bg-white/95 px-1 pb-[max(7px,env(safe-area-inset-bottom))] pt-2 shadow-[0_-5px_22px_rgba(33,31,31,.08)] backdrop-blur md:hidden"
-      aria-label="Quick navigation"
-    >
-      {items.map(({ href, label, icon }) => {
-        const active =
-          href === "/" ? pathname === "/" : pathname.startsWith(href);
-        return (
-          <a
-            key={href}
-            href={href}
-            className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-lg py-1.5 text-[9px] font-semibold transition-colors ${active ? "text-[#c9232b]" : "text-[#827b75] hover:text-[#c9232b]"}`}
-            aria-current={active ? "page" : undefined}
-            aria-label={label}
-          >
-            <span
-              className={`text-lg leading-none ${active ? "scale-110" : ""}`}
-              aria-hidden="true"
+    <>
+      <div
+        aria-hidden="true"
+        className="h-[calc(58px+env(safe-area-inset-bottom))] lg:hidden"
+      />
+      <nav
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-[#e5ded4] bg-white/95 px-1 pb-[max(7px,env(safe-area-inset-bottom))] pt-2 shadow-[0_-5px_22px_rgba(33,31,31,.08)] backdrop-blur lg:hidden"
+        aria-label="Quick navigation"
+      >
+        {items.map(({ href, label, icon }) => {
+          const active =
+            href === "/" ? pathname === "/" : pathname.startsWith(href);
+          return (
+            <a
+              key={href}
+              href={href}
+              className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-lg py-1.5 text-[9px] font-semibold transition-colors ${active ? "text-[#c9232b]" : "text-[#827b75] hover:text-[#c9232b]"}`}
+              aria-current={active ? "page" : undefined}
+              aria-label={label}
             >
-              {icon}
-            </span>
-            <small>{label}</small>
-          </a>
-        );
-      })}
-    </nav>
+              <span
+                className={`text-lg leading-none ${active ? "scale-110" : ""}`}
+                aria-hidden="true"
+              >
+                {icon}
+              </span>
+              <small>{label}</small>
+            </a>
+          );
+        })}
+      </nav>
+    </>
   );
 }

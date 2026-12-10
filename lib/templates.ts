@@ -16,154 +16,166 @@ export type BookTemplate = {
 export const CANVAS_WIDTH = 1440;
 export const CANVAS_HEIGHT = 1000;
 
-export const WARRIOR_LOGO_PATH = "/branding/warrior-logo.png";
-export const PRODUCT_LABEL_PATH = "/branding/product-label.png";
-export const WARRIOR_LOGO_ASPECT = 2172 / 724;
-export const PRODUCT_LABEL_ASPECT = 1666 / 370;
-
 /** Active cover templates shown in the customizer. */
 export const BOOK_TEMPLATES: readonly BookTemplate[] = [
   {
-    id: "1",
-    name: "Template 1",
-    image: "/Templates/Template-1.png",
-    overlay: "/Templates/Template-1-overlay.png",
-    spine: { start: 47.1, end: 52.8 },
-    safeArea: { top: 15.5, bottom: 20.5 },
-    color: "#FFFFFF",
-    text: "",
-    textColor: "#202020",
-  },
-  {
-    id: "2",
-    name: "Template 2",
-    image: "/Templates/Template-2.png",
-    overlay: "/Templates/Template-2-overlay.png",
-    spine: { start: 48.0, end: 51.8 },
-    safeArea: { top: 24.0, bottom: 18.0 },
-    color: "#FFFFFF",
-    text: "",
-    textColor: "#202020",
-  },
-  {
-    id: "5",
-    name: "Template 3",
-    image: "/Templates/Template-5-clean.svg",
-    overlay: "/Templates/Template-5-overlay.svg",
-    spine: { start: 48.4, end: 52.3 },
-    safeArea: { top: 27.5, bottom: 24.5 },
-    color: "#FFFFFF",
-    text: "",
-    textColor: "#202020",
-  },
-  {
-    id: "6",
-    name: "Template 4",
-    image: "/Templates/Template-6.svg",
-    overlay: "/Templates/Template-6-overlay.svg",
+    id: "24",
+    name: "Aqua Chevron",
+    image: "/Templates/Aqua Chevron.png",
+    overlay: "/Templates/Aqua Chevron-overlay.png",
     spine: { start: 48.5, end: 51.5 },
-    safeArea: { top: 14.5, bottom: 18.5 },
+    safeArea: { top: 18.0, bottom: 18.0 },
     color: "#FFFFFF",
     text: "",
     textColor: "#202020",
   },
   {
-    id: "7",
-    name: "Template 5",
-    image: "/Templates/Template-7.svg",
-    overlay: "/Templates/Template-7-overlay.svg",
+    id: "25",
+    name: "Arctic Flow",
+    image: "/Templates/Arctic Flow.png",
+    overlay: "/Templates/Arctic Flow-overlay.png",
     spine: { start: 48.5, end: 51.5 },
-    safeArea: { top: 21.5, bottom: 21.5 },
+    safeArea: { top: 18.0, bottom: 18.0 },
     color: "#FFFFFF",
     text: "",
     textColor: "#202020",
   },
   {
-    id: "9",
-    name: "Template 6",
-    image: "/Templates/Template-9.svg",
-    overlay: "/Templates/Template-9-overlay.svg",
+    id: "26",
+    name: "Burgundy Royale",
+    image: "/Templates/Burgundy Royale.png",
+    overlay: "/Templates/Burgundy Royale-overlay.png",
     spine: { start: 48.5, end: 51.5 },
-    safeArea: { top: 16.0, bottom: 18.0 },
+    safeArea: { top: 18.0, bottom: 18.0 },
     color: "#FFFFFF",
     text: "",
     textColor: "#202020",
   },
   {
-    id: "10",
-    name: "Template 7",
-    image: "/Templates/Template-10.svg",
-    overlay: "/Templates/Template-10-overlay.svg",
+    id: "27",
+    name: "Classic Elegance",
+    image: "/Templates/Classic Elegance.png",
+    overlay: "/Templates/Classic Elegance-overlay.png",
     spine: { start: 48.5, end: 51.5 },
-    safeArea: { top: 18.5, bottom: 21.5 },
+    safeArea: { top: 18.0, bottom: 18.0 },
     color: "#FFFFFF",
     text: "",
     textColor: "#202020",
   },
   {
-    id: "11",
-    name: "Template 8",
-    image: "/Templates/Template-11.svg",
-    overlay: "/Templates/Template-11-overlay.svg",
+    id: "28",
+    name: "Crimson Edge",
+    image: "/Templates/Crimson Edge.png",
+    overlay: "/Templates/Crimson Edge-overlay.png",
     spine: { start: 48.5, end: 51.5 },
-    safeArea: { top: 22.0, bottom: 23.5 },
+    safeArea: { top: 18.0, bottom: 18.0 },
     color: "#FFFFFF",
     text: "",
     textColor: "#202020",
   },
   {
-    id: "12",
-    name: "Template 9",
-    image: "/Templates/Template-12.svg",
-    overlay: "/Templates/Template-12-overlay.svg",
+    id: "29",
+    name: "Emerald Waves",
+    image: "/Templates/Emerald Waves.png",
+    overlay: "/Templates/Emerald Waves-overlay.png",
     spine: { start: 48.5, end: 51.5 },
-    safeArea: { top: 26.5, bottom: 27.0 },
+    safeArea: { top: 18.0, bottom: 18.0 },
     color: "#FFFFFF",
     text: "",
     textColor: "#202020",
   },
   {
-    id: "13",
-    name: "Template 10",
-    image: "/Templates/Template-13.svg",
-    overlay: "/Templates/Template-13-overlay.svg",
+    id: "30",
+    name: "Golden Tide",
+    image: "/Templates/Golden Tide.png",
+    overlay: "/Templates/Golden Tide-overlay.png",
     spine: { start: 48.5, end: 51.5 },
-    safeArea: { top: 24.0, bottom: 24.0 },
+    safeArea: { top: 18.0, bottom: 18.0 },
+    color: "#FFFFFF",
+    text: "",
+    textColor: "#202020",
+  },
+  {
+    id: "31",
+    name: "Midnight Edge",
+    image: "/Templates/Midnight Edge.png",
+    overlay: "/Templates/Midnight Edge-overlay.png",
+    spine: { start: 48.5, end: 51.5 },
+    safeArea: { top: 18.0, bottom: 18.0 },
+    color: "#FFFFFF",
+    text: "",
+    textColor: "#202020",
+  },
+  {
+    id: "32",
+    name: "Ocean Wave",
+    image: "/Templates/Ocean Wave.png",
+    overlay: "/Templates/Ocean Wave-overlay.png",
+    spine: { start: 48.5, end: 51.5 },
+    safeArea: { top: 18.0, bottom: 18.0 },
+    color: "#FFFFFF",
+    text: "",
+    textColor: "#202020",
+  },
+  {
+    id: "33",
+    name: "Oceanic Geometry",
+    image: "/Templates/Oceanic Geometry.png",
+    overlay: "/Templates/Oceanic Geometry-overlay.png",
+    spine: { start: 48.5, end: 51.5 },
+    safeArea: { top: 18.0, bottom: 18.0 },
+    color: "#FFFFFF",
+    text: "",
+    textColor: "#202020",
+  },
+  {
+    id: "34",
+    name: "Prestige Frame",
+    image: "/Templates/Prestige Frame.png",
+    overlay: "/Templates/Prestige Frame-overlay.png",
+    spine: { start: 48.5, end: 51.5 },
+    safeArea: { top: 18.0, bottom: 18.0 },
+    color: "#FFFFFF",
+    text: "",
+    textColor: "#202020",
+  },
+  {
+    id: "35",
+    name: "Royal Geometry",
+    image: "/Templates/Royal Geometry.png",
+    overlay: "/Templates/Royal Geometry-overlay.png",
+    spine: { start: 48.5, end: 51.5 },
+    safeArea: { top: 18.0, bottom: 18.0 },
+    color: "#FFFFFF",
+    text: "",
+    textColor: "#202020",
+  },
+  {
+    id: "36",
+    name: "Royal Heritage",
+    image: "/Templates/Royal Heritage.png",
+    overlay: "/Templates/Royal Heritage-overlay.png",
+    spine: { start: 48.5, end: 51.5 },
+    safeArea: { top: 18.0, bottom: 18.0 },
+    color: "#FFFFFF",
+    text: "",
+    textColor: "#202020",
+  },
+  {
+    id: "37",
+    name: "Sunset Horizon",
+    image: "/Templates/Sunset Horizon.png",
+    overlay: "/Templates/Sunset Horizon-overlay.png",
+    spine: { start: 48.5, end: 51.5 },
+    safeArea: { top: 18.0, bottom: 18.0 },
     color: "#FFFFFF",
     text: "",
     textColor: "#202020",
   },
 ];
 
-/** Legacy templates retained for resolving historical orders/cart items. */
-const LEGACY_TEMPLATES: Record<string, BookTemplate> = {
-  "3": {
-    id: "3",
-    name: "Template 3 (Legacy)",
-    image: "/Templates/Template-3.png",
-    overlay: "/Templates/Template-3-overlay.png",
-    spine: { start: 47.8, end: 51.9 },
-    safeArea: { top: 20.0, bottom: 18.0 },
-    color: "#FFFFFF",
-    text: "",
-    textColor: "#202020",
-  },
-  "4": {
-    id: "4",
-    name: "Template 4 (Legacy)",
-    image: "/Templates/Template-4.png",
-    overlay: "/Templates/Template-4-overlay.png",
-    spine: { start: 48.4, end: 52.3 },
-    safeArea: { top: 13.0, bottom: 18.0 },
-    color: "#FFFFFF",
-    text: "",
-    textColor: "#202020",
-  },
-};
-
 /** Template artwork + transparent overlay and spine position for each cover. */
 export const TEMPLATE_ART: Record<string, BookTemplate> = {
-  ...LEGACY_TEMPLATES,
   ...Object.fromEntries(BOOK_TEMPLATES.map((t) => [t.id, t])),
 };
 
@@ -171,31 +183,10 @@ export function getTemplate(templateId?: string | null): BookTemplate {
   if (templateId && TEMPLATE_ART[templateId]) {
     return TEMPLATE_ART[templateId];
   }
-  return TEMPLATE_ART["1"];
+  return BOOK_TEMPLATES[0];
 }
 
 export type Rect = { x: number; y: number; width: number; height: number };
-
-/** Canonical coordinates (in 1440x1000 spread units) for Warrior logo and Product label. */
-export function getBrandingBoxes(spineStart: number): {
-  label: Rect;
-  logo: Rect;
-} {
-  const labelW = ((spineStart - 1.6) / 100) * CANVAS_WIDTH;
-  const labelH = labelW / PRODUCT_LABEL_ASPECT;
-  const labelX = 0.008 * CANVAS_WIDTH;
-  const labelY = CANVAS_HEIGHT * 0.98 - labelH;
-
-  const logoW = 0.11 * CANVAS_WIDTH;
-  const logoH = logoW / WARRIOR_LOGO_ASPECT;
-  const logoX = CANVAS_WIDTH * 0.975 - logoW;
-  const logoY = 0.025 * CANVAS_HEIGHT;
-
-  return {
-    label: { x: labelX, y: labelY, width: labelW, height: labelH },
-    logo: { x: logoX, y: logoY, width: logoW, height: logoH },
-  };
-}
 
 /** Exact photo clipping rectangle on the 1440x1000 spread for a given side and fit mode. */
 export function getPhotoSlotRect(

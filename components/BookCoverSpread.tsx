@@ -10,11 +10,8 @@ import {
   CANVAS_HEIGHT,
   CANVAS_WIDTH,
   computePhotoPlacement,
-  getBrandingBoxes,
   getPhotoSlotRect,
   getTemplate,
-  PRODUCT_LABEL_PATH,
-  WARRIOR_LOGO_PATH,
   type CoverSide,
   type PhotoFitMode,
 } from "../lib/templates";
@@ -80,7 +77,6 @@ export default function BookCoverSpread({
 }: Props) {
   const template = getTemplate(design.templateId);
   const { start, end } = template.spine;
-  const branding = getBrandingBoxes(start);
 
   const frontFit: PhotoFitMode = design.frontPhotoFit ?? defaultFit;
   const backFit: PhotoFitMode = design.backPhotoFit ?? defaultFit;
@@ -385,34 +381,6 @@ export default function BookCoverSpread({
       >
         <div className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-black/20" />
       </div>
-
-      {/* Fixed Dwarkadhish product label on back cover */}
-      <img
-        src={PRODUCT_LABEL_PATH}
-        alt="Dwarkadhish Paper Products specifications"
-        draggable={false}
-        className="pointer-events-none absolute z-[25] select-none"
-        style={{
-          left: `${(branding.label.x / CANVAS_WIDTH) * 100}%`,
-          top: `${(branding.label.y / CANVAS_HEIGHT) * 100}%`,
-          width: `${(branding.label.width / CANVAS_WIDTH) * 100}%`,
-          height: `${(branding.label.height / CANVAS_HEIGHT) * 100}%`,
-        }}
-      />
-
-      {/* Fixed Warrior brand logo on front cover */}
-      <img
-        src={WARRIOR_LOGO_PATH}
-        alt="Warrior"
-        draggable={false}
-        className="pointer-events-none absolute z-[25] select-none"
-        style={{
-          left: `${(branding.logo.x / CANVAS_WIDTH) * 100}%`,
-          top: `${(branding.logo.y / CANVAS_HEIGHT) * 100}%`,
-          width: `${(branding.logo.width / CANVAS_WIDTH) * 100}%`,
-          height: `${(branding.logo.height / CANVAS_HEIGHT) * 100}%`,
-        }}
-      />
 
       {/* Customer cover text */}
       {renderText("back")}

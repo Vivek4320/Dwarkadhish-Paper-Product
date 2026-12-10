@@ -30,7 +30,7 @@ export default function SiteHeader({
             />
           </Link>
           <nav
-            className="ml-auto hidden items-center gap-6 xl:mr-[118px] xl:flex"
+            className="ml-auto hidden items-center gap-3 lg:flex lg:mr-5 xl:mr-[118px] xl:gap-6"
             aria-label="Main navigation"
           >
             {navItems.map(([label, href]) => (
@@ -43,7 +43,7 @@ export default function SiteHeader({
               </Link>
             ))}
           </nav>
-          <div className="ml-auto flex shrink-0 items-center gap-3 xl:ml-0">
+          <div className="ml-auto flex shrink-0 items-center gap-2 lg:ml-0 lg:gap-3">
             {isSignedIn && (
               <>
                 <CartLink isSignedIn={isSignedIn} />

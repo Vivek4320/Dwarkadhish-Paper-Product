@@ -126,7 +126,7 @@ export default function AdminOperations() {
     <div className="mt-8 grid gap-6 lg:grid-cols-2">
       <section className="rounded-2xl border border-[#e5e5e5] bg-white p-5">
         <h2 className="text-lg font-bold">Notebook stock</h2>
-        <form onSubmit={saveInventory} className="mt-4 grid grid-cols-2 gap-3">
+        <form onSubmit={saveInventory} className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
           <select name="sku" required className={field}>
             {[200, 184, 160, 144, 104].map((pages) => (
               <option key={pages} value={pages}>
@@ -145,7 +145,7 @@ export default function AdminOperations() {
           />
           <button
             disabled={busy}
-            className="col-span-2 rounded-lg bg-[#d71920] px-4 py-3 text-sm font-bold text-white disabled:opacity-50"
+            className="col-span-full rounded-lg bg-[#d71920] px-4 py-3 text-sm font-bold text-white disabled:opacity-50"
           >
             Save stock
           </button>
@@ -203,7 +203,7 @@ export default function AdminOperations() {
       </section>
       <section className="rounded-2xl border border-[#e5e5e5] bg-white p-5">
         <h2 className="text-lg font-bold">Discount coupons</h2>
-        <form onSubmit={saveCoupon} className="mt-4 grid grid-cols-2 gap-3">
+        <form onSubmit={saveCoupon} className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
           <input
             name="code"
             required
@@ -241,7 +241,7 @@ export default function AdminOperations() {
           <input name="expiresAt" type="date" className={field} />
           <button
             disabled={busy}
-            className="col-span-2 rounded-lg bg-[#d71920] px-4 py-3 text-sm font-bold text-white disabled:opacity-50"
+            className="col-span-full rounded-lg bg-[#d71920] px-4 py-3 text-sm font-bold text-white disabled:opacity-50"
           >
             Save coupon
           </button>

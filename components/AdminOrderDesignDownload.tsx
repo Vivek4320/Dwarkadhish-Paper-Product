@@ -5,11 +5,8 @@ import {
   CANVAS_HEIGHT,
   CANVAS_WIDTH,
   computePhotoPlacement,
-  getBrandingBoxes,
   getPhotoSlotRect,
   getTemplate,
-  PRODUCT_LABEL_PATH,
-  WARRIOR_LOGO_PATH,
   type CoverSide,
   type PhotoFitMode,
 } from "../lib/templates";
@@ -138,15 +135,12 @@ export default function AdminOrderDesignDownload({
     const item = order.item || {};
     const template = getTemplate(item.templateId);
     const { start, end } = template.spine;
-    const branding = getBrandingBoxes(start);
 
     const isSvgTemplate = template.overlay.toLowerCase().endsWith(".svg");
 
     const [
       baseLayer,
       overlayLayer,
-      labelData,
-      logoData,
       backPhotoData,
       frontPhotoData,
     ] = await Promise.all([
@@ -164,8 +158,6 @@ export default function AdminOrderDesignDownload({
             (href) =>
               `<image width="${CANVAS_WIDTH}" height="${CANVAS_HEIGHT}" preserveAspectRatio="none" xlink:href="${href}"/>`,
           ),
-      toDataUrl(PRODUCT_LABEL_PATH),
-      toDataUrl(WARRIOR_LOGO_PATH),
       item.backUploadedImage
         ? toDataUrl(item.backUploadedImage)
         : Promise.resolve(null),
@@ -261,8 +253,6 @@ export default function AdminOrderDesignDownload({
 <g id="customer-back-photo">${backPhotoSvg}</g>
 <g id="customer-front-photo">${frontPhotoSvg}</g>
 <g id="template-overlay">${overlayLayer}</g>
-<g id="product-label"><image x="${branding.label.x.toFixed(2)}" y="${branding.label.y.toFixed(2)}" width="${branding.label.width.toFixed(2)}" height="${branding.label.height.toFixed(2)}" preserveAspectRatio="none" xlink:href="${labelData}"/></g>
-<g id="brand-logo"><image x="${branding.logo.x.toFixed(2)}" y="${branding.logo.y.toFixed(2)}" width="${branding.logo.width.toFixed(2)}" height="${branding.logo.height.toFixed(2)}" preserveAspectRatio="none" xlink:href="${logoData}"/></g>
 <g id="customer-back-text">${makeText(item.backCoverText, "back")}</g>
 <g id="customer-front-text">${makeText(item.coverText, "front")}</g>
 </svg>`;
