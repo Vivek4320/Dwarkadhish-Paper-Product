@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { createHash } from "node:crypto";
 import { query } from "../../../../lib/db";
-import { PAGE_PRICES, MAX_QUANTITY } from "../../../../lib/pricing";
+import { PAGE_PRICES, MAX_QUANTITY, MIN_ORDER_QUANTITY } from "../../../../lib/pricing";
 import { rateLimit, reportError } from "../../../../lib/operations";
 
 export async function POST(request: Request) {
@@ -65,7 +65,7 @@ export async function POST(request: Request) {
       !Number.isInteger(pages) ||
       !(pages in PAGE_PRICES) ||
       !Number.isInteger(quantity) ||
-      quantity < 1 ||
+      quantity < MIN_ORDER_QUANTITY ||
       quantity > MAX_QUANTITY
     )
       return NextResponse.json(
@@ -103,16 +103,24 @@ export async function POST(request: Request) {
         { error: "Some customer details are too long." },
         { status: 400 },
       );
-    const item = body.item;
+    const submittedItem = body.item;
     if (
-      !item ||
-      Number(item.pages) !== pages ||
-      Number(item.quantity) !== quantity
+      !submittedItem ||
+      Number(submittedItem.pages) !== pages ||
+      Number(submittedItem.quantity) !== quantity
     )
       return NextResponse.json(
         { error: "Invalid notebook details." },
         { status: 400 },
       );
+    const unitPrice = PAGE_PRICES[pages];
+    const item = {
+      ...submittedItem,
+      pages,
+      quantity,
+      unitPrice,
+      total: unitPrice * quantity,
+    };
     const couponCode =
       typeof body.couponCode === "string" && body.couponCode.trim()
         ? body.couponCode.trim().toUpperCase()
