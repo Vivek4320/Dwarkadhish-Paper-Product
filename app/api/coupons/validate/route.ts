@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { query } from "../../../../lib/db";
-import { PAGE_PRICES, MAX_QUANTITY } from "../../../../lib/pricing";
+import {
+  PAGE_PRICES,
+  MAX_QUANTITY,
+  MIN_ORDER_QUANTITY,
+} from "../../../../lib/pricing";
 import { couponDiscount } from "../../../../lib/order-rules";
 import { rateLimit } from "../../../../lib/operations";
 
@@ -26,7 +30,7 @@ export async function POST(request: Request) {
     if (
       !(pages in PAGE_PRICES) ||
       !Number.isInteger(quantity) ||
-      quantity < 1 ||
+      quantity < MIN_ORDER_QUANTITY ||
       quantity > MAX_QUANTITY ||
       !/^[A-Z0-9_-]{3,32}$/.test(code)
     )

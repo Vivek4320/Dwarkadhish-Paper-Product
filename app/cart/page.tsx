@@ -12,7 +12,7 @@ import {
   type CartItem,
   type CartResponse,
 } from "../../lib/cart-client";
-import { MAX_QUANTITY } from "../../lib/pricing";
+import { MAX_QUANTITY, MIN_ORDER_QUANTITY } from "../../lib/pricing";
 import { getTemplate } from "../../lib/templates";
 
 const money = (value: number) =>
@@ -134,7 +134,10 @@ export default function CartPage() {
                     <button
                       type="button"
                       aria-label="Decrease quantity"
-                      disabled={busyId === item.id || item.quantity <= 1}
+                      disabled={
+                        busyId === item.id ||
+                        item.quantity <= MIN_ORDER_QUANTITY
+                      }
                       onClick={() =>
                         run(item.id, () =>
                           updateQuantity(item.id, item.quantity - 1),

@@ -12,6 +12,7 @@ export const PAGE_PRICES: Record<number, number> = {
   104: 48,
 };
 
+export const MIN_ORDER_QUANTITY = 10;
 export const MAX_QUANTITY = 999;
 /** Most distinct designs one cart can hold. */
 export const MAX_CART_ITEMS = 25;

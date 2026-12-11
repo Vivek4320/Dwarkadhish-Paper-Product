@@ -8,6 +8,7 @@ import { ownsPhoto } from "../../../lib/photo-store";
 import {
   MAX_CART_ITEMS,
   MAX_QUANTITY,
+  MIN_ORDER_QUANTITY,
   unitPriceFor,
 } from "../../../lib/pricing";
 
@@ -45,7 +46,7 @@ export async function POST(request: Request) {
     const quantity = Number(body.quantity);
     if (
       !Number.isInteger(quantity) ||
-      quantity < 1 ||
+      quantity < MIN_ORDER_QUANTITY ||
       quantity > MAX_QUANTITY
     ) {
       return jsonError("Invalid quantity.", 400);

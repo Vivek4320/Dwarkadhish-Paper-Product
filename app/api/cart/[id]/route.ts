@@ -9,7 +9,7 @@ import {
 import { isUuid, resolveOwner } from "../../../../lib/cart-owner";
 import { query } from "../../../../lib/db";
 import { deleteUnusedPhotos } from "../../../../lib/photo-store";
-import { MAX_QUANTITY } from "../../../../lib/pricing";
+import { MAX_QUANTITY, MIN_ORDER_QUANTITY } from "../../../../lib/pricing";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -24,7 +24,7 @@ export async function PATCH(request: Request, { params }: Ctx) {
     const quantity = Number(body?.quantity);
     if (
       !Number.isInteger(quantity) ||
-      quantity < 1 ||
+      quantity < MIN_ORDER_QUANTITY ||
       quantity > MAX_QUANTITY
     ) {
       return jsonError("Invalid quantity.", 400);

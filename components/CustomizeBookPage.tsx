@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { SignIn, useUser } from "@clerk/nextjs";
-import { ChangeEvent, useState } from "react";
+import { ChangeEvent, useEffect, useState } from "react";
 import AuthLoading from "./AuthLoading";
 import BookCoverSpread from "./BookCoverSpread";
 import { addToCart, uploadPhoto } from "../lib/cart-client";
 import { prepareImage } from "../lib/image-client";
+import { MAX_QUANTITY, MIN_ORDER_QUANTITY } from "../lib/pricing";
 import {
   BOOK_TEMPLATES,
   getTemplate,
@@ -15,11 +16,11 @@ import {
 } from "../lib/templates";
 
 const pageOptions = [
-  { pages: 200, price: 90 },
-  { pages: 184, price: 84 },
-  { pages: 160, price: 78 },
-  { pages: 144, price: 72 },
-  { pages: 104, price: 48 },
+  { pages: 200 },
+  { pages: 184 },
+  { pages: 160 },
+  { pages: 144 },
+  { pages: 104 },
 ];
 
 export default function CustomizeBookPage() {
@@ -57,12 +58,26 @@ export default function CustomizeBookPage() {
     y: 50,
   });
   const [activeCover, setActiveCover] = useState<"front" | "back">("front");
-  const [quantity, setQuantity] = useState(1);
+  const [quantity, setQuantity] = useState(MIN_ORDER_QUANTITY);
+  const [serverPrices, setServerPrices] = useState<Record<number, number>>({});
   const [pages, setPages] = useState(200);
   const [uploadedImage, setUploadedImage] = useState<string | null>(null);
   const [message, setMessage] = useState("");
   const [addedToCart, setAddedToCart] = useState(false);
   const [cartBusy, setCartBusy] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/pricing", { cache: "no-store" })
+      .then((response) => response.json())
+      .then((data: { pagePrices?: Record<number, number> }) => {
+        if (data.pagePrices) setServerPrices(data.pagePrices);
+      })
+      .catch(() =>
+        setMessage(
+          "Unable to load current prices. Please refresh and try again.",
+        ),
+      );
+  }, []);
 
   if (!isLoaded) {
     return (
@@ -98,8 +113,7 @@ export default function CustomizeBookPage() {
   }
 
   const selectedTemplate = getTemplate(templateId);
-  const unitPrice =
-    pageOptions.find((item) => item.pages === pages)?.price ?? 90;
+  const unitPrice = serverPrices[pages] ?? 0;
   const total = unitPrice * quantity;
 
   function selectTemplate(id: string) {
@@ -193,7 +207,7 @@ export default function CustomizeBookPage() {
     setFrontPhotoPosition({ x: 50, y: 50 });
     setBackPhotoPosition({ x: 50, y: 50 });
     setActiveCover("front");
-    setQuantity(1);
+    setQuantity(MIN_ORDER_QUANTITY);
     setPages(200);
     setUploadedImage(null);
     setMessage("Design reset to Template 1.");
@@ -813,7 +827,10 @@ export default function CustomizeBookPage() {
                   >
                     {pageOptions.map((option) => (
                       <option key={option.pages} value={option.pages}>
-                        {option.pages} pages · ₹{option.price}
+                        {option.pages} pages ·{" "}
+                        {serverPrices[option.pages]
+                          ? `₹${serverPrices[option.pages]}`
+                          : "Loading price…"}
                       </option>
                     ))}
                   </select>
@@ -822,14 +839,18 @@ export default function CustomizeBookPage() {
                   </p>
                 </div>
                 <div>
-                  <p className="text-[11px] text-[#77716E]">Quantity</p>
+                  <p className="text-[11px] text-[#77716E]">
+                    Quantity (minimum {MIN_ORDER_QUANTITY} books)
+                  </p>
                   <div className="mt-2 inline-flex h-10 overflow-hidden rounded-lg border border-[#E9E3DD]">
                     <button
                       type="button"
                       aria-label="Decrease quantity"
-                      disabled={quantity <= 1}
+                      disabled={quantity <= MIN_ORDER_QUANTITY}
                       onClick={() =>
-                        setQuantity((value) => Math.max(1, value - 1))
+                        setQuantity((value) =>
+                          Math.max(MIN_ORDER_QUANTITY, value - 1),
+                        )
                       }
                       className="w-10 bg-[#F5F1ED] text-xl disabled:opacity-40"
                     >
@@ -842,8 +863,11 @@ export default function CustomizeBookPage() {
                       type="button"
                       aria-label="Increase quantity"
                       onClick={() =>
-                        setQuantity((value) => Math.min(999, value + 1))
+                        setQuantity((value) =>
+                          Math.min(MAX_QUANTITY, value + 1),
+                        )
                       }
+                      disabled={quantity >= MAX_QUANTITY}
                       className="w-10 bg-[#DF151D] text-xl text-white"
                     >
                       +
@@ -859,7 +883,9 @@ export default function CustomizeBookPage() {
                   </p>
                 </div>
                 <p className="text-2xl font-bold text-[#DF151D]">
-                  ₹{total.toLocaleString("en-IN")}
+                  {unitPrice
+                    ? `₹${total.toLocaleString("en-IN")}`
+                    : "Loading price…"}
                 </p>
               </div>
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -932,7 +958,11 @@ export default function CustomizeBookPage() {
                 </div>
                 <div>
                   <dt className="inline font-semibold">M.R.P.: </dt>
-                  <dd className="inline">₹90 · ₹84 · ₹78 · ₹72 · ₹48</dd>
+                  <dd className="inline">
+                    {pageOptions
+                      .map((option) => `₹${serverPrices[option.pages] ?? "…"}`)
+                      .join(" · ")}
+                  </dd>
                 </div>
               </dl>
               <p className="mt-4 text-[10px] text-[#6E6966]">
