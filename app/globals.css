@@ -2716,8 +2716,7 @@ button {
     box-shadow: none;
   }
 
-  .products-amazon-page .product-amazon-card:hover
-    .product-amazon-image img {
+  .products-amazon-page .product-amazon-card:hover .product-amazon-image img {
     transform: none;
   }
 
@@ -2727,8 +2726,10 @@ button {
     box-shadow: 0 8px 18px rgba(15, 23, 42, 0.14);
   }
 
-  .products-amazon-page .product-amazon-card:has(a:active)
-    .product-amazon-image img {
+  .products-amazon-page
+    .product-amazon-card:has(a:active)
+    .product-amazon-image
+    img {
     transform: scale(1.05);
   }
 
