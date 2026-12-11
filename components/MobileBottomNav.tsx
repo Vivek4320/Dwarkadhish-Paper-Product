@@ -24,7 +24,7 @@ export default function MobileBottomNav() {
         className="h-[calc(58px+env(safe-area-inset-bottom))] lg:hidden"
       />
       <nav
-        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-[#e5ded4] bg-white/95 px-1 pb-[max(7px,env(safe-area-inset-bottom))] pt-2 shadow-[0_-5px_22px_rgba(33,31,31,.08)] backdrop-blur lg:hidden"
+        className="mobile-bottom-nav fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-[#e5ded4] bg-white/95 px-1 pb-[max(7px,env(safe-area-inset-bottom))] pt-2 shadow-[0_-5px_22px_rgba(33,31,31,.08)] backdrop-blur lg:hidden"
         aria-label="Quick navigation"
       >
         {items.map(({ href, label, icon }) => {

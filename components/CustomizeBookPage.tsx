@@ -463,7 +463,7 @@ export default function CustomizeBookPage() {
                 <div
                   className={
                     showAllTemplates
-                      ? "grid grid-cols-2 gap-3 sm:grid-cols-3"
+                      ? "customize-template-grid grid grid-cols-2 gap-3 sm:grid-cols-3"
                       : "flex gap-3 overflow-x-auto overscroll-x-contain pb-3 snap-x snap-mandatory"
                   }
                   style={{ scrollbarWidth: "thin" }}
@@ -502,7 +502,7 @@ export default function CustomizeBookPage() {
                 <button
                   type="button"
                   onClick={() => setShowAllTemplates((value) => !value)}
-                  className="mt-3 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#D71920] bg-white px-4 text-xs font-bold text-[#D71920] transition hover:bg-[#FFF5F4]"
+                  className="customize-template-toggle mt-3 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#D71920] bg-white px-4 text-xs font-bold text-[#D71920] transition hover:bg-[#FFF5F4]"
                 >
                   {showAllTemplates ? "Show carousel" : "Browse more templates"}
                   <span aria-hidden="true">{showAllTemplates ? "↑" : "→"}</span>

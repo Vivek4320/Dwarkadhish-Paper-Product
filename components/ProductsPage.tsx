@@ -224,7 +224,7 @@ export default function ProductsPage() {
                     src={`/product${product.id}.png`}
                     alt={product.name}
                     fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
+                    sizes="(max-width: 520px) 100vw, (max-width: 760px) 50vw, (max-width: 1100px) 33vw, 25vw"
                     className="object-contain p-3 transition-transform duration-300 group-hover:scale-105"
                   />
                   {product.badge && (
