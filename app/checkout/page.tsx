@@ -91,6 +91,11 @@ export default function CheckoutPage() {
   const [couponDiscount, setCouponDiscount] = useState(0);
   const [couponMessage, setCouponMessage] = useState("");
   const [selectedState, setSelectedState] = useState("");
+  const [selectedDistrict, setSelectedDistrict] = useState("");
+  const [stateSearch, setStateSearch] = useState("");
+  const [districtSearch, setDistrictSearch] = useState("");
+  const [stateOpen, setStateOpen] = useState(false);
+  const [districtOpen, setDistrictOpen] = useState(false);
 
   useEffect(() => {
     const saved = sessionStorage.getItem("dwarkadhish-checkout-item");
@@ -146,6 +151,12 @@ export default function CheckoutPage() {
     }
     if (item.quantity < 10) {
       setPaymentMessage("The minimum order is 10 books.");
+      return;
+    }
+    if (!selectedState || !selectedDistrict) {
+      setPaymentMessage(
+        "Please select a state and district from the search results.",
+      );
       return;
     }
 
@@ -495,47 +506,146 @@ export default function CheckoutPage() {
                     className="mt-2 w-full rounded-lg border border-[#E9E3DD] p-3 text-sm font-normal outline-none focus:border-[#D71920]"
                   />
                 </label>
-                <label className="text-xs font-semibold text-[#514B47]">
-                  District
-                  <select
+                <div className="relative text-xs font-semibold text-[#514B47]">
+                  <label htmlFor="checkout-district-search">District</label>
+                  <input
+                    id="checkout-district-search"
+                    type="search"
                     required
                     autoComplete="address-level2"
                     name="city"
+                    role="combobox"
+                    aria-expanded={districtOpen}
+                    aria-controls="checkout-district-options"
+                    value={districtSearch}
                     disabled={!selectedState}
+                    onFocus={() => setDistrictOpen(true)}
+                    onBlur={() =>
+                      window.setTimeout(() => setDistrictOpen(false), 100)
+                    }
+                    onChange={(event) => {
+                      setDistrictSearch(event.target.value);
+                      setSelectedDistrict("");
+                    }}
+                    placeholder={
+                      selectedState ? "Search district" : "Select a state first"
+                    }
                     className="mt-2 h-11 w-full rounded-lg border border-[#E9E3DD] bg-white px-3 text-sm font-normal outline-none focus:border-[#D71920] disabled:bg-[#F5F2ED]"
-                  >
-                    <option value="">
-                      {selectedState
-                        ? "Select district"
-                        : "Select a state first"}
-                    </option>
-                    {indiaLocations
-                      .find((location) => location.name === selectedState)
-                      ?.districts.map((district) => (
-                        <option key={district.code} value={district.name}>
-                          {district.name}
-                        </option>
-                      ))}
-                  </select>
-                </label>
-                <label className="text-xs font-semibold text-[#514B47]">
-                  State
-                  <select
+                  />
+                  {districtOpen && selectedState && (
+                    <div
+                      id="checkout-district-options"
+                      role="listbox"
+                      className="absolute z-20 mt-1 max-h-56 w-full overflow-y-auto rounded-lg border border-[#E9E3DD] bg-white p-1 shadow-lg"
+                    >
+                      {indiaLocations
+                        .find((location) => location.name === selectedState)
+                        ?.districts.filter((district) =>
+                          district.name
+                            .toLowerCase()
+                            .includes(districtSearch.trim().toLowerCase()),
+                        )
+                        .map((district) => (
+                          <button
+                            key={district.code}
+                            type="button"
+                            role="option"
+                            aria-selected={selectedDistrict === district.name}
+                            onMouseDown={(event) => event.preventDefault()}
+                            onClick={() => {
+                              setSelectedDistrict(district.name);
+                              setDistrictSearch(district.name);
+                              setDistrictOpen(false);
+                            }}
+                            className="block w-full rounded-md px-3 py-2 text-left text-sm font-normal hover:bg-[#FFF0F0]"
+                          >
+                            {district.name}
+                          </button>
+                        ))}
+                      {indiaLocations
+                        .find((location) => location.name === selectedState)
+                        ?.districts.every(
+                          (district) =>
+                            !district.name
+                              .toLowerCase()
+                              .includes(districtSearch.trim().toLowerCase()),
+                        ) && (
+                        <p className="px-3 py-2 text-sm font-normal text-[#77716E]">
+                          No matching district found.
+                        </p>
+                      )}
+                    </div>
+                  )}
+                </div>
+                <div className="relative text-xs font-semibold text-[#514B47]">
+                  <label htmlFor="checkout-state-search">State</label>
+                  <input
+                    id="checkout-state-search"
+                    type="search"
                     required
                     autoComplete="address-level1"
                     name="state"
-                    value={selectedState}
-                    onChange={(event) => setSelectedState(event.target.value)}
-                    className="mt-2 h-11 w-full rounded-lg border border-[#E9E3DD] bg-white px-3 text-sm font-normal outline-none focus:border-[#D71920]"
-                  >
-                    <option value="">Select state or union territory</option>
-                    {indiaLocations.map((location) => (
-                      <option key={location.code} value={location.name}>
-                        {location.name}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                    role="combobox"
+                    aria-expanded={stateOpen}
+                    aria-controls="checkout-state-options"
+                    value={stateSearch}
+                    onFocus={() => setStateOpen(true)}
+                    onBlur={() =>
+                      window.setTimeout(() => setStateOpen(false), 100)
+                    }
+                    onChange={(event) => {
+                      setStateSearch(event.target.value);
+                      setSelectedState("");
+                      setSelectedDistrict("");
+                      setDistrictSearch("");
+                    }}
+                    placeholder="Search state or union territory"
+                    className="mt-2 h-11 w-full rounded-lg border border-[#E9E3DD] px-3 text-sm font-normal outline-none focus:border-[#D71920]"
+                  />
+                  {stateOpen && (
+                    <div
+                      id="checkout-state-options"
+                      role="listbox"
+                      className="absolute z-20 mt-1 max-h-56 w-full overflow-y-auto rounded-lg border border-[#E9E3DD] bg-white p-1 shadow-lg"
+                    >
+                      {indiaLocations
+                        .filter((location) =>
+                          location.name
+                            .toLowerCase()
+                            .includes(stateSearch.trim().toLowerCase()),
+                        )
+                        .map((location) => (
+                          <button
+                            key={location.code}
+                            type="button"
+                            role="option"
+                            aria-selected={selectedState === location.name}
+                            onMouseDown={(event) => event.preventDefault()}
+                            onClick={() => {
+                              setSelectedState(location.name);
+                              setStateSearch(location.name);
+                              setSelectedDistrict("");
+                              setDistrictSearch("");
+                              setStateOpen(false);
+                            }}
+                            className="block w-full rounded-md px-3 py-2 text-left text-sm font-normal hover:bg-[#FFF0F0]"
+                          >
+                            {location.name}
+                          </button>
+                        ))}
+                      {indiaLocations.every(
+                        (location) =>
+                          !location.name
+                            .toLowerCase()
+                            .includes(stateSearch.trim().toLowerCase()),
+                      ) && (
+                        <p className="px-3 py-2 text-sm font-normal text-[#77716E]">
+                          No matching state found.
+                        </p>
+                      )}
+                    </div>
+                  )}
+                </div>
                 <label className="text-xs font-semibold text-[#514B47]">
                   PIN code
                   <input
