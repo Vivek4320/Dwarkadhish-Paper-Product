@@ -47,8 +47,8 @@ export default function FAQSection() {
         <div className="divide-y divide-[#e5ded4] border-y border-[#e5ded4]">
           {questions.map((item, index) => (
             <details className="group py-5" key={item.q} open={index === 0}>
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-[#211f1f] marker:content-none">
-                <span>{item.q}</span>
+              <summary className="flex cursor-pointer list-none flex-nowrap! items-center justify-between gap-4 text-sm font-bold text-[#211f1f] marker:content-none">
+                <span className="min-w-0">{item.q}</span>
                 <b
                   className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white text-base font-normal text-[#c9232b] transition group-open:rotate-45"
                   aria-hidden="true"
