@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "@clerk/nextjs";
 import BookCoverSpread from "../../components/BookCoverSpread";
 import type { PhotoFitMode } from "../../lib/templates";
+import indiaLocations from "../../lib/india-states-districts.json";
 
 type RazorpayPaymentResponse = {
   razorpay_payment_id: string;
@@ -89,6 +90,7 @@ export default function CheckoutPage() {
   const [appliedCoupon, setAppliedCoupon] = useState("");
   const [couponDiscount, setCouponDiscount] = useState(0);
   const [couponMessage, setCouponMessage] = useState("");
+  const [selectedState, setSelectedState] = useState("");
 
   useEffect(() => {
     const saved = sessionStorage.getItem("dwarkadhish-checkout-item");
@@ -465,26 +467,18 @@ export default function CheckoutPage() {
                   />
                 </label>
                 <label className="text-xs font-semibold text-[#514B47]">
-                  City
-                  <input
-                    type="text"
-                    required
-                    autoComplete="address-level2"
-                    name="city"
-                    placeholder="City"
-                    className="mt-2 h-11 w-full rounded-lg border border-[#E9E3DD] px-3 text-sm font-normal outline-none focus:border-[#D71920]"
-                  />
+                  District
+                  <select required autoComplete="address-level2" name="city" disabled={!selectedState} className="mt-2 h-11 w-full rounded-lg border border-[#E9E3DD] bg-white px-3 text-sm font-normal outline-none focus:border-[#D71920] disabled:bg-[#F5F2ED]">
+                    <option value="">{selectedState ? "Select district" : "Select a state first"}</option>
+                    {indiaLocations.find((location) => location.name === selectedState)?.districts.map((district) => <option key={district.code} value={district.name}>{district.name}</option>)}
+                  </select>
                 </label>
                 <label className="text-xs font-semibold text-[#514B47]">
                   State
-                  <input
-                    type="text"
-                    required
-                    autoComplete="address-level1"
-                    name="state"
-                    placeholder="State"
-                    className="mt-2 h-11 w-full rounded-lg border border-[#E9E3DD] px-3 text-sm font-normal outline-none focus:border-[#D71920]"
-                  />
+                  <select required autoComplete="address-level1" name="state" value={selectedState} onChange={(event) => setSelectedState(event.target.value)} className="mt-2 h-11 w-full rounded-lg border border-[#E9E3DD] bg-white px-3 text-sm font-normal outline-none focus:border-[#D71920]">
+                    <option value="">Select state or union territory</option>
+                    {indiaLocations.map((location) => <option key={location.code} value={location.name}>{location.name}</option>)}
+                  </select>
                 </label>
                 <label className="text-xs font-semibold text-[#514B47]">
                   PIN code
@@ -504,14 +498,7 @@ export default function CheckoutPage() {
                 </label>
                 <label className="text-xs font-semibold text-[#514B47]">
                   Country
-                  <input
-                    type="text"
-                    required
-                    defaultValue="India"
-                    name="country"
-                    autoComplete="country-name"
-                    className="mt-2 h-11 w-full rounded-lg border border-[#E9E3DD] px-3 text-sm font-normal outline-none focus:border-[#D71920]"
-                  />
+                  <input type="text" value="India" readOnly name="country" autoComplete="country-name" className="mt-2 h-11 w-full cursor-not-allowed rounded-lg border border-[#E9E3DD] bg-[#F5F2ED] px-3 text-sm font-normal outline-none" />
                 </label>
               </div>
             </div>
