@@ -115,12 +115,18 @@ export default function CheckoutPage() {
         const unitPrice = data.pagePrices?.[selectedPages];
         if (typeof unitPrice !== "number") return;
         setItem((current) =>
-          current && current.pages === selectedPages && current.quantity === selectedQuantity
+          current &&
+          current.pages === selectedPages &&
+          current.quantity === selectedQuantity
             ? { ...current, unitPrice, total: unitPrice * selectedQuantity }
             : current,
         );
       })
-      .catch(() => setPaymentMessage("Unable to refresh book pricing. Please reload checkout."));
+      .catch(() =>
+        setPaymentMessage(
+          "Unable to refresh book pricing. Please reload checkout.",
+        ),
+      );
   }, [item?.pages, item?.quantity]);
 
   useEffect(() => {
@@ -405,7 +411,8 @@ export default function CheckoutPage() {
             Checkout
           </h1>
           <p className="mt-2 text-sm text-[#77716E]">
-            Complete your details and review your customised notebook. Minimum order: 10 books.
+            Complete your details and review your customised notebook. Minimum
+            order: 10 books.
           </p>
         </div>
 
