@@ -2,7 +2,11 @@ import { NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { createHash } from "node:crypto";
 import { query } from "../../../../lib/db";
-import { PAGE_PRICES, MAX_QUANTITY, MIN_ORDER_QUANTITY } from "../../../../lib/pricing";
+import {
+  PAGE_PRICES,
+  MAX_QUANTITY,
+  MIN_ORDER_QUANTITY,
+} from "../../../../lib/pricing";
 import { rateLimit, reportError } from "../../../../lib/operations";
 
 export async function POST(request: Request) {

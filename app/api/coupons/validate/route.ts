@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { query } from "../../../../lib/db";
-import { PAGE_PRICES, MAX_QUANTITY, MIN_ORDER_QUANTITY } from "../../../../lib/pricing";
+import {
+  PAGE_PRICES,
+  MAX_QUANTITY,
+  MIN_ORDER_QUANTITY,
+} from "../../../../lib/pricing";
 import { couponDiscount } from "../../../../lib/order-rules";
 import { rateLimit } from "../../../../lib/operations";
 
