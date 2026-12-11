@@ -958,7 +958,7 @@ export default function CustomizeBookPage() {
                 </div>
                 <div>
                   <dt className="inline font-semibold">M.R.P.: </dt>
-                  <dd className="inline">₹90 · ₹84 · ₹78 · ₹72 · ₹48</dd>
+                  <dd className="inline">{pageOptions.map((option) => `₹${serverPrices[option.pages] ?? "…"}`).join(" · ")}</dd>
                 </div>
               </dl>
               <p className="mt-4 text-[10px] text-[#6E6966]">
