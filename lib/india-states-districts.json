@@ -4,10 +4,7 @@
     "name": "Andaman and Nicobar Islands",
     "districts": [
       { "code": "NICOBAR", "name": "Nicobar" },
-      {
-        "code": "NORTH_AND_MIDDLE_ANDAMAN",
-        "name": "North and Middle Andaman"
-      },
+      { "code": "NORTH_AND_MIDDLE_ANDAMAN", "name": "North and Middle Andaman" },
       { "code": "SOUTH_ANDAMAN", "name": "South Andaman" }
     ]
   },
@@ -38,7 +35,9 @@
       { "code": "PALNADU", "name": "Palnadu" },
       { "code": "PARVATHIPURAM_MANYAM", "name": "Parvathipuram Manyam" },
       { "code": "SRI_SATHYA_SAI", "name": "Sri Sathya Sai" },
-      { "code": "TIRUPATI", "name": "Tirupati" }
+      { "code": "TIRUPATI", "name": "Tirupati" },
+      { "code": "ALLURI_SITHARAMA_RAJU", "name": "Alluri Sitharama Raju" },
+      { "code": "ANAKAPALLI", "name": "Anakapalli" }
     ]
   },
   {
@@ -195,16 +194,11 @@
       { "code": "SUKMA", "name": "Sukma" },
       { "code": "SURAJPUR", "name": "Surajpur" },
       { "code": "SURGUJA", "name": "Surguja" },
-      {
-        "code": "MANENDRAGARH_CHIRMIRI_BH",
-        "name": "Manendragarh-Chirmiri-Bharatpur"
-      },
-      {
-        "code": "MOHLA_MANPUR_AMBAGARH_CH",
-        "name": "Mohla-Manpur-Ambagarh Chowki"
-      },
+      { "code": "MANENDRAGARH_CHIRMIRI_BH", "name": "Manendragarh-Chirmiri-Bharatpur" },
+      { "code": "MOHLA_MANPUR_AMBAGARH_CH", "name": "Mohla-Manpur-Ambagarh Chowki" },
       { "code": "SARANGARH_BILAIGARH", "name": "Sarangarh-Bilaigarh" },
-      { "code": "SAKTI", "name": "Sakti" }
+      { "code": "SAKTI", "name": "Sakti" },
+      { "code": "KHAIRAGARH_CHHUIKHADAN_GANDAI", "name": "Khairagarh-Chhuikhadan-Gandai" }
     ]
   },
   {
@@ -277,7 +271,8 @@
       { "code": "SURENDRANAGAR", "name": "Surendranagar" },
       { "code": "TAPI", "name": "Tapi" },
       { "code": "VADODARA", "name": "Vadodara" },
-      { "code": "VALSAD", "name": "Valsad" }
+      { "code": "VALSAD", "name": "Valsad" },
+      { "code": "VAV_THARAD", "name": "Vav-Tharad" }
     ]
   },
   {
@@ -305,7 +300,8 @@
       { "code": "ROHTAK", "name": "Rohtak" },
       { "code": "SIRSA", "name": "Sirsa" },
       { "code": "SONIPAT", "name": "Sonipat" },
-      { "code": "YAMUNANAGAR", "name": "Yamunanagar" }
+      { "code": "YAMUNANAGAR", "name": "Yamunanagar" },
+      { "code": "HANSI", "name": "Hansi" }
     ]
   },
   {
@@ -444,7 +440,12 @@
     "name": "Ladakh",
     "districts": [
       { "code": "KARGIL", "name": "Kargil" },
-      { "code": "LEH", "name": "Leh" }
+      { "code": "LEH", "name": "Leh" },
+      { "code": "DRASS", "name": "Drass" },
+      { "code": "NUBRA", "name": "Nubra" },
+      { "code": "SHAM", "name": "Sham" },
+      { "code": "CHANGTHANG", "name": "Changthang" },
+      { "code": "ZANSKAR", "name": "Zanskar" }
     ]
   },
   {
@@ -507,7 +508,10 @@
       { "code": "TIKAMGARH", "name": "Tikamgarh" },
       { "code": "UJJAIN", "name": "Ujjain" },
       { "code": "UMARIA", "name": "Umaria" },
-      { "code": "VIDISHA", "name": "Vidisha" }
+      { "code": "VIDISHA", "name": "Vidisha" },
+      { "code": "MAIHAR", "name": "Maihar" },
+      { "code": "MAUGANJ", "name": "Mauganj" },
+      { "code": "PANDHURNA", "name": "Pandhurna" }
     ]
   },
   {
@@ -548,7 +552,8 @@
       { "code": "THANE", "name": "Thane" },
       { "code": "WARDHA", "name": "Wardha" },
       { "code": "WASHIM", "name": "Washim" },
-      { "code": "YAVATMAL", "name": "Yavatmal" }
+      { "code": "YAVATMAL", "name": "Yavatmal" },
+      { "code": "AURANGABAD", "name": "Aurangabad" }
     ]
   },
   {
