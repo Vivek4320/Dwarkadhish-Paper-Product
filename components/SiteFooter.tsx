@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 const linkClass =
-  "text-[14px] leading-relaxed text-slate-500 transition-colors hover:text-[#c9232b]";
+  "text-[14px] leading-snug text-slate-500 transition-colors hover:text-[#c9232b]";
 
 export default function SiteFooter() {
   return (
@@ -16,16 +16,17 @@ export default function SiteFooter() {
         DWARKADHISH
       </div>
 
-      <div className="mx-auto grid max-w-[1240px] gap-10 py-12 sm:py-14 lg:grid-cols-[1.45fr_.75fr_1fr_1.05fr] lg:gap-[42px]">
-        <div id="about">
-          <div className="flex items-center pl-10">
+      <div /* 2 columns on phones/tablets (the "!" beats the global `main .grid` one-column rule); 4 on desktop. */
+      className="mx-auto grid max-w-[1240px] gap-x-6 gap-y-9 py-10 max-lg:grid-cols-2! sm:py-14 lg:grid-cols-[1.45fr_.75fr_1fr_1.05fr] lg:gap-[42px]">
+        <div className="col-span-2 lg:col-span-1" id="about">
+          <div className="flex items-center sm:pl-10">
             <img
               src="/Logo.png"
               alt="Dwarkadhish Paper Products"
-              className="h-50 w-50 object-contain"
+              className="h-32 w-32 object-contain sm:h-50 sm:w-50"
             />
           </div>
-          <p className="mt-5 max-w-[365px] text-[14px] leading-[1.85] text-slate-500">
+          <p className="mt-3 max-w-[365px] sm:mt-5 text-[14px] leading-[1.85] text-slate-500">
             Thoughtfully made paper products for schools, offices, businesses
             and everyday ideas. Quality, trust and dependable service in every
             order.
@@ -74,7 +75,7 @@ export default function SiteFooter() {
           </Link>
         </div>
 
-        <div className="flex flex-col items-start gap-3.5 pt-2.5">
+        <div className="col-span-2 flex flex-col items-start gap-3.5 pt-2.5 lg:col-span-1">
           <h3 className="mb-2 text-[13px] font-extrabold tracking-[0.15em] text-[#c9232b]">
             LET’S CONNECT
           </h3>
