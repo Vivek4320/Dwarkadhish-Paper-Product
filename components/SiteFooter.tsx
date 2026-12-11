@@ -11,7 +11,7 @@ export default function SiteFooter() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-5 bottom-6 -z-10 whitespace-nowrap text-[clamp(70px,12vw,170px)] font-black leading-none tracking-[-0.075em] text-red-900/[0.035]"
+        className="pointer-events-none absolute right-5 bottom-6 -z-10 whitespace-nowrap text-[clamp(28px,12vw,170px)] font-black leading-none tracking-[-0.075em] text-red-900/[0.035]"
       >
         DWARKADHISH
       </div>
