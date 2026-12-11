@@ -72,7 +72,11 @@ export default function CustomizeBookPage() {
       .then((data: { pagePrices?: Record<number, number> }) => {
         if (data.pagePrices) setServerPrices(data.pagePrices);
       })
-      .catch(() => setMessage("Unable to load current prices. Please refresh and try again."));
+      .catch(() =>
+        setMessage(
+          "Unable to load current prices. Please refresh and try again.",
+        ),
+      );
   }, []);
 
   if (!isLoaded) {
@@ -823,7 +827,10 @@ export default function CustomizeBookPage() {
                   >
                     {pageOptions.map((option) => (
                       <option key={option.pages} value={option.pages}>
-                        {option.pages} pages · {serverPrices[option.pages] ? `₹${serverPrices[option.pages]}` : "Loading price…"}
+                        {option.pages} pages ·{" "}
+                        {serverPrices[option.pages]
+                          ? `₹${serverPrices[option.pages]}`
+                          : "Loading price…"}
                       </option>
                     ))}
                   </select>
@@ -832,14 +839,18 @@ export default function CustomizeBookPage() {
                   </p>
                 </div>
                 <div>
-                  <p className="text-[11px] text-[#77716E]">Quantity (minimum {MIN_ORDER_QUANTITY} books)</p>
+                  <p className="text-[11px] text-[#77716E]">
+                    Quantity (minimum {MIN_ORDER_QUANTITY} books)
+                  </p>
                   <div className="mt-2 inline-flex h-10 overflow-hidden rounded-lg border border-[#E9E3DD]">
                     <button
                       type="button"
                       aria-label="Decrease quantity"
                       disabled={quantity <= MIN_ORDER_QUANTITY}
                       onClick={() =>
-                        setQuantity((value) => Math.max(MIN_ORDER_QUANTITY, value - 1))
+                        setQuantity((value) =>
+                          Math.max(MIN_ORDER_QUANTITY, value - 1),
+                        )
                       }
                       className="w-10 bg-[#F5F1ED] text-xl disabled:opacity-40"
                     >
@@ -852,7 +863,9 @@ export default function CustomizeBookPage() {
                       type="button"
                       aria-label="Increase quantity"
                       onClick={() =>
-                        setQuantity((value) => Math.min(MAX_QUANTITY, value + 1))
+                        setQuantity((value) =>
+                          Math.min(MAX_QUANTITY, value + 1),
+                        )
                       }
                       disabled={quantity >= MAX_QUANTITY}
                       className="w-10 bg-[#DF151D] text-xl text-white"
@@ -870,7 +883,9 @@ export default function CustomizeBookPage() {
                   </p>
                 </div>
                 <p className="text-2xl font-bold text-[#DF151D]">
-                  {unitPrice ? `₹${total.toLocaleString("en-IN")}` : "Loading price…"}
+                  {unitPrice
+                    ? `₹${total.toLocaleString("en-IN")}`
+                    : "Loading price…"}
                 </p>
               </div>
               <div className="mt-5 grid gap-3 sm:grid-cols-2">

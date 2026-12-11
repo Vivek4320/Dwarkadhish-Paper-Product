@@ -134,7 +134,10 @@ export default function CartPage() {
                     <button
                       type="button"
                       aria-label="Decrease quantity"
-                      disabled={busyId === item.id || item.quantity <= MIN_ORDER_QUANTITY}
+                      disabled={
+                        busyId === item.id ||
+                        item.quantity <= MIN_ORDER_QUANTITY
+                      }
                       onClick={() =>
                         run(item.id, () =>
                           updateQuantity(item.id, item.quantity - 1),
