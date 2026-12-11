@@ -17,7 +17,8 @@ export default function SiteFooter() {
       </div>
 
       <div /* 2 columns on phones/tablets (the "!" beats the global `main .grid` one-column rule); 4 on desktop. */
-      className="mx-auto grid max-w-[1240px] gap-x-6 gap-y-9 py-10 max-lg:grid-cols-2! sm:py-14 lg:grid-cols-[1.45fr_.75fr_1fr_1.05fr] lg:gap-[42px]">
+        className="mx-auto grid max-w-[1240px] gap-x-6 gap-y-9 py-10 max-lg:grid-cols-2! sm:py-14 lg:grid-cols-[1.45fr_.75fr_1fr_1.05fr] lg:gap-[42px]"
+      >
         <div className="col-span-2 lg:col-span-1" id="about">
           <div className="flex items-center sm:pl-10">
             <img
