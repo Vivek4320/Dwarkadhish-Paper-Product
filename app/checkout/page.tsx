@@ -154,7 +154,9 @@ export default function CheckoutPage() {
       return;
     }
     if (!selectedState || !selectedDistrict) {
-      setPaymentMessage("Please select a state and district from the search results.");
+      setPaymentMessage(
+        "Please select a state and district from the search results.",
+      );
       return;
     }
 
@@ -518,20 +520,31 @@ export default function CheckoutPage() {
                     value={districtSearch}
                     disabled={!selectedState}
                     onFocus={() => setDistrictOpen(true)}
-                    onBlur={() => window.setTimeout(() => setDistrictOpen(false), 100)}
+                    onBlur={() =>
+                      window.setTimeout(() => setDistrictOpen(false), 100)
+                    }
                     onChange={(event) => {
                       setDistrictSearch(event.target.value);
                       setSelectedDistrict("");
                     }}
-                    placeholder={selectedState ? "Search district" : "Select a state first"}
+                    placeholder={
+                      selectedState ? "Search district" : "Select a state first"
+                    }
                     className="mt-2 h-11 w-full rounded-lg border border-[#E9E3DD] bg-white px-3 text-sm font-normal outline-none focus:border-[#D71920] disabled:bg-[#F5F2ED]"
                   />
                   {districtOpen && selectedState && (
-                    <div id="checkout-district-options" role="listbox" className="absolute z-20 mt-1 max-h-56 w-full overflow-y-auto rounded-lg border border-[#E9E3DD] bg-white p-1 shadow-lg">
+                    <div
+                      id="checkout-district-options"
+                      role="listbox"
+                      className="absolute z-20 mt-1 max-h-56 w-full overflow-y-auto rounded-lg border border-[#E9E3DD] bg-white p-1 shadow-lg"
+                    >
                       {indiaLocations
                         .find((location) => location.name === selectedState)
-                        ?.districts
-                        .filter((district) => district.name.toLowerCase().includes(districtSearch.trim().toLowerCase()))
+                        ?.districts.filter((district) =>
+                          district.name
+                            .toLowerCase()
+                            .includes(districtSearch.trim().toLowerCase()),
+                        )
                         .map((district) => (
                           <button
                             key={district.code}
@@ -549,8 +562,17 @@ export default function CheckoutPage() {
                             {district.name}
                           </button>
                         ))}
-                      {indiaLocations.find((location) => location.name === selectedState)?.districts.every((district) => !district.name.toLowerCase().includes(districtSearch.trim().toLowerCase())) && (
-                        <p className="px-3 py-2 text-sm font-normal text-[#77716E]">No matching district found.</p>
+                      {indiaLocations
+                        .find((location) => location.name === selectedState)
+                        ?.districts.every(
+                          (district) =>
+                            !district.name
+                              .toLowerCase()
+                              .includes(districtSearch.trim().toLowerCase()),
+                        ) && (
+                        <p className="px-3 py-2 text-sm font-normal text-[#77716E]">
+                          No matching district found.
+                        </p>
                       )}
                     </div>
                   )}
@@ -568,7 +590,9 @@ export default function CheckoutPage() {
                     aria-controls="checkout-state-options"
                     value={stateSearch}
                     onFocus={() => setStateOpen(true)}
-                    onBlur={() => window.setTimeout(() => setStateOpen(false), 100)}
+                    onBlur={() =>
+                      window.setTimeout(() => setStateOpen(false), 100)
+                    }
                     onChange={(event) => {
                       setStateSearch(event.target.value);
                       setSelectedState("");
@@ -579,9 +603,17 @@ export default function CheckoutPage() {
                     className="mt-2 h-11 w-full rounded-lg border border-[#E9E3DD] px-3 text-sm font-normal outline-none focus:border-[#D71920]"
                   />
                   {stateOpen && (
-                    <div id="checkout-state-options" role="listbox" className="absolute z-20 mt-1 max-h-56 w-full overflow-y-auto rounded-lg border border-[#E9E3DD] bg-white p-1 shadow-lg">
+                    <div
+                      id="checkout-state-options"
+                      role="listbox"
+                      className="absolute z-20 mt-1 max-h-56 w-full overflow-y-auto rounded-lg border border-[#E9E3DD] bg-white p-1 shadow-lg"
+                    >
                       {indiaLocations
-                        .filter((location) => location.name.toLowerCase().includes(stateSearch.trim().toLowerCase()))
+                        .filter((location) =>
+                          location.name
+                            .toLowerCase()
+                            .includes(stateSearch.trim().toLowerCase()),
+                        )
                         .map((location) => (
                           <button
                             key={location.code}
@@ -601,8 +633,15 @@ export default function CheckoutPage() {
                             {location.name}
                           </button>
                         ))}
-                      {indiaLocations.every((location) => !location.name.toLowerCase().includes(stateSearch.trim().toLowerCase())) && (
-                        <p className="px-3 py-2 text-sm font-normal text-[#77716E]">No matching state found.</p>
+                      {indiaLocations.every(
+                        (location) =>
+                          !location.name
+                            .toLowerCase()
+                            .includes(stateSearch.trim().toLowerCase()),
+                      ) && (
+                        <p className="px-3 py-2 text-sm font-normal text-[#77716E]">
+                          No matching state found.
+                        </p>
                       )}
                     </div>
                   )}
