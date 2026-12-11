@@ -106,6 +106,24 @@ export default function CheckoutPage() {
   }, []);
 
   useEffect(() => {
+    if (!item) return;
+    const selectedPages = item.pages;
+    const selectedQuantity = item.quantity;
+    fetch("/api/pricing", { cache: "no-store" })
+      .then((response) => response.json())
+      .then((data: { pagePrices?: Record<number, number> }) => {
+        const unitPrice = data.pagePrices?.[selectedPages];
+        if (typeof unitPrice !== "number") return;
+        setItem((current) =>
+          current && current.pages === selectedPages && current.quantity === selectedQuantity
+            ? { ...current, unitPrice, total: unitPrice * selectedQuantity }
+            : current,
+        );
+      })
+      .catch(() => setPaymentMessage("Unable to refresh book pricing. Please reload checkout."));
+  }, [item?.pages, item?.quantity]);
+
+  useEffect(() => {
     if (!successOrderId) return;
     const redirectTimer = window.setTimeout(() => {
       router.replace("/orders");
@@ -118,6 +136,10 @@ export default function CheckoutPage() {
       setPaymentMessage(
         "Please customise a notebook before placing your order.",
       );
+      return;
+    }
+    if (item.quantity < 10) {
+      setPaymentMessage("The minimum order is 10 books.");
       return;
     }
 
@@ -383,7 +405,7 @@ export default function CheckoutPage() {
             Checkout
           </h1>
           <p className="mt-2 text-sm text-[#77716E]">
-            Complete your details and review your customised notebook.
+            Complete your details and review your customised notebook. Minimum order: 10 books.
           </p>
         </div>
 
