@@ -132,44 +132,31 @@ export default function HomeCarousel() {
         />
       </div>
 
-      <button
-        type="button"
-        className={`${styles.arrow} ${styles.arrowPrev}`}
-        onClick={() => goTo(active - 1)}
-        aria-label="Previous banner"
-      >
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M15 5l-7 7 7 7" />
-        </svg>
-      </button>
-      <button
-        type="button"
-        className={`${styles.arrow} ${styles.arrowNext}`}
-        onClick={() => goTo(active + 1)}
-        aria-label="Next banner"
-      >
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M9 5l7 7-7 7" />
-        </svg>
-      </button>
-
+      {/*
+        Desktop: the arrows sit on the sides of the banner and the dots at the
+        bottom centre. Phones: all three share one row at the bottom
+        (arrow, dots, arrow) so nothing covers the banner image.
+      */}
       <div className={styles.controls}>
+        <button
+          type="button"
+          className={`${styles.arrow} ${styles.arrowPrev}`}
+          onClick={() => goTo(active - 1)}
+          aria-label="Previous banner"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M15 5l-7 7 7 7" />
+          </svg>
+        </button>
+
         <div className={styles.dots} aria-label="Choose hero banner">
           {slides.map((item, index) => (
             <button
@@ -182,6 +169,25 @@ export default function HomeCarousel() {
             />
           ))}
         </div>
+
+        <button
+          type="button"
+          className={`${styles.arrow} ${styles.arrowNext}`}
+          onClick={() => goTo(active + 1)}
+          aria-label="Next banner"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
       </div>
     </section>
   );
