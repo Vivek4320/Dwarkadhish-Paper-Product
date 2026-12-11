@@ -468,16 +468,43 @@ export default function CheckoutPage() {
                 </label>
                 <label className="text-xs font-semibold text-[#514B47]">
                   District
-                  <select required autoComplete="address-level2" name="city" disabled={!selectedState} className="mt-2 h-11 w-full rounded-lg border border-[#E9E3DD] bg-white px-3 text-sm font-normal outline-none focus:border-[#D71920] disabled:bg-[#F5F2ED]">
-                    <option value="">{selectedState ? "Select district" : "Select a state first"}</option>
-                    {indiaLocations.find((location) => location.name === selectedState)?.districts.map((district) => <option key={district.code} value={district.name}>{district.name}</option>)}
+                  <select
+                    required
+                    autoComplete="address-level2"
+                    name="city"
+                    disabled={!selectedState}
+                    className="mt-2 h-11 w-full rounded-lg border border-[#E9E3DD] bg-white px-3 text-sm font-normal outline-none focus:border-[#D71920] disabled:bg-[#F5F2ED]"
+                  >
+                    <option value="">
+                      {selectedState
+                        ? "Select district"
+                        : "Select a state first"}
+                    </option>
+                    {indiaLocations
+                      .find((location) => location.name === selectedState)
+                      ?.districts.map((district) => (
+                        <option key={district.code} value={district.name}>
+                          {district.name}
+                        </option>
+                      ))}
                   </select>
                 </label>
                 <label className="text-xs font-semibold text-[#514B47]">
                   State
-                  <select required autoComplete="address-level1" name="state" value={selectedState} onChange={(event) => setSelectedState(event.target.value)} className="mt-2 h-11 w-full rounded-lg border border-[#E9E3DD] bg-white px-3 text-sm font-normal outline-none focus:border-[#D71920]">
+                  <select
+                    required
+                    autoComplete="address-level1"
+                    name="state"
+                    value={selectedState}
+                    onChange={(event) => setSelectedState(event.target.value)}
+                    className="mt-2 h-11 w-full rounded-lg border border-[#E9E3DD] bg-white px-3 text-sm font-normal outline-none focus:border-[#D71920]"
+                  >
                     <option value="">Select state or union territory</option>
-                    {indiaLocations.map((location) => <option key={location.code} value={location.name}>{location.name}</option>)}
+                    {indiaLocations.map((location) => (
+                      <option key={location.code} value={location.name}>
+                        {location.name}
+                      </option>
+                    ))}
                   </select>
                 </label>
                 <label className="text-xs font-semibold text-[#514B47]">
@@ -498,7 +525,14 @@ export default function CheckoutPage() {
                 </label>
                 <label className="text-xs font-semibold text-[#514B47]">
                   Country
-                  <input type="text" value="India" readOnly name="country" autoComplete="country-name" className="mt-2 h-11 w-full cursor-not-allowed rounded-lg border border-[#E9E3DD] bg-[#F5F2ED] px-3 text-sm font-normal outline-none" />
+                  <input
+                    type="text"
+                    value="India"
+                    readOnly
+                    name="country"
+                    autoComplete="country-name"
+                    className="mt-2 h-11 w-full cursor-not-allowed rounded-lg border border-[#E9E3DD] bg-[#F5F2ED] px-3 text-sm font-normal outline-none"
+                  />
                 </label>
               </div>
             </div>
