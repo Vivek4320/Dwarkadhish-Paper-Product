@@ -21,7 +21,7 @@ const products: Product[] = [
     name: "Warrior Single Line Notebook",
     category: "Single Line",
     detail: "Single Line · 200 pages · 29.5 × 20.5 cm",
-    price: 90,
+    price: 99,
     oldPrice: 110,
     status: "Available",
     badge: "Popular",
