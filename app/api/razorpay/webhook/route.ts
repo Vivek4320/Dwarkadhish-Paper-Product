@@ -1,5 +1,5 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { transaction } from "../../../../lib/db";
 import { sendAdminOrderPush } from "../../../../lib/admin-push";
 import { reportError, sendOrderNotification } from "../../../../lib/operations";
@@ -192,8 +192,10 @@ export async function POST(request: Request) {
       };
     });
     if (result.notice === "confirmed" && result.orderId && result.orderCode) {
-      void sendAdminOrderPush(result.orderId, result.orderCode).catch(
-        console.error,
+      after(() =>
+        sendAdminOrderPush(result.orderId!, result.orderCode!).catch((error) =>
+          console.error("Admin order push task failed:", error),
+        ),
       );
     }
     if (result.email && result.orderId) {
