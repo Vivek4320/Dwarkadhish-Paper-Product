@@ -6,7 +6,11 @@ function decodeApplicationServerKey(key: string): Uint8Array {
   const padded = key + "=".repeat((4 - (key.length % 4)) % 4);
   const base64 = padded.replace(/-/g, "+").replace(/_/g, "/");
   const raw = window.atob(base64);
-  return Uint8Array.from(raw, (character) => character.charCodeAt(0));
+  const bytes = new Uint8Array(raw.length);
+  for (let index = 0; index < raw.length; index += 1) {
+    bytes[index] = raw.charCodeAt(index);
+  }
+  return bytes;
 }
 
 export default function AdminPushSettings() {
