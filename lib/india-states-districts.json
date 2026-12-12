@@ -4,7 +4,10 @@
     "name": "Andaman and Nicobar Islands",
     "districts": [
       { "code": "NICOBAR", "name": "Nicobar" },
-      { "code": "NORTH_AND_MIDDLE_ANDAMAN", "name": "North and Middle Andaman" },
+      {
+        "code": "NORTH_AND_MIDDLE_ANDAMAN",
+        "name": "North and Middle Andaman"
+      },
       { "code": "SOUTH_ANDAMAN", "name": "South Andaman" }
     ]
   },
@@ -194,11 +197,20 @@
       { "code": "SUKMA", "name": "Sukma" },
       { "code": "SURAJPUR", "name": "Surajpur" },
       { "code": "SURGUJA", "name": "Surguja" },
-      { "code": "MANENDRAGARH_CHIRMIRI_BH", "name": "Manendragarh-Chirmiri-Bharatpur" },
-      { "code": "MOHLA_MANPUR_AMBAGARH_CH", "name": "Mohla-Manpur-Ambagarh Chowki" },
+      {
+        "code": "MANENDRAGARH_CHIRMIRI_BH",
+        "name": "Manendragarh-Chirmiri-Bharatpur"
+      },
+      {
+        "code": "MOHLA_MANPUR_AMBAGARH_CH",
+        "name": "Mohla-Manpur-Ambagarh Chowki"
+      },
       { "code": "SARANGARH_BILAIGARH", "name": "Sarangarh-Bilaigarh" },
       { "code": "SAKTI", "name": "Sakti" },
-      { "code": "KHAIRAGARH_CHHUIKHADAN_GANDAI", "name": "Khairagarh-Chhuikhadan-Gandai" }
+      {
+        "code": "KHAIRAGARH_CHHUIKHADAN_GANDAI",
+        "name": "Khairagarh-Chhuikhadan-Gandai"
+      }
     ]
   },
   {

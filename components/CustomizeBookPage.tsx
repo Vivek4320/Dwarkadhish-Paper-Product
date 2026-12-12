@@ -15,10 +15,7 @@ import {
   type PhotoFitMode,
 } from "../lib/templates";
 
-const pageOptions = [
-  { pages: 176, label: "176 pages" },
-  
-];
+const pageOptions = [{ pages: 176, label: "176 pages" }];
 
 export default function CustomizeBookPage() {
   const router = useRouter();
