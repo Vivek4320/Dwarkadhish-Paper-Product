@@ -17,6 +17,7 @@ import {
 
 const pageOptions = [
   { pages: 200 },
+  { pages: 176 },
   { pages: 184 },
   { pages: 160 },
   { pages: 144 },
