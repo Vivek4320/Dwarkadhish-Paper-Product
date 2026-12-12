@@ -15,7 +15,12 @@ export async function sendAdminOrderPush(orderId: string, orderCode: string) {
   const publicKey = process.env.VAPID_PUBLIC_KEY;
   const privateKey = process.env.VAPID_PRIVATE_KEY;
   const subject = process.env.VAPID_SUBJECT;
-  if (!publicKey || !privateKey || !subject) { console.error("Admin push configuration missing VAPID environment variables."); return; }
+  if (!publicKey || !privateKey || !subject) {
+    console.error(
+      "Admin push configuration missing VAPID environment variables.",
+    );
+    return;
+  }
 
   const subscriptions = await query<{
     endpoint: string;
@@ -23,7 +28,10 @@ export async function sendAdminOrderPush(orderId: string, orderCode: string) {
   }>(
     "SELECT endpoint,subscription FROM admin_push_subscriptions ORDER BY created_at DESC LIMIT 100",
   );
-  if (!subscriptions.rowCount) { console.warn("Admin push has no registered device subscriptions."); return; }
+  if (!subscriptions.rowCount) {
+    console.warn("Admin push has no registered device subscriptions.");
+    return;
+  }
 
   let delivered = 0;
   webpush.setVapidDetails(subject, publicKey, privateKey);
@@ -84,5 +92,9 @@ export async function sendAdminOrderPush(orderId: string, orderCode: string) {
       }
     }),
   );
-  console.info("Admin push delivery finished:", { order: orderCode.slice(-8), delivered, subscriptions: subscriptions.rowCount });
+  console.info("Admin push delivery finished:", {
+    order: orderCode.slice(-8),
+    delivered,
+    subscriptions: subscriptions.rowCount,
+  });
 }
