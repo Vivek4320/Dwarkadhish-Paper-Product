@@ -232,7 +232,9 @@ export default function AdminDashboard({
             </button>
           </div>
         </header>
-        <div className="px-4 pt-4 sm:px-7"><AdminPushSettings /></div>
+        <div className="px-4 pt-4 sm:px-7">
+          <AdminPushSettings />
+        </div>
 
         <div id="overview" className="mx-auto max-w-[1680px] px-4 py-6 sm:px-7">
           <div className="flex flex-wrap items-end justify-between gap-4">

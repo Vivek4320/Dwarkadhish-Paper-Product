@@ -37,7 +37,8 @@ export default function AdminPushSettings() {
     setMessage("");
     try {
       if (enabled) {
-        const registration = await navigator.serviceWorker.getRegistration("/sw.js");
+        const registration =
+          await navigator.serviceWorker.getRegistration("/sw.js");
         const subscription = await registration?.pushManager.getSubscription();
         if (subscription) {
           await fetch("/api/admin/push/subscriptions", {
@@ -65,7 +66,9 @@ export default function AdminPushSettings() {
       });
       const keyData = await keyResponse.json();
       if (!keyResponse.ok || typeof keyData.publicKey !== "string") {
-        throw new Error(keyData.error || "Push notifications are not configured yet.");
+        throw new Error(
+          keyData.error || "Push notifications are not configured yet.",
+        );
       }
 
       const registration = await navigator.serviceWorker.register("/sw.js");
@@ -74,7 +77,9 @@ export default function AdminPushSettings() {
         existing ||
         (await registration.pushManager.subscribe({
           userVisibleOnly: true,
-          applicationServerKey: decodeApplicationServerKey(keyData.publicKey) as BufferSource,
+          applicationServerKey: decodeApplicationServerKey(
+            keyData.publicKey,
+          ) as BufferSource,
         }));
       const saveResponse = await fetch("/api/admin/push/subscriptions", {
         method: "POST",
@@ -89,7 +94,9 @@ export default function AdminPushSettings() {
       setMessage("This device will receive new paid-order notifications.");
     } catch (error) {
       setMessage(
-        error instanceof Error ? error.message : "Could not update notification settings.",
+        error instanceof Error
+          ? error.message
+          : "Could not update notification settings.",
       );
     } finally {
       setBusy(false);
@@ -99,13 +106,19 @@ export default function AdminPushSettings() {
   return (
     <section className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#eadfc9] bg-[#fffaf1] p-4">
       <div>
-        <h2 className="text-sm font-bold text-[#211F1F]">New order notifications</h2>
+        <h2 className="text-sm font-bold text-[#211F1F]">
+          New order notifications
+        </h2>
         <p className="mt-1 text-xs leading-5 text-[#77716E]">
           {supported
             ? "Get a notification on this device when a payment is confirmed."
             : "This browser does not support web push notifications."}
         </p>
-        {message && <p role="status" className="mt-2 text-xs text-[#514B47]">{message}</p>}
+        {message && (
+          <p role="status" className="mt-2 text-xs text-[#514B47]">
+            {message}
+          </p>
+        )}
       </div>
       <button
         type="button"
@@ -113,7 +126,11 @@ export default function AdminPushSettings() {
         disabled={!supported || busy}
         className="min-h-10 rounded-lg bg-[#D71920] px-4 py-2 text-xs font-bold text-white disabled:cursor-not-allowed disabled:opacity-50"
       >
-        {busy ? "Saving…" : enabled ? "Turn off on this device" : "Enable notifications"}
+        {busy
+          ? "Saving…"
+          : enabled
+            ? "Turn off on this device"
+            : "Enable notifications"}
       </button>
     </section>
   );
