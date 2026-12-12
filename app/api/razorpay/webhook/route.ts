@@ -192,7 +192,9 @@ export async function POST(request: Request) {
       };
     });
     if (result.notice === "confirmed" && result.orderId && result.orderCode) {
-      void sendAdminOrderPush(result.orderId, result.orderCode).catch(console.error);
+      void sendAdminOrderPush(result.orderId, result.orderCode).catch(
+        console.error,
+      );
     }
     if (result.email && result.orderId) {
       const isRefund = result.notice === "refund_processed";
