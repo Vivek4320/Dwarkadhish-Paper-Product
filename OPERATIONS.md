@@ -43,7 +43,6 @@ It writes a compressed `pg_dump` in custom format and uploads it to `database-ba
 
 Checkout, payment verification, coupon validation, photo upload, and admin login use PostgreSQL-backed rate limits. `npm run test:backend` runs the built-in Node test suite for order transitions and coupon arithmetic. GitHub Actions runs those tests and ESLint on pushes and pull requests to `main`.
 
-
 ## Admin order push notifications
 
 The admin dashboard can send Web Push alerts to devices that opt in. Configure these environment variables in the deployment and local `.env.local`:
