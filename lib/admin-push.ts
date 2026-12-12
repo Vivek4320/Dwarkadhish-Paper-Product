@@ -32,7 +32,7 @@ export async function sendAdminOrderPush(orderId: string, orderCode: string) {
 `INSERT INTO notification_outbox(order_id,kind,recipient,claimed_at)
          VALUES($1,'admin-push',$2,now())
          ON CONFLICT(order_id,kind,recipient) DO NOTHING
-         RETURNING id`
+         RETURNING id`,
         [orderId, row.endpoint],
       );
       if (!claim.rowCount) return;
