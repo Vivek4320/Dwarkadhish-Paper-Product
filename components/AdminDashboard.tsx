@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import AdminOrderDesignDownload from "./AdminOrderDesignDownload";
 import AdminTrackingEditor from "./AdminTrackingEditor";
 import AdminOrderStatus from "./AdminOrderStatus";
+import AdminPushSettings from "./AdminPushSettings";
 import type { PhotoFitMode } from "../lib/templates";
 
 type DashboardOrder = {
@@ -231,6 +232,7 @@ export default function AdminDashboard({
             </button>
           </div>
         </header>
+        <div className="px-4 pt-4 sm:px-7"><AdminPushSettings /></div>
 
         <div id="overview" className="mx-auto max-w-[1680px] px-4 py-6 sm:px-7">
           <div className="flex flex-wrap items-end justify-between gap-4">
