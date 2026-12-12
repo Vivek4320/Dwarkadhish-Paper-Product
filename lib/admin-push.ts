@@ -29,7 +29,7 @@ export async function sendAdminOrderPush(orderId: string, orderCode: string) {
   await Promise.all(
     subscriptions.rows.map(async (row) => {
       const claim = await query<{ id: number }>(
-`INSERT INTO notification_outbox(order_id,kind,recipient,claimed_at)
+        `INSERT INTO notification_outbox(order_id,kind,recipient,claimed_at)
          VALUES($1,'admin-push',$2,now())
          ON CONFLICT(order_id,kind,recipient) DO NOTHING
          RETURNING id`,
