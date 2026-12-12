@@ -57,14 +57,6 @@ export default function AdminPushSettings() {
         return;
       }
 
-      const permission =
-        Notification.permission === "default"
-          ? await Notification.requestPermission()
-          : Notification.permission;
-      if (permission !== "granted") {
-        throw new Error("Allow notifications in your browser settings first.");
-      }
-
       const keyResponse = await fetch("/api/admin/push/public-key", {
         cache: "no-store",
       });
@@ -73,6 +65,14 @@ export default function AdminPushSettings() {
         throw new Error(
           keyData.error || "Push notifications are not configured yet.",
         );
+      }
+
+      const permission =
+        Notification.permission === "default"
+          ? await Notification.requestPermission()
+          : Notification.permission;
+      if (permission !== "granted") {
+        throw new Error("Allow notifications in your browser settings first.");
       }
 
       const registration = await navigator.serviceWorker.register("/sw.js");
