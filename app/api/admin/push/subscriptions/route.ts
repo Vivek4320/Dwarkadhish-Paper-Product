@@ -22,11 +22,17 @@ function isSubscription(value: unknown): value is AdminPushSubscription {
 
 export async function POST(request: Request) {
   if (!(await hasAdminSession()))
-    return NextResponse.json({ error: "Admin sign-in required." }, { status: 401 });
+    return NextResponse.json(
+      { error: "Admin sign-in required." },
+      { status: 401 },
+    );
   const body = await request.json().catch(() => null);
   const subscription = body?.subscription;
   if (!isSubscription(subscription))
-    return NextResponse.json({ error: "Invalid push subscription." }, { status: 400 });
+    return NextResponse.json(
+      { error: "Invalid push subscription." },
+      { status: 400 },
+    );
 
   await query(
     `INSERT INTO admin_push_subscriptions(endpoint,subscription,user_agent)
@@ -44,11 +50,19 @@ export async function POST(request: Request) {
 
 export async function DELETE(request: Request) {
   if (!(await hasAdminSession()))
-    return NextResponse.json({ error: "Admin sign-in required." }, { status: 401 });
+    return NextResponse.json(
+      { error: "Admin sign-in required." },
+      { status: 401 },
+    );
   const body = await request.json().catch(() => null);
   const endpoint = typeof body?.endpoint === "string" ? body.endpoint : "";
   if (!endpoint || endpoint.length > 2000)
-    return NextResponse.json({ error: "Invalid subscription endpoint." }, { status: 400 });
-  await query("DELETE FROM admin_push_subscriptions WHERE endpoint=$1", [endpoint]);
+    return NextResponse.json(
+      { error: "Invalid subscription endpoint." },
+      { status: 400 },
+    );
+  await query("DELETE FROM admin_push_subscriptions WHERE endpoint=$1", [
+    endpoint,
+  ]);
   return NextResponse.json({ success: true });
 }
