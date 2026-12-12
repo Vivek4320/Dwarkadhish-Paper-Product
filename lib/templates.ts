@@ -16,6 +16,10 @@ export type BookTemplate = {
 export const CANVAS_WIDTH = 1440;
 export const CANVAS_HEIGHT = 1000;
 
+/** Public asset paths used by the notebook branding layer and design tests. */
+export const PRODUCT_LABEL_PATH = "branding/product-label.png";
+export const WARRIOR_LOGO_PATH = "branding/warrior-logo.png";
+
 /** Active cover templates shown in the customizer. */
 export const BOOK_TEMPLATES: readonly BookTemplate[] = [
   {
@@ -187,6 +191,32 @@ export function getTemplate(templateId?: string | null): BookTemplate {
 }
 
 export type Rect = { x: number; y: number; width: number; height: number };
+
+
+/** Branding image boxes in the shared 1440x1000 open-notebook canvas. */
+export function getBrandingBoxes(spineStart: number): {
+  label: Rect;
+  logo: Rect;
+} {
+  const spineX = (spineStart / 100) * CANVAS_WIDTH;
+  const frontStart = ((100 - spineStart) / 100) * CANVAS_WIDTH;
+  const labelWidth = Math.min(300, Math.max(180, spineX - 24));
+  const logoWidth = 118;
+  return {
+    label: {
+      x: 12,
+      y: CANVAS_HEIGHT - 112,
+      width: labelWidth,
+      height: 96,
+    },
+    logo: {
+      x: Math.max(frontStart + 12, CANVAS_WIDTH - logoWidth - 18),
+      y: 18,
+      width: logoWidth,
+      height: 54,
+    },
+  };
+}
 
 /** Exact photo clipping rectangle on the 1440x1000 spread for a given side and fit mode. */
 export function getPhotoSlotRect(
