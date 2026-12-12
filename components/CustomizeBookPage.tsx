@@ -62,13 +62,21 @@ export default function CustomizeBookPage() {
 
   useEffect(() => {
     fetch("/api/pricing", { cache: "no-store" })
-      .then((response) => response.json())
+      .then((response) => {
+        if (!response.ok) throw new Error("Price request failed.");
+        return response.json();
+      })
       .then((data: { pagePrices?: Record<number, number> }) => {
-        if (data.pagePrices) setServerPrices(data.pagePrices);
+        const price = data.pagePrices?.[176];
+        if (typeof price !== "number") {
+          throw new Error("Price is missing.");
+        }
+        setServerPrices(data.pagePrices || {});
+        setMessage("");
       })
       .catch(() =>
         setMessage(
-          "Unable to load current prices. Please refresh and try again.",
+          "Unable to load current price. Please refresh and try again.",
         ),
       );
   }, []);
@@ -886,7 +894,7 @@ export default function CustomizeBookPage() {
                 <button
                   type="button"
                   onClick={() => submitDesign("cart")}
-                  disabled={cartBusy}
+                  disabled={cartBusy || !unitPrice}
                   className="min-h-12 rounded-lg border border-[#DF151D] bg-[#FFF5F5] px-4 text-xs font-bold text-[#DF151D] transition hover:bg-[#ffe8e8]"
                 >
                   {cartBusy ? "Adding..." : "＋ Add to Cart"}
@@ -894,6 +902,7 @@ export default function CustomizeBookPage() {
                 <button
                   type="button"
                   onClick={() => submitDesign("buy")}
+                  disabled={!unitPrice}
                   className="min-h-12 rounded-lg border border-[#DF151D] bg-[#DF151D] px-4 text-xs font-bold text-white transition hover:bg-[#b91620]"
                 >
                   Buy Now →
