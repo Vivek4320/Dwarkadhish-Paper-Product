@@ -15,7 +15,7 @@ export async function sendAdminOrderPush(orderId: string, orderCode: string) {
   const publicKey = process.env.VAPID_PUBLIC_KEY;
   const privateKey = process.env.VAPID_PRIVATE_KEY;
   const subject = process.env.VAPID_SUBJECT;
-  if (!publicKey || !privateKey || !subject) return;
+  if (!publicKey || !privateKey || !subject) { console.error("Admin push configuration missing VAPID environment variables."); return; }
 
   const subscriptions = await query<{
     endpoint: string;
@@ -23,8 +23,9 @@ export async function sendAdminOrderPush(orderId: string, orderCode: string) {
   }>(
     "SELECT endpoint,subscription FROM admin_push_subscriptions ORDER BY created_at DESC LIMIT 100",
   );
-  if (!subscriptions.rowCount) return;
+  if (!subscriptions.rowCount) { console.warn("Admin push has no registered device subscriptions."); return; }
 
+  let delivered = 0;
   webpush.setVapidDetails(subject, publicKey, privateKey);
   await Promise.all(
     subscriptions.rows.map(async (row) => {
@@ -34,7 +35,7 @@ export async function sendAdminOrderPush(orderId: string, orderCode: string) {
          ON CONFLICT(order_id,kind,recipient) DO UPDATE
            SET claimed_at=now(),attempts=notification_outbox.attempts+1
            WHERE notification_outbox.sent_at IS NULL
-             AND notification_outbox.claimed_at IS NULL
+             AND (notification_outbox.claimed_at IS NULL OR notification_outbox.claimed_at < now() - interval '5 minutes')
          RETURNING id`,
         [orderId, row.endpoint],
       );
@@ -58,6 +59,7 @@ export async function sendAdminOrderPush(orderId: string, orderCode: string) {
           "UPDATE notification_outbox SET sent_at=now() WHERE id=$1",
           [claim.rows[0].id],
         );
+        delivered += 1;
       } catch (error) {
         const statusCode =
           typeof error === "object" && error !== null && "statusCode" in error
@@ -82,4 +84,5 @@ export async function sendAdminOrderPush(orderId: string, orderCode: string) {
       }
     }),
   );
+  console.info("Admin push delivery finished:", { order: orderCode.slice(-8), delivered, subscriptions: subscriptions.rowCount });
 }
