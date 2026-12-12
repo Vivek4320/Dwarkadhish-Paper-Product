@@ -11,10 +11,7 @@ export function getVapidPublicKey() {
   return process.env.VAPID_PUBLIC_KEY || "";
 }
 
-export async function sendAdminOrderPush(
-  orderId: string,
-  orderCode: string,
-) {
+export async function sendAdminOrderPush(orderId: string, orderCode: string) {
   const publicKey = process.env.VAPID_PUBLIC_KEY;
   const privateKey = process.env.VAPID_PRIVATE_KEY;
   const subject = process.env.VAPID_SUBJECT;
@@ -56,21 +53,24 @@ export async function sendAdminOrderPush(
           }),
           { TTL: 86400, urgency: "high" },
         );
-        await query("UPDATE notification_outbox SET sent_at=now() WHERE id=$1", [
-          claim.rows[0].id,
-        ]);
+        await query(
+          "UPDATE notification_outbox SET sent_at=now() WHERE id=$1",
+          [claim.rows[0].id],
+        );
       } catch (error) {
         const statusCode =
           typeof error === "object" && error !== null && "statusCode" in error
             ? Number((error as { statusCode?: unknown }).statusCode)
             : 0;
         if (statusCode === 404 || statusCode === 410) {
-          await query("DELETE FROM admin_push_subscriptions WHERE endpoint=$1", [
-            row.endpoint,
-          ]);
-          await query("UPDATE notification_outbox SET sent_at=now() WHERE id=$1", [
-            claim.rows[0].id,
-          ]);
+          await query(
+            "DELETE FROM admin_push_subscriptions WHERE endpoint=$1",
+            [row.endpoint],
+          );
+          await query(
+            "UPDATE notification_outbox SET sent_at=now() WHERE id=$1",
+            [claim.rows[0].id],
+          );
           return;
         }
         await query(
