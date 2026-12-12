@@ -42,3 +42,13 @@ It writes a compressed `pg_dump` in custom format and uploads it to `database-ba
 `/api/health` reports database readiness and whether optional integrations are configured. `ERROR_REPORTING_WEBHOOK_URL` receives JSON reports for unhandled Next.js request errors and explicitly reported integration failures. Connect it to a private error-ingestion endpoint; do not point it at a public URL.
 
 Checkout, payment verification, coupon validation, photo upload, and admin login use PostgreSQL-backed rate limits. `npm run test:backend` runs the built-in Node test suite for order transitions and coupon arithmetic. GitHub Actions runs those tests and ESLint on pushes and pull requests to `main`.
+
+
+## Admin order push notifications
+
+The admin dashboard can send Web Push alerts to devices that opt in. Configure these environment variables in the deployment and local `.env.local`:
+
+- `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY`: generate with `npx web-push generate-vapid-keys`. Keep the private key server-only; never commit it or expose it to client code.
+- `VAPID_SUBJECT`: a contact URI such as `mailto:admin@your-domain.com`.
+
+After deploying over HTTPS, sign in to `/admin` on each PC or phone and press **Enable notifications**, then allow the browser prompt. New paid-order alerts are sent after payment verification and open the admin dashboard when tapped. iPhone/iPad users need iOS/iPadOS 16.4 or later and must add the site to the Home Screen before enabling Web Push. The service worker is `/sw.js`; subscriptions are stored in PostgreSQL and invalid device subscriptions are removed automatically.
