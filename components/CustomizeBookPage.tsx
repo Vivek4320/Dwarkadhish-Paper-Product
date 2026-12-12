@@ -16,11 +16,8 @@ import {
 } from "../lib/templates";
 
 const pageOptions = [
-  { pages: 200 },
-  { pages: 184 },
-  { pages: 160 },
-  { pages: 144 },
-  { pages: 104 },
+  { pages: 176, label: "176 pages" },
+  
 ];
 
 export default function CustomizeBookPage() {
@@ -60,7 +57,7 @@ export default function CustomizeBookPage() {
   const [activeCover, setActiveCover] = useState<"front" | "back">("front");
   const [quantity, setQuantity] = useState(MIN_ORDER_QUANTITY);
   const [serverPrices, setServerPrices] = useState<Record<number, number>>({});
-  const [pages, setPages] = useState(200);
+  const [pages, setPages] = useState(176);
   const [uploadedImage, setUploadedImage] = useState<string | null>(null);
   const [message, setMessage] = useState("");
   const [addedToCart, setAddedToCart] = useState(false);
@@ -208,7 +205,7 @@ export default function CustomizeBookPage() {
     setBackPhotoPosition({ x: 50, y: 50 });
     setActiveCover("front");
     setQuantity(MIN_ORDER_QUANTITY);
-    setPages(200);
+    setPages(176);
     setUploadedImage(null);
     setMessage("Design reset to Template 1.");
   }
@@ -954,7 +951,7 @@ export default function CustomizeBookPage() {
                 </div>
                 <div>
                   <dt className="inline font-semibold">Pages: </dt>
-                  <dd className="inline">200 · 184 · 160 · 144 · 104</dd>
+                  <dd className="inline">176 </dd>
                 </div>
                 <div>
                   <dt className="inline font-semibold">M.R.P.: </dt>
