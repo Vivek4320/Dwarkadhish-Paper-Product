@@ -192,7 +192,6 @@ export function getTemplate(templateId?: string | null): BookTemplate {
 
 export type Rect = { x: number; y: number; width: number; height: number };
 
-
 /** Branding image boxes in the shared 1440x1000 open-notebook canvas. */
 export function getBrandingBoxes(spineStart: number): {
   label: Rect;
