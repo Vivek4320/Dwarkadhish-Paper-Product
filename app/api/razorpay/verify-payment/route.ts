@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { query, transaction } from "../../../../lib/db";
+import { sendAdminOrderPush } from "../../../../lib/admin-push";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import {
   rateLimit,
@@ -236,6 +237,7 @@ export async function POST(request: Request) {
     if ("error" in state)
       return NextResponse.json({ error: state.error }, { status: 409 });
     if (state.newlyPaid) {
+      void sendAdminOrderPush(state.id, order.id).catch(console.error);
       const customer =
         typeof state.customer === "string"
           ? JSON.parse(state.customer)
