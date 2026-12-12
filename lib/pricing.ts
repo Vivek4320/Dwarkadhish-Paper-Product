@@ -6,6 +6,7 @@
  */
 export const PAGE_PRICES: Record<number, number> = {
   200: 90,
+  176: 99,
   184: 84,
   160: 78,
   144: 72,
