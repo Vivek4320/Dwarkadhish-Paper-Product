@@ -115,6 +115,13 @@ CREATE TABLE IF NOT EXISTS api_rate_limits (
   count integer NOT NULL,
   reset_at timestamptz NOT NULL
 );
+CREATE TABLE IF NOT EXISTS admin_push_subscriptions (
+  endpoint text PRIMARY KEY,
+  subscription jsonb NOT NULL,
+  user_agent text,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
 CREATE TABLE IF NOT EXISTS notification_outbox (
   id bigserial PRIMARY KEY,
   order_id uuid REFERENCES customer_orders(id) ON DELETE CASCADE,
