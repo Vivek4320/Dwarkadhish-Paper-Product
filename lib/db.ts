@@ -19,9 +19,15 @@ const g = globalThis as unknown as {
 function getPool(): Pool {
   const url = process.env.DATABASE_URL;
   if (!url) throw new DbNotConfiguredError();
+  // pg-connection-string currently treats these legacy values as verify-full.
+  // Make that behavior explicit to avoid a compatibility warning before pg 9.
+  const connectionString = url.replace(
+    /([?&]sslmode=)(?:prefer|require|verify-ca)(?=(&|#|$))/i,
+    "$1verify-full",
+  );
   if (!g.__dwpPool) {
     g.__dwpPool = new Pool({
-      connectionString: url,
+      connectionString,
       max: Number(process.env.DB_POOL_MAX) || 3,
       idleTimeoutMillis: 10_000,
       // Neon wakes from "scale to zero" in about a second.
