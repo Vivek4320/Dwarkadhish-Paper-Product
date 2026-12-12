@@ -31,7 +31,10 @@ export async function sendAdminOrderPush(orderId: string, orderCode: string) {
       const claim = await query<{ id: number }>(
         `INSERT INTO notification_outbox(order_id,kind,recipient,claimed_at)
          VALUES($1,'admin-push',$2,now())
-         ON CONFLICT(order_id,kind,recipient) DO NOTHING
+         ON CONFLICT(order_id,kind,recipient) DO UPDATE
+           SET claimed_at=now(),attempts=notification_outbox.attempts+1
+           WHERE notification_outbox.sent_at IS NULL
+             AND notification_outbox.claimed_at IS NULL
          RETURNING id`,
         [orderId, row.endpoint],
       );
