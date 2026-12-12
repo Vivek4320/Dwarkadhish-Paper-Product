@@ -128,10 +128,12 @@ CREATE TABLE IF NOT EXISTS notification_outbox (
   kind text NOT NULL,
   recipient text NOT NULL,
   sent_at timestamptz,
+  claimed_at timestamptz,
   attempts integer NOT NULL DEFAULT 0,
   created_at timestamptz NOT NULL DEFAULT now(),
   UNIQUE(order_id, kind, recipient)
 );
+ALTER TABLE notification_outbox ADD COLUMN IF NOT EXISTS claimed_at timestamptz;
 CREATE TABLE IF NOT EXISTS refunds (
   id text PRIMARY KEY,
   razorpay_refund_id text UNIQUE,
