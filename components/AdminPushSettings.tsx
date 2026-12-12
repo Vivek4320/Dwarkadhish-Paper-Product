@@ -13,6 +13,18 @@ function decodeApplicationServerKey(key: string): Uint8Array {
   return bytes;
 }
 
+async function saveSubscription(subscription: PushSubscription) {
+  const response = await fetch("/api/admin/push/subscriptions", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ subscription: subscription.toJSON() }),
+  });
+  if (!response.ok) {
+    const data = await response.json().catch(() => ({}));
+    throw new Error(data.error || "Could not save this device.");
+  }
+}
+
 export default function AdminPushSettings() {
   const [supported, setSupported] = useState(true);
   const [enabled, setEnabled] = useState(false);
@@ -31,8 +43,19 @@ export default function AdminPushSettings() {
     navigator.serviceWorker
       .getRegistration("/sw.js")
       .then((registration) => registration?.pushManager.getSubscription())
-      .then((subscription) => setEnabled(Boolean(subscription)))
-      .catch(() => undefined);
+      .then(async (subscription) => {
+        if (!subscription) return;
+        // The server may have lost this device (new database, expired row).
+        await saveSubscription(subscription);
+        setEnabled(true);
+      })
+      .catch((error) =>
+        setMessage(
+          error instanceof Error
+            ? error.message
+            : "Could not sync this device.",
+        ),
+      );
   }, []);
 
   async function toggleNotifications() {
@@ -75,25 +98,19 @@ export default function AdminPushSettings() {
         throw new Error("Allow notifications in your browser settings first.");
       }
 
-      const registration = await navigator.serviceWorker.register("/sw.js");
+      await navigator.serviceWorker.register("/sw.js");
+      // subscribe() can fail until the worker is active.
+      const registration = await navigator.serviceWorker.ready;
+      // Drop any old subscription so it always matches the current VAPID key.
       const existing = await registration.pushManager.getSubscription();
-      const subscription =
-        existing ||
-        (await registration.pushManager.subscribe({
-          userVisibleOnly: true,
-          applicationServerKey: decodeApplicationServerKey(
-            keyData.publicKey,
-          ) as BufferSource,
-        }));
-      const saveResponse = await fetch("/api/admin/push/subscriptions", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ subscription: subscription.toJSON() }),
+      await existing?.unsubscribe();
+      const subscription = await registration.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: decodeApplicationServerKey(
+          keyData.publicKey,
+        ) as BufferSource,
       });
-      const saveData = await saveResponse.json();
-      if (!saveResponse.ok) {
-        throw new Error(saveData.error || "Could not save this device.");
-      }
+      await saveSubscription(subscription);
       setEnabled(true);
       setMessage("This device will receive new paid-order notifications.");
     } catch (error) {
@@ -102,6 +119,20 @@ export default function AdminPushSettings() {
           ? error.message
           : "Could not update notification settings.",
       );
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function sendTest() {
+    setBusy(true);
+    setMessage("Sending test…");
+    try {
+      const response = await fetch("/api/admin/push/test", { method: "POST" });
+      const data = await response.json();
+      setMessage(data.message || data.error || "Test failed.");
+    } catch {
+      setMessage("Could not reach the server.");
     } finally {
       setBusy(false);
     }
@@ -124,6 +155,16 @@ export default function AdminPushSettings() {
           </p>
         )}
       </div>
+      {enabled && (
+        <button
+          type="button"
+          onClick={() => void sendTest()}
+          disabled={busy}
+          className="min-h-10 rounded-lg border border-[#D71920] px-4 py-2 text-xs font-bold text-[#D71920] disabled:opacity-50"
+        >
+          Send test
+        </button>
+      )}
       <button
         type="button"
         onClick={() => void toggleNotifications()}
