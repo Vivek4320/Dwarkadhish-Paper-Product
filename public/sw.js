@@ -3,7 +3,9 @@ self.addEventListener("push", (event) => {
   try {
     payload = event.data ? event.data.json() : {};
   } catch {
-    payload = { body: event.data ? event.data.text() : "A new order has arrived." };
+    payload = {
+      body: event.data ? event.data.text() : "A new order has arrived.",
+    };
   }
 
   const title = payload.title || "Dwarkadhish Paper Products";
@@ -19,16 +21,21 @@ self.addEventListener("push", (event) => {
 
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
-  const target = new URL(event.notification.data?.url || "/admin", self.location.origin).href;
+  const target = new URL(
+    event.notification.data?.url || "/admin",
+    self.location.origin,
+  ).href;
   event.waitUntil(
-    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((windows) => {
-      for (const client of windows) {
-        if ("focus" in client) {
-          client.navigate(target);
-          return client.focus();
+    self.clients
+      .matchAll({ type: "window", includeUncontrolled: true })
+      .then((windows) => {
+        for (const client of windows) {
+          if ("focus" in client) {
+            client.navigate(target);
+            return client.focus();
+          }
         }
-      }
-      return self.clients.openWindow(target);
-    }),
+        return self.clients.openWindow(target);
+      }),
   );
 });
