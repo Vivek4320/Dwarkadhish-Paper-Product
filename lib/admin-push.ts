@@ -29,12 +29,10 @@ export async function sendAdminOrderPush(orderId: string, orderCode: string) {
   await Promise.all(
     subscriptions.rows.map(async (row) => {
       const claim = await query<{ id: number }>(
-        `INSERT INTO notification_outbox(order_id,kind,recipient)
-         VALUES($1,'admin-push',$2)
-         ON CONFLICT(order_id,kind,recipient) DO UPDATE
-           SET attempts=notification_outbox.attempts+1
-           WHERE notification_outbox.sent_at IS NULL
-         RETURNING id`,
+`INSERT INTO notification_outbox(order_id,kind,recipient,claimed_at)
+         VALUES($1,'admin-push',$2,now())
+         ON CONFLICT(order_id,kind,recipient) DO NOTHING
+         RETURNING id`
         [orderId, row.endpoint],
       );
       if (!claim.rowCount) return;
@@ -74,7 +72,7 @@ export async function sendAdminOrderPush(orderId: string, orderCode: string) {
           return;
         }
         await query(
-          "UPDATE notification_outbox SET attempts=attempts+1 WHERE id=$1",
+          "UPDATE notification_outbox SET attempts=attempts+1,claimed_at=NULL WHERE id=$1",
           [claim.rows[0].id],
         );
         console.error("Admin push delivery failed:", statusCode || error);
