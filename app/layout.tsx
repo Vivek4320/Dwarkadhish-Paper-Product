@@ -1,4 +1,5 @@
 import { ClerkProvider } from "@clerk/nextjs";
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import CookieConsent from "../components/CookieConsent";
 import MobileBottomNav from "../components/MobileBottomNav";
@@ -22,7 +23,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <ClerkProvider>
           {children}
-          <MobileBottomNav />
+          <Suspense fallback={null}>
+            <MobileBottomNav />
+          </Suspense>
           <CookieConsent />
         </ClerkProvider>
       </body>
