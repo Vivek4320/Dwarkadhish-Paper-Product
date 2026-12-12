@@ -1,6 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { transaction } from "../../../../lib/db";
+import { sendAdminOrderPush } from "../../../../lib/admin-push";
 import { reportError, sendOrderNotification } from "../../../../lib/operations";
 
 export async function POST(request: Request) {
@@ -190,6 +191,9 @@ export async function POST(request: Request) {
         amount: 0,
       };
     });
+    if (result.notice === "confirmed" && result.orderId && result.orderCode) {
+      void sendAdminOrderPush(result.orderId, result.orderCode).catch(console.error);
+    }
     if (result.email && result.orderId) {
       const isRefund = result.notice === "refund_processed";
       void sendOrderNotification(
