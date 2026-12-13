@@ -1,11 +1,10 @@
-import { NextResponse, connection } from "next/server";
+import { NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { query } from "../../../lib/db";
 import { rateLimit } from "../../../lib/operations";
 
 export async function GET() {
   try {
-    await connection();
     // Use the auth context established by Clerk's Next.js proxy middleware.
     const { isAuthenticated, userId } = await auth();
     if (!isAuthenticated || !userId) {
