@@ -40,7 +40,11 @@ const bookCategories: {
   },
 ];
 
-export default function CustomizeBookPage({ category }: { category: BookCategory }) {
+export default function CustomizeBookPage({
+  category,
+}: {
+  category: BookCategory;
+}) {
   const router = useRouter();
   const { isLoaded, isSignedIn } = useUser();
   const [templateId, setTemplateId] = useState<string>(BOOK_TEMPLATES[0].id);
@@ -362,14 +366,22 @@ export default function CustomizeBookPage({ category }: { category: BookCategory
             Customise your notebook
           </h1>
           <p className="mt-3 max-w-3xl text-sm leading-6 text-[#6E6966] sm:text-[15px]">
-            Personalise your cover, adjust quantity and prepare your notebook design.
+            Personalise your cover, adjust quantity and prepare your notebook
+            design.
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E9E3DD] bg-[#FDFBF8] p-4">
             <div>
-              <span className="block text-[10px] font-bold uppercase tracking-wider text-[#8A7A69]">Selected category</span>
-              <span className="mt-1 block text-sm font-bold">{bookCategories.find((item) => item.id === category)?.label}</span>
+              <span className="block text-[10px] font-bold uppercase tracking-wider text-[#8A7A69]">
+                Selected category
+              </span>
+              <span className="mt-1 block text-sm font-bold">
+                {bookCategories.find((item) => item.id === category)?.label}
+              </span>
             </div>
-            <Link href="/customize-book" className="rounded-lg border border-[#D71920] bg-white px-4 py-2.5 text-xs font-bold text-[#D71920] transition hover:bg-[#FFF5F4]">
+            <Link
+              href="/customize-book"
+              className="rounded-lg border border-[#D71920] bg-white px-4 py-2.5 text-xs font-bold text-[#D71920] transition hover:bg-[#FFF5F4]"
+            >
               ← Change category
             </Link>
           </div>
