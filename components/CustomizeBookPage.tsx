@@ -18,10 +18,26 @@ import {
 const pageOptions = [{ pages: 176, label: "176 pages" }];
 
 type BookCategory = "classic" | "nature" | "cooperative";
-const bookCategories: { id: BookCategory; label: string; description: string }[] = [
-  { id: "classic", label: "Classic", description: "Existing notebook cover designs" },
-  { id: "nature", label: "Nature", description: "Nature collection · templates coming soon" },
-  { id: "cooperative", label: "Co-operative Company", description: "Company collection · templates coming soon" },
+const bookCategories: {
+  id: BookCategory;
+  label: string;
+  description: string;
+}[] = [
+  {
+    id: "classic",
+    label: "Classic",
+    description: "Existing notebook cover designs",
+  },
+  {
+    id: "nature",
+    label: "Nature",
+    description: "Nature collection · templates coming soon",
+  },
+  {
+    id: "cooperative",
+    label: "Co-operative Company",
+    description: "Company collection · templates coming soon",
+  },
 ];
 
 export default function CustomizeBookPage() {
@@ -347,7 +363,8 @@ export default function CustomizeBookPage() {
             Customise your notebook
           </h1>
           <p className="mt-3 max-w-3xl text-sm leading-6 text-[#6E6966] sm:text-[15px]">
-            Choose a book category, personalise the cover and set your order quantity.
+            Choose a book category, personalise the cover and set your order
+            quantity.
           </p>
           <div className="mt-6 grid gap-3 sm:grid-cols-3">
             {bookCategories.map((bookCategory) => (
@@ -362,7 +379,9 @@ export default function CustomizeBookPage() {
                     : "border-[#E9E3DD] bg-white hover:border-[#D7B4A9]"
                 }`}
               >
-                <span className="block text-sm font-bold">{bookCategory.label}</span>
+                <span className="block text-sm font-bold">
+                  {bookCategory.label}
+                </span>
                 <span className="mt-1 block text-[11px] leading-5 text-[#77716E]">
                   {bookCategory.description}
                 </span>
@@ -462,105 +481,114 @@ export default function CustomizeBookPage() {
             <div className="border-b border-[#F0ECE8] pb-6">
               {category === "classic" ? (
                 <>
-              <div className="flex items-center justify-between gap-3">
-                <h2 className="text-base font-bold">01. Select Template</h2>
-                <span className="rounded-full bg-[#FFF2F0] px-3 py-1 text-[10px] font-bold text-[#D71920]">
-                  {BOOK_TEMPLATES.length} designs
-                </span>
-              </div>
+                  <div className="flex items-center justify-between gap-3">
+                    <h2 className="text-base font-bold">01. Select Template</h2>
+                    <span className="rounded-full bg-[#FFF2F0] px-3 py-1 text-[10px] font-bold text-[#D71920]">
+                      {BOOK_TEMPLATES.length} designs
+                    </span>
+                  </div>
 
-              <div className="mt-4 rounded-xl border border-[#E9E3DD] bg-[#FDFBF8] p-3 sm:p-4">
-                <div className="mb-3 flex items-center justify-between gap-2">
-                  <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#8A7A69]">
-                    Currently selected
-                  </span>
-                  <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-[#D71920] ring-1 ring-[#E9D5D1]">
-                    {selectedTemplate.name}
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setShowAllTemplates(false)}
-                  className="group mx-auto block w-full max-w-[520px] text-left"
-                  aria-label={`Selected ${selectedTemplate.name}`}
-                >
-                  <span className="relative block w-full overflow-hidden rounded-lg bg-white ring-1 ring-[#E8E0D7]">
-                    <BookCoverSpread
-                      design={{ templateId: selectedTemplate.id }}
-                      ariaLabel={`${selectedTemplate.name} preview`}
-                      className="transition-transform duration-300 group-hover:scale-[1.015]"
-                    />
-                  </span>
-                </button>
-                <p className="mt-2 text-center text-[11px] font-semibold text-[#514B47]">
-                  {selectedTemplate.name}
-                </p>
-              </div>
-
-              <div className="mt-5">
-                <div className="mb-3 flex items-center justify-between gap-3">
-                  <p className="text-xs font-bold text-[#302B28]">
-                    More cover designs
-                  </p>
-                  <p className="text-[10px] text-[#8A817A]">
-                    Swipe to explore →
-                  </p>
-                </div>
-
-                <div
-                  className={
-                    showAllTemplates
-                      ? "customize-template-grid grid grid-cols-2 gap-3 sm:grid-cols-3"
-                      : "flex gap-3 overflow-x-auto overscroll-x-contain pb-3 snap-x snap-mandatory"
-                  }
-                  style={{ scrollbarWidth: "thin" }}
-                >
-                  {BOOK_TEMPLATES.filter(
-                    (template) => template.id !== templateId,
-                  ).map((template) => (
+                  <div className="mt-4 rounded-xl border border-[#E9E3DD] bg-[#FDFBF8] p-3 sm:p-4">
+                    <div className="mb-3 flex items-center justify-between gap-2">
+                      <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#8A7A69]">
+                        Currently selected
+                      </span>
+                      <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-[#D71920] ring-1 ring-[#E9D5D1]">
+                        {selectedTemplate.name}
+                      </span>
+                    </div>
                     <button
-                      key={template.id}
                       type="button"
-                      onClick={() => selectTemplate(template.id)}
-                      className={`group rounded-xl border bg-white p-2 text-left transition snap-start ${showAllTemplates ? "w-full" : "w-[148px] shrink-0 sm:w-[160px]"} ${templateId === template.id ? "border-[#D71920] ring-2 ring-[#D71920]/10" : "border-[#E9E3DD] hover:border-[#D7B4A9]"}`}
+                      onClick={() => setShowAllTemplates(false)}
+                      className="group mx-auto block w-full max-w-[520px] text-left"
+                      aria-label={`Selected ${selectedTemplate.name}`}
                     >
-                      <span className="relative block w-full overflow-hidden rounded-lg bg-[#F5F2ED]">
+                      <span className="relative block w-full overflow-hidden rounded-lg bg-white ring-1 ring-[#E8E0D7]">
                         <BookCoverSpread
-                          design={{ templateId: template.id }}
-                          ariaLabel={template.name}
-                          className="transition-transform duration-300 group-hover:scale-[1.04]"
+                          design={{ templateId: selectedTemplate.id }}
+                          ariaLabel={`${selectedTemplate.name} preview`}
+                          className="transition-transform duration-300 group-hover:scale-[1.015]"
                         />
                       </span>
-                      <span className="mt-2 flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-semibold text-[#514B47]">
-                          {template.name}
-                        </span>
-                        <span
-                          className="text-xs text-[#D71920]"
-                          aria-hidden="true"
+                    </button>
+                    <p className="mt-2 text-center text-[11px] font-semibold text-[#514B47]">
+                      {selectedTemplate.name}
+                    </p>
+                  </div>
+
+                  <div className="mt-5">
+                    <div className="mb-3 flex items-center justify-between gap-3">
+                      <p className="text-xs font-bold text-[#302B28]">
+                        More cover designs
+                      </p>
+                      <p className="text-[10px] text-[#8A817A]">
+                        Swipe to explore →
+                      </p>
+                    </div>
+
+                    <div
+                      className={
+                        showAllTemplates
+                          ? "customize-template-grid grid grid-cols-2 gap-3 sm:grid-cols-3"
+                          : "flex gap-3 overflow-x-auto overscroll-x-contain pb-3 snap-x snap-mandatory"
+                      }
+                      style={{ scrollbarWidth: "thin" }}
+                    >
+                      {BOOK_TEMPLATES.filter(
+                        (template) => template.id !== templateId,
+                      ).map((template) => (
+                        <button
+                          key={template.id}
+                          type="button"
+                          onClick={() => selectTemplate(template.id)}
+                          className={`group rounded-xl border bg-white p-2 text-left transition snap-start ${showAllTemplates ? "w-full" : "w-[148px] shrink-0 sm:w-[160px]"} ${templateId === template.id ? "border-[#D71920] ring-2 ring-[#D71920]/10" : "border-[#E9E3DD] hover:border-[#D7B4A9]"}`}
                         >
-                          ↗
-                        </span>
+                          <span className="relative block w-full overflow-hidden rounded-lg bg-[#F5F2ED]">
+                            <BookCoverSpread
+                              design={{ templateId: template.id }}
+                              ariaLabel={template.name}
+                              className="transition-transform duration-300 group-hover:scale-[1.04]"
+                            />
+                          </span>
+                          <span className="mt-2 flex items-center justify-between gap-2">
+                            <span className="text-[11px] font-semibold text-[#514B47]">
+                              {template.name}
+                            </span>
+                            <span
+                              className="text-xs text-[#D71920]"
+                              aria-hidden="true"
+                            >
+                              ↗
+                            </span>
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setShowAllTemplates((value) => !value)}
+                      className="customize-template-toggle mt-3 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#D71920] bg-white px-4 text-xs font-bold text-[#D71920] transition hover:bg-[#FFF5F4]"
+                    >
+                      {showAllTemplates
+                        ? "Show carousel"
+                        : "Browse more templates"}
+                      <span aria-hidden="true">
+                        {showAllTemplates ? "↑" : "→"}
                       </span>
                     </button>
-                  ))}
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => setShowAllTemplates((value) => !value)}
-                  className="customize-template-toggle mt-3 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#D71920] bg-white px-4 text-xs font-bold text-[#D71920] transition hover:bg-[#FFF5F4]"
-                >
-                  {showAllTemplates ? "Show carousel" : "Browse more templates"}
-                  <span aria-hidden="true">{showAllTemplates ? "↑" : "→"}</span>
-                </button>
-              </div>
+                  </div>
                 </>
               ) : (
                 <div className="rounded-xl border border-dashed border-[#D5C9C1] bg-[#FDFBF9] p-6">
-                  <p className="text-sm font-bold">{bookCategories.find((item) => item.id === category)?.label} cover editor</p>
+                  <p className="text-sm font-bold">
+                    {bookCategories.find((item) => item.id === category)?.label}{" "}
+                    cover editor
+                  </p>
                   <p className="mt-2 text-xs leading-5 text-[#77716E]">
-                    Category selected. Cover templates for this collection will be added later. You can still upload photos, add cover text and prepare your notebook design below.
+                    Category selected. Cover templates for this collection will
+                    be added later. You can still upload photos, add cover text
+                    and prepare your notebook design below.
                   </p>
                 </div>
               )}

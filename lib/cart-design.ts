@@ -70,7 +70,10 @@ export function sanitizeDesign(raw: unknown): CartDesign {
   const d = DEFAULT_DESIGN;
   const r = isObject(raw) ? raw : {};
   return {
-    category: r.category === "nature" || r.category === "cooperative" ? r.category : "classic",
+    category:
+      r.category === "nature" || r.category === "cooperative"
+        ? r.category
+        : "classic",
     coverText: text(r.coverText, d.coverText),
     backCoverText: text(r.backCoverText, d.backCoverText),
     frontTextColor: color(r.frontTextColor, d.frontTextColor),
