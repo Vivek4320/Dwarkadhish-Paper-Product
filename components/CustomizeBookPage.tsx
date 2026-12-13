@@ -659,13 +659,13 @@ export default function CustomizeBookPage({
               )}
             </div>
 
-              <button
-                type="button"
-                onClick={resetDesign}
-                className="mt-5 rounded-lg border border-[#E9E3DD] px-4 py-3 text-xs font-semibold transition hover:border-[#D71920] hover:text-[#D71920]"
-              >
-                ↶ Reset Design
-              </button>
+            <button
+              type="button"
+              onClick={resetDesign}
+              className="mt-5 rounded-lg border border-[#E9E3DD] px-4 py-3 text-xs font-semibold transition hover:border-[#D71920] hover:text-[#D71920]"
+            >
+              ↶ Reset Design
+            </button>
 
             <div className="pt-6">
               <h2 className="text-base font-bold">02. Quantity &amp; Price</h2>
@@ -797,7 +797,6 @@ export default function CustomizeBookPage({
             options, MRP information and the Dwarkadhish manufacturer block
             remain permanent product elements.
           </p>
-          
         </section>
       </div>
     </main>
