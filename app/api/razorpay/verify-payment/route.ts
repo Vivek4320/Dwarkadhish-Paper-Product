@@ -2,6 +2,7 @@ import { after, NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { query, transaction } from "../../../../lib/db";
 import { sendAdminOrderPush } from "../../../../lib/admin-push";
+import { sendAdminTelegramOrderAlert } from "../../../../lib/admin-telegram";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import {
   rateLimit,
@@ -237,11 +238,16 @@ export async function POST(request: Request) {
     if ("error" in state)
       return NextResponse.json({ error: state.error }, { status: 409 });
     if (state.newlyPaid) {
-      after(() =>
-        sendAdminOrderPush(state.id, order.id).catch((error) =>
-          console.error("Admin order push task failed:", error),
-        ),
-      );
+      after(async () => {
+        await Promise.all([
+          sendAdminOrderPush(state.id, order.id).catch((error) =>
+            console.error("Admin order push task failed:", error),
+          ),
+          sendAdminTelegramOrderAlert(order.id).catch((error) =>
+            console.error("Telegram order alert task failed:", error),
+          ),
+        ]);
+      });
       const customer =
         typeof state.customer === "string"
           ? JSON.parse(state.customer)
