@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { SignIn, useUser } from "@clerk/nextjs";
 import { ChangeEvent, useEffect, useState } from "react";
@@ -797,6 +798,16 @@ export default function CustomizeBookPage({
             options, MRP information and the Dwarkadhish manufacturer block
             remain permanent product elements.
           </p>
+          <div className="mt-7 w-full overflow-hidden rounded-xl">
+            <Image
+              src="/branding/product-label.png"
+              alt="Dwarkadhish notebook product label and fixed manufacturer details"
+              width={1666}
+              height={370}
+              sizes="(max-width: 1280px) 100vw, 1280px"
+              className="block h-auto w-full"
+            />
+          </div>
         </section>
       </div>
     </main>
