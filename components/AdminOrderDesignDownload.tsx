@@ -36,6 +36,7 @@ type DesignOrder = {
     backPhotoFit?: PhotoFitMode;
     frontPhotoPosition?: { x: number; y: number };
     backPhotoPosition?: { x: number; y: number };
+    [key: string]: unknown;
   };
 };
 
