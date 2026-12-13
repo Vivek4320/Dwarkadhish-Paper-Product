@@ -6,7 +6,11 @@ import AdminCoupons from "../../../components/AdminCoupons";
 
 export default function AdminCouponsPage() {
   return (
-    <Suspense fallback={<main className="p-8 text-sm text-[#777]">Loading coupons…</main>}>
+    <Suspense
+      fallback={
+        <main className="p-8 text-sm text-[#777]">Loading coupons…</main>
+      }
+    >
       <CouponsContent />
     </Suspense>
   );
