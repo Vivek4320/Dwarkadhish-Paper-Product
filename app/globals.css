@@ -2458,7 +2458,7 @@ button {
 
 @media (max-width: 760px) {
   .customize-page [class*="text-[9px]"],
-  .customize-page [class*="text-[10px]]"] {
+  .customize-page [class*="text-[10px]"] {
     font-size: 11px;
     line-height: 1.5;
   }
