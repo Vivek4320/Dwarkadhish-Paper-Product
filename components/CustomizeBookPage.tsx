@@ -126,10 +126,10 @@ export default function CustomizeBookPage({
             <SignIn routing="hash" />
           </div>
           <Link
-            href="/"
+            href="/customize-book"
             className="mt-5 inline-block text-xs font-semibold text-[#D71920]"
           >
-            ← Back to Home
+            ← Back to Categories
           </Link>
         </section>
       </main>
@@ -337,10 +337,10 @@ export default function CustomizeBookPage({
       <div className="border-b border-[#E9E3DD] bg-white px-5 py-4 sm:px-8 lg:px-10">
         <div className="mx-auto max-w-7xl">
           <Link
-            href="/"
+            href="/customize-book"
             className="inline-flex items-center gap-2 rounded-lg border border-[#E9E3DD] px-4 py-2.5 text-sm font-semibold text-[#211F1F] transition hover:border-[#D71920] hover:text-[#D71920]"
           >
-            <span aria-hidden="true">←</span> Back to Home
+            <span aria-hidden="true">←</span> Back to Categories
           </Link>
         </div>
       </div>
