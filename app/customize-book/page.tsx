@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -40,43 +41,13 @@ function CategoryArtwork({ theme }: { theme: "classic" | "nature" }) {
       <div className="absolute left-5 top-5 rounded-full border border-black/5 bg-white/45 px-3 py-1.5 text-[9px] font-bold tracking-[0.18em] text-[#665e53]">
         {classic ? "TIMELESS COLLECTION" : "NATURE COLLECTION"}
       </div>
-      <div
-        className={`relative h-[170px] w-[124px] -rotate-[7deg] rounded-[5px] shadow-[14px_18px_28px_rgba(35,27,20,0.22)] transition duration-500 group-hover:-translate-y-2 group-hover:rotate-0 sm:h-[195px] sm:w-[142px] ${classic ? "bg-[#d9252b]" : "bg-[#526d49]"}`}
-      >
-        <div
-          className={`absolute inset-y-0 left-0 w-[8px] ${classic ? "bg-[#ad171f]" : "bg-[#3d5537]"}`}
-        />
-        <div className="absolute inset-[10px] border border-white/35" />
-        <div className="absolute left-5 top-6 text-[7px] font-bold tracking-[0.2em] text-white/80">
-          {classic ? "YOUR NOTEBOOK" : "NATURE NOTES"}
-        </div>
-        {classic ? (
-          <>
-            <div className="absolute left-5 top-[58px] h-10 w-10 rounded-full border border-[#e9c77f]" />
-            <span className="absolute left-[33px] top-[57px] font-serif text-[30px] italic text-[#f3d99e]">
-              D
-            </span>
-            <span className="absolute bottom-8 left-5 text-[14px] font-extrabold tracking-wider text-white">
-              CLASSIC
-            </span>
-            <span className="absolute bottom-4 left-5 text-[6px] tracking-[0.2em] text-white/70">
-              MAKE IT YOURS
-            </span>
-          </>
-        ) : (
-          <>
-            <span className="absolute left-5 top-[48px] font-serif text-[52px] leading-none text-[#dbe5ce]">
-              ❧
-            </span>
-            <span className="absolute bottom-8 left-5 text-[14px] font-extrabold tracking-wider text-white">
-              NATURE
-            </span>
-            <span className="absolute bottom-4 left-5 text-[6px] tracking-[0.2em] text-white/70">
-              GROW YOUR IDEAS
-            </span>
-          </>
-        )}
-      </div>
+      <Image
+        src={classic ? "/classic-krishna.png" : "/nature-mountain.png"}
+        alt=""
+        width={958}
+        height={1414}
+        className="relative h-[170px] w-auto -rotate-[7deg] rounded-[5px] shadow-[14px_18px_28px_rgba(35,27,20,0.22)] transition duration-500 group-hover:-translate-y-2 group-hover:rotate-0 sm:h-[210px]"
+      />
       <span className="absolute bottom-5 right-5 text-[9px] font-bold tracking-[0.16em] text-[#756b5d]/70">
         DWARKADHISH PAPER PRODUCTS
       </span>
