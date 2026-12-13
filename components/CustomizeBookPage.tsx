@@ -333,7 +333,7 @@ export default function CustomizeBookPage({
   }
 
   return (
-    <main className="customize-page min-h-screen overflow-hidden bg-white font-[Arial,Helvetica,sans-serif] text-[#211F1F]">
+    <main className="customize-page min-h-screen overflow-x-clip bg-white font-[Arial,Helvetica,sans-serif] text-[#211F1F]">
       <div className="border-b border-[#E9E3DD] bg-white px-5 py-4 sm:px-8 lg:px-10">
         <div className="mx-auto max-w-7xl">
           <Link
