@@ -4,7 +4,7 @@ import CustomizeBookPage, {
   type BookCategory,
 } from "../../../components/CustomizeBookPage";
 
-const categories: BookCategory[] = ["classic", "nature", "cooperative"];
+const categories: BookCategory[] = ["classic", "nature"];
 
 export default function CategoryEditorPage({
   params,

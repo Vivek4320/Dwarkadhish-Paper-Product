@@ -33,11 +33,6 @@ const bookCategories: {
     label: "Nature",
     description: "Nature collection · templates coming soon",
   },
-  {
-    id: "cooperative",
-    label: "Co-operative Company",
-    description: "Company collection · templates coming soon",
-  },
 ];
 
 export default function CustomizeBookPage({

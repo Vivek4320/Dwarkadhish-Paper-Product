@@ -42,19 +42,6 @@ const categories = [
     ],
     cta: "Explore collection",
   },
-  {
-    id: "cooperative",
-    number: "03",
-    name: "Co-operative Company",
-    eyebrow: "MADE FOR ORGANISATIONS",
-    description:
-      "A collection designed for teams, institutions and company notebook orders.",
-    status: "Collection preview",
-    available: false,
-    theme: "corporate",
-    features: ["Company identity", "Bulk order friendly", "Custom cover"],
-    cta: "Explore collection",
-  },
 ] as const;
 
 function CollectionArtwork({ theme }: { theme: string }) {
@@ -188,6 +175,59 @@ export default function CustomizeBookCategoriesPage() {
               </div>
 
               <CollectionArtwork theme={category.theme} />
+              <div
+                className={`relative flex aspect-[1.06] items-center justify-center overflow-hidden rounded-2xl ${category.stage}`}
+              >
+                <div className="absolute h-[72%] aspect-square rounded-full border border-black/5" />
+                <div
+                  className={`relative flex h-[82%] aspect-[0.70] -rotate-2 flex-col items-center justify-center overflow-hidden rounded-[3px] text-center text-white shadow-[8px_12px_20px_rgba(0,0,0,0.28)] transition duration-500 group-hover:-translate-y-2 group-hover:rotate-0 ${category.cover}`}
+                >
+                  {category.id === "classic" && (
+                    <>
+                      <div className="absolute inset-[8%] rounded-[2px] border border-[#b99c69]/50" />
+                      <div className="absolute right-0 top-0 h-full w-[5%] bg-[#d71920]" />
+                      <span className="relative text-[8px] font-semibold tracking-[0.24em] text-[#d8bd83]">
+                        ATELIER
+                      </span>
+                      <span className="mt-8 flex h-11 w-11 items-center justify-center rounded-full border border-[#b99c69]/70 font-serif text-xl italic text-[#d8bd83]">
+                        C
+                      </span>
+                      <span className="mt-3 font-serif text-sm tracking-[0.15em]">
+                        CLASSIC
+                      </span>
+                      <span className="mt-1 text-[7px] tracking-[0.25em] text-white/65">
+                        EDITION
+                      </span>
+                      <span className="absolute bottom-[10%] text-[7px] tracking-[0.16em] text-white/60">
+                        A5 · NOTEBOOK
+                      </span>
+                    </>
+                  )}
+                  {category.id === "nature" && (
+                    <>
+                      <div className="absolute left-0 top-0 h-full w-[8%] bg-[#c3a675]" />
+                      <span className="relative text-[8px] font-semibold tracking-[0.22em] text-[#a9d0b8]">
+                        HERBARIUM
+                      </span>
+                      <span
+                        className="mt-5 text-5xl text-[#d6c18a]"
+                        aria-hidden="true"
+                      >
+                        ♧
+                      </span>
+                      <span className="mt-4 font-serif text-sm tracking-[0.16em]">
+                        NATURE
+                      </span>
+                      <span className="absolute bottom-[10%] text-[7px] tracking-[0.18em] text-white/60">
+                        MADE WITH CARE
+                      </span>
+                    </>
+                  )}
+                </div>
+                <span className="absolute bottom-3 right-3 rounded-full bg-white/85 px-3 py-1.5 text-[9px] text-[#6E6966] shadow-sm">
+                  {category.note}
+                </span>
+              </div>
 
               <div className="flex flex-1 flex-col px-1 pb-1 pt-6">
                 <div className="flex items-center justify-between gap-3">
