@@ -424,61 +424,119 @@ export default function CustomizeBookPage() {
 
               <div className="customize-preview-frame relative mx-auto w-full max-w-[680px] rounded-md bg-[#c9beb0] p-[7px] shadow-[0_18px_35px_rgba(55,42,30,0.18)]">
                 {category === "classic" ? (
-                  (<>
-                <BookCoverSpread
-                  design={{
-                    templateId,
-                    uploadedImage,
-                    backUploadedImage,
-                    coverText,
-                    backCoverText,
-                    frontTextColor,
-                    backTextColor,
-                    frontBold,
-                    backBold,
-                    frontItalic,
-                    backItalic,
-                    frontTextPosition,
-                    backTextPosition,
-                    frontTextSize,
-                    backTextSize,
-                    frontZoom,
-                    backZoom,
-                    frontPhotoFit,
-                    backPhotoFit,
-                    frontPhotoPosition,
-                    backPhotoPosition,
-                  }}
-                  showUploadPrompts={true}
-                  ariaLabel="Live open-book preview"
-                  className="rounded-[3px]"
-                  interactive={{
-                    activeCover,
-                    onSelectSide: setActiveCover,
-                    onPickPhoto: (side, event) => {
-                      setActiveCover(side);
-                      handleUpload(event, side);
-                    },
-                    onChangeTextPosition: (side, pos) => {
-                      if (side === "front") setFrontTextPosition(pos);
-                      else setBackTextPosition(pos);
-                    },
-                    onChangePhotoPosition: (side, pos) => {
-                      if (side === "front") setFrontPhotoPosition(pos);
-                      else setBackPhotoPosition(pos);
-                    },
-                  }}
-                />
-                  </>)
+                  <>
+                    <BookCoverSpread
+                      design={{
+                        templateId,
+                        uploadedImage,
+                        backUploadedImage,
+                        coverText,
+                        backCoverText,
+                        frontTextColor,
+                        backTextColor,
+                        frontBold,
+                        backBold,
+                        frontItalic,
+                        backItalic,
+                        frontTextPosition,
+                        backTextPosition,
+                        frontTextSize,
+                        backTextSize,
+                        frontZoom,
+                        backZoom,
+                        frontPhotoFit,
+                        backPhotoFit,
+                        frontPhotoPosition,
+                        backPhotoPosition,
+                      }}
+                      showUploadPrompts={true}
+                      ariaLabel="Live open-book preview"
+                      className="rounded-[3px]"
+                      interactive={{
+                        activeCover,
+                        onSelectSide: setActiveCover,
+                        onPickPhoto: (side, event) => {
+                          setActiveCover(side);
+                          handleUpload(event, side);
+                        },
+                        onChangeTextPosition: (side, pos) => {
+                          if (side === "front") setFrontTextPosition(pos);
+                          else setBackTextPosition(pos);
+                        },
+                        onChangePhotoPosition: (side, pos) => {
+                          if (side === "front") setFrontPhotoPosition(pos);
+                          else setBackPhotoPosition(pos);
+                        },
+                      }}
+                    />
+                  </>
                 ) : (
                   <div className="relative grid aspect-[1.44] w-full grid-cols-2 overflow-hidden rounded-[3px] bg-white shadow-inner">
-                    <div className="relative flex items-center justify-center overflow-hidden border-r border-[#d8d0c8]" style={{ backgroundColor: backCoverColor, backgroundImage: backUploadedImage ? `url(${backUploadedImage})` : undefined, backgroundPosition: "center", backgroundSize: backPhotoFit === "cover" ? "cover" : "contain" }}>
-                      {backCoverText && <span className="absolute z-10 max-w-[80%] -translate-x-1/2 -translate-y-1/2 text-center" style={{ left: `${backTextPosition.x}%`, top: `${backTextPosition.y}%`, color: backTextColor, fontSize: `${Math.max(8, backTextSize / 3)}px`, fontWeight: backBold ? 700 : 400, fontStyle: backItalic ? "italic" : "normal" }}>{backCoverText}</span>}
-                      {!backUploadedImage && !backCoverText && <span className="text-[10px] text-[#9b9289]">Back cover</span>}
+                    <div
+                      className="relative flex items-center justify-center overflow-hidden border-r border-[#d8d0c8]"
+                      style={{
+                        backgroundColor: backCoverColor,
+                        backgroundImage: backUploadedImage
+                          ? `url(${backUploadedImage})`
+                          : undefined,
+                        backgroundPosition: "center",
+                        backgroundSize:
+                          backPhotoFit === "cover" ? "cover" : "contain",
+                      }}
+                    >
+                      {backCoverText && (
+                        <span
+                          className="absolute z-10 max-w-[80%] -translate-x-1/2 -translate-y-1/2 text-center"
+                          style={{
+                            left: `${backTextPosition.x}%`,
+                            top: `${backTextPosition.y}%`,
+                            color: backTextColor,
+                            fontSize: `${Math.max(8, backTextSize / 3)}px`,
+                            fontWeight: backBold ? 700 : 400,
+                            fontStyle: backItalic ? "italic" : "normal",
+                          }}
+                        >
+                          {backCoverText}
+                        </span>
+                      )}
+                      {!backUploadedImage && !backCoverText && (
+                        <span className="text-[10px] text-[#9b9289]">
+                          Back cover
+                        </span>
+                      )}
                     </div>
-                    <div className="relative flex items-center justify-center overflow-hidden" style={{ backgroundColor: coverColor, backgroundImage: uploadedImage ? `url(${uploadedImage})` : undefined, backgroundPosition: "center", backgroundSize: frontPhotoFit === "cover" ? "cover" : "contain" }}>
-                      {coverText && <span className="absolute z-10 max-w-[80%] -translate-x-1/2 -translate-y-1/2 text-center" style={{ left: `${frontTextPosition.x}%`, top: `${frontTextPosition.y}%`, color: frontTextColor, fontSize: `${Math.max(8, frontTextSize / 3)}px`, fontWeight: frontBold ? 700 : 400, fontStyle: frontItalic ? "italic" : "normal" }}>{coverText}</span>}
-                      {!uploadedImage && !coverText && <span className="text-[10px] text-[#9b9289]">Front cover</span>}
+                    <div
+                      className="relative flex items-center justify-center overflow-hidden"
+                      style={{
+                        backgroundColor: coverColor,
+                        backgroundImage: uploadedImage
+                          ? `url(${uploadedImage})`
+                          : undefined,
+                        backgroundPosition: "center",
+                        backgroundSize:
+                          frontPhotoFit === "cover" ? "cover" : "contain",
+                      }}
+                    >
+                      {coverText && (
+                        <span
+                          className="absolute z-10 max-w-[80%] -translate-x-1/2 -translate-y-1/2 text-center"
+                          style={{
+                            left: `${frontTextPosition.x}%`,
+                            top: `${frontTextPosition.y}%`,
+                            color: frontTextColor,
+                            fontSize: `${Math.max(8, frontTextSize / 3)}px`,
+                            fontWeight: frontBold ? 700 : 400,
+                            fontStyle: frontItalic ? "italic" : "normal",
+                          }}
+                        >
+                          {coverText}
+                        </span>
+                      )}
+                      {!uploadedImage && !coverText && (
+                        <span className="text-[10px] text-[#9b9289]">
+                          Front cover
+                        </span>
+                      )}
                     </div>
                   </div>
                 )}
