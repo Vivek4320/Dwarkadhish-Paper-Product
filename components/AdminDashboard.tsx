@@ -15,6 +15,7 @@ type DashboardOrder = {
   currency: string;
   customer: { fullName?: string; email?: string; phone?: string };
   item: {
+    category?: "classic" | "nature" | "cooperative";
     templateName?: string;
     templateId?: string;
     quantity?: number;
@@ -426,6 +427,12 @@ export default function AdminDashboard({
                       <td className="px-3 py-4">
                         {order.item?.templateName || "Custom Notebook"}
                         <div className="mt-1 text-[10px] text-[#888]">
+                          {order.item?.category === "nature"
+                            ? "Nature"
+                            : order.item?.category === "cooperative"
+                              ? "Co-operative Company"
+                              : "Classic"}
+                          {" · "}
                           {order.item?.quantity || 1} item(s)
                         </div>
                       </td>
