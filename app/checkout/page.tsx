@@ -40,6 +40,7 @@ declare global {
 }
 
 type CheckoutItem = {
+  category?: "classic" | "nature" | "cooperative";
   templateName: string;
   coverColor: string;
   coverText: string;
@@ -179,6 +180,7 @@ export default function CheckoutPage() {
       ) as HTMLFormElement;
       const customer = Object.fromEntries(new FormData(checkoutForm).entries());
       const orderItem = {
+        category: item.category || "classic",
         templateName: item.templateName,
         templateId: item.templateId || "1",
         pages: item.pages,
