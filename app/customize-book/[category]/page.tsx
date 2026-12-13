@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import CustomizeBookPage, { type BookCategory } from "../../../components/CustomizeBookPage";
+import CustomizeBookPage, {
+  type BookCategory,
+} from "../../../components/CustomizeBookPage";
 
 const categories: BookCategory[] = ["classic", "nature", "cooperative"];
 
