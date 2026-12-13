@@ -9,7 +9,10 @@ export async function GET() {
   const result = await query(
     "SELECT id,amount_paise,currency,customer,item,status,tracking_number,created_at FROM customer_orders ORDER BY created_at DESC LIMIT 500",
   );
-  return NextResponse.json({ orders: result.rows }, {
-    headers: { "Cache-Control": "no-store" },
-  });
+  return NextResponse.json(
+    { orders: result.rows },
+    {
+      headers: { "Cache-Control": "no-store" },
+    },
+  );
 }

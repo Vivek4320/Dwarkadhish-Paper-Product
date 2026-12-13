@@ -12,11 +12,14 @@ export async function GET() {
       " COUNT(*) OVER (PARTITION BY COALESCE(NULLIF(LOWER(customer->>'email'), ''), NULLIF(customer->>'phone', ''), id::text))::int AS order_count," +
       " ROW_NUMBER() OVER (PARTITION BY COALESCE(NULLIF(LOWER(customer->>'email'), ''), NULLIF(customer->>'phone', ''), id::text) ORDER BY created_at DESC) AS row_number" +
       " FROM customer_orders" +
-    "), latest AS (" +
+      "), latest AS (" +
       " SELECT customer, created_at, order_count FROM ranked_customers WHERE row_number=1" +
-    ") SELECT customer, created_at, order_count FROM latest ORDER BY created_at DESC LIMIT 1000",
+      ") SELECT customer, created_at, order_count FROM latest ORDER BY created_at DESC LIMIT 1000",
   );
-  return NextResponse.json({ customers: result.rows }, {
-    headers: { "Cache-Control": "no-store" },
-  });
+  return NextResponse.json(
+    { customers: result.rows },
+    {
+      headers: { "Cache-Control": "no-store" },
+    },
+  );
 }
