@@ -17,9 +17,17 @@ import {
 
 const pageOptions = [{ pages: 176, label: "176 pages" }];
 
+type BookCategory = "classic" | "nature" | "cooperative";
+const bookCategories: { id: BookCategory; label: string; description: string }[] = [
+  { id: "classic", label: "Classic", description: "Existing notebook cover designs" },
+  { id: "nature", label: "Nature", description: "Nature collection · templates coming soon" },
+  { id: "cooperative", label: "Co-operative Company", description: "Company collection · templates coming soon" },
+];
+
 export default function CustomizeBookPage() {
   const router = useRouter();
   const { isLoaded, isSignedIn } = useUser();
+  const [category, setCategory] = useState<BookCategory>("classic");
   const [templateId, setTemplateId] = useState<string>(BOOK_TEMPLATES[0].id);
   const [showAllTemplates, setShowAllTemplates] = useState(true);
   const [coverColor, setCoverColor] = useState("#FFFFFF");
@@ -234,6 +242,7 @@ export default function CustomizeBookPage() {
         frontPhotoId,
         backPhotoId,
         design: {
+          category,
           coverText,
           backCoverText,
           frontTextColor,
@@ -272,6 +281,7 @@ export default function CustomizeBookPage() {
     }
 
     const checkoutItem = {
+      category,
       templateId,
       templateName: selectedTemplate.name,
       coverColor,
@@ -337,9 +347,28 @@ export default function CustomizeBookPage() {
             Customise your notebook
           </h1>
           <p className="mt-3 max-w-3xl text-sm leading-6 text-[#6E6966] sm:text-[15px]">
-            Choose a cover template, adjust quantity, and keep product
-            specifications consistent across every design.
+            Choose a book category, personalise the cover and set your order quantity.
           </p>
+          <div className="mt-6 grid gap-3 sm:grid-cols-3">
+            {bookCategories.map((bookCategory) => (
+              <button
+                key={bookCategory.id}
+                type="button"
+                onClick={() => setCategory(bookCategory.id)}
+                aria-pressed={category === bookCategory.id}
+                className={`rounded-xl border p-4 text-left transition ${
+                  category === bookCategory.id
+                    ? "border-[#D71920] bg-[#FFF5F4] ring-2 ring-[#D71920]/10"
+                    : "border-[#E9E3DD] bg-white hover:border-[#D7B4A9]"
+                }`}
+              >
+                <span className="block text-sm font-bold">{bookCategory.label}</span>
+                <span className="mt-1 block text-[11px] leading-5 text-[#77716E]">
+                  {bookCategory.description}
+                </span>
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="customize-layout mt-9 grid items-start gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)]">
@@ -431,6 +460,8 @@ export default function CustomizeBookPage() {
 
           <section className="customize-form-card rounded-2xl border border-[#E9E3DD] bg-white p-5 shadow-[0_8px_25px_rgba(0,0,0,0.025)] sm:p-7">
             <div className="border-b border-[#F0ECE8] pb-6">
+              {category === "classic" ? (
+                <>
               <div className="flex items-center justify-between gap-3">
                 <h2 className="text-base font-bold">01. Select Template</h2>
                 <span className="rounded-full bg-[#FFF2F0] px-3 py-1 text-[10px] font-bold text-[#D71920]">
@@ -524,6 +555,15 @@ export default function CustomizeBookPage() {
                   <span aria-hidden="true">{showAllTemplates ? "↑" : "→"}</span>
                 </button>
               </div>
+                </>
+              ) : (
+                <div className="rounded-xl border border-dashed border-[#D5C9C1] bg-[#FDFBF9] p-6">
+                  <p className="text-sm font-bold">{bookCategories.find((item) => item.id === category)?.label} cover editor</p>
+                  <p className="mt-2 text-xs leading-5 text-[#77716E]">
+                    Category selected. Cover templates for this collection will be added later. You can still upload photos, add cover text and prepare your notebook design below.
+                  </p>
+                </div>
+              )}
             </div>
 
             <div className="border-b border-[#F0ECE8] py-6">
