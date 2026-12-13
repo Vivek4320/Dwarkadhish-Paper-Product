@@ -205,8 +205,13 @@ export default function OrdersPage() {
                   {new Date(o.created_at).toLocaleString("en-IN")}
                 </p>
                 <p className="mt-3 text-sm text-[#514B47]">
-                  {o.item.category === "nature" ? "Nature" : o.item.category === "cooperative" ? "Co-operative Company" : "Classic"} <span className="px-1">·</span> {o.item.pages} pages <span className="px-1">·</span> Quantity:{" "}
-                  {o.item.quantity}
+                  {o.item.category === "nature"
+                    ? "Nature"
+                    : o.item.category === "cooperative"
+                      ? "Co-operative Company"
+                      : "Classic"}{" "}
+                  <span className="px-1">·</span> {o.item.pages} pages{" "}
+                  <span className="px-1">·</span> Quantity: {o.item.quantity}
                 </p>
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm">
                   <span className="text-[#77716E]">
