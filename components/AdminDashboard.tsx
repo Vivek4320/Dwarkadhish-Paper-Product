@@ -157,13 +157,13 @@ export default function AdminDashboard({
           >
             <span>⌂</span>Dashboard
           </a>
-          <a
-            href="#recent-orders"
+          <Link
+            href="/admin/orders"
             onClick={() => setMenuOpen(false)}
             className="flex items-center gap-3 rounded-lg px-4 py-3 text-[#e3e3e3] hover:bg-white/10"
           >
             <span>▣</span>Orders
-          </a>
+          </Link>
           <Link
             href="/products"
             onClick={() => setMenuOpen(false)}
@@ -171,13 +171,20 @@ export default function AdminDashboard({
           >
             <span>⬡</span>Products
           </Link>
-          <a
-            href="#customers"
+          <Link
+            href="/admin/customers"
             onClick={() => setMenuOpen(false)}
             className="flex items-center gap-3 rounded-lg px-4 py-3 text-[#e3e3e3] hover:bg-white/10"
           >
             <span>♙</span>Customers
-          </a>
+          </Link>
+          <Link
+            href="/admin/coupons"
+            onClick={() => setMenuOpen(false)}
+            className="flex items-center gap-3 rounded-lg px-4 py-3 text-[#e3e3e3] hover:bg-white/10"
+          >
+            <span>%</span>Coupons
+          </Link>
         </nav>
         <div className="mt-auto overflow-hidden rounded-xl border border-[#3a3022] bg-[radial-gradient(ellipse_at_bottom_right,#44301a,#161616_70%)] p-4">
           <p className="max-w-[110px] text-sm font-bold leading-5 text-[#e9c363]">
@@ -379,12 +386,12 @@ export default function AdminDashboard({
           >
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <h2 className="font-bold">Recent Orders</h2>
-              <a
-                href="#recent-orders"
+              <Link
+                href="/admin/orders"
                 className="text-xs font-semibold text-[#df151d]"
               >
-                View All ↓
-              </a>
+                View All →
+              </Link>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[720px] border-collapse text-left text-xs">
@@ -498,11 +505,10 @@ export default function AdminDashboard({
                   Browse Products <span className="float-right">›</span>
                 </Link>
                 <Link
-                  href="/admin/operations"
+                  href="/admin/coupons"
                   className="rounded-lg bg-[#fff9e9] px-4 py-3 text-sm font-semibold text-[#8a6314] hover:bg-[#fff2cd]"
                 >
-                  Inventory &amp; Coupons{" "}
-                  <span className="float-right">â€º</span>
+                  Manage Coupons <span className="float-right">›</span>
                 </Link>
                 <a
                   href="#recent-orders"
