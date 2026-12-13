@@ -125,7 +125,7 @@ export default function CartPage() {
                 />
                 <div className="flex flex-col gap-2 text-sm">
                   <p className="font-bold">
-                    {getTemplate(item.templateId).name} · {item.pages} pages
+                    {item.design.category === "nature" ? "Nature" : item.design.category === "cooperative" ? "Co-operative Company" : "Classic"} · {getTemplate(item.templateId).name} · {item.pages} pages
                   </p>
                   <p className="text-xs text-[#77716E]">
                     {money(item.unitPrice)} each
