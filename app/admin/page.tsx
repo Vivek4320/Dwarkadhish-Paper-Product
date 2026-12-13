@@ -7,6 +7,7 @@ import AdminDashboard from "../../components/AdminDashboard";
 
 type Customer = { fullName?: string; email?: string; phone?: string };
 type Item = {
+  category?: "classic" | "nature" | "cooperative";
   templateName?: string;
   templateId?: string;
   quantity?: number;
