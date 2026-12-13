@@ -31,13 +31,21 @@ function CategoryArtwork({ theme }: { theme: "classic" | "nature" }) {
       aria-hidden="true"
       className={`relative flex h-[220px] items-center justify-center overflow-hidden sm:h-[270px] ${classic ? "bg-[#f5e8d5]" : "bg-[#e7eee3]"}`}
     >
-      <div className={`absolute -right-12 -top-20 h-60 w-60 rounded-full blur-[1px] ${classic ? "bg-[#d9252b]/10" : "bg-[#56744d]/15"}`} />
-      <div className={`absolute -bottom-28 -left-12 h-60 w-60 rounded-full ${classic ? "bg-[#d4a84a]/25" : "bg-[#a9b995]/35"}`} />
+      <div
+        className={`absolute -right-12 -top-20 h-60 w-60 rounded-full blur-[1px] ${classic ? "bg-[#d9252b]/10" : "bg-[#56744d]/15"}`}
+      />
+      <div
+        className={`absolute -bottom-28 -left-12 h-60 w-60 rounded-full ${classic ? "bg-[#d4a84a]/25" : "bg-[#a9b995]/35"}`}
+      />
       <div className="absolute left-5 top-5 rounded-full border border-black/5 bg-white/45 px-3 py-1.5 text-[9px] font-bold tracking-[0.18em] text-[#665e53]">
         {classic ? "TIMELESS COLLECTION" : "NATURE COLLECTION"}
       </div>
-      <div className={`relative h-[170px] w-[124px] -rotate-[7deg] rounded-[5px] shadow-[14px_18px_28px_rgba(35,27,20,0.22)] transition duration-500 group-hover:-translate-y-2 group-hover:rotate-0 sm:h-[195px] sm:w-[142px] ${classic ? "bg-[#d9252b]" : "bg-[#526d49]"}`}>
-        <div className={`absolute inset-y-0 left-0 w-[8px] ${classic ? "bg-[#ad171f]" : "bg-[#3d5537]"}`} />
+      <div
+        className={`relative h-[170px] w-[124px] -rotate-[7deg] rounded-[5px] shadow-[14px_18px_28px_rgba(35,27,20,0.22)] transition duration-500 group-hover:-translate-y-2 group-hover:rotate-0 sm:h-[195px] sm:w-[142px] ${classic ? "bg-[#d9252b]" : "bg-[#526d49]"}`}
+      >
+        <div
+          className={`absolute inset-y-0 left-0 w-[8px] ${classic ? "bg-[#ad171f]" : "bg-[#3d5537]"}`}
+        />
         <div className="absolute inset-[10px] border border-white/35" />
         <div className="absolute left-5 top-6 text-[7px] font-bold tracking-[0.2em] text-white/80">
           {classic ? "YOUR NOTEBOOK" : "NATURE NOTES"}
@@ -45,15 +53,27 @@ function CategoryArtwork({ theme }: { theme: "classic" | "nature" }) {
         {classic ? (
           <>
             <div className="absolute left-5 top-[58px] h-10 w-10 rounded-full border border-[#e9c77f]" />
-            <span className="absolute left-[33px] top-[57px] font-serif text-[30px] italic text-[#f3d99e]">D</span>
-            <span className="absolute bottom-8 left-5 text-[14px] font-extrabold tracking-wider text-white">CLASSIC</span>
-            <span className="absolute bottom-4 left-5 text-[6px] tracking-[0.2em] text-white/70">MAKE IT YOURS</span>
+            <span className="absolute left-[33px] top-[57px] font-serif text-[30px] italic text-[#f3d99e]">
+              D
+            </span>
+            <span className="absolute bottom-8 left-5 text-[14px] font-extrabold tracking-wider text-white">
+              CLASSIC
+            </span>
+            <span className="absolute bottom-4 left-5 text-[6px] tracking-[0.2em] text-white/70">
+              MAKE IT YOURS
+            </span>
           </>
         ) : (
           <>
-            <span className="absolute left-5 top-[48px] font-serif text-[52px] leading-none text-[#dbe5ce]">❧</span>
-            <span className="absolute bottom-8 left-5 text-[14px] font-extrabold tracking-wider text-white">NATURE</span>
-            <span className="absolute bottom-4 left-5 text-[6px] tracking-[0.2em] text-white/70">GROW YOUR IDEAS</span>
+            <span className="absolute left-5 top-[48px] font-serif text-[52px] leading-none text-[#dbe5ce]">
+              ❧
+            </span>
+            <span className="absolute bottom-8 left-5 text-[14px] font-extrabold tracking-wider text-white">
+              NATURE
+            </span>
+            <span className="absolute bottom-4 left-5 text-[6px] tracking-[0.2em] text-white/70">
+              GROW YOUR IDEAS
+            </span>
           </>
         )}
       </div>
@@ -106,7 +126,9 @@ export default function CustomizeBookCategoriesPage() {
               </div>
               <div className="flex items-center justify-between gap-3 p-5 sm:p-6">
                 <div>
-                  <h2 className="text-xl font-extrabold tracking-tight">{category.name}</h2>
+                  <h2 className="text-xl font-extrabold tracking-tight">
+                    {category.name}
+                  </h2>
                   <p className="mt-1 text-xs leading-5 text-[#77716a]">
                     {category.description}
                   </p>
