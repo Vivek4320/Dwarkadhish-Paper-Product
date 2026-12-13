@@ -123,8 +123,12 @@ export default function CustomizeBookCategoriesPage() {
       <header className="border-b border-[#EAE7E0] bg-[#FBFAF7]/95 backdrop-blur">
         <div className="mx-auto flex max-w-[1240px] items-center justify-between px-5 py-4 sm:px-8">
           <div>
-            <p className="text-[10px] font-bold tracking-[0.24em] text-[#A28B68]">NOTEBOOK STUDIO</p>
-            <p className="mt-1 text-[11px] text-[#827A70]">Create something that feels like yours</p>
+            <p className="text-[10px] font-bold tracking-[0.24em] text-[#A28B68]">
+              NOTEBOOK STUDIO
+            </p>
+            <p className="mt-1 text-[11px] text-[#827A70]">
+              Create something that feels like yours
+            </p>
           </div>
           <Link
             href="/"
