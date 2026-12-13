@@ -6,7 +6,11 @@ import AdminCustomers from "../../../components/AdminCustomers";
 
 export default function AdminCustomersPage() {
   return (
-    <Suspense fallback={<main className="p-8 text-sm text-[#777]">Loading customers…</main>}>
+    <Suspense
+      fallback={
+        <main className="p-8 text-sm text-[#777]">Loading customers…</main>
+      }
+    >
       <CustomersContent />
     </Suspense>
   );
