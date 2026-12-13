@@ -6,7 +6,11 @@ import AdminOrders from "../../../components/AdminOrders";
 
 export default function AdminOrdersPage() {
   return (
-    <Suspense fallback={<main className="p-8 text-sm text-[#777]">Loading orders…</main>}>
+    <Suspense
+      fallback={
+        <main className="p-8 text-sm text-[#777]">Loading orders…</main>
+      }
+    >
       <OrdersContent />
     </Suspense>
   );
