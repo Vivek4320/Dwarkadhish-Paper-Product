@@ -195,8 +195,8 @@ export async function POST(request: Request) {
     if (result.notice === "confirmed" && result.orderId && result.orderCode) {
       after(async () => {
         await Promise.all([
-          sendAdminOrderPush(result.orderId!, result.orderCode!).catch((error) =>
-            console.error("Admin order push task failed:", error),
+          sendAdminOrderPush(result.orderId!, result.orderCode!).catch(
+            (error) => console.error("Admin order push task failed:", error),
           ),
           sendAdminTelegramOrderAlert(result.orderCode!).catch((error) =>
             console.error("Telegram order alert task failed:", error),
