@@ -2,6 +2,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { after, NextResponse } from "next/server";
 import { transaction } from "../../../../lib/db";
 import { sendAdminOrderPush } from "../../../../lib/admin-push";
+import { sendAdminTelegramOrderAlert } from "../../../../lib/admin-telegram";
 import { reportError, sendOrderNotification } from "../../../../lib/operations";
 
 export async function POST(request: Request) {
@@ -192,11 +193,16 @@ export async function POST(request: Request) {
       };
     });
     if (result.notice === "confirmed" && result.orderId && result.orderCode) {
-      after(() =>
-        sendAdminOrderPush(result.orderId!, result.orderCode!).catch((error) =>
-          console.error("Admin order push task failed:", error),
-        ),
-      );
+      after(async () => {
+        await Promise.all([
+          sendAdminOrderPush(result.orderId!, result.orderCode!).catch((error) =>
+            console.error("Admin order push task failed:", error),
+          ),
+          sendAdminTelegramOrderAlert(result.orderCode!).catch((error) =>
+            console.error("Telegram order alert task failed:", error),
+          ),
+        ]);
+      });
     }
     if (result.email && result.orderId) {
       const isRefund = result.notice === "refund_processed";
