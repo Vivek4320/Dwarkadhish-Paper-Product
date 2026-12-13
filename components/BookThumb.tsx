@@ -24,7 +24,8 @@ export default function BookThumb({
             backgroundColor: "#F7F7F5",
             backgroundImage: backPhotoUrl ? `url(${backPhotoUrl})` : undefined,
             backgroundPosition: "center",
-            backgroundSize: design.backPhotoFit === "cover" ? "cover" : "contain",
+            backgroundSize:
+              design.backPhotoFit === "cover" ? "cover" : "contain",
           }}
         >
           {design.backCoverText && (
@@ -50,9 +51,12 @@ export default function BookThumb({
           className="relative flex items-center justify-center overflow-hidden"
           style={{
             backgroundColor: "#FFFFFF",
-            backgroundImage: frontPhotoUrl ? `url(${frontPhotoUrl})` : undefined,
+            backgroundImage: frontPhotoUrl
+              ? `url(${frontPhotoUrl})`
+              : undefined,
             backgroundPosition: "center",
-            backgroundSize: design.frontPhotoFit === "cover" ? "cover" : "contain",
+            backgroundSize:
+              design.frontPhotoFit === "cover" ? "cover" : "contain",
           }}
         >
           {design.coverText && (
