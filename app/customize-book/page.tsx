@@ -2,110 +2,80 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Choose a Notebook Category | Dwarkadhish Paper Products",
+  title: "Customise Your Notebook | Dwarkadhish Paper Products",
   description:
-    "Choose a Classic, Nature or Co-operative Company notebook collection to customise.",
+    "Choose a notebook collection and personalise your cover with Dwarkadhish Paper Products.",
 };
 
-const categories = [
+const collections = [
   {
     id: "classic",
-    number: "01",
-    name: "Classic",
-    eyebrow: "EVERYDAY COLLECTION",
+    index: "01",
+    name: "Classic Collection",
+    shortName: "Classic",
+    kicker: "TIMELESS BY DESIGN",
     description:
-      "Explore our signature notebook covers and make the design your own.",
-    status: "Ready to customise",
-    available: true,
-    theme: "classic",
-    features: [
-      "Signature cover designs",
-      "Personal photo & text",
-      "Live preview",
-    ],
-    cta: "Explore classic designs",
+      "Clean, versatile cover designs for everyday notes, ideas and plans.",
+    availability: "Available now",
+    tone: "classic",
+    bullets: ["Choose from cover templates", "Add your own photo", "Personalise front and back"],
+    action: "Customise classic",
   },
   {
     id: "nature",
-    number: "02",
-    name: "Nature",
-    eyebrow: "INSPIRED BY THE OUTDOORS",
+    index: "02",
+    name: "Nature Collection",
+    shortName: "Nature",
+    kicker: "INSPIRED BY NATURE",
     description:
-      "A calm, nature-inspired collection for notebooks with a softer look.",
-    status: "Collection preview",
-    available: false,
-    theme: "nature",
-    features: [
-      "Nature-inspired direction",
-      "Personalised cover",
-      "Live preview",
-    ],
-    cta: "Explore collection",
+      "A softer collection inspired by organic shapes, calm colours and the outdoors.",
+    availability: "Explore collection",
+    tone: "nature",
+    bullets: ["Nature-inspired collection", "Personalise your cover", "Preview your notebook"],
+    action: "Explore nature",
   },
 ] as const;
 
-function CollectionArtwork({ theme }: { theme: string }) {
+function CoverArtwork({ tone }: { tone: "classic" | "nature" }) {
+  const isClassic = tone === "classic";
+
   return (
     <div
-      className={`collection-art collection-art--${theme} relative flex min-h-[245px] items-center justify-center overflow-hidden rounded-[22px]`}
       aria-hidden="true"
+      className={`relative isolate flex h-[260px] items-center justify-center overflow-hidden rounded-[18px] ${isClassic ? "bg-[#172B4D]" : "bg-[#344D3B]"}`}
     >
-      <div className="absolute -left-12 -top-16 h-56 w-56 rounded-full border border-white/15" />
-      <div className="absolute -bottom-28 -right-10 h-64 w-64 rounded-full border border-white/15" />
-      <div className="absolute left-1/2 top-1/2 h-[210px] w-[210px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10" />
-      <div className="relative flex h-[190px] w-[142px] -rotate-[7deg] flex-col items-center justify-center overflow-hidden rounded-[7px] border border-white/20 bg-white/10 text-center shadow-[16px_22px_35px_rgba(0,0,0,0.28)] backdrop-blur-[2px] transition duration-500 group-hover:-translate-y-2 group-hover:rotate-0">
-        <div className="absolute inset-[9px] rounded-[3px] border border-white/25" />
-        <div className="absolute left-0 top-0 h-full w-[5px] bg-white/30" />
-        {theme === "classic" ? (
+      <div className={`absolute -left-20 -top-24 h-64 w-64 rounded-full blur-3xl ${isClassic ? "bg-[#D7A94A]/25" : "bg-[#B5C99A]/25"}`} />
+      <div className={`absolute -bottom-32 -right-14 h-72 w-72 rounded-full blur-3xl ${isClassic ? "bg-[#4F78A8]/35" : "bg-[#D5B987]/25"}`} />
+      <div className="absolute inset-x-0 top-1/2 h-px bg-white/10" />
+      <div className="absolute left-8 top-8 h-28 w-28 rounded-full border border-white/10" />
+      <div className="absolute bottom-7 right-8 h-40 w-40 rounded-full border border-white/10" />
+
+      <div
+        className={`relative flex h-[205px] w-[148px] -rotate-[7deg] flex-col items-center overflow-hidden rounded-[5px] border border-white/30 shadow-[18px_24px_35px_rgba(0,0,0,0.35)] transition duration-500 group-hover:-translate-y-2 group-hover:rotate-0 ${isClassic ? "bg-[#F3EEE3] text-[#243653]" : "bg-[#E8E6D7] text-[#354C3B]"}`}
+      >
+        <div className={`absolute inset-[9px] border ${isClassic ? "border-[#B99A61]/60" : "border-[#72896C]/55"}`} />
+        <div className={`absolute left-0 top-0 h-full w-[7px] ${isClassic ? "bg-[#D7A94A]" : "bg-[#82966D]"}`} />
+        {isClassic ? (
           <>
-            <span className="relative text-[8px] font-semibold tracking-[0.28em] text-[#F4D99D]">
-              DWARKADHISH
-            </span>
-            <span className="relative mt-7 flex h-12 w-12 items-center justify-center rounded-full border border-[#E5C98D]/80 font-serif text-2xl italic text-[#F4D99D]">
-              D
-            </span>
-            <span className="relative mt-4 font-serif text-[15px] tracking-[0.16em] text-white">
-              CLASSIC
-            </span>
-            <span className="relative mt-1 text-[7px] tracking-[0.3em] text-white/60">
-              NOTEBOOK SERIES
-            </span>
-            <span className="absolute bottom-5 text-[7px] tracking-[0.2em] text-white/55">
-              EST. WITH CARE
-            </span>
-          </>
-        ) : theme === "nature" ? (
-          <>
-            <span className="relative text-[8px] tracking-[0.25em] text-[#D8E8C9]">
-              BOTANICAL
-            </span>
-            <span className="relative mt-5 text-5xl text-[#D8E8C9]">❧</span>
-            <span className="relative mt-4 font-serif text-[15px] tracking-[0.18em] text-white">
-              NATURE
-            </span>
-            <span className="absolute bottom-5 text-[7px] tracking-[0.2em] text-white/60">
-              GROW WITH IDEAS
-            </span>
+            <span className="relative mt-8 text-[8px] font-bold tracking-[0.3em] text-[#8C754D]">DWARKADHISH</span>
+            <span className="relative mt-5 flex h-12 w-12 items-center justify-center rounded-full border border-[#B99A61] font-serif text-2xl italic">D</span>
+            <span className="relative mt-4 font-serif text-[15px] tracking-[0.2em]">CLASSIC</span>
+            <span className="relative mt-1 text-[7px] tracking-[0.28em] text-[#8C806C]">NOTEBOOK SERIES</span>
+            <span className="absolute bottom-7 text-[7px] tracking-[0.2em] text-[#8C806C]">A PLACE FOR IDEAS</span>
           </>
         ) : (
           <>
-            <span className="relative text-[8px] tracking-[0.24em] text-white/65">
-              YOUR BRAND
-            </span>
-            <span className="relative mt-5 flex h-11 w-11 items-center justify-center rounded-xl border border-white/40 bg-white/10 text-sm font-bold text-white">
-              CO
-            </span>
-            <span className="relative mt-4 font-serif text-[12px] tracking-[0.13em] text-white">
-              CORPORATE
-            </span>
-            <span className="absolute bottom-5 text-[7px] tracking-[0.18em] text-white/60">
-              MADE TOGETHER
-            </span>
+            <span className="relative mt-8 text-[8px] font-semibold tracking-[0.3em] text-[#718268]">BOTANICAL NOTES</span>
+            <span className="relative mt-4 font-serif text-[52px] leading-none text-[#718268]">❧</span>
+            <span className="relative mt-3 font-serif text-[15px] tracking-[0.2em]">NATURE</span>
+            <span className="relative mt-1 text-[7px] tracking-[0.25em] text-[#78836F]">COLLECTION</span>
+            <span className="absolute bottom-7 text-[7px] tracking-[0.2em] text-[#78836F]">GROW YOUR IDEAS</span>
           </>
         )}
       </div>
-      <span className="absolute bottom-4 right-4 rounded-full border border-white/20 bg-black/15 px-3 py-1.5 text-[9px] font-medium tracking-wide text-white/80 backdrop-blur">
-        NOTEBOOK COLLECTION
+
+      <span className="absolute bottom-4 right-4 rounded-full border border-white/20 bg-black/15 px-3 py-1.5 text-[9px] font-semibold tracking-[0.16em] text-white/80 backdrop-blur">
+        {isClassic ? "SIGNATURE SERIES" : "NATURE SERIES"}
       </span>
     </div>
   );
@@ -113,199 +83,113 @@ function CollectionArtwork({ theme }: { theme: string }) {
 
 export default function CustomizeBookCategoriesPage() {
   return (
-    <main className="min-h-screen overflow-hidden bg-[#F7F5F1] font-[Arial,Helvetica,sans-serif] text-[#211F1F]">
-      <header className="border-b border-[#E9E3DD] bg-white">
-        <div className="mx-auto flex max-w-[1320px] items-center justify-between px-5 py-4 sm:px-8 lg:px-12">
-          <Link
-            href="/"
-            className="group inline-flex items-center gap-3"
-            aria-label="Dwarkadhish Paper Products home"
-          >
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D71920] font-serif text-lg font-bold text-white shadow-sm">
-              D
-            </span>
-            <span>
-              <span className="block text-[11px] font-extrabold tracking-[0.16em]">
-                DWARKADHISH
-              </span>
-              <span className="mt-0.5 block text-[9px] font-semibold tracking-[0.2em] text-[#8B8179]">
-                PAPER PRODUCTS
-              </span>
+    <main className="min-h-screen bg-[#F7F6F2] text-[#25231F]">
+      <header className="border-b border-[#EAE7E0] bg-white">
+        <div className="mx-auto flex max-w-[1240px] items-center justify-between px-5 py-4 sm:px-8">
+          <Link href="/" className="flex items-center gap-3" aria-label="Dwarkadhish Paper Products home">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#C91F2A] font-serif text-xl font-bold text-white">D</span>
+            <span className="leading-tight">
+              <span className="block text-[11px] font-extrabold tracking-[0.17em]">DWARKADHISH</span>
+              <span className="mt-1 block text-[9px] font-semibold tracking-[0.2em] text-[#8B857C]">PAPER PRODUCTS</span>
             </span>
           </Link>
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 rounded-full border border-[#E9E3DD] bg-white px-4 py-2.5 text-xs font-bold text-[#514B47] transition hover:border-[#D71920] hover:text-[#D71920]"
-          >
-            <span aria-hidden="true">←</span> Back to Home
+          <Link href="/" className="rounded-full border border-[#E7E3DC] px-4 py-2.5 text-xs font-semibold text-[#514C45] transition hover:border-[#C91F2A] hover:text-[#C91F2A]">
+            <span aria-hidden="true">←</span> <span className="hidden sm:inline">Back to home</span><span className="sm:hidden">Home</span>
           </Link>
         </div>
       </header>
 
-      <section className="relative mx-auto max-w-[1320px] px-5 pb-16 pt-12 sm:px-8 sm:pb-20 sm:pt-16 lg:px-12">
-        <div className="pointer-events-none absolute -right-40 top-0 h-[420px] w-[420px] rounded-full bg-[#E9D8C8]/35 blur-3xl" />
-        <div className="relative mx-auto max-w-3xl text-center">
-          <p className="inline-flex items-center gap-2 rounded-full border border-[#E7D8C8] bg-white/75 px-4 py-2 text-[10px] font-extrabold tracking-[0.2em] text-[#B51D24] shadow-sm">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#D71920]" />
-            THE CUSTOM NOTEBOOK STUDIO
-          </p>
-          <h1 className="mt-6 font-serif text-[42px] font-semibold leading-[1.06] tracking-[-0.04em] sm:text-6xl">
-            Start with a <span className="text-[#D71920]">collection.</span>
-          </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-[#746D67] sm:text-base">
-            Choose the style that suits your idea. Preview the collection,
-            personalise your notebook and make it yours.
-          </p>
-        </div>
-
-        <div className="relative mt-12 grid gap-5 lg:mt-16 lg:grid-cols-3 lg:gap-6">
-          {categories.map((category) => (
-            <Link
-              key={category.id}
-              href={`/customize-book/${category.id}`}
-              className="group flex min-w-0 flex-col rounded-[28px] border border-[#E8E1D9] bg-white p-4 shadow-[0_12px_35px_rgba(39,29,20,0.045)] transition duration-300 hover:-translate-y-1.5 hover:border-[#D8C6B9] hover:shadow-[0_24px_55px_rgba(39,29,20,0.11)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D71920] focus-visible:ring-offset-4 sm:p-5"
-            >
-              <div className="mb-4 flex items-center justify-between gap-3 px-1">
-                <span className="text-[9px] font-extrabold tracking-[0.2em] text-[#A69A8E]">
-                  {category.eyebrow}
-                </span>
-                <span className="font-mono text-[10px] font-semibold tracking-widest text-[#B8AEA4]">
-                  {category.number} / 03
-                </span>
+      <section className="relative isolate overflow-hidden">
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_78%_20%,rgba(215,190,145,0.18),transparent_36%),linear-gradient(180deg,#FBFAF7_0%,#F7F6F2_100%)]" />
+        <div className="mx-auto max-w-[1240px] px-5 pb-14 pt-10 sm:px-8 sm:pb-20 sm:pt-16">
+          <div className="grid items-end gap-8 lg:grid-cols-[1fr_auto]">
+            <div className="max-w-[700px]">
+              <div className="flex items-center gap-2 text-[10px] font-bold tracking-[0.2em] text-[#A28B68]">
+                <span className="h-px w-7 bg-[#C91F2A]" />
+                PERSONALISE YOUR NOTEBOOK
               </div>
-
-              <CollectionArtwork theme={category.theme} />
-              <div
-                className={`relative flex aspect-[1.06] items-center justify-center overflow-hidden rounded-2xl ${category.stage}`}
-              >
-                <div className="absolute h-[72%] aspect-square rounded-full border border-black/5" />
-                <div
-                  className={`relative flex h-[82%] aspect-[0.70] -rotate-2 flex-col items-center justify-center overflow-hidden rounded-[3px] text-center text-white shadow-[8px_12px_20px_rgba(0,0,0,0.28)] transition duration-500 group-hover:-translate-y-2 group-hover:rotate-0 ${category.cover}`}
-                >
-                  {category.id === "classic" && (
-                    <>
-                      <div className="absolute inset-[8%] rounded-[2px] border border-[#b99c69]/50" />
-                      <div className="absolute right-0 top-0 h-full w-[5%] bg-[#d71920]" />
-                      <span className="relative text-[8px] font-semibold tracking-[0.24em] text-[#d8bd83]">
-                        ATELIER
-                      </span>
-                      <span className="mt-8 flex h-11 w-11 items-center justify-center rounded-full border border-[#b99c69]/70 font-serif text-xl italic text-[#d8bd83]">
-                        C
-                      </span>
-                      <span className="mt-3 font-serif text-sm tracking-[0.15em]">
-                        CLASSIC
-                      </span>
-                      <span className="mt-1 text-[7px] tracking-[0.25em] text-white/65">
-                        EDITION
-                      </span>
-                      <span className="absolute bottom-[10%] text-[7px] tracking-[0.16em] text-white/60">
-                        A5 · NOTEBOOK
-                      </span>
-                    </>
-                  )}
-                  {category.id === "nature" && (
-                    <>
-                      <div className="absolute left-0 top-0 h-full w-[8%] bg-[#c3a675]" />
-                      <span className="relative text-[8px] font-semibold tracking-[0.22em] text-[#a9d0b8]">
-                        HERBARIUM
-                      </span>
-                      <span
-                        className="mt-5 text-5xl text-[#d6c18a]"
-                        aria-hidden="true"
-                      >
-                        ♧
-                      </span>
-                      <span className="mt-4 font-serif text-sm tracking-[0.16em]">
-                        NATURE
-                      </span>
-                      <span className="absolute bottom-[10%] text-[7px] tracking-[0.18em] text-white/60">
-                        MADE WITH CARE
-                      </span>
-                    </>
-                  )}
-                </div>
-                <span className="absolute bottom-3 right-3 rounded-full bg-white/85 px-3 py-1.5 text-[9px] text-[#6E6966] shadow-sm">
-                  {category.note}
-                </span>
+              <h1 className="mt-5 font-serif text-[42px] font-medium leading-[1.08] tracking-[-0.045em] sm:text-[58px]">
+                A notebook that
+                <br />
+                <span className="italic text-[#C91F2A]">starts with you.</span>
+              </h1>
+              <p className="mt-5 max-w-[560px] text-sm leading-7 text-[#777168] sm:text-[15px]">
+                Pick a collection to begin. Choose a cover, add your own photo and make the notebook feel like yours.
+              </p>
+            </div>
+            <div className="hidden items-center gap-3 pb-2 lg:flex">
+              <div className="h-10 w-10 rounded-full border border-[#E4D8C5] bg-white p-2">
+                <div className="h-full w-full rounded-full bg-[#C91F2A]" />
               </div>
-
-              <div className="flex flex-1 flex-col px-1 pb-1 pt-6">
-                <div className="flex items-center justify-between gap-3">
-                  <h2 className="font-serif text-[26px] font-semibold leading-tight tracking-[-0.025em]">
-                    {category.name}
-                  </h2>
-                  <span
-                    className={`shrink-0 rounded-full px-3 py-1.5 text-[9px] font-bold ${category.available ? "bg-[#EAF4EC] text-[#286B3A]" : "bg-[#F4F0EA] text-[#887B6D]"}`}
-                  >
-                    <span aria-hidden="true">● </span>
-                    {category.status}
-                  </span>
-                </div>
-                <p className="mt-3 min-h-[52px] text-[13px] leading-6 text-[#77716E]">
-                  {category.description}
-                </p>
-
-                <ul className="mt-5 grid gap-2 border-t border-[#F0ECE7] pt-5">
-                  {category.features.map((feature) => (
-                    <li
-                      key={feature}
-                      className="flex items-center gap-2.5 text-[11px] font-medium text-[#5F5954]"
-                    >
-                      <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#F8EDEC] text-[9px] font-bold text-[#D71920]">
-                        ✓
-                      </span>
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-
-                <span className="mt-7 flex min-h-12 items-center justify-between rounded-xl bg-[#211F1F] px-4 text-xs font-bold text-white transition group-hover:bg-[#D71920]">
-                  {category.cta}
-                  <span
-                    className="text-base transition-transform group-hover:translate-x-1"
-                    aria-hidden="true"
-                  >
-                    →
-                  </span>
-                </span>
+              <div>
+                <p className="text-[11px] font-bold text-[#4B463F]">Made to be personal</p>
+                <p className="mt-1 text-[10px] text-[#8C857B]">Your cover. Your way.</p>
               </div>
-            </Link>
-          ))}
-        </div>
-
-        <div className="relative mt-9 flex flex-col items-center justify-between gap-3 rounded-2xl border border-[#E9E3DD] bg-white/75 px-5 py-5 text-center sm:flex-row sm:px-7 sm:text-left">
-          <div>
-            <p className="text-xs font-bold text-[#37312D]">
-              Need a custom company notebook?
-            </p>
-            <p className="mt-1 text-[11px] leading-5 text-[#817870]">
-              Choose the Co-operative Company collection to explore the
-              company-focused editor.
-            </p>
+            </div>
           </div>
-          <Link
-            href="/contact"
-            className="shrink-0 text-xs font-extrabold text-[#D71920] transition hover:underline"
-          >
-            Talk to our team <span aria-hidden="true">→</span>
-          </Link>
+
+          <div className="mt-10 flex items-center gap-3 sm:mt-14">
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#C91F2A] text-[10px] font-bold text-white">1</span>
+            <span className="text-[10px] font-bold tracking-[0.16em] text-[#514B43]">CHOOSE YOUR COLLECTION</span>
+            <span className="h-px flex-1 bg-[#E5E0D7]" />
+            <span className="text-[10px] text-[#A29A8F]">STEP 01 / 03</span>
+          </div>
+
+          <div className="mt-5 grid gap-5 lg:grid-cols-2 lg:gap-7">
+            {collections.map((collection) => (
+              <Link
+                key={collection.id}
+                href={`/customize-book/${collection.id}`}
+                className="group rounded-[24px] border border-[#E7E2D9] bg-white p-3 shadow-[0_8px_30px_rgba(48,39,26,0.035)] transition duration-300 hover:-translate-y-1 hover:border-[#D8C8B2] hover:shadow-[0_20px_50px_rgba(48,39,26,0.10)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C91F2A] focus-visible:ring-offset-4 sm:p-4"
+              >
+                <div className="flex items-center justify-between gap-3 px-2 pb-3 pt-1">
+                  <span className="text-[9px] font-bold tracking-[0.18em] text-[#9B8D7B]">{collection.kicker}</span>
+                  <span className="font-mono text-[10px] tracking-widest text-[#B4AA9C]">{collection.index} / 02</span>
+                </div>
+                <CoverArtwork tone={collection.tone} />
+                <div className="px-2 pb-2 pt-6 sm:px-3 sm:pt-7">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <h2 className="font-serif text-[27px] font-medium tracking-[-0.025em] sm:text-[30px]">{collection.name}</h2>
+                    <span className="inline-flex items-center gap-2 rounded-full bg-[#F3F1EB] px-3 py-1.5 text-[9px] font-semibold text-[#716A60]">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#78936D]" />
+                      {collection.availability}
+                    </span>
+                  </div>
+                  <p className="mt-3 max-w-[520px] text-[13px] leading-6 text-[#777168]">{collection.description}</p>
+                  <div className="mt-5 grid gap-2 border-t border-[#F0EDE7] pt-5 sm:grid-cols-3">
+                    {collection.bullets.map((item) => (
+                      <span key={item} className="flex items-start gap-2 text-[10px] leading-5 text-[#625D55]">
+                        <span className="mt-[5px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#C91F2A]" />
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="mt-6 flex min-h-[50px] items-center justify-between rounded-xl bg-[#24231F] px-4 text-xs font-bold text-white transition group-hover:bg-[#C91F2A] sm:px-5">
+                    {collection.action}
+                    <span className="text-lg transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-[#E8E2D8] bg-white/80 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+            <div>
+              <p className="text-xs font-bold text-[#39352F]">Looking for notebooks for your business or organisation?</p>
+              <p className="mt-1 text-[11px] leading-5 text-[#827A70]">Our team can help with custom requirements and bulk enquiries.</p>
+            </div>
+            <Link href="/contact" className="inline-flex shrink-0 items-center gap-2 text-xs font-bold text-[#C91F2A] hover:underline">
+              Talk to our team <span aria-hidden="true">→</span>
+            </Link>
+          </div>
         </div>
       </section>
 
-      <footer className="border-t border-[#E9E3DD] bg-white px-5 py-7 sm:px-8">
-        <div className="mx-auto flex max-w-[1320px] flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left lg:px-4">
-          <p className="text-[10px] font-extrabold tracking-[0.16em] text-[#625A53]">
-            DWARKADHISH PAPER PRODUCTS
-          </p>
-          <p className="text-[10px] text-[#948A81]">
-            Thoughtfully made notebooks · Jamnagar, Gujarat
-          </p>
-          <Link
-            href="/contact"
-            className="text-[10px] font-bold text-[#D71920] hover:underline"
-          >
-            Contact us
-          </Link>
+      <footer className="border-t border-[#E9E5DE] bg-white">
+        <div className="mx-auto flex max-w-[1240px] flex-col items-center justify-between gap-3 px-5 py-6 text-center sm:flex-row sm:px-8 sm:text-left">
+          <p className="text-[10px] font-extrabold tracking-[0.16em] text-[#625A50]">DWARKADHISH PAPER PRODUCTS</p>
+          <p className="text-[10px] text-[#958D82]">Thoughtfully made notebooks · Jamnagar, Gujarat</p>
+          <Link href="/contact" className="text-[10px] font-bold text-[#C91F2A] hover:underline">Contact us</Link>
         </div>
       </footer>
     </main>
