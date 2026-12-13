@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import AdminOrderDesignDownload from "./AdminOrderDesignDownload";
 import AdminTrackingEditor from "./AdminTrackingEditor";
@@ -93,6 +93,13 @@ export default function AdminDashboard({
   const [range, setRange] = useState("7");
   const [menuOpen, setMenuOpen] = useState(false);
   const router = useRouter();
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === "visible") router.refresh();
+    }, 20000);
+    return () => window.clearInterval(timer);
+  }, [router]);
 
   const filteredOrders = useMemo(() => {
     const term = search.trim().toLowerCase();
