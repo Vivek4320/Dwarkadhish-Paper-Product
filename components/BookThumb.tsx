@@ -1,5 +1,6 @@
 import type { CartDesign } from "../lib/cart-design";
 import BookCoverSpread from "./BookCoverSpread";
+import NatureBookCoverSpread from "./NatureBookCoverSpread";
 
 type Props = {
   templateId: string;
@@ -15,6 +16,15 @@ export default function BookThumb({
   backPhotoUrl,
   design,
 }: Props) {
+  if (design.category === "nature") {
+    return (
+      <NatureBookCoverSpread
+        templateId={templateId}
+        uploadedImage={frontPhotoUrl}
+      />
+    );
+  }
+
   if (design.category !== "classic") {
     return (
       <div className="relative grid aspect-[1.44] w-full grid-cols-2 overflow-hidden rounded-md bg-white shadow-inner">
