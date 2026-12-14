@@ -381,7 +381,9 @@ export default function CustomizeBookPage({
         image ? uploadPhoto(await prepareImage(image)) : null;
       const [frontPhotoId, backPhotoId] = await Promise.all([
         upload(uploadedImage),
-        category === "nature" ? Promise.resolve(null) : upload(backUploadedImage),
+        category === "nature"
+          ? Promise.resolve(null)
+          : upload(backUploadedImage),
       ]);
       await addToCart({
         templateId: category === "nature" ? natureTemplateId : templateId,
@@ -856,7 +858,9 @@ export default function CustomizeBookPage({
                       aria-label={`Selected ${selectedNatureTemplate.name}`}
                     >
                       <span className="relative block w-full overflow-hidden rounded-lg bg-white ring-1 ring-[#E8E0D7]">
-                        <NatureSpreadPreview template={selectedNatureTemplate} />
+                        <NatureSpreadPreview
+                          template={selectedNatureTemplate}
+                        />
                       </span>
                     </button>
                     <p className="mt-2 text-center text-[11px] font-semibold text-[#514B47]">
