@@ -24,7 +24,8 @@ export default function NatureBookCoverSpread({
   uploadedImage?: string | null;
   className?: string;
 }) {
-  const template = NATURE_ARTWORK[templateId || ""] ?? NATURE_ARTWORK["nature-youva-yellow"];
+  const template =
+    NATURE_ARTWORK[templateId || ""] ?? NATURE_ARTWORK["nature-youva-yellow"];
 
   return (
     <div
