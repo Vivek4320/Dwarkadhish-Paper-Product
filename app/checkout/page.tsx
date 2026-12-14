@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@clerk/nextjs";
 import BookCoverSpread from "../../components/BookCoverSpread";
+import NatureBookCoverSpread from "../../components/NatureBookCoverSpread";
 import type { PhotoFitMode } from "../../lib/templates";
 import indiaLocations from "../../lib/india-states-districts.json";
 
@@ -711,11 +712,18 @@ export default function CheckoutPage() {
             {item ? (
               <div className="mt-5 space-y-4 border-b border-[#F0ECE8] pb-5">
                 <div className="overflow-hidden rounded-lg border border-[#E9E3DD] shadow-sm">
-                  <BookCoverSpread
-                    design={item}
-                    defaultFit="cover"
-                    ariaLabel="Customised notebook preview"
-                  />
+                  {item.category === "nature" ? (
+                    <NatureBookCoverSpread
+                      templateId={item.templateId}
+                      uploadedImage={item.uploadedImage}
+                    />
+                  ) : (
+                    <BookCoverSpread
+                      design={item}
+                      defaultFit="cover"
+                      ariaLabel="Customised notebook preview"
+                    />
+                  )}
                 </div>
                 <div className="min-w-0">
                   <h3 className="text-sm font-bold">Customised Notebook</h3>
@@ -883,12 +891,20 @@ export default function CheckoutPage() {
               </button>
             </div>
             <div className="mx-auto w-full overflow-hidden rounded-md bg-[#c9beb0] p-[6px] shadow-xl">
-              <BookCoverSpread
-                design={item}
-                defaultFit="cover"
-                ariaLabel="Full open-book preview"
-                className="rounded-[3px]"
-              />
+              {item.category === "nature" ? (
+                <NatureBookCoverSpread
+                  templateId={item.templateId}
+                  uploadedImage={item.uploadedImage}
+                  className="rounded-[3px]"
+                />
+              ) : (
+                <BookCoverSpread
+                  design={item}
+                  defaultFit="cover"
+                  ariaLabel="Full open-book preview"
+                  className="rounded-[3px]"
+                />
+              )}
             </div>
             <p className="mt-4 text-center text-[11px] leading-5 text-[#77716E]">
               This preview shows your selected template with uploaded front and
