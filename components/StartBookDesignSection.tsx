@@ -29,9 +29,9 @@ const NATURE_PREVIEW_TEMPLATES = [
 const CLASSIC_PREVIEW_TEMPLATES = BOOK_TEMPLATES.slice(0, 3);
 
 export default function StartBookDesignSection() {
-  const [selectedCategory, setSelectedCategory] = useState<"classic" | "nature">(
-    "nature",
-  );
+  const [selectedCategory, setSelectedCategory] = useState<
+    "classic" | "nature"
+  >("nature");
   const [activeTemplateIdx, setActiveTemplateIdx] = useState(0);
 
   const listLength =
@@ -76,7 +76,9 @@ export default function StartBookDesignSection() {
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="text-sm font-bold text-[#211F1F]">Classic</span>
+                <span className="text-sm font-bold text-[#211F1F]">
+                  Classic
+                </span>
                 <span
                   className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
                     selectedCategory === "classic"
