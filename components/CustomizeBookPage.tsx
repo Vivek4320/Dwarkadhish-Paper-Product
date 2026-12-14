@@ -337,10 +337,11 @@ export default function CustomizeBookPage({
   const editingSide: "front" | "back" =
     category === "nature" ? "front" : activeCover;
   const activeHasPhoto =
-    editingSide === "front" ? Boolean(uploadedImage) : Boolean(backUploadedImage);
+    editingSide === "front"
+      ? Boolean(uploadedImage)
+      : Boolean(backUploadedImage);
   const activeZoom = editingSide === "front" ? frontZoom : backZoom;
-  const activePhotoFit =
-    editingSide === "front" ? frontPhotoFit : backPhotoFit;
+  const activePhotoFit = editingSide === "front" ? frontPhotoFit : backPhotoFit;
   const activePhotoPosition =
     editingSide === "front" ? frontPhotoPosition : backPhotoPosition;
 
