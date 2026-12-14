@@ -196,7 +196,7 @@ export default function AboutPage() {
           <div className="flex min-h-[300px] flex-col items-center justify-center rounded-md bg-[#202020] p-8 text-center">
             <div className="flex h-44 w-48 items-center justify-center rounded-lg bg-white p-5">
               <Image
-                src="/Main-Logo.png"
+                src="/Logo.png"
                 alt="Dwarkadhish Paper Products"
                 width={340}
                 height={276}

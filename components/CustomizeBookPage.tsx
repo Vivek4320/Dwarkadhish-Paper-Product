@@ -18,7 +18,7 @@ import {
 
 const pageOptions = [{ pages: 176, label: "176 pages" }];
 
-export type BookCategory = "classic" | "nature" | "cooperative";
+export type BookCategory = "classic" | "nature";
 const bookCategories: {
   id: BookCategory;
   label: string;
@@ -32,9 +32,123 @@ const bookCategories: {
   {
     id: "nature",
     label: "Nature",
-    description: "Nature collection · templates coming soon",
+    description: "Nature collection · fixed back & customisable front",
   },
 ];
+
+type NatureTemplate = {
+  id: string;
+  name: string;
+  color: string;
+  overlayUrl: string;
+};
+
+const NATURE_TEMPLATES: NatureTemplate[] = [
+  {
+    id: "nature-youva-yellow",
+    name: "Youva Yellow",
+    color: "#FBBF04",
+    overlayUrl: "/templates/nature/overlay_1_youva_yellow_transparent_png.png",
+  },
+  {
+    id: "nature-royal-blue",
+    name: "Royal Blue",
+    color: "#1D4ED8",
+    overlayUrl: "/templates/nature/overlay_2_royal_blue_transparent_png.png",
+  },
+  {
+    id: "nature-emerald-green",
+    name: "Emerald Green",
+    color: "#059669",
+    overlayUrl: "/templates/nature/overlay_3_emerald_green_transparent_png.png",
+  },
+];
+
+function NatureSpreadPreview({
+  template,
+  uploadedImage,
+  frontZoom,
+  frontPhotoFit,
+  frontPhotoPosition,
+  interactive = false,
+  onPickFrontPhoto,
+  onRemoveFrontPhoto,
+}: {
+  template: NatureTemplate;
+  uploadedImage?: string | null;
+  frontZoom?: number;
+  frontPhotoFit?: PhotoFitMode;
+  frontPhotoPosition?: { x: number; y: number };
+  interactive?: boolean;
+  onPickFrontPhoto?: (event: ChangeEvent<HTMLInputElement>) => void;
+  onRemoveFrontPhoto?: () => void;
+}) {
+  return (
+    <div className="relative aspect-[888/590] w-full overflow-hidden rounded-[3px] bg-white">
+      {/* Right side (Front cover) — user photo sits underneath the overlay */}
+      <div className="absolute bottom-0 right-0 top-0 z-0 w-[48.423%] overflow-hidden bg-white">
+        {uploadedImage ? (
+          <img
+            src={uploadedImage}
+            alt="Front cover custom photo"
+            className="h-full w-full select-none"
+            style={{
+              objectFit: frontPhotoFit === "contain" ? "contain" : "cover",
+              objectPosition: frontPhotoPosition
+                ? `${frontPhotoPosition.x}% ${frontPhotoPosition.y}%`
+                : "50% 50%",
+              transform: `scale(${frontZoom ?? 1})`,
+            }}
+          />
+        ) : interactive ? (
+          <label className="flex h-full w-full cursor-pointer flex-col items-center justify-center gap-1.5 px-4 text-center transition hover:bg-[#FAF7F2]">
+            <span className="rounded-full bg-[#FFF2F0] px-3 py-1 text-[10px] font-bold text-[#D71920]">
+              ＋ Upload front photo
+            </span>
+            <span className="text-[9px] text-[#8A817A]">
+              JPG, PNG or WEBP (max 5 MB)
+            </span>
+            <input
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              onChange={onPickFrontPhoto}
+              className="sr-only"
+            />
+          </label>
+        ) : null}
+      </div>
+
+      {/* Fixed Back Page + Front Transparent Overlay PNG */}
+      <img
+        src={template.overlayUrl}
+        alt={template.name}
+        className="pointer-events-none relative z-10 block h-full w-full select-none object-fill"
+      />
+
+      {/* Front photo quick actions when interactive and photo is uploaded */}
+      {interactive && uploadedImage && (
+        <div className="absolute bottom-3 right-3 z-20 flex items-center gap-1.5">
+          <label className="cursor-pointer rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold text-[#211F1F] shadow ring-1 ring-black/10 transition hover:bg-white">
+            Change
+            <input
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              onChange={onPickFrontPhoto}
+              className="sr-only"
+            />
+          </label>
+          <button
+            type="button"
+            onClick={onRemoveFrontPhoto}
+            className="rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold text-[#D71920] shadow ring-1 ring-black/10 transition hover:bg-white"
+          >
+            Remove
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function CustomizeBookPage({
   category,
@@ -44,6 +158,9 @@ export default function CustomizeBookPage({
   const router = useRouter();
   const { isLoaded, isSignedIn } = useUser();
   const [templateId, setTemplateId] = useState<string>(BOOK_TEMPLATES[0].id);
+  const [natureTemplateId, setNatureTemplateId] = useState<string>(
+    NATURE_TEMPLATES[0].id,
+  );
   const [showAllTemplates, setShowAllTemplates] = useState(true);
   const [coverColor, setCoverColor] = useState("#FFFFFF");
   const [coverText, setCoverText] = useState("");
@@ -138,10 +255,22 @@ export default function CustomizeBookPage({
   }
 
   const selectedTemplate = getTemplate(templateId);
+  const selectedNatureTemplate =
+    NATURE_TEMPLATES.find((item) => item.id === natureTemplateId) ??
+    NATURE_TEMPLATES[0];
   const unitPrice = serverPrices[pages] ?? 0;
   const total = unitPrice * quantity;
 
   function selectTemplate(id: string) {
+    if (category === "nature") {
+      const natureTemplate = NATURE_TEMPLATES.find((item) => item.id === id);
+      if (!natureTemplate) return;
+      setNatureTemplateId(id);
+      setCoverColor(natureTemplate.color);
+      setMessage("");
+      return;
+    }
+
     const template = BOOK_TEMPLATES.find((item) => item.id === id);
     if (!template) return;
     setTemplateId(id);
@@ -159,6 +288,11 @@ export default function CustomizeBookPage({
     event: ChangeEvent<HTMLInputElement>,
     side: "front" | "back",
   ) {
+    if (category === "nature" && side === "back") {
+      event.target.value = "";
+      return;
+    }
+
     const file = event.target.files?.[0];
     if (!file) return;
     if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
@@ -190,8 +324,6 @@ export default function CustomizeBookPage({
       );
     };
     reader.readAsDataURL(file);
-    // Clear the input so picking the same file again (e.g. after removing it)
-    // still fires a change event.
     event.target.value = "";
   }
 
@@ -212,6 +344,7 @@ export default function CustomizeBookPage({
 
   function resetDesign() {
     setTemplateId(BOOK_TEMPLATES[0].id);
+    setNatureTemplateId(NATURE_TEMPLATES[0].id);
     setCoverColor(BOOK_TEMPLATES[0].color);
     setCoverText("");
     setBackCoverColor("#FFFFFF");
@@ -248,10 +381,10 @@ export default function CustomizeBookPage({
         image ? uploadPhoto(await prepareImage(image)) : null;
       const [frontPhotoId, backPhotoId] = await Promise.all([
         upload(uploadedImage),
-        upload(backUploadedImage),
+        category === "nature" ? Promise.resolve(null) : upload(backUploadedImage),
       ]);
       await addToCart({
-        templateId,
+        templateId: category === "nature" ? natureTemplateId : templateId,
         pages,
         quantity,
         frontPhotoId,
@@ -297,14 +430,17 @@ export default function CustomizeBookPage({
 
     const checkoutItem = {
       category,
-      templateId,
-      templateName: selectedTemplate.name,
+      templateId: category === "nature" ? natureTemplateId : templateId,
+      templateName:
+        category === "nature"
+          ? selectedNatureTemplate.name
+          : selectedTemplate.name,
       coverColor,
       coverText,
       uploadedImage,
       backCoverColor,
       backCoverText,
-      backUploadedImage,
+      backUploadedImage: category === "nature" ? null : backUploadedImage,
       frontTextColor,
       backTextColor,
       frontBold,
@@ -390,34 +526,41 @@ export default function CustomizeBookPage({
                 <div>
                   <p className="text-sm font-bold">Live open-book preview</p>
                   <p className="mt-1 text-[10px] text-[#77716E]">
-                    Uploaded photos fill the cover beneath the template artwork.
-                    Drag to adjust framing.
+                    {category === "nature"
+                      ? "Back cover stays fixed. Upload your photo on the front cover beneath the template overlay."
+                      : "Uploaded photos fill the cover beneath the template artwork. Drag to adjust framing."}
                   </p>
                   <p className="mt-1 text-[10px] text-[#77716E]">
                     A single notebook opened flat on a table
                   </p>
                 </div>
-                <div className="flex rounded-full bg-white p-1">
-                  <button
-                    type="button"
-                    onClick={() => setActiveCover("back")}
-                    className={`rounded-full px-3 py-1.5 text-[10px] font-bold transition ${activeCover === "back" ? "bg-[#D71920] text-white" : "text-[#6E6966]"}`}
-                  >
-                    Edit back
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setActiveCover("front")}
-                    className={`rounded-full px-3 py-1.5 text-[10px] font-bold transition ${activeCover === "front" ? "bg-[#D71920] text-white" : "text-[#6E6966]"}`}
-                  >
-                    Edit front
-                  </button>
-                </div>
+                {category === "classic" ? (
+                  <div className="flex rounded-full bg-white p-1">
+                    <button
+                      type="button"
+                      onClick={() => setActiveCover("back")}
+                      className={`rounded-full px-3 py-1.5 text-[10px] font-bold transition ${activeCover === "back" ? "bg-[#D71920] text-white" : "text-[#6E6966]"}`}
+                    >
+                      Edit back
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveCover("front")}
+                      className={`rounded-full px-3 py-1.5 text-[10px] font-bold transition ${activeCover === "front" ? "bg-[#D71920] text-white" : "text-[#6E6966]"}`}
+                    >
+                      Edit front
+                    </button>
+                  </div>
+                ) : (
+                  <span className="rounded-full bg-[#D71920] px-3 py-1.5 text-[10px] font-bold text-white">
+                    Front cover photo only
+                  </span>
+                )}
               </div>
 
               <div className="customize-preview-frame relative mx-auto w-full max-w-[680px] rounded-md bg-[#c9beb0] p-[7px] shadow-[0_18px_35px_rgba(55,42,30,0.18)]">
                 {category === "classic" ? (
-                  <>
+                  <div className="relative w-full">
                     <BookCoverSpread
                       design={{
                         templateId,
@@ -442,7 +585,7 @@ export default function CustomizeBookPage({
                         frontPhotoPosition,
                         backPhotoPosition,
                       }}
-                      showUploadPrompts={true}
+                      showUploadPrompts={false}
                       ariaLabel="Live open-book preview"
                       className="rounded-[3px]"
                       interactive={{
@@ -462,83 +605,126 @@ export default function CustomizeBookPage({
                         },
                       }}
                     />
-                  </>
-                ) : (
-                  <div className="relative grid aspect-[1.44] w-full grid-cols-2 overflow-hidden rounded-[3px] bg-white shadow-inner">
-                    <div
-                      className="relative flex items-center justify-center overflow-hidden border-r border-[#d8d0c8]"
-                      style={{
-                        backgroundColor: backCoverColor,
-                        backgroundImage: backUploadedImage
-                          ? `url(${backUploadedImage})`
-                          : undefined,
-                        backgroundPosition: "center",
-                        backgroundSize:
-                          backPhotoFit === "cover" ? "cover" : "contain",
-                      }}
-                    >
-                      {backCoverText && (
-                        <span
-                          className="absolute z-10 max-w-[80%] -translate-x-1/2 -translate-y-1/2 text-center"
-                          style={{
-                            left: `${backTextPosition.x}%`,
-                            top: `${backTextPosition.y}%`,
-                            color: backTextColor,
-                            fontSize: `${Math.max(8, backTextSize / 3)}px`,
-                            fontWeight: backBold ? 700 : 400,
-                            fontStyle: backItalic ? "italic" : "normal",
-                          }}
-                        >
-                          {backCoverText}
-                        </span>
-                      )}
-                      {!backUploadedImage && !backCoverText && (
-                        <span className="text-[10px] text-[#9b9289]">
-                          Back cover
-                        </span>
+
+                    {/* Back cover (Left) upload / change / remove controls */}
+                    <div className="pointer-events-none absolute bottom-0 left-0 top-0 z-20 w-[48.423%]">
+                      {!backUploadedImage ? (
+                        <div className="flex h-full w-full items-center justify-center px-3">
+                          <label className="pointer-events-auto flex cursor-pointer flex-col items-center gap-1.5 text-center">
+                            <span className="rounded-full bg-[#FFF2F0]/95 px-3 py-1 text-[10px] font-bold text-[#D71920] shadow-sm ring-1 ring-[#D71920]/15 transition hover:bg-[#FFF2F0]">
+                              ＋ Upload back photo
+                            </span>
+                            <span className="rounded bg-white/80 px-1.5 py-0.5 text-[9px] text-[#8A817A]">
+                              JPG, PNG or WEBP (max 5 MB)
+                            </span>
+                            <input
+                              type="file"
+                              accept="image/jpeg,image/png,image/webp"
+                              onChange={(event) => {
+                                setActiveCover("back");
+                                handleUpload(event, "back");
+                              }}
+                              className="sr-only"
+                            />
+                          </label>
+                        </div>
+                      ) : (
+                        <div className="pointer-events-auto absolute bottom-3 left-3 flex items-center gap-1.5">
+                          <label className="cursor-pointer rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold text-[#211F1F] shadow ring-1 ring-black/10 transition hover:bg-white">
+                            Change
+                            <input
+                              type="file"
+                              accept="image/jpeg,image/png,image/webp"
+                              onChange={(event) => {
+                                setActiveCover("back");
+                                handleUpload(event, "back");
+                              }}
+                              className="sr-only"
+                            />
+                          </label>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setActiveCover("back");
+                              removeImage("back");
+                            }}
+                            className="rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold text-[#D71920] shadow ring-1 ring-black/10 transition hover:bg-white"
+                          >
+                            Remove
+                          </button>
+                        </div>
                       )}
                     </div>
-                    <div
-                      className="relative flex items-center justify-center overflow-hidden"
-                      style={{
-                        backgroundColor: coverColor,
-                        backgroundImage: uploadedImage
-                          ? `url(${uploadedImage})`
-                          : undefined,
-                        backgroundPosition: "center",
-                        backgroundSize:
-                          frontPhotoFit === "cover" ? "cover" : "contain",
-                      }}
-                    >
-                      {coverText && (
-                        <span
-                          className="absolute z-10 max-w-[80%] -translate-x-1/2 -translate-y-1/2 text-center"
-                          style={{
-                            left: `${frontTextPosition.x}%`,
-                            top: `${frontTextPosition.y}%`,
-                            color: frontTextColor,
-                            fontSize: `${Math.max(8, frontTextSize / 3)}px`,
-                            fontWeight: frontBold ? 700 : 400,
-                            fontStyle: frontItalic ? "italic" : "normal",
-                          }}
-                        >
-                          {coverText}
-                        </span>
-                      )}
-                      {!uploadedImage && !coverText && (
-                        <span className="text-[10px] text-[#9b9289]">
-                          Front cover
-                        </span>
+
+                    {/* Front cover (Right) upload / change / remove controls */}
+                    <div className="pointer-events-none absolute bottom-0 right-0 top-0 z-20 w-[48.423%]">
+                      {!uploadedImage ? (
+                        <div className="flex h-full w-full items-center justify-center px-3">
+                          <label className="pointer-events-auto flex cursor-pointer flex-col items-center gap-1.5 text-center">
+                            <span className="rounded-full bg-[#FFF2F0]/95 px-3 py-1 text-[10px] font-bold text-[#D71920] shadow-sm ring-1 ring-[#D71920]/15 transition hover:bg-[#FFF2F0]">
+                              ＋ Upload front photo
+                            </span>
+                            <span className="rounded bg-white/80 px-1.5 py-0.5 text-[9px] text-[#8A817A]">
+                              JPG, PNG or WEBP (max 5 MB)
+                            </span>
+                            <input
+                              type="file"
+                              accept="image/jpeg,image/png,image/webp"
+                              onChange={(event) => {
+                                setActiveCover("front");
+                                handleUpload(event, "front");
+                              }}
+                              className="sr-only"
+                            />
+                          </label>
+                        </div>
+                      ) : (
+                        <div className="pointer-events-auto absolute bottom-3 right-3 flex items-center gap-1.5">
+                          <label className="cursor-pointer rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold text-[#211F1F] shadow ring-1 ring-black/10 transition hover:bg-white">
+                            Change
+                            <input
+                              type="file"
+                              accept="image/jpeg,image/png,image/webp"
+                              onChange={(event) => {
+                                setActiveCover("front");
+                                handleUpload(event, "front");
+                              }}
+                              className="sr-only"
+                            />
+                          </label>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setActiveCover("front");
+                              removeImage("front");
+                            }}
+                            className="rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold text-[#D71920] shadow ring-1 ring-black/10 transition hover:bg-white"
+                          >
+                            Remove
+                          </button>
+                        </div>
                       )}
                     </div>
                   </div>
+                ) : (
+                  <NatureSpreadPreview
+                    template={selectedNatureTemplate}
+                    uploadedImage={uploadedImage}
+                    frontZoom={frontZoom}
+                    frontPhotoFit={frontPhotoFit}
+                    frontPhotoPosition={frontPhotoPosition}
+                    interactive={true}
+                    onPickFrontPhoto={(event) => handleUpload(event, "front")}
+                    onRemoveFrontPhoto={() => removeImage("front")}
+                  />
                 )}
                 <div className="pointer-events-none absolute -bottom-2 left-[3%] right-[3%] h-3 rounded-b-full bg-[#a99b8a]/70 blur-[2px]" />
               </div>
 
               <p className="mt-5 text-center text-[11px] leading-5 text-[#77716E]">
-                Both covers are shown as one open notebook. Choose Front or Back
-                above, then upload and adjust that page.
+                {category === "nature"
+                  ? "Back cover stays fixed with the selected Nature template. Click the front cover to upload or change your photo."
+                  : "Both covers are shown as one open notebook. Choose Front or Back above, then upload and adjust that page."}
               </p>
             </div>
           </section>
@@ -646,17 +832,97 @@ export default function CustomizeBookPage({
                   </div>
                 </>
               ) : (
-                <div className="rounded-xl border border-dashed border-[#D5C9C1] bg-[#FDFBF9] p-6">
-                  <p className="text-sm font-bold">
-                    {bookCategories.find((item) => item.id === category)?.label}{" "}
-                    cover editor
-                  </p>
-                  <p className="mt-2 text-xs leading-5 text-[#77716E]">
-                    Category selected. Cover templates for this collection will
-                    be added later. You can still upload photos, add cover text
-                    and prepare your notebook design below.
-                  </p>
-                </div>
+                <>
+                  <div className="flex items-center justify-between gap-3">
+                    <h2 className="text-base font-bold">01. Select Template</h2>
+                    <span className="rounded-full bg-[#FFF2F0] px-3 py-1 text-[10px] font-bold text-[#D71920]">
+                      {NATURE_TEMPLATES.length} designs
+                    </span>
+                  </div>
+
+                  <div className="mt-4 rounded-xl border border-[#E9E3DD] bg-[#FDFBF8] p-3 sm:p-4">
+                    <div className="mb-3 flex items-center justify-between gap-2">
+                      <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#8A7A69]">
+                        Currently selected
+                      </span>
+                      <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-[#D71920] ring-1 ring-[#E9D5D1]">
+                        {selectedNatureTemplate.name}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setShowAllTemplates(false)}
+                      className="group mx-auto block w-full max-w-[520px] text-left"
+                      aria-label={`Selected ${selectedNatureTemplate.name}`}
+                    >
+                      <span className="relative block w-full overflow-hidden rounded-lg bg-white ring-1 ring-[#E8E0D7]">
+                        <NatureSpreadPreview template={selectedNatureTemplate} />
+                      </span>
+                    </button>
+                    <p className="mt-2 text-center text-[11px] font-semibold text-[#514B47]">
+                      {selectedNatureTemplate.name}
+                    </p>
+                  </div>
+
+                  <div className="mt-5">
+                    <div className="mb-3 flex items-center justify-between gap-3">
+                      <p className="text-xs font-bold text-[#302B28]">
+                        More cover designs
+                      </p>
+                      <p className="text-[10px] text-[#8A817A]">
+                        Swipe to explore →
+                      </p>
+                    </div>
+
+                    <div
+                      className={
+                        showAllTemplates
+                          ? "customize-template-grid grid grid-cols-2 gap-3 sm:grid-cols-3"
+                          : "flex gap-3 overflow-x-auto overscroll-x-contain pb-3 snap-x snap-mandatory"
+                      }
+                      style={{ scrollbarWidth: "thin" }}
+                    >
+                      {NATURE_TEMPLATES.filter(
+                        (template) => template.id !== natureTemplateId,
+                      ).map((template) => (
+                        <button
+                          key={template.id}
+                          type="button"
+                          onClick={() => selectTemplate(template.id)}
+                          className={`group rounded-xl border bg-white p-2 text-left transition snap-start ${showAllTemplates ? "w-full" : "w-[148px] shrink-0 sm:w-[160px]"} ${natureTemplateId === template.id ? "border-[#D71920] ring-2 ring-[#D71920]/10" : "border-[#E9E3DD] hover:border-[#D7B4A9]"}`}
+                        >
+                          <span className="relative block w-full overflow-hidden rounded-lg bg-[#F5F2ED]">
+                            <NatureSpreadPreview template={template} />
+                          </span>
+                          <span className="mt-2 flex items-center justify-between gap-2">
+                            <span className="text-[11px] font-semibold text-[#514B47]">
+                              {template.name}
+                            </span>
+                            <span
+                              className="text-xs text-[#D71920]"
+                              aria-hidden="true"
+                            >
+                              ↗
+                            </span>
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setShowAllTemplates((value) => !value)}
+                      className="customize-template-toggle mt-3 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#D71920] bg-white px-4 text-xs font-bold text-[#D71920] transition hover:bg-[#FFF5F4]"
+                    >
+                      {showAllTemplates
+                        ? "Show carousel"
+                        : "Browse more templates"}
+                      <span aria-hidden="true">
+                        {showAllTemplates ? "↑" : "→"}
+                      </span>
+                    </button>
+                  </div>
+                </>
               )}
             </div>
 
@@ -805,7 +1071,7 @@ export default function CustomizeBookPage({
               width={1666}
               height={370}
               sizes="(max-width: 1280px) 100vw, 1280px"
-              className="block h-auto w-full"
+              className="block ml-45 h-50 w-200"
             />
           </div>
         </section>
