@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { SignIn, useAuth } from "@clerk/nextjs";
-import { useEffect, useState } from "react";
+import { PointerEvent, useEffect, useRef, useState } from "react";
 import BookCoverSpread from "../../components/BookCoverSpread";
 import type { PhotoFitMode } from "../../lib/templates";
 
@@ -65,12 +65,255 @@ function BookPreview({ item }: { item: OrderItem }) {
   );
 }
 
+const VIEW_PRESETS = [
+  { label: "3D Angle", rx: -10, ry: -28 },
+  { label: "Front", rx: 0, ry: 0 },
+  { label: "Spine", rx: 0, ry: 90 },
+  { label: "Back", rx: 0, ry: 180 },
+] as const;
+
+function Book3DPreview({ item }: { item: OrderItem }) {
+  const [rx, setRx] = useState(-10);
+  const [ry, setRy] = useState(-28);
+  const [smooth, setSmooth] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const [autoSpin, setAutoSpin] = useState(false);
+  const [activePreset, setActivePreset] = useState<string>("3D Angle");
+
+  const dragRef = useRef<{
+    startX: number;
+    startY: number;
+    origRx: number;
+    origRy: number;
+  } | null>(null);
+
+  useEffect(() => {
+    if (!autoSpin) return;
+    let frameId = 0;
+    const tick = () => {
+      setRy((prev) => (prev + 0.55) % 360);
+      frameId = window.requestAnimationFrame(tick);
+    };
+    frameId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(frameId);
+  }, [autoSpin]);
+
+  function handlePointerDown(event: PointerEvent<HTMLDivElement>) {
+    setAutoSpin(false);
+    setSmooth(false);
+    setActivePreset("");
+    setDragging(true);
+    event.currentTarget.setPointerCapture(event.pointerId);
+    dragRef.current = {
+      startX: event.clientX,
+      startY: event.clientY,
+      origRx: rx,
+      origRy: ry,
+    };
+  }
+
+  function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
+    if (!dragRef.current) return;
+    const dx = event.clientX - dragRef.current.startX;
+    const dy = event.clientY - dragRef.current.startY;
+    setRy(dragRef.current.origRy + dx * 0.6);
+    setRx(Math.max(-45, Math.min(45, dragRef.current.origRx - dy * 0.45)));
+  }
+
+  function handlePointerEnd() {
+    dragRef.current = null;
+    setDragging(false);
+  }
+
+  const paperGradient =
+    "repeating-linear-gradient(to right, #f8f4ec 0px, #f8f4ec 1.5px, #e6dfd3 1.5px, #e6dfd3 2.5px)";
+  const paperGradientVertical =
+    "repeating-linear-gradient(to bottom, #f8f4ec 0px, #f8f4ec 1.5px, #e6dfd3 1.5px, #e6dfd3 2.5px)";
+
+  return (
+    <div className="rounded-xl border border-[#E9E3DD] bg-gradient-to-b from-[#FAF8F5] to-[#EFEAE2] p-4 sm:p-5">
+      <div
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerEnd}
+        onPointerCancel={handlePointerEnd}
+        className={`relative flex h-[340px] w-full select-none items-center justify-center touch-none sm:h-[360px] ${
+          dragging ? "cursor-grabbing" : "cursor-grab"
+        }`}
+        style={{ perspective: "1400px" }}
+      >
+        {/* Ground shadow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-5 h-6 w-56 rounded-full blur-sm"
+          style={{
+            background:
+              "radial-gradient(ellipse at center, rgba(33,31,31,0.26) 0%, rgba(33,31,31,0) 72%)",
+          }}
+        />
+
+        {/* 3D Notebook Box (220 x 310 x 26) */}
+        <div
+          className="relative h-[310px] w-[220px]"
+          style={{
+            transformStyle: "preserve-3d",
+            transform: `rotateX(${rx}deg) rotateY(${ry}deg)`,
+            transition: smooth
+              ? "transform 0.65s cubic-bezier(0.22, 1, 0.36, 1)"
+              : "transform 0.08s ease-out",
+          }}
+        >
+          {/* Front Cover (Right 48.423% of spread) */}
+          <div
+            className="pointer-events-none absolute inset-0 overflow-hidden rounded-r-[4px] bg-white shadow-md"
+            style={{ transform: "translateZ(13px)" }}
+          >
+            <div className="relative h-full w-full overflow-hidden">
+              <div className="absolute right-0 top-0 h-full w-[206.51%]">
+                <BookCoverSpread
+                  design={item}
+                  defaultFit="cover"
+                  ariaLabel="3D Front cover"
+                  className="h-full w-full"
+                />
+              </div>
+              <div
+                aria-hidden="true"
+                className="absolute inset-y-0 left-0 w-2.5"
+                style={{
+                  background:
+                    "linear-gradient(to right, rgba(0,0,0,0.14), rgba(255,255,255,0.12) 45%, rgba(0,0,0,0) 100%)",
+                }}
+              />
+            </div>
+          </div>
+
+          {/* Back Cover (Left 48.423% of spread) */}
+          <div
+            className="pointer-events-none absolute inset-0 overflow-hidden rounded-l-[4px] bg-white shadow-md"
+            style={{ transform: "rotateY(180deg) translateZ(13px)" }}
+          >
+            <div className="relative h-full w-full overflow-hidden">
+              <div className="absolute left-0 top-0 h-full w-[206.51%]">
+                <BookCoverSpread
+                  design={item}
+                  defaultFit="cover"
+                  ariaLabel="3D Back cover"
+                  className="h-full w-full"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Spine (Middle 3.154% of spread) */}
+          <div
+            className="pointer-events-none absolute top-0 h-[310px] w-[26px] overflow-hidden bg-[#2c2523]"
+            style={{
+              left: "97px",
+              transform: "rotateY(-90deg) translateZ(110px)",
+              boxShadow: "inset 0 0 8px rgba(0,0,0,0.25)",
+            }}
+          >
+            <div className="relative h-full w-full overflow-hidden">
+              <div className="absolute left-1/2 top-0 h-full w-[3170.5%] -translate-x-1/2">
+                <BookCoverSpread
+                  design={item}
+                  defaultFit="cover"
+                  ariaLabel="3D Spine"
+                  className="h-full w-full"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Right Paper Fore-edge */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-[3px] h-[304px] w-[24px]"
+            style={{
+              left: "98px",
+              transform: "rotateY(90deg) translateZ(108px)",
+              background: paperGradient,
+              boxShadow: "inset 0 0 10px rgba(0,0,0,0.08)",
+            }}
+          />
+
+          {/* Top Paper Edge */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-[1px] h-[24px] w-[217px]"
+            style={{
+              top: "143px",
+              transform: "rotateX(90deg) translateZ(153px)",
+              background: paperGradientVertical,
+            }}
+          />
+
+          {/* Bottom Paper Edge */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-[1px] h-[24px] w-[217px]"
+            style={{
+              top: "143px",
+              transform: "rotateX(-90deg) translateZ(153px)",
+              background: paperGradientVertical,
+            }}
+          />
+        </div>
+      </div>
+
+      <p className="mt-1 text-center text-[11px] text-[#77716E]">
+        Drag horizontally or vertically to inspect Front, Spine &amp; Back
+      </p>
+
+      <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+        {VIEW_PRESETS.map((preset) => (
+          <button
+            key={preset.label}
+            type="button"
+            onClick={() => {
+              setAutoSpin(false);
+              setSmooth(true);
+              setRx(preset.rx);
+              setRy(preset.ry);
+              setActivePreset(preset.label);
+            }}
+            className={`rounded-lg border px-3 py-1.5 text-[11px] font-bold transition ${
+              activePreset === preset.label
+                ? "border-[#D71920] bg-[#FFF2F0] text-[#D71920]"
+                : "border-[#E5DDD3] bg-white text-[#514B47] hover:border-[#D71920] hover:text-[#D71920]"
+            }`}
+          >
+            {preset.label}
+          </button>
+        ))}
+        <button
+          type="button"
+          onClick={() => {
+            setSmooth(false);
+            setActivePreset("");
+            setAutoSpin((prev) => !prev);
+          }}
+          className={`rounded-lg border px-3 py-1.5 text-[11px] font-bold transition ${
+            autoSpin
+              ? "border-[#D71920] bg-[#D71920] text-white"
+              : "border-[#E5DDD3] bg-white text-[#514B47] hover:border-[#D71920] hover:text-[#D71920]"
+          }`}
+        >
+          {autoSpin ? "Stop Spin" : "Auto Spin"}
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export default function OrdersPage() {
   const { isLoaded, isSignedIn, getToken } = useAuth();
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [previewOrder, setPreviewOrder] = useState<Order | null>(null);
+  const [previewMode, setPreviewMode] = useState<"3d" | "2d">("3d");
   const [copiedTrackingOrder, setCopiedTrackingOrder] = useState<string | null>(
     null,
   );
@@ -271,7 +514,10 @@ export default function OrdersPage() {
                 <div className="mt-4 flex flex-wrap gap-2">
                   <button
                     type="button"
-                    onClick={() => setPreviewOrder(o)}
+                    onClick={() => {
+                      setPreviewMode("3d");
+                      setPreviewOrder(o);
+                    }}
                     className="inline-flex items-center gap-2 rounded-lg border border-[#D71920] px-4 py-2 text-xs font-bold text-[#D71920] transition hover:bg-[#D71920] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#D71920]/30"
                     aria-label={`Preview design for order ${o.id}`}
                   >
@@ -290,7 +536,7 @@ export default function OrdersPage() {
                       />
                       <circle cx="12" cy="12" r="2.5" />
                     </svg>
-                    Preview Design
+                    Preview Design (3D)
                   </button>
                 </div>
               </div>
@@ -331,36 +577,71 @@ export default function OrdersPage() {
                 />
               </svg>
             </button>
-            <h2 id="order-preview-title" className="pr-10 text-xl font-bold">
-              Your Notebook Design
-            </h2>
-            <p className="mt-1 text-xs text-[#77716E]">
-              Order #{previewOrder.id}
-            </p>
-            <div className="mt-5">
-              <BookPreview item={previewOrder.item || {}} />
-            </div>
-            <div className="mt-4 grid grid-cols-2 gap-3 rounded-xl bg-[#F8F6F3] p-4 text-sm">
+
+            <div className="flex flex-wrap items-center justify-between gap-3 pr-10">
               <div>
-                <span className="text-[#77716E]">Pages</span>
+                <h2 id="order-preview-title" className="text-xl font-bold">
+                  Your Notebook Design
+                </h2>
+                <p className="mt-1 text-xs text-[#77716E]">
+                  Order #{previewOrder.id}
+                </p>
+              </div>
+              <div className="flex rounded-full border border-[#E9E3DD] bg-[#F5F2ED] p-1">
+                <button
+                  type="button"
+                  onClick={() => setPreviewMode("3d")}
+                  className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${
+                    previewMode === "3d"
+                      ? "bg-[#D71920] text-white shadow-sm"
+                      : "text-[#6E6966] hover:text-[#211F1F]"
+                  }`}
+                >
+                  3D Preview
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPreviewMode("2d")}
+                  className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${
+                    previewMode === "2d"
+                      ? "bg-[#D71920] text-white shadow-sm"
+                      : "text-[#6E6966] hover:text-[#211F1F]"
+                  }`}
+                >
+                  Flat Spread
+                </button>
+              </div>
+            </div>
+
+            <div className="mt-5">
+              {previewMode === "3d" ? (
+                <Book3DPreview item={previewOrder.item || {}} />
+              ) : (
+                <BookPreview item={previewOrder.item || {}} />
+              )}
+            </div>
+
+            <div className="mt-4 grid grid-cols-2 gap-3 rounded-xl bg-[#F8F6F3] p-4 text-sm sm:grid-cols-4">
+              <div>
+                <span className="text-xs text-[#77716E]">Pages</span>
                 <p className="mt-1 font-semibold">
                   {previewOrder.item.pages || "—"}
                 </p>
               </div>
               <div>
-                <span className="text-[#77716E]">Quantity</span>
+                <span className="text-xs text-[#77716E]">Quantity</span>
                 <p className="mt-1 font-semibold">
                   {previewOrder.item.quantity || "—"}
                 </p>
               </div>
               <div>
-                <span className="text-[#77716E]">Status</span>
+                <span className="text-xs text-[#77716E]">Status</span>
                 <p className="mt-1 font-semibold capitalize">
                   {previewOrder.status}
                 </p>
               </div>
               <div>
-                <span className="text-[#77716E]">Total</span>
+                <span className="text-xs text-[#77716E]">Total</span>
                 <p className="mt-1 font-semibold">
                   {money(previewOrder.amount_paise, previewOrder.currency)}
                 </p>

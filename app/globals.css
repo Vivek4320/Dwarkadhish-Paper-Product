@@ -2051,6 +2051,29 @@ button {
   }
 }
 
+@keyframes clients-marquee-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes clients-marquee-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.clients-track-left {
+  animation: clients-marquee-left 42s linear infinite;
+}
+
+.clients-track-right {
+  animation: clients-marquee-right 46s linear infinite;
+}
+
+.clients-marquee-row:hover .clients-track-left,
+.clients-marquee-row:hover .clients-track-right {
+  animation-play-state: paused !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .clients-viewport {
     overflow-x: auto;
