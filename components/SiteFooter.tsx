@@ -32,11 +32,14 @@ export default function SiteFooter() {
             and everyday ideas. Quality, trust and dependable service in every
             order.
           </p>
-          <div className="mt-4 flex items-center gap-2 text-[11px] font-semibold text-slate-500">
-            <span className="grid h-[25px] w-[25px] place-items-center rounded-lg bg-red-100 text-base text-[#c9232b]">
+          <div className="mt-4 flex max-w-[365px] items-start gap-2.5 text-[12px] font-semibold leading-relaxed text-slate-500">
+            <span className="mt-0.5 grid h-[25px] w-[25px] shrink-0 place-items-center rounded-lg bg-red-100 text-base text-[#c9232b]">
               ⌖
             </span>
-            <span>Jamnagar, Gujarat, India</span>
+            <span>
+              H230, Opp. Panchkoshi &apos;B&apos; Police Station, Dared GIDC,
+              Phase 2, Jamnagar, Gujarat - 361004
+            </span>
           </div>
         </div>
 

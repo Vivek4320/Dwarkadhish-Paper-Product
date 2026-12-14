@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { SignIn, useUser } from "@clerk/nextjs";
-import { ChangeEvent, useEffect, useState } from "react";
+import { ChangeEvent, PointerEvent, useEffect, useRef, useState } from "react";
 import AuthLoading from "./AuthLoading";
 import BookCoverSpread from "./BookCoverSpread";
 import { addToCart, uploadPhoto } from "../lib/cart-client";
@@ -17,6 +17,14 @@ import {
 } from "../lib/templates";
 
 const pageOptions = [{ pages: 176, label: "176 pages" }];
+
+const MIN_ZOOM = 0.5;
+const MAX_ZOOM = 3;
+const ZOOM_STEP = 0.05;
+
+function clamp(value: number, min: number, max: number) {
+  return Math.min(max, Math.max(min, value));
+}
 
 export type BookCategory = "classic" | "nature";
 const bookCategories: {
@@ -73,6 +81,7 @@ function NatureSpreadPreview({
   interactive = false,
   onPickFrontPhoto,
   onRemoveFrontPhoto,
+  onChangeFrontPhotoPosition,
 }: {
   template: NatureTemplate;
   uploadedImage?: string | null;
@@ -82,21 +91,85 @@ function NatureSpreadPreview({
   interactive?: boolean;
   onPickFrontPhoto?: (event: ChangeEvent<HTMLInputElement>) => void;
   onRemoveFrontPhoto?: () => void;
+  onChangeFrontPhotoPosition?: (pos: { x: number; y: number }) => void;
 }) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const dragRef = useRef<{
+    startX: number;
+    startY: number;
+    origX: number;
+    origY: number;
+  } | null>(null);
+  const [dragging, setDragging] = useState(false);
+
+  const posX = frontPhotoPosition?.x ?? 50;
+  const posY = frontPhotoPosition?.y ?? 50;
+
+  function handlePointerDown(event: PointerEvent<HTMLDivElement>) {
+    if (!interactive || !uploadedImage || !onChangeFrontPhotoPosition) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    dragRef.current = {
+      startX: event.clientX,
+      startY: event.clientY,
+      origX: posX,
+      origY: posY,
+    };
+    setDragging(true);
+  }
+
+  function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
+    if (
+      !dragRef.current ||
+      !containerRef.current ||
+      !onChangeFrontPhotoPosition
+    ) {
+      return;
+    }
+    const rect = containerRef.current.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    const dxPct = ((event.clientX - dragRef.current.startX) / rect.width) * 100;
+    const dyPct =
+      ((event.clientY - dragRef.current.startY) / rect.height) * 100;
+
+    onChangeFrontPhotoPosition({
+      x: Math.round(clamp(dragRef.current.origX - dxPct, 0, 100)),
+      y: Math.round(clamp(dragRef.current.origY - dyPct, 0, 100)),
+    });
+  }
+
+  function handlePointerEnd() {
+    dragRef.current = null;
+    setDragging(false);
+  }
+
   return (
     <div className="relative aspect-[888/590] w-full overflow-hidden rounded-[3px] bg-white">
       {/* Right side (Front cover) — user photo sits underneath the overlay */}
-      <div className="absolute bottom-0 right-0 top-0 z-0 w-[48.423%] overflow-hidden bg-white">
+      <div
+        ref={containerRef}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerEnd}
+        onPointerCancel={handlePointerEnd}
+        className={`absolute bottom-0 right-0 top-0 z-0 w-[48.423%] overflow-hidden bg-white ${
+          interactive && uploadedImage
+            ? dragging
+              ? "cursor-grabbing touch-none"
+              : "cursor-grab touch-none"
+            : ""
+        }`}
+      >
         {uploadedImage ? (
           <img
             src={uploadedImage}
             alt="Front cover custom photo"
+            draggable={false}
             className="h-full w-full select-none"
             style={{
               objectFit: frontPhotoFit === "contain" ? "contain" : "cover",
-              objectPosition: frontPhotoPosition
-                ? `${frontPhotoPosition.x}% ${frontPhotoPosition.y}%`
-                : "50% 50%",
+              objectPosition: `${posX}% ${posY}%`,
+              transformOrigin: `${posX}% ${posY}%`,
               transform: `scale(${frontZoom ?? 1})`,
             }}
           />
@@ -260,6 +333,59 @@ export default function CustomizeBookPage({
     NATURE_TEMPLATES[0];
   const unitPrice = serverPrices[pages] ?? 0;
   const total = unitPrice * quantity;
+
+  const editingSide: "front" | "back" =
+    category === "nature" ? "front" : activeCover;
+  const activeHasPhoto =
+    editingSide === "front" ? Boolean(uploadedImage) : Boolean(backUploadedImage);
+  const activeZoom = editingSide === "front" ? frontZoom : backZoom;
+  const activePhotoFit =
+    editingSide === "front" ? frontPhotoFit : backPhotoFit;
+  const activePhotoPosition =
+    editingSide === "front" ? frontPhotoPosition : backPhotoPosition;
+
+  function updateActiveZoom(nextZoom: number) {
+    const clamped = Number(clamp(nextZoom, MIN_ZOOM, MAX_ZOOM).toFixed(2));
+    if (editingSide === "front") {
+      setFrontZoom(clamped);
+    } else {
+      setBackZoom(clamped);
+    }
+  }
+
+  function updateActivePhotoPosition(next: { x?: number; y?: number }) {
+    if (editingSide === "front") {
+      setFrontPhotoPosition((prev) => ({
+        x: next.x !== undefined ? clamp(next.x, 0, 100) : prev.x,
+        y: next.y !== undefined ? clamp(next.y, 0, 100) : prev.y,
+      }));
+    } else {
+      setBackPhotoPosition((prev) => ({
+        x: next.x !== undefined ? clamp(next.x, 0, 100) : prev.x,
+        y: next.y !== undefined ? clamp(next.y, 0, 100) : prev.y,
+      }));
+    }
+  }
+
+  function updateActivePhotoFit(fit: PhotoFitMode) {
+    if (editingSide === "front") {
+      setFrontPhotoFit(fit);
+    } else {
+      setBackPhotoFit(fit);
+    }
+  }
+
+  function resetActivePhotoFraming() {
+    if (editingSide === "front") {
+      setFrontZoom(1);
+      setFrontPhotoFit("cover");
+      setFrontPhotoPosition({ x: 50, y: 50 });
+    } else {
+      setBackZoom(1);
+      setBackPhotoFit("cover");
+      setBackPhotoPosition({ x: 50, y: 50 });
+    }
+  }
 
   function selectTemplate(id: string) {
     if (category === "nature") {
@@ -529,8 +655,8 @@ export default function CustomizeBookPage({
                   <p className="text-sm font-bold">Live open-book preview</p>
                   <p className="mt-1 text-[10px] text-[#77716E]">
                     {category === "nature"
-                      ? "Back cover stays fixed. Upload your photo on the front cover beneath the template overlay."
-                      : "Uploaded photos fill the cover beneath the template artwork. Drag to adjust framing."}
+                      ? "Back cover stays fixed. Upload your photo on the front cover, then drag or use controls below to zoom and slide."
+                      : "Uploaded photos fill the cover beneath the template artwork. Drag or use controls below to zoom and slide."}
                   </p>
                   <p className="mt-1 text-[10px] text-[#77716E]">
                     A single notebook opened flat on a table
@@ -718,10 +844,153 @@ export default function CustomizeBookPage({
                     interactive={true}
                     onPickFrontPhoto={(event) => handleUpload(event, "front")}
                     onRemoveFrontPhoto={() => removeImage("front")}
+                    onChangeFrontPhotoPosition={setFrontPhotoPosition}
                   />
                 )}
                 <div className="pointer-events-none absolute -bottom-2 left-[3%] right-[3%] h-3 rounded-b-full bg-[#a99b8a]/70 blur-[2px]" />
               </div>
+
+              {/* Photo Zoom & Horizontal / Vertical Position Controls */}
+              {activeHasPhoto && (
+                <div className="mt-5 rounded-xl border border-[#E5DDD3] bg-white p-4 shadow-sm">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-xs font-bold text-[#211F1F]">
+                      {editingSide === "front" ? "Front" : "Back"} Photo
+                      Adjustments
+                    </p>
+                    <div className="flex items-center gap-1.5">
+                      <div className="flex rounded-lg bg-[#F5F2ED] p-0.5 text-[10px] font-bold">
+                        <button
+                          type="button"
+                          onClick={() => updateActivePhotoFit("cover")}
+                          className={`rounded-md px-2 py-1 transition ${
+                            activePhotoFit === "cover"
+                              ? "bg-white text-[#D71920] shadow-sm"
+                              : "text-[#6E6966]"
+                          }`}
+                        >
+                          Fill
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => updateActivePhotoFit("contain")}
+                          className={`rounded-md px-2 py-1 transition ${
+                            activePhotoFit === "contain"
+                              ? "bg-white text-[#D71920] shadow-sm"
+                              : "text-[#6E6966]"
+                          }`}
+                        >
+                          Fit
+                        </button>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={resetActivePhotoFraming}
+                        className="rounded-lg border border-[#E9E3DD] px-2.5 py-1 text-[10px] font-semibold text-[#514B47] transition hover:border-[#D71920] hover:text-[#D71920]"
+                      >
+                        Reset
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Zoom In / Zoom Out */}
+                  <div className="mt-3.5">
+                    <div className="flex items-center justify-between text-[11px]">
+                      <span className="font-semibold text-[#514B47]">
+                        Zoom In / Out
+                      </span>
+                      <span className="font-bold text-[#D71920]">
+                        {Math.round(activeZoom * 100)}%
+                      </span>
+                    </div>
+                    <div className="mt-1.5 flex items-center gap-2">
+                      <button
+                        type="button"
+                        aria-label="Zoom out photo"
+                        disabled={activeZoom <= MIN_ZOOM}
+                        onClick={() => updateActiveZoom(activeZoom - 0.1)}
+                        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[#E5DDD3] bg-[#FAF7F2] text-sm font-bold text-[#211F1F] transition hover:border-[#D71920] hover:text-[#D71920] disabled:opacity-40"
+                      >
+                        −
+                      </button>
+                      <input
+                        type="range"
+                        aria-label="Photo zoom"
+                        min={MIN_ZOOM}
+                        max={MAX_ZOOM}
+                        step={ZOOM_STEP}
+                        value={activeZoom}
+                        onChange={(event) =>
+                          updateActiveZoom(Number(event.target.value))
+                        }
+                        className="h-1.5 w-full cursor-pointer accent-[#D71920]"
+                      />
+                      <button
+                        type="button"
+                        aria-label="Zoom in photo"
+                        disabled={activeZoom >= MAX_ZOOM}
+                        onClick={() => updateActiveZoom(activeZoom + 0.1)}
+                        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[#E5DDD3] bg-[#FAF7F2] text-sm font-bold text-[#211F1F] transition hover:border-[#D71920] hover:text-[#D71920] disabled:opacity-40"
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Horizontal & Vertical Slide */}
+                  <div className="mt-3.5 grid gap-3 sm:grid-cols-2">
+                    <div>
+                      <div className="flex items-center justify-between text-[11px]">
+                        <span className="font-semibold text-[#514B47]">
+                          Horizontal (Left ↔ Right)
+                        </span>
+                        <span className="font-bold text-[#211F1F]">
+                          {Math.round(activePhotoPosition.x)}%
+                        </span>
+                      </div>
+                      <input
+                        type="range"
+                        aria-label="Horizontal photo position"
+                        min={0}
+                        max={100}
+                        step={1}
+                        value={activePhotoPosition.x}
+                        onChange={(event) =>
+                          updateActivePhotoPosition({
+                            x: Number(event.target.value),
+                          })
+                        }
+                        className="mt-1.5 h-1.5 w-full cursor-pointer accent-[#D71920]"
+                      />
+                    </div>
+
+                    <div>
+                      <div className="flex items-center justify-between text-[11px]">
+                        <span className="font-semibold text-[#514B47]">
+                          Vertical (Top ↕ Bottom)
+                        </span>
+                        <span className="font-bold text-[#211F1F]">
+                          {Math.round(activePhotoPosition.y)}%
+                        </span>
+                      </div>
+                      <input
+                        type="range"
+                        aria-label="Vertical photo position"
+                        min={0}
+                        max={100}
+                        step={1}
+                        value={activePhotoPosition.y}
+                        onChange={(event) =>
+                          updateActivePhotoPosition({
+                            y: Number(event.target.value),
+                          })
+                        }
+                        className="mt-1.5 h-1.5 w-full cursor-pointer accent-[#D71920]"
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
 
               <p className="mt-5 text-center text-[11px] leading-5 text-[#77716E]">
                 {category === "nature"
@@ -1068,14 +1337,14 @@ export default function CustomizeBookPage({
             options, MRP information and the Dwarkadhish manufacturer block
             remain permanent product elements.
           </p>
-          <div className="mt-7 w-full overflow-hidden rounded-xl">
+          <div className="mt-7 w-full border rounded-tr-4xl rounded-bl-4xl border-[#DF151D] overflow-hidden">
             <Image
               src="/branding/product-label.png"
               alt="Dwarkadhish notebook product label and fixed manufacturer details"
               width={1666}
               height={370}
               sizes="(max-width: 1280px) 100vw, 1280px"
-              className="block ml-45 h-50 w-200"
+              className="block ml-7 mt-3 h-50 w-full"
             />
           </div>
         </section>
