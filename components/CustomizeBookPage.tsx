@@ -568,9 +568,7 @@ export default function CustomizeBookPage({
         image ? uploadPhoto(await prepareImage(image)) : null;
       const [frontPhotoId, backPhotoId] = await Promise.all([
         upload(uploadedImage),
-        isOverlayCategory
-          ? Promise.resolve(null)
-          : upload(backUploadedImage),
+        isOverlayCategory ? Promise.resolve(null) : upload(backUploadedImage),
       ]);
       await addToCart({
         templateId: isOverlayCategory ? activeOverlayTemplateId : templateId,
@@ -1217,8 +1215,7 @@ export default function CustomizeBookPage({
                     >
                       {overlayTemplates
                         .filter(
-                          (template) =>
-                            template.id !== activeOverlayTemplateId,
+                          (template) => template.id !== activeOverlayTemplateId,
                         )
                         .map((template) => (
                           <button

@@ -21,8 +21,7 @@ const slides = [
   },
   {
     title: "Crafted for Every Workspace",
-    instruction:
-      "Quality stationery and branding, crafted with care.",
+    instruction: "Quality stationery and branding, crafted with care.",
     image: "/carousel image/product-showcase3.png",
     alt: "Notebook cover design",
     fit: "contain",
