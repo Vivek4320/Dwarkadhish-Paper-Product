@@ -6,24 +6,24 @@ import styles from "./HomeCarousel.module.css";
 
 const slides = [
   {
-    title: "Every Ambition Needs Preparation",
-    instruction: "Quality stationery and paper products, made with care.",
-    image: "/product-showcase.png",
+    title: "Covers Made for Every Story",
+    instruction: "Classic, Nature, and Birthday books made uniquely yours.",
+    image: "/carousel image/product-showcase1.png",
     alt: "Dwarkadhish collection of notebooks, bill books, calendars and stationery",
     fit: "contain",
   },
   {
-    title: "A Cover That Reflects Your Ideas",
-    instruction: "Create a notebook that feels uniquely yours.",
-    image: "/product-showcase2.png",
+    title: "Design Your Book in Minutes",
+    instruction: "Pick a template, preview in 3D, and order with ease.",
+    image: "/carousel image/product-showcase2.png",
     alt: "Custom notebook cover design",
     fit: "contain",
   },
   {
-    title: "Make Every Page Count",
+    title: "Crafted for Every Workspace",
     instruction:
-      "Thoughtful paper products for learning, planning and creating.",
-    image: "/product-showcase3.png",
+      "Quality stationery and branding, crafted with care.",
+    image: "/carousel image/product-showcase3.png",
     alt: "Notebook cover design",
     fit: "contain",
   },

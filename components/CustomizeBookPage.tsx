@@ -26,7 +26,8 @@ function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value));
 }
 
-export type BookCategory = "classic" | "nature";
+export type BookCategory = "classic" | "nature" | "birthday";
+
 const bookCategories: {
   id: BookCategory;
   label: string;
@@ -42,16 +43,21 @@ const bookCategories: {
     label: "Nature",
     description: "Nature collection · fixed back & customisable front",
   },
+  {
+    id: "birthday",
+    label: "Birthday",
+    description: "Birthday collection · fixed back & customisable front",
+  },
 ];
 
-type NatureTemplate = {
+type OverlayTemplate = {
   id: string;
   name: string;
   color: string;
   overlayUrl: string;
 };
 
-const NATURE_TEMPLATES: NatureTemplate[] = [
+const NATURE_TEMPLATES: OverlayTemplate[] = [
   {
     id: "nature-youva-yellow",
     name: "Youva Yellow",
@@ -72,7 +78,46 @@ const NATURE_TEMPLATES: NatureTemplate[] = [
   },
 ];
 
-function NatureSpreadPreview({
+const BIRTHDAY_TEMPLATES: OverlayTemplate[] = [
+  {
+    id: "bday-cake-satin-ribbons",
+    name: "Cake & Satin Ribbons",
+    color: "#E8B4B8",
+    overlayUrl: "/templates/birthday/cake-satin-ribbons.png",
+  },
+  {
+    id: "bday-cherry-blossom-butterflies",
+    name: "Cherry Blossom & Butterflies",
+    color: "#F4C2C2",
+    overlayUrl: "/templates/birthday/cherry-blossom-butterflies.png",
+  },
+  {
+    id: "bday-watercolor-bunting",
+    name: "Watercolor Bunting",
+    color: "#60A5FA",
+    overlayUrl: "/templates/birthday/watercolor-bunting.png",
+  },
+  {
+    id: "bday-peach-champagne",
+    name: "Peach Champagne",
+    color: "#FDBA74",
+    overlayUrl: "/templates/birthday/peach-champagne.png",
+  },
+  {
+    id: "bday-lavender-dream",
+    name: "Lavender Dream",
+    color: "#C084FC",
+    overlayUrl: "/templates/birthday/lavender-dream.png",
+  },
+  {
+    id: "bday-party-polaroid",
+    name: "Party Polaroid",
+    color: "#F43F5E",
+    overlayUrl: "/templates/birthday/party-polaroid.png",
+  },
+];
+
+function OverlaySpreadPreview({
   template,
   uploadedImage,
   frontZoom,
@@ -83,7 +128,7 @@ function NatureSpreadPreview({
   onRemoveFrontPhoto,
   onChangeFrontPhotoPosition,
 }: {
-  template: NatureTemplate;
+  template: OverlayTemplate;
   uploadedImage?: string | null;
   frontZoom?: number;
   frontPhotoFit?: PhotoFitMode;
@@ -234,6 +279,9 @@ export default function CustomizeBookPage({
   const [natureTemplateId, setNatureTemplateId] = useState<string>(
     NATURE_TEMPLATES[0].id,
   );
+  const [birthdayTemplateId, setBirthdayTemplateId] = useState<string>(
+    BIRTHDAY_TEMPLATES[0].id,
+  );
   const [showAllTemplates, setShowAllTemplates] = useState(true);
   const [coverColor, setCoverColor] = useState("#FFFFFF");
   const [coverText, setCoverText] = useState("");
@@ -272,6 +320,12 @@ export default function CustomizeBookPage({
   const [message, setMessage] = useState("");
   const [addedToCart, setAddedToCart] = useState(false);
   const [cartBusy, setCartBusy] = useState(false);
+
+  const isOverlayCategory = category === "nature" || category === "birthday";
+  const overlayTemplates =
+    category === "birthday" ? BIRTHDAY_TEMPLATES : NATURE_TEMPLATES;
+  const activeOverlayTemplateId =
+    category === "birthday" ? birthdayTemplateId : natureTemplateId;
 
   useEffect(() => {
     fetch("/api/pricing", { cache: "no-store" })
@@ -328,14 +382,15 @@ export default function CustomizeBookPage({
   }
 
   const selectedTemplate = getTemplate(templateId);
-  const selectedNatureTemplate =
-    NATURE_TEMPLATES.find((item) => item.id === natureTemplateId) ??
-    NATURE_TEMPLATES[0];
+  const selectedOverlayTemplate =
+    overlayTemplates.find((item) => item.id === activeOverlayTemplateId) ??
+    overlayTemplates[0];
   const unitPrice = serverPrices[pages] ?? 0;
   const total = unitPrice * quantity;
 
-  const editingSide: "front" | "back" =
-    category === "nature" ? "front" : activeCover;
+  const editingSide: "front" | "back" = isOverlayCategory
+    ? "front"
+    : activeCover;
   const activeHasPhoto =
     editingSide === "front"
       ? Boolean(uploadedImage)
@@ -389,11 +444,15 @@ export default function CustomizeBookPage({
   }
 
   function selectTemplate(id: string) {
-    if (category === "nature") {
-      const natureTemplate = NATURE_TEMPLATES.find((item) => item.id === id);
-      if (!natureTemplate) return;
-      setNatureTemplateId(id);
-      setCoverColor(natureTemplate.color);
+    if (isOverlayCategory) {
+      const overlayTemplate = overlayTemplates.find((item) => item.id === id);
+      if (!overlayTemplate) return;
+      if (category === "birthday") {
+        setBirthdayTemplateId(id);
+      } else {
+        setNatureTemplateId(id);
+      }
+      setCoverColor(overlayTemplate.color);
       setMessage("");
       return;
     }
@@ -415,7 +474,7 @@ export default function CustomizeBookPage({
     event: ChangeEvent<HTMLInputElement>,
     side: "front" | "back",
   ) {
-    if (category === "nature" && side === "back") {
+    if (isOverlayCategory && side === "back") {
       event.target.value = "";
       return;
     }
@@ -472,6 +531,7 @@ export default function CustomizeBookPage({
   function resetDesign() {
     setTemplateId(BOOK_TEMPLATES[0].id);
     setNatureTemplateId(NATURE_TEMPLATES[0].id);
+    setBirthdayTemplateId(BIRTHDAY_TEMPLATES[0].id);
     setCoverColor(BOOK_TEMPLATES[0].color);
     setCoverText("");
     setBackCoverColor("#FFFFFF");
@@ -508,12 +568,12 @@ export default function CustomizeBookPage({
         image ? uploadPhoto(await prepareImage(image)) : null;
       const [frontPhotoId, backPhotoId] = await Promise.all([
         upload(uploadedImage),
-        category === "nature"
+        isOverlayCategory
           ? Promise.resolve(null)
           : upload(backUploadedImage),
       ]);
       await addToCart({
-        templateId: category === "nature" ? natureTemplateId : templateId,
+        templateId: isOverlayCategory ? activeOverlayTemplateId : templateId,
         pages,
         quantity,
         frontPhotoId,
@@ -559,17 +619,16 @@ export default function CustomizeBookPage({
 
     const checkoutItem = {
       category,
-      templateId: category === "nature" ? natureTemplateId : templateId,
-      templateName:
-        category === "nature"
-          ? selectedNatureTemplate.name
-          : selectedTemplate.name,
+      templateId: isOverlayCategory ? activeOverlayTemplateId : templateId,
+      templateName: isOverlayCategory
+        ? selectedOverlayTemplate.name
+        : selectedTemplate.name,
       coverColor,
       coverText,
       uploadedImage,
       backCoverColor,
       backCoverText,
-      backUploadedImage: category === "nature" ? null : backUploadedImage,
+      backUploadedImage: isOverlayCategory ? null : backUploadedImage,
       frontTextColor,
       backTextColor,
       frontBold,
@@ -655,7 +714,7 @@ export default function CustomizeBookPage({
                 <div>
                   <p className="text-sm font-bold">Live open-book preview</p>
                   <p className="mt-1 text-[10px] text-[#77716E]">
-                    {category === "nature"
+                    {isOverlayCategory
                       ? "Back cover stays fixed. Upload your photo on the front cover, then drag or use controls below to zoom and slide."
                       : "Uploaded photos fill the cover beneath the template artwork. Drag or use controls below to zoom and slide."}
                   </p>
@@ -836,8 +895,8 @@ export default function CustomizeBookPage({
                     </div>
                   </div>
                 ) : (
-                  <NatureSpreadPreview
-                    template={selectedNatureTemplate}
+                  <OverlaySpreadPreview
+                    template={selectedOverlayTemplate}
                     uploadedImage={uploadedImage}
                     frontZoom={frontZoom}
                     frontPhotoFit={frontPhotoFit}
@@ -994,8 +1053,8 @@ export default function CustomizeBookPage({
               )}
 
               <p className="mt-5 text-center text-[11px] leading-5 text-[#77716E]">
-                {category === "nature"
-                  ? "Back cover stays fixed with the selected Nature template. Click the front cover to upload or change your photo."
+                {isOverlayCategory
+                  ? `Back cover stays fixed with the selected ${category === "birthday" ? "Birthday" : "Nature"} template. Click the front cover to upload or change your photo.`
                   : "Both covers are shown as one open notebook. Choose Front or Back above, then upload and adjust that page."}
               </p>
             </div>
@@ -1108,7 +1167,7 @@ export default function CustomizeBookPage({
                   <div className="flex items-center justify-between gap-3">
                     <h2 className="text-base font-bold">01. Select Template</h2>
                     <span className="rounded-full bg-[#FFF2F0] px-3 py-1 text-[10px] font-bold text-[#D71920]">
-                      {NATURE_TEMPLATES.length} designs
+                      {overlayTemplates.length} designs
                     </span>
                   </div>
 
@@ -1118,23 +1177,23 @@ export default function CustomizeBookPage({
                         Currently selected
                       </span>
                       <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-[#D71920] ring-1 ring-[#E9D5D1]">
-                        {selectedNatureTemplate.name}
+                        {selectedOverlayTemplate.name}
                       </span>
                     </div>
                     <button
                       type="button"
                       onClick={() => setShowAllTemplates(false)}
                       className="group mx-auto block w-full max-w-[520px] text-left"
-                      aria-label={`Selected ${selectedNatureTemplate.name}`}
+                      aria-label={`Selected ${selectedOverlayTemplate.name}`}
                     >
                       <span className="relative block w-full overflow-hidden rounded-lg bg-white ring-1 ring-[#E8E0D7]">
-                        <NatureSpreadPreview
-                          template={selectedNatureTemplate}
+                        <OverlaySpreadPreview
+                          template={selectedOverlayTemplate}
                         />
                       </span>
                     </button>
                     <p className="mt-2 text-center text-[11px] font-semibold text-[#514B47]">
-                      {selectedNatureTemplate.name}
+                      {selectedOverlayTemplate.name}
                     </p>
                   </div>
 
@@ -1156,31 +1215,34 @@ export default function CustomizeBookPage({
                       }
                       style={{ scrollbarWidth: "thin" }}
                     >
-                      {NATURE_TEMPLATES.filter(
-                        (template) => template.id !== natureTemplateId,
-                      ).map((template) => (
-                        <button
-                          key={template.id}
-                          type="button"
-                          onClick={() => selectTemplate(template.id)}
-                          className={`group rounded-xl border bg-white p-2 text-left transition snap-start ${showAllTemplates ? "w-full" : "w-[148px] shrink-0 sm:w-[160px]"} ${natureTemplateId === template.id ? "border-[#D71920] ring-2 ring-[#D71920]/10" : "border-[#E9E3DD] hover:border-[#D7B4A9]"}`}
-                        >
-                          <span className="relative block w-full overflow-hidden rounded-lg bg-[#F5F2ED]">
-                            <NatureSpreadPreview template={template} />
-                          </span>
-                          <span className="mt-2 flex items-center justify-between gap-2">
-                            <span className="text-[11px] font-semibold text-[#514B47]">
-                              {template.name}
+                      {overlayTemplates
+                        .filter(
+                          (template) =>
+                            template.id !== activeOverlayTemplateId,
+                        )
+                        .map((template) => (
+                          <button
+                            key={template.id}
+                            type="button"
+                            onClick={() => selectTemplate(template.id)}
+                            className={`group rounded-xl border bg-white p-2 text-left transition snap-start ${showAllTemplates ? "w-full" : "w-[148px] shrink-0 sm:w-[160px]"} ${activeOverlayTemplateId === template.id ? "border-[#D71920] ring-2 ring-[#D71920]/10" : "border-[#E9E3DD] hover:border-[#D7B4A9]"}`}
+                          >
+                            <span className="relative block w-full overflow-hidden rounded-lg bg-[#F5F2ED]">
+                              <OverlaySpreadPreview template={template} />
                             </span>
-                            <span
-                              className="text-xs text-[#D71920]"
-                              aria-hidden="true"
-                            >
-                              ↗
+                            <span className="mt-2 flex items-center justify-between gap-2">
+                              <span className="text-[11px] font-semibold text-[#514B47]">
+                                {template.name}
+                              </span>
+                              <span
+                                className="text-xs text-[#D71920]"
+                                aria-hidden="true"
+                              >
+                                ↗
+                              </span>
                             </span>
-                          </span>
-                        </button>
-                      ))}
+                          </button>
+                        ))}
                     </div>
 
                     <button

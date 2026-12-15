@@ -2,7 +2,7 @@ import type { PhotoFitMode } from "./templates";
 
 /** The customisable bits of one cover design, stored as JSON on a cart item. */
 export type CartDesign = {
-  category: "classic" | "nature" | "cooperative";
+  category: "classic" | "nature" | "cooperative" | "birthday";
   coverText: string;
   backCoverText: string;
   frontTextColor: string;
@@ -71,7 +71,7 @@ export function sanitizeDesign(raw: unknown): CartDesign {
   const r = isObject(raw) ? raw : {};
   return {
     category:
-      r.category === "nature" || r.category === "cooperative"
+      r.category === "nature" || r.category === "birthday"
         ? r.category
         : "classic",
     coverText: text(r.coverText, d.coverText),

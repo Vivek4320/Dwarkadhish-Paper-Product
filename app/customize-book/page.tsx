@@ -22,35 +22,59 @@ const categories = [
     theme: "nature",
     number: "02",
   },
+  {
+    id: "birthday",
+    name: "Birthday",
+    description: "Explore festive birthday photo cover designs.",
+    theme: "birthday",
+    number: "03",
+  },
 ] as const;
 
-function CategoryArtwork({ theme }: { theme: "classic" | "nature" }) {
-  const classic = theme === "classic";
+function CategoryArtwork({
+  theme,
+}: {
+  theme: "classic" | "nature" | "birthday";
+}) {
+  const bgClass =
+    theme === "classic"
+      ? "bg-[#f5e8d5]"
+      : theme === "nature"
+        ? "bg-[#e7eee3]"
+        : "bg-[#fbe9ea]";
+
+  const badgeText =
+    theme === "classic"
+      ? "TIMELESS COLLECTION"
+      : theme === "nature"
+        ? "NATURE COLLECTION"
+        : "BIRTHDAY COLLECTION";
+
+  const imageSrc =
+    theme === "classic"
+      ? "/classic-krishna.png"
+      : theme === "nature"
+        ? "/nature-mountain.png"
+        : "/birthday-cover.png";
 
   return (
     <div
       aria-hidden="true"
-      className={`relative flex h-[220px] items-center justify-center overflow-hidden sm:h-[270px] ${classic ? "bg-[#f5e8d5]" : "bg-[#e7eee3]"}`}
+      className={`relative flex h-[220px] items-center justify-center overflow-hidden sm:h-[270px] ${bgClass}`}
     >
-      <div
-        className={`absolute -right-12 -top-20 h-60 w-60 rounded-full blur-[1px] ${classic ? "bg-[#d9252b]/10" : "bg-[#56744d]/15"}`}
-      />
-      <div
-        className={`absolute -bottom-28 -left-12 h-60 w-60 rounded-full ${classic ? "bg-[#d4a84a]/25" : "bg-[#a9b995]/35"}`}
-      />
       <div className="absolute left-5 top-5 rounded-full border border-black/5 bg-white/45 px-3 py-1.5 text-[9px] font-bold tracking-[0.18em] text-[#665e53]">
-        {classic ? "TIMELESS COLLECTION" : "NATURE COLLECTION"}
+        {badgeText}
       </div>
       <Image
-        src={classic ? "/classic-krishna.png" : "/nature-mountain.png"}
+        src={imageSrc}
         alt=""
         width={958}
         height={1414}
-        className="relative h-[170px] w-auto -rotate-[7deg] rounded-[5px] shadow-[14px_18px_28px_rgba(35,27,20,0.22)] transition duration-500 group-hover:-translate-y-2 group-hover:rotate-0 sm:h-[210px]"
+        className="relative mt-9 h-[170px] w-auto -rotate-[7deg] rounded-[5px] shadow-[14px_18px_28px_rgba(35,27,20,0.22)] transition duration-500 group-hover:-translate-y-2 group-hover:rotate-0 sm:h-[210px]"
       />
-      <span className="absolute bottom-5 right-5 text-[9px] font-bold tracking-[0.16em] text-[#756b5d]/70">
+      {/* <span className="absolute bottom-5 right-5 text-[9px] font-bold tracking-[0.16em] text-[#756b5d]/70">
         DWARKADHISH PAPER PRODUCTS
-      </span>
+      </span> */}
     </div>
   );
 }
@@ -82,7 +106,7 @@ export default function CustomizeBookCategoriesPage() {
           <div className="mx-auto mt-5 h-[3px] w-12 rounded-full bg-[#d4a84a]" />
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 sm:gap-6">
+        <div className="grid gap-5 sm:grid-cols-3 sm:gap-6">
           {categories.map((category) => (
             <Link
               key={category.id}
