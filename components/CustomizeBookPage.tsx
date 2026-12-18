@@ -59,61 +59,61 @@ type OverlayTemplate = {
 
 const NATURE_TEMPLATES: OverlayTemplate[] = [
   {
-    id: "nature-youva-yellow",
+    id: "nature-1",
     name: "Youva Yellow",
     color: "#FBBF04",
-    overlayUrl: "/templates/nature/overlay_1_youva_yellow_transparent_png.png",
+    overlayUrl: "/templates/nature/overlay1_youvayellow_clean.png",
   },
   {
-    id: "nature-royal-blue",
+    id: "nature-2",
     name: "Royal Blue",
     color: "#1D4ED8",
-    overlayUrl: "/templates/nature/overlay_2_royal_blue_transparent_png.png",
+    overlayUrl: "/templates/nature/overlay2_royalblue_clean.png",
   },
   {
-    id: "nature-emerald-green",
+    id: "nature-3",
     name: "Emerald Green",
     color: "#059669",
-    overlayUrl: "/templates/nature/overlay_3_emerald_green_transparent_png.png",
+    overlayUrl: "/templates/nature/overlay3_emeraldgreen_clean.png",
   },
 ];
 
 const BIRTHDAY_TEMPLATES: OverlayTemplate[] = [
   {
-    id: "bday-cake-satin-ribbons",
+    id: "bday-1",
     name: "Cake & Satin Ribbons",
     color: "#E8B4B8",
-    overlayUrl: "/templates/birthday/cake-satin-ribbons.png",
+    overlayUrl: "/templates/birthday/cake_satin_ribbons.png",
   },
   {
-    id: "bday-cherry-blossom-butterflies",
+    id: "bday-2",
     name: "Cherry Blossom & Butterflies",
     color: "#F4C2C2",
-    overlayUrl: "/templates/birthday/cherry-blossom-butterflies.png",
+    overlayUrl: "/templates/birthday/cherry_blossom_butterflies.png",
   },
   {
-    id: "bday-watercolor-bunting",
+    id: "bday-3",
     name: "Watercolor Bunting",
     color: "#60A5FA",
-    overlayUrl: "/templates/birthday/watercolor-bunting.png",
+    overlayUrl: "/templates/birthday/watercolor_bunting.png",
   },
   {
-    id: "bday-peach-champagne",
+    id: "bday-4",
     name: "Peach Champagne",
     color: "#FDBA74",
-    overlayUrl: "/templates/birthday/peach-champagne.png",
+    overlayUrl: "/templates/birthday/peach_champagne.png",
   },
   {
-    id: "bday-lavender-dream",
+    id: "bday-5",
     name: "Lavender Dream",
     color: "#C084FC",
-    overlayUrl: "/templates/birthday/lavender-dream.png",
+    overlayUrl: "/templates/birthday/lavender_dream.png",
   },
   {
-    id: "bday-party-polaroid",
+    id: "bday-6",
     name: "Party Polaroid",
     color: "#F43F5E",
-    overlayUrl: "/templates/birthday/party-polaroid.png",
+    overlayUrl: "/templates/birthday/party_polaroid.png",
   },
 ];
 
@@ -241,6 +241,20 @@ function OverlaySpreadPreview({
         src={template.overlayUrl}
         alt={template.name}
         className="pointer-events-none relative z-10 block h-full w-full select-none object-fill"
+      />
+
+      {/* Fixed Back Cover Product Label (Bottom-Left, 100% Vector Sharp) */}
+      <img
+        src="/branding/product-label.png"
+        alt="Dwarkadhish Product Label"
+        className="pointer-events-none absolute bottom-0 left-0 z-20 w-[48.423%] select-none"
+      />
+
+      {/* Fixed Front Cover Warrior Logo (Top-Right) */}
+      <img
+        src="/branding/warrior-logo.png"
+        alt="Warrior"
+        className="pointer-events-none absolute right-[2.8%] top-[3.2%] z-20 w-[11.5%] select-none"
       />
 
       {/* Front photo quick actions when interactive and photo is uploaded */}
@@ -1397,14 +1411,14 @@ export default function CustomizeBookPage({
             options, MRP information and the Dwarkadhish manufacturer block
             remain permanent product elements.
           </p>
-          <div className="mt-7 w-full border rounded-tr-4xl rounded-bl-4xl border-[#DF151D] overflow-hidden">
+          <div className="mt-7 w-full overflow-hidden">
             <Image
-              src="/branding/product-label.png"
+              src="/branding/product-label.svg"
               alt="Dwarkadhish notebook product label and fixed manufacturer details"
               width={1666}
               height={370}
               sizes="(max-width: 1280px) 100vw, 1280px"
-              className="block ml-7 mt-3 h-50 w-full"
+              className="block border rounded-tr-4xl rounded-bl-4xl border-[#DF151D] mt-3 h-60 w-500"
             />
           </div>
         </section>

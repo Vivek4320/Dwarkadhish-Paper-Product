@@ -1,21 +1,37 @@
 import { query } from "./db";
 
-/** PostgreSQL-backed limiter works across serverless instances. */
+type RateBucket = { count: number; resetAt: number };
+const memoryBuckets = new Map<string, RateBucket>();
+
+function pruneExpiredBuckets(now: number) {
+  if (memoryBuckets.size < 500) return;
+  for (const [bucketKey, entry] of memoryBuckets) {
+    if (entry.resetAt <= now) {
+      memoryBuckets.delete(bucketKey);
+    }
+  }
+}
+
+/** Fast in-memory limiter (0 database queries). */
 export async function rateLimit(
   key: string,
   limit: number,
   windowSeconds: number,
 ) {
-  const bucket = `${key}:${Math.floor(Date.now() / (windowSeconds * 1000))}`;
-  await query("DELETE FROM api_rate_limits WHERE reset_at < now()");
-  const result = await query<{ count: number }>(
-    `INSERT INTO api_rate_limits(bucket,count,reset_at)
-     VALUES ($1,1,now()+($2::text || ' seconds')::interval)
-     ON CONFLICT(bucket) DO UPDATE SET count=api_rate_limits.count+1
-     RETURNING count`,
-    [bucket, windowSeconds],
-  );
-  return result.rows[0].count <= limit;
+  const now = Date.now();
+  const windowMs = windowSeconds * 1000;
+  const bucket = `${key}:${Math.floor(now / windowMs)}`;
+
+  pruneExpiredBuckets(now);
+
+  const existing = memoryBuckets.get(bucket);
+  if (!existing || existing.resetAt <= now) {
+    memoryBuckets.set(bucket, { count: 1, resetAt: now + windowMs });
+    return true;
+  }
+
+  existing.count += 1;
+  return existing.count <= limit;
 }
 
 export async function audit(

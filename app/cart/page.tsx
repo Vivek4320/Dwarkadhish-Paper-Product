@@ -127,8 +127,8 @@ export default function CartPage() {
                   <p className="font-bold">
                     {item.design.category === "nature"
                       ? "Nature"
-                      : item.design.category === "cooperative"
-                        ? "Co-operative Company"
+                      : item.design.category === "birthday"
+                        ? "Birthday"
                         : "Classic"}{" "}
                     · {getTemplate(item.templateId).name} · {item.pages} pages
                   </p>

@@ -4,7 +4,10 @@ import { useState } from "react";
 import {
   CANVAS_HEIGHT,
   CANVAS_WIDTH,
+  PRODUCT_LABEL_PATH,
+  WARRIOR_LOGO_PATH,
   computePhotoPlacement,
+  getBrandingBoxes,
   getPhotoSlotRect,
   getTemplate,
   type CoverSide,
@@ -52,6 +55,11 @@ const escapeXml = (value: string) =>
         "'": "&apos;",
       })[c] || c,
   );
+
+const toPublicAssetPath = (path: string) =>
+  path.startsWith("data:") || path.startsWith("http")
+    ? path
+    : `/${path.replace(/^\/+/, "")}`;
 
 async function toDataUrl(path: string): Promise<string> {
   if (path.startsWith("data:")) return path;
@@ -137,32 +145,41 @@ export default function AdminOrderDesignDownload({
     const item = order.item || {};
     const template = getTemplate(item.templateId);
     const { start, end } = template.spine;
+    const brandingBoxes = getBrandingBoxes(start);
 
     const isSvgTemplate = template.overlay.toLowerCase().endsWith(".svg");
 
-    const [baseLayer, overlayLayer, backPhotoData, frontPhotoData] =
-      await Promise.all([
-        isSvgTemplate
-          ? Promise.resolve(
-              `<rect width="${CANVAS_WIDTH}" height="${CANVAS_HEIGHT}" fill="#ffffff"/>`,
-            )
-          : toDataUrl(template.image).then(
-              (href) =>
-                `<image width="${CANVAS_WIDTH}" height="${CANVAS_HEIGHT}" preserveAspectRatio="none" xlink:href="${href}"/>`,
-            ),
-        isSvgTemplate
-          ? fetchSvgLayer(template.overlay)
-          : toDataUrl(template.overlay).then(
-              (href) =>
-                `<image width="${CANVAS_WIDTH}" height="${CANVAS_HEIGHT}" preserveAspectRatio="none" xlink:href="${href}"/>`,
-            ),
-        item.backUploadedImage
-          ? toDataUrl(item.backUploadedImage)
-          : Promise.resolve(null),
-        item.uploadedImage
-          ? toDataUrl(item.uploadedImage)
-          : Promise.resolve(null),
-      ]);
+    const [
+      baseLayer,
+      overlayLayer,
+      backPhotoData,
+      frontPhotoData,
+      labelData,
+      logoData,
+    ] = await Promise.all([
+      isSvgTemplate
+        ? Promise.resolve(
+            `<rect width="${CANVAS_WIDTH}" height="${CANVAS_HEIGHT}" fill="#ffffff"/>`,
+          )
+        : toDataUrl(template.image).then(
+            (href) =>
+              `<image width="${CANVAS_WIDTH}" height="${CANVAS_HEIGHT}" preserveAspectRatio="none" xlink:href="${href}"/>`,
+          ),
+      isSvgTemplate
+        ? fetchSvgLayer(template.overlay)
+        : toDataUrl(template.overlay).then(
+            (href) =>
+              `<image width="${CANVAS_WIDTH}" height="${CANVAS_HEIGHT}" preserveAspectRatio="none" xlink:href="${href}"/>`,
+          ),
+      item.backUploadedImage
+        ? toDataUrl(item.backUploadedImage)
+        : Promise.resolve(null),
+      item.uploadedImage
+        ? toDataUrl(item.uploadedImage)
+        : Promise.resolve(null),
+      toDataUrl(toPublicAssetPath(PRODUCT_LABEL_PATH)).catch(() => null),
+      toDataUrl(toPublicAssetPath(WARRIOR_LOGO_PATH)).catch(() => null),
+    ]);
 
     const backFit: PhotoFitMode = item.backPhotoFit ?? "cover";
     const frontFit: PhotoFitMode = item.frontPhotoFit ?? "cover";
@@ -248,6 +265,15 @@ export default function AdminOrderDesignDownload({
       item.frontPhotoPosition ?? { x: 50, y: 50 },
     );
 
+    const brandingSvg = [
+      labelData
+        ? `<image x="${brandingBoxes.label.x}" y="${brandingBoxes.label.y}" width="${brandingBoxes.label.width}" height="${brandingBoxes.label.height}" preserveAspectRatio="xMidYMid meet" xlink:href="${labelData}"/>`
+        : "",
+      logoData
+        ? `<image x="${brandingBoxes.logo.x}" y="${brandingBoxes.logo.y}" width="${brandingBoxes.logo.width}" height="${brandingBoxes.logo.height}" preserveAspectRatio="xMidYMid meet" xlink:href="${logoData}"/>`
+        : "",
+    ].join("");
+
     return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${CANVAS_WIDTH}" height="${CANVAS_HEIGHT}" viewBox="0 0 ${CANVAS_WIDTH} ${CANVAS_HEIGHT}">
 <title>Dwarkadhish order ${escapeXml(order.id)}</title>
@@ -259,6 +285,7 @@ export default function AdminOrderDesignDownload({
 <g id="customer-back-photo">${backPhotoSvg}</g>
 <g id="customer-front-photo">${frontPhotoSvg}</g>
 <g id="template-overlay">${overlayLayer}</g>
+<g id="template-branding">${brandingSvg}</g>
 <g id="customer-back-text">${makeText(item.backCoverText, "back")}</g>
 <g id="customer-front-text">${makeText(item.coverText, "front")}</g>
 </svg>`;

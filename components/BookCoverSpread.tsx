@@ -92,14 +92,14 @@ export default function BookCoverSpread({
   const dragState = useRef<
     | { type: "text"; side: CoverSide }
     | {
-        type: "photo";
-        side: CoverSide;
-        startX: number;
-        startY: number;
-        origPos: { x: number; y: number };
-        slackX: number;
-        slackY: number;
-      }
+      type: "photo";
+      side: CoverSide;
+      startX: number;
+      startY: number;
+      origPos: { x: number; y: number };
+      slackX: number;
+      slackY: number;
+    }
     | null
   >(null);
 
@@ -143,16 +143,16 @@ export default function BookCoverSpread({
       const nextX =
         Math.abs(drag.slackX) > 2
           ? Math.min(
-              100,
-              Math.max(0, drag.origPos.x + (canvasDx / drag.slackX) * 100),
-            )
+            100,
+            Math.max(0, drag.origPos.x + (canvasDx / drag.slackX) * 100),
+          )
           : drag.origPos.x;
       const nextY =
         Math.abs(drag.slackY) > 2
           ? Math.min(
-              100,
-              Math.max(0, drag.origPos.y + (canvasDy / drag.slackY) * 100),
-            )
+            100,
+            Math.max(0, drag.origPos.y + (canvasDy / drag.slackY) * 100),
+          )
           : drag.origPos.y;
 
       interactive.onChangePhotoPosition(drag.side, { x: nextX, y: nextY });
@@ -183,10 +183,10 @@ export default function BookCoverSpread({
 
     const canDragPhoto = Boolean(
       interactive?.onChangePhotoPosition &&
-        src &&
-        placement &&
-        (Math.abs(slot.width - placement.width) > 2 ||
-          Math.abs(slot.height - placement.height) > 2),
+      src &&
+      placement &&
+      (Math.abs(slot.width - placement.width) > 2 ||
+        Math.abs(slot.height - placement.height) > 2),
     );
 
     return (
@@ -236,21 +236,21 @@ export default function BookCoverSpread({
             style={
               placement
                 ? {
-                    left: `${placement.relLeftPct}%`,
-                    top: `${placement.relTopPct}%`,
-                    width: `${placement.relWidthPct}%`,
-                    height: `${placement.relHeightPct}%`,
-                    maxWidth: "none",
-                    maxHeight: "none",
-                  }
+                  left: `${placement.relLeftPct}%`,
+                  top: `${placement.relTopPct}%`,
+                  width: `${placement.relWidthPct}%`,
+                  height: `${placement.relHeightPct}%`,
+                  maxWidth: "none",
+                  maxHeight: "none",
+                }
                 : {
-                    inset: 0,
-                    width: "100%",
-                    height: "100%",
-                    objectFit: fit,
-                    objectPosition: `${pos.x}% ${pos.y}%`,
-                    transform: `scale(${zoom})`,
-                  }
+                  inset: 0,
+                  width: "100%",
+                  height: "100%",
+                  objectFit: fit,
+                  objectPosition: `${pos.x}% ${pos.y}%`,
+                  transform: `scale(${zoom})`,
+                }
             }
           />
         ) : showUploadPrompts && interactive?.onPickPhoto ? (
@@ -304,10 +304,10 @@ export default function BookCoverSpread({
           onPointerDown={
             canDragText
               ? (event) => {
-                  event.preventDefault();
-                  interactive?.onSelectSide?.(side);
-                  dragState.current = { type: "text", side };
-                }
+                event.preventDefault();
+                interactive?.onSelectSide?.(side);
+                dragState.current = { type: "text", side };
+              }
               : undefined
           }
           className={
@@ -368,10 +368,26 @@ export default function BookCoverSpread({
         className="pointer-events-none absolute inset-0 z-20 h-full w-full select-none"
       />
 
+      {/* Fixed Back Cover Product Label (Bottom-Left, Ultra-HQ PNG for crisp website display) */}
+      <img
+        src="/branding/product-label.png"
+        alt="Dwarkadhish Product Label"
+        draggable={false}
+        className="pointer-events-none absolute bottom-0 left-0 z-[21] w-[48.423%] select-none"
+      />
+
+      {/* Fixed Front Cover Warrior Logo (Top-Right) */}
+      <img
+        src="/branding/warrior-logo.png"
+        alt="Warrior"
+        draggable={false}
+        className="pointer-events-none absolute right-[2.8%] top-[3.2%] z-[21] w-[11.5%] select-none"
+      />
+
       {/* Subtle 3D spine fold shadow aligned to template spine */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 z-[22]"
+        className="pointer-events-none absolute inset-y-0 z-[21]"
         style={{
           left: `${start}%`,
           width: `${end - start}%`,
@@ -391,20 +407,18 @@ export default function BookCoverSpread({
         <>
           <div
             aria-hidden="true"
-            className={`pointer-events-none absolute inset-y-0 left-0 z-40 transition-shadow ${
-              interactive.activeCover === "back"
-                ? "ring-2 ring-inset ring-[#D71920]"
-                : ""
-            }`}
+            className={`pointer-events-none absolute inset-y-0 left-0 z-40 transition-shadow ${interactive.activeCover === "back"
+              ? "ring-2 ring-inset ring-[#D71920]"
+              : ""
+              }`}
             style={{ width: `${start}%` }}
           />
           <div
             aria-hidden="true"
-            className={`pointer-events-none absolute inset-y-0 right-0 z-40 transition-shadow ${
-              interactive.activeCover === "front"
-                ? "ring-2 ring-inset ring-[#D71920]"
-                : ""
-            }`}
+            className={`pointer-events-none absolute inset-y-0 right-0 z-40 transition-shadow ${interactive.activeCover === "front"
+              ? "ring-2 ring-inset ring-[#D71920]"
+              : ""
+              }`}
             style={{ width: `${100 - end}%` }}
           />
         </>

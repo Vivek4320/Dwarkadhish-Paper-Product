@@ -9,6 +9,7 @@ import BookCoverSpread from "../../components/BookCoverSpread";
 import NatureBookCoverSpread from "../../components/NatureBookCoverSpread";
 import type { PhotoFitMode } from "../../lib/templates";
 import indiaLocations from "../../lib/india-states-districts.json";
+import { PointerEvent as ReactPointerEvent, useRef, } from "react";
 
 type RazorpayPaymentResponse = {
   razorpay_payment_id: string;
@@ -41,7 +42,7 @@ declare global {
 }
 
 type CheckoutItem = {
-  category?: "classic" | "nature" | "cooperative";
+  category?: "classic" | "nature" | "birthday";
   templateName: string;
   coverColor: string;
   coverText: string;
@@ -79,11 +80,251 @@ const money = (value: number) =>
     maximumFractionDigits: 0,
   }).format(value);
 
+  function CheckoutBookFaceSpread({ item }: { item: CheckoutItem }) {
+  if (item.category === "nature") {
+    return (
+      <NatureBookCoverSpread
+        templateId={item.templateId}
+        uploadedImage={item.uploadedImage}
+      />
+    );
+  }
+  return (
+    <BookCoverSpread
+      design={item}
+      defaultFit="cover"
+      ariaLabel="Customised notebook preview"
+    />
+  );
+}
+
+function Checkout3DBookPreview({ item }: { item: CheckoutItem }) {
+  const [rx, setRx] = useState(-10);
+  const [ry, setRy] = useState(-28);
+  const [smooth, setSmooth] = useState(true);
+  const [autoSpin, setAutoSpin] = useState(false);
+  const [activePreset, setActivePreset] = useState<string>("angle");
+  const dragRef = useRef<{
+    active: boolean;
+    startX: number;
+    startY: number;
+    startRx: number;
+    startRy: number;
+  }>({ active: false, startX: 0, startY: 0, startRx: -10, startRy: -28 });
+
+  useEffect(() => {
+    if (!autoSpin) return;
+    let rafId = 0;
+    const tick = () => {
+      setSmooth(false);
+      setRy((prev) => (prev + 0.55) % 360);
+      rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [autoSpin]);
+
+  const handlePointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    setAutoSpin(false);
+    setSmooth(false);
+    setActivePreset("");
+    e.currentTarget.setPointerCapture(e.pointerId);
+    dragRef.current = {
+      active: true,
+      startX: e.clientX,
+      startY: e.clientY,
+      startRx: rx,
+      startRy: ry,
+    };
+  };
+
+  const handlePointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (!dragRef.current.active) return;
+    const dx = e.clientX - dragRef.current.startX;
+    const dy = e.clientY - dragRef.current.startY;
+    setRy(dragRef.current.startRy + dx * 0.6);
+    setRx(Math.max(-45, Math.min(45, dragRef.current.startRx - dy * 0.45)));
+  };
+
+  const handlePointerUp = () => {
+    dragRef.current.active = false;
+  };
+
+  const setPreset = (id: string, nextRx: number, nextRy: number) => {
+    setAutoSpin(false);
+    setSmooth(true);
+    setActivePreset(id);
+    setRx(nextRx);
+    setRy(nextRy);
+  };
+
+  return (
+    <div className="rounded-xl border border-[#E9E3DD] bg-[radial-gradient(circle_at_50%_35%,#ffffff_0%,#f5f2ed_68%,#ebe4db_100%)] p-4 sm:p-5">
+      <div
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+        className="relative flex h-[340px] cursor-grab touch-none select-none items-center justify-center active:cursor-grabbing"
+        style={{ perspective: "1400px" }}
+      >
+        {/* Floor Shadow */}
+        <div
+          className="pointer-events-none absolute bottom-5 h-6 w-56 rounded-full blur-sm"
+          style={{
+            background:
+              "radial-gradient(ellipse at center, rgba(33,31,31,0.26) 0%, rgba(33,31,31,0) 72%)",
+          }}
+        />
+
+        {/* 3D Book */}
+        <div
+          className="relative h-[300px] w-[213px]"
+          style={{
+            transformStyle: "preserve-3d",
+            transform: `rotateX(${rx}deg) rotateY(${ry}deg)`,
+            transition: smooth
+              ? "transform 0.65s cubic-bezier(0.22, 1, 0.36, 1)"
+              : "none",
+          }}
+        >
+          {/* Front Cover */}
+          <div
+            className="absolute inset-0 overflow-hidden rounded-r-[4px] bg-white shadow-[inset_3px_0_8px_rgba(0,0,0,0.08),0_1px_4px_rgba(0,0,0,0.12)]"
+            style={{ transform: "translateZ(7px)" }}
+          >
+            <div
+              className="pointer-events-none absolute top-0 h-full"
+              style={{ width: "206.51%", left: "-106.51%" }}
+            >
+              <CheckoutBookFaceSpread item={item} />
+            </div>
+            <div
+              className="pointer-events-none absolute inset-y-0 left-0 w-2.5"
+              style={{
+                background:
+                  "linear-gradient(to right, rgba(0,0,0,0.14), rgba(255,255,255,0.12) 45%, rgba(0,0,0,0))",
+              }}
+            />
+          </div>
+
+          {/* Back Cover */}
+          <div
+            className="absolute inset-0 overflow-hidden rounded-l-[4px] bg-white shadow-[inset_-3px_0_8px_rgba(0,0,0,0.08)]"
+            style={{ transform: "rotateY(180deg) translateZ(7px)" }}
+          >
+            <div
+              className="pointer-events-none absolute left-0 top-0 h-full"
+              style={{ width: "206.51%" }}
+            >
+              <CheckoutBookFaceSpread item={item} />
+            </div>
+          </div>
+
+          {/* Spine */}
+          <div
+            className="absolute top-0 h-[300px] w-[26px] overflow-hidden bg-[#7c1818] shadow-[inset_0_0_8px_rgba(0,0,0,0.25)]"
+            style={{
+              left: "93.5px",
+              transform: "rotateY(-90deg) translateZ(110px)",
+            }}
+          >
+            <div
+              className="pointer-events-none absolute top-0 h-full"
+              style={{
+                width: "14px",
+                left: "103px",
+                transform: "translateX(-50%)",
+              }}
+            >
+              <CheckoutBookFaceSpread item={item} />
+            </div>
+          </div>
+
+          {/* Right Paper Fore-edge */}
+          <div
+            className="absolute top-[3px] h-[294px] w-[12px] shadow-[inset_0_0_10px_rgba(0,0,0,0.08)]"
+            style={{
+              left: "104px",
+              transform: "rotateY(90deg) translateZ(108px)",
+              background:
+                "repeating-linear-gradient(to right, #f8f4ec 0px, #f8f4ec 1px, #e6dfd3 1px, #e6dfd3 2px)",
+            }}
+          />
+
+          {/* Top Paper Edge */}
+          <div
+            className="absolute left-[1px] h-[12px] w-[210px]"
+            style={{
+              top: "149px",
+              transform: "rotateX(90deg) translateZ(153px)",
+              background:
+                "repeating-linear-gradient(to bottom, #f8f4ec 0px, #f8f4ec 1px, #e6dfd3 1px, #e6dfd3 2px)",
+            }}
+          />
+
+          {/* Bottom Paper Edge */}
+          <div
+            className="absolute left-[1px] h-[12px] w-[210px]"
+            style={{
+              top: "149px",
+              transform: "rotateX(-90deg) translateZ(153px)",
+              background:
+                "repeating-linear-gradient(to bottom, #f8f4ec 0px, #f8f4ec 1px, #e6dfd3 1px, #e6dfd3 2px)",
+            }}
+          />
+        </div>
+      </div>
+
+      <p className="mt-1 text-center text-[11px] text-[#77716E]">
+        Drag horizontally or vertically to inspect Front, Spine &amp; Back
+      </p>
+
+      <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5">
+        {[
+          { id: "angle", label: "3D Angle", rx: -10, ry: -28 },
+          { id: "front", label: "Front", rx: 0, ry: 0 },
+          { id: "spine", label: "Spine", rx: 0, ry: 90 },
+          { id: "back", label: "Back", rx: 0, ry: 180 },
+        ].map((preset) => (
+          <button
+            key={preset.id}
+            type="button"
+            onClick={() => setPreset(preset.id, preset.rx, preset.ry)}
+            className={`rounded-lg border px-2.5 py-1.5 text-[11px] font-bold transition ${
+              activePreset === preset.id
+                ? "border-[#D71920] bg-[#FFF2F0] text-[#D71920]"
+                : "border-[#E5DDD3] bg-white text-[#514B47] hover:border-[#D71920] hover:text-[#D71920]"
+            }`}
+          >
+            {preset.label}
+          </button>
+        ))}
+        <button
+          type="button"
+          onClick={() => {
+            setActivePreset("");
+            setAutoSpin((v) => !v);
+          }}
+          className={`rounded-lg border px-2.5 py-1.5 text-[11px] font-bold transition ${
+            autoSpin
+              ? "border-[#D71920] bg-[#FFF2F0] text-[#D71920]"
+              : "border-[#E5DDD3] bg-white text-[#514B47] hover:border-[#D71920] hover:text-[#D71920]"
+          }`}
+        >
+          {autoSpin ? "Stop Spin" : "Auto Spin"}
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export default function CheckoutPage() {
   const router = useRouter();
   const { getToken } = useAuth();
   const [item, setItem] = useState<CheckoutItem | null>(null);
   const [previewOpen, setPreviewOpen] = useState(false);
+  const [previewMode, setPreviewMode] = useState<"3d" | "2d">("3d");
   const [paymentLoading, setPaymentLoading] = useState(false);
   const [paymentMessage, setPaymentMessage] = useState("");
   const [successOrderId, setSuccessOrderId] = useState("");
@@ -711,20 +952,7 @@ export default function CheckoutPage() {
 
             {item ? (
               <div className="mt-5 space-y-4 border-b border-[#F0ECE8] pb-5">
-                <div className="overflow-hidden rounded-lg border border-[#E9E3DD] shadow-sm">
-                  {item.category === "nature" ? (
-                    <NatureBookCoverSpread
-                      templateId={item.templateId}
-                      uploadedImage={item.uploadedImage}
-                    />
-                  ) : (
-                    <BookCoverSpread
-                      design={item}
-                      defaultFit="cover"
-                      ariaLabel="Customised notebook preview"
-                    />
-                  )}
-                </div>
+                <Checkout3DBookPreview item={item} />
                 <div className="min-w-0">
                   <h3 className="text-sm font-bold">Customised Notebook</h3>
                   <p className="mt-1 text-xs text-[#77716E]">
@@ -871,41 +1099,65 @@ export default function CheckoutPage() {
           onClick={() => setPreviewOpen(false)}
         >
           <div
-            className="relative w-full max-w-5xl rounded-2xl bg-white p-4 shadow-2xl sm:p-6"
+            className="relative w-full max-w-3xl rounded-2xl bg-white p-4 shadow-2xl sm:p-6"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="mb-4 flex items-center justify-between gap-3">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="text-lg font-bold">Your book preview</h2>
                 <p className="mt-1 text-xs text-[#77716E]">
-                  Front and back cover · Open notebook view
+                  {previewMode === "3d"
+                    ? "Drag to rotate 360° in 3D"
+                    : "Front and back cover · Open notebook view"}
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => setPreviewOpen(false)}
-                aria-label="Close preview"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F5F2ED] text-xl"
-              >
-                ×
-              </button>
+              <div className="flex items-center gap-2">
+                <div
+                  className="inline-flex rounded-full border border-[#E9E3DD] bg-[#F5F2ED] p-1"
+                  role="tablist"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setPreviewMode("3d")}
+                    className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${
+                      previewMode === "3d"
+                        ? "bg-[#D71920] text-white shadow-sm"
+                        : "text-[#6E6966]"
+                    }`}
+                  >
+                    3D Preview
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPreviewMode("2d")}
+                    className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${
+                      previewMode === "2d"
+                        ? "bg-[#D71920] text-white shadow-sm"
+                        : "text-[#6E6966]"
+                    }`}
+                  >
+                    Flat Spread
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setPreviewOpen(false)}
+                  aria-label="Close preview"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F5F2ED] text-xl"
+                >
+                  ×
+                </button>
+              </div>
             </div>
-            <div className="mx-auto w-full overflow-hidden rounded-md bg-[#c9beb0] p-[6px] shadow-xl">
-              {item.category === "nature" ? (
-                <NatureBookCoverSpread
-                  templateId={item.templateId}
-                  uploadedImage={item.uploadedImage}
-                  className="rounded-[3px]"
-                />
-              ) : (
-                <BookCoverSpread
-                  design={item}
-                  defaultFit="cover"
-                  ariaLabel="Full open-book preview"
-                  className="rounded-[3px]"
-                />
-              )}
-            </div>
+
+            {previewMode === "3d" ? (
+              <Checkout3DBookPreview item={item} />
+            ) : (
+              <div className="mx-auto w-full overflow-hidden rounded-md bg-[#c9beb0] p-[6px] shadow-xl">
+                <CheckoutBookFaceSpread item={item} />
+              </div>
+            )}
+
             <p className="mt-4 text-center text-[11px] leading-5 text-[#77716E]">
               This preview shows your selected template with uploaded front and
               back cover artwork.

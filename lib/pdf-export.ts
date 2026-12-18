@@ -10,17 +10,23 @@ export function buildPdfFromJpeg(
   pageHeightPt = (pageWidthPt * imageHeight) / imageWidth,
 ): Blob {
   const enc = new TextEncoder();
-  const chunks: Uint8Array[] = [];
+  const chunks: BlobPart[] = [];
   const offsets: number[] = [0];
   let byteLength = 0;
 
   const pushBytes = (bytes: Uint8Array) => {
-    chunks.push(bytes);
+    chunks.push(new Uint8Array(bytes));
     byteLength += bytes.length;
   };
   const pushStr = (s: string) => pushBytes(enc.encode(s));
 
-  pushStr("%PDF-1.4\n%\xFF\xFF\xFF\xFF\n");
+  // "%PDF-1.4\n%\xFF\xFF\xFF\xFF\n" as exact raw bytes
+  pushBytes(
+    new Uint8Array([
+      0x25, 0x50, 0x44, 0x46, 0x2d, 0x31, 0x2e, 0x34, 0x0a, 0x25, 0xff, 0xff,
+      0xff, 0xff, 0x0a,
+    ]),
+  );
 
   const startObj = (id: number) => {
     offsets[id] = byteLength;
@@ -38,18 +44,26 @@ export function buildPdfFromJpeg(
   pushStr("<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
   endObj();
 
+  // 3: Page
   const wPt = pageWidthPt.toFixed(2);
   const hPt = pageHeightPt.toFixed(2);
-
-  // 3: Page
   startObj(3);
   pushStr(
-    `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${wPt} ${hPt}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`,
+    `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${wPt} ${hPt}] /Resources << /XObject << /Im0 5 0 R >> >> /Contents 4 0 R >>`,
   );
   endObj();
 
-  // 4: Image XObject
+  // 4: Page Contents
+  const contentStream = `q ${wPt} 0 0 ${hPt} 0 0 cm /Im0 Do Q\n`;
+  const contentBytes = enc.encode(contentStream);
   startObj(4);
+  pushStr(`<< /Length ${contentBytes.length} >>\nstream\n`);
+  pushBytes(contentBytes);
+  pushStr("endstream");
+  endObj();
+
+  // 5: Image XObject
+  startObj(5);
   pushStr(
     `<< /Type /XObject /Subtype /Image /Width ${imageWidth} /Height ${imageHeight} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`,
   );
@@ -57,29 +71,116 @@ export function buildPdfFromJpeg(
   pushStr("\nendstream");
   endObj();
 
-  // 5: Drawing instructions
-  const stream = `q ${wPt} 0 0 ${hPt} 0 0 cm /Im0 Do Q`;
-  const streamBytes = enc.encode(stream);
-  startObj(5);
-  pushStr(`<< /Length ${streamBytes.length} >>\nstream\n`);
-  pushBytes(streamBytes);
-  pushStr("\nendstream");
-  endObj();
-
+  // Cross-reference table
   const xrefOffset = byteLength;
-  pushStr("xref\n0 6\n0000000000 65535 f \n");
-  for (let id = 1; id <= 5; id++) {
-    pushStr(`${String(offsets[id]).padStart(10, "0")} 00000 n \n`);
+  pushStr("xref\n0 6\n");
+  pushStr("0000000000 65535 f \n");
+  for (let i = 1; i <= 5; i++) {
+    pushStr(`${String(offsets[i]).padStart(10, "0")} 00000 n \n`);
   }
+
   pushStr(
     `trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`,
   );
 
-  const total = new Uint8Array(byteLength);
-  let pos = 0;
-  for (const part of chunks) {
-    total.set(part, pos);
-    pos += part.length;
+  return new Blob(chunks, { type: "application/pdf" });
+}
+
+function loadImage(src: string): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = src;
+  });
+}
+
+/**
+ * High-res PDF builder:
+ * 1) Minimum 3552px wide canvas par spread draw kare chhe (zoom karta na fate),
+ * 2) Bottom-left ma razor-sharp Vector Product Label (`/branding/product-label.svg`),
+ * 3) Top-right ma Warrior Logo (`/branding/warrior-logo.png`) automatic lagavi de chhe,
+ * 4) Pachi `buildPdfFromJpeg` call kari ne final PDF Blob return kare chhe.
+ */
+export async function buildBrandedPdfFromJpeg(
+  jpegBytes: Uint8Array,
+  imageWidth: number,
+  imageHeight: number,
+  pageWidthPt = 841.89,
+  pageHeightPt = (pageWidthPt * imageHeight) / imageWidth,
+): Promise<Blob> {
+  const spreadBlob = new Blob([new Uint8Array(jpegBytes)], {
+    type: "image/jpeg",
+  });
+  const spreadUrl = URL.createObjectURL(spreadBlob);
+
+  try {
+    const [spreadImg, labelImg, logoImg] = await Promise.all([
+      loadImage(spreadUrl),
+      loadImage("/branding/product-label.svg"),
+      loadImage("/branding/warrior-logo.png"),
+    ]);
+
+    // Minimum 3552px width (4x of 888x590) jethi PDF zoom karta label/logo bilkul na fate
+    const targetWidth = Math.max(imageWidth, 3552);
+    const targetHeight = Math.round((targetWidth * imageHeight) / imageWidth);
+
+    const canvas = document.createElement("canvas");
+    canvas.width = targetWidth;
+    canvas.height = targetHeight;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) {
+      return buildPdfFromJpeg(
+        jpegBytes,
+        imageWidth,
+        imageHeight,
+        pageWidthPt,
+        pageHeightPt,
+      );
+    }
+
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+
+    // 1. Base spread image
+    ctx.drawImage(spreadImg, 0, 0, targetWidth, targetHeight);
+
+    // 2. Fixed Back Cover Product Label (Bottom-Left, 48.423% width)
+    const labelW = targetWidth * 0.48423;
+    const labelH = labelW * (1066 / 4800);
+    ctx.drawImage(labelImg, 0, targetHeight - labelH, labelW, labelH);
+
+    // 3. Fixed Front Cover Warrior Logo (Top-Right, 11.5% width)
+    const logoW = targetWidth * 0.115;
+    const logoH = logoW * (logoImg.naturalHeight / logoImg.naturalWidth);
+    const logoX = targetWidth * (1 - 0.028) - logoW;
+    const logoY = targetHeight * 0.032;
+    ctx.drawImage(logoImg, logoX, logoY, logoW, logoH);
+
+    const outBlob = await new Promise<Blob | null>((resolve) =>
+      canvas.toBlob(resolve, "image/jpeg", 0.96),
+    );
+    if (!outBlob) {
+      return buildPdfFromJpeg(
+        jpegBytes,
+        imageWidth,
+        imageHeight,
+        pageWidthPt,
+        pageHeightPt,
+      );
+    }
+
+    const outBytes = new Uint8Array(await outBlob.arrayBuffer());
+    return buildPdfFromJpeg(
+      outBytes,
+      targetWidth,
+      targetHeight,
+      pageWidthPt,
+      pageHeightPt,
+    );
+  } finally {
+    URL.revokeObjectURL(spreadUrl);
   }
-  return new Blob([total], { type: "application/pdf" });
 }

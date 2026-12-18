@@ -7,7 +7,7 @@ import BookCoverSpread from "../../components/BookCoverSpread";
 import type { PhotoFitMode } from "../../lib/templates";
 
 type OrderItem = {
-  category?: "classic" | "nature" | "cooperative";
+  category?: "classic" | "nature" | "birthday";
   templateName?: string;
   templateId?: string;
   pages?: number;
@@ -450,8 +450,8 @@ export default function OrdersPage() {
                 <p className="mt-3 text-sm text-[#514B47]">
                   {o.item.category === "nature"
                     ? "Nature"
-                    : o.item.category === "cooperative"
-                      ? "Co-operative Company"
+                    : o.item.category === "birthday"
+                      ? "Birthday"
                       : "Classic"}{" "}
                   <span className="px-1">·</span> {o.item.pages} pages{" "}
                   <span className="px-1">·</span> Quantity: {o.item.quantity}
