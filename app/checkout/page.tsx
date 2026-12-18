@@ -9,7 +9,7 @@ import BookCoverSpread from "../../components/BookCoverSpread";
 import NatureBookCoverSpread from "../../components/NatureBookCoverSpread";
 import type { PhotoFitMode } from "../../lib/templates";
 import indiaLocations from "../../lib/india-states-districts.json";
-import { PointerEvent as ReactPointerEvent, useRef, } from "react";
+import { PointerEvent as ReactPointerEvent, useRef } from "react";
 
 type RazorpayPaymentResponse = {
   razorpay_payment_id: string;
@@ -80,7 +80,7 @@ const money = (value: number) =>
     maximumFractionDigits: 0,
   }).format(value);
 
-  function CheckoutBookFaceSpread({ item }: { item: CheckoutItem }) {
+function CheckoutBookFaceSpread({ item }: { item: CheckoutItem }) {
   if (item.category === "nature") {
     return (
       <NatureBookCoverSpread
