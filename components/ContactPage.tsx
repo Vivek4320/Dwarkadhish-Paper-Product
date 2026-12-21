@@ -19,11 +19,22 @@ function TopicIcon({
   icon: "check" | "briefcase" | "school" | "truck";
   active: boolean;
 }) {
-  const cls = active ? "h-5 w-5 shrink-0 text-[#D71920]" : "h-5 w-5 shrink-0 text-[#6E6966]";
+  const cls = active
+    ? "h-5 w-5 shrink-0 text-[#D71920]"
+    : "h-5 w-5 shrink-0 text-[#6E6966]";
 
   if (active) {
     return (
-      <svg className={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <svg
+        className={cls}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
         <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
         <polyline points="22 4 12 14.01 9 11.01" />
       </svg>
@@ -33,21 +44,48 @@ function TopicIcon({
   switch (icon) {
     case "check":
       return (
-        <svg className={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <svg
+          className={cls}
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
           <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
           <polyline points="22 4 12 14.01 9 11.01" />
         </svg>
       );
     case "briefcase":
       return (
-        <svg className={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <svg
+          className={cls}
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
           <rect x="2" y="7" width="20" height="14" rx="2" />
           <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
         </svg>
       );
     case "school":
       return (
-        <svg className={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <svg
+          className={cls}
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
           <path d="m4 6 8-4 8 4-8 4-8-4Z" />
           <path d="M6 10v5a6 3 0 0 0 12 0v-5" />
           <path d="M22 6v6" />
@@ -55,7 +93,16 @@ function TopicIcon({
       );
     case "truck":
       return (
-        <svg className={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <svg
+          className={cls}
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
           <rect x="1" y="3" width="15" height="13" />
           <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
           <circle cx="5.5" cy="18.5" r="2.5" />
@@ -66,7 +113,9 @@ function TopicIcon({
 }
 
 export default function ContactPage() {
-  const [selectedTopic, setSelectedTopic] = useState("Custom Order (10+ Books)");
+  const [selectedTopic, setSelectedTopic] = useState(
+    "Custom Order (10+ Books)",
+  );
   const [selectedQty, setSelectedQty] = useState("10–50");
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
@@ -105,7 +154,16 @@ export default function ContactPage() {
                 href="/"
                 className="inline-flex items-center gap-2 rounded-full border border-[#E9E3DD] bg-white px-4 py-2 text-sm font-semibold text-[#211F1F] shadow-sm transition-colors hover:border-[#D71920] hover:text-[#D71920]"
               >
-                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <svg
+                  className="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
                   <line x1="19" y1="12" x2="5" y2="12" />
                   <polyline points="12 19 5 12 12 5" />
                 </svg>
@@ -124,8 +182,10 @@ export default function ContactPage() {
               </h1>
 
               <p className="max-w-prose text-base leading-relaxed text-[#6E6966] sm:text-lg text-pretty">
-                Whether you are ordering 10 personalised birthday notebooks or planning a bulk institutional supply for
-                schools and offices, our Jamnagar team responds quickly with pricing and dispatch timelines.
+                Whether you are ordering 10 personalised birthday notebooks or
+                planning a bulk institutional supply for schools and offices,
+                our Jamnagar team responds quickly with pricing and dispatch
+                timelines.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -133,14 +193,32 @@ export default function ContactPage() {
                   href="tel:+919981543499"
                   className="inline-flex items-center gap-2 rounded-full border border-[#E9E3DD] bg-white px-4 py-2.5 font-mono text-xs font-medium text-[#211F1F] transition-colors hover:border-[#D71920] hover:text-[#D71920]"
                 >
-                  <svg className="h-4 w-4 text-[#D71920]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <svg
+                    className="h-4 w-4 text-[#D71920]"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                   </svg>
                   <span className="tabular-nums">+91 99815 43499</span>
                 </a>
 
                 <span className="inline-flex items-center gap-2 rounded-full border border-[#E9E3DD] bg-white px-4 py-2.5 font-mono text-xs font-medium text-[#6E6966]">
-                  <svg className="h-4 w-4 text-[#D71920]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <svg
+                    className="h-4 w-4 text-[#D71920]"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
                     <circle cx="12" cy="12" r="10" />
                     <polyline points="12 6 12 12 16 14" />
                   </svg>
@@ -164,7 +242,8 @@ export default function ContactPage() {
                   Tell Us What You Need
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-[#6E6966] text-pretty">
-                  Pick an inquiry type and share your quantity—we’ll get back with artwork guidance and pricing.
+                  Pick an inquiry type and share your quantity—we’ll get back
+                  with artwork guidance and pricing.
                 </p>
               </div>
 
@@ -174,7 +253,11 @@ export default function ContactPage() {
                   <span className="mb-2.5 block text-sm font-semibold text-[#211F1F]">
                     Inquiry Type
                   </span>
-                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2" role="radiogroup" aria-label="Inquiry Type">
+                  <div
+                    className="grid grid-cols-1 gap-2.5 sm:grid-cols-2"
+                    role="radiogroup"
+                    aria-label="Inquiry Type"
+                  >
                     {INQUIRY_TOPICS.map((topic) => {
                       const active = selectedTopic === topic.label;
                       return (
@@ -188,7 +271,9 @@ export default function ContactPage() {
                               : "flex items-center justify-between rounded-lg border border-[#E9E3DD] bg-[#F5F2ED]/50 px-4 py-3 text-left transition-colors hover:border-[#8C8580]"
                           }
                         >
-                          <span className="text-sm font-semibold text-[#211F1F]">{topic.label}</span>
+                          <span className="text-sm font-semibold text-[#211F1F]">
+                            {topic.label}
+                          </span>
                           <TopicIcon icon={topic.icon} active={active} />
                         </button>
                       );
@@ -199,7 +284,10 @@ export default function ContactPage() {
                 {/* Name & Phone */}
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="fullName" className="mb-1.5 block text-sm font-semibold text-[#211F1F]">
+                    <label
+                      htmlFor="fullName"
+                      className="mb-1.5 block text-sm font-semibold text-[#211F1F]"
+                    >
                       Your Name
                     </label>
                     <input
@@ -213,7 +301,10 @@ export default function ContactPage() {
                     />
                   </div>
                   <div>
-                    <label htmlFor="phone" className="mb-1.5 block text-sm font-semibold text-[#211F1F]">
+                    <label
+                      htmlFor="phone"
+                      className="mb-1.5 block text-sm font-semibold text-[#211F1F]"
+                    >
                       Phone / WhatsApp
                     </label>
                     <input
@@ -231,7 +322,10 @@ export default function ContactPage() {
                 {/* Email & Estimated Quantity */}
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="email" className="mb-1.5 block text-sm font-semibold text-[#211F1F]">
+                    <label
+                      htmlFor="email"
+                      className="mb-1.5 block text-sm font-semibold text-[#211F1F]"
+                    >
                       Email Address (Optional)
                     </label>
                     <input
@@ -271,7 +365,10 @@ export default function ContactPage() {
 
                 {/* Message */}
                 <div>
-                  <label htmlFor="message" className="mb-1.5 block text-sm font-semibold text-[#211F1F]">
+                  <label
+                    htmlFor="message"
+                    className="mb-1.5 block text-sm font-semibold text-[#211F1F]"
+                  >
                     Requirement Details
                   </label>
                   <textarea
@@ -291,7 +388,16 @@ export default function ContactPage() {
                     type="submit"
                     className="inline-flex items-center justify-center gap-2 rounded bg-[#D71920] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#B01217] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D71920]"
                   >
-                    <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <svg
+                      className="h-4 w-4"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
                       <line x1="22" y1="2" x2="11" y2="13" />
                       <polygon points="22 2 15 22 11 13 2 9 22 2" />
                     </svg>
@@ -305,7 +411,16 @@ export default function ContactPage() {
                 {/* Confirmation Banner */}
                 {submittedName && (
                   <div className="flex items-start gap-3 rounded-xl border border-[#E9E3DD] bg-[#F5F2ED] p-4">
-                    <svg className="h-5 w-5 shrink-0 text-[#D71920]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <svg
+                      className="h-5 w-5 shrink-0 text-[#D71920]"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
                       <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                       <polyline points="22 4 12 14.01 9 11.01" />
                     </svg>
@@ -314,7 +429,8 @@ export default function ContactPage() {
                         Opening WhatsApp...
                       </p>
                       <p className="mt-0.5 text-sm text-[#6E6966]">
-                        Thanks {submittedName}! Your {selectedTopic} inquiry ({selectedQty} books) is ready to send on WhatsApp.
+                        Thanks {submittedName}! Your {selectedTopic} inquiry (
+                        {selectedQty} books) is ready to send on WhatsApp.
                       </p>
                       {whatsappUrl && (
                         <a
@@ -345,27 +461,52 @@ export default function ContactPage() {
                 <div className="mt-5 divide-y divide-[#E9E3DD]">
                   <div className="flex items-start gap-4 pb-4">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FFDAD6] text-[#D71920]">
-                      <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <svg
+                        className="h-5 w-5"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
                         <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                       </svg>
                     </span>
                     <div>
-                      <p className="text-base font-semibold text-[#211F1F]">Call or WhatsApp Sales</p>
-                      <p className="mt-0.5 font-mono text-sm font-medium text-[#211F1F] tabular-nums">+91 99815 43499</p>
+                      <p className="text-base font-semibold text-[#211F1F]">
+                        Call or WhatsApp Sales
+                      </p>
+                      <p className="mt-0.5 font-mono text-sm font-medium text-[#211F1F] tabular-nums">
+                        +91 99815 43499
+                      </p>
                       <p className="mt-1 text-sm text-[#6E6966]">
-                        Direct support for custom orders, artwork checks &amp; bulk quotes.
+                        Direct support for custom orders, artwork checks &amp;
+                        bulk quotes.
                       </p>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-4 py-4">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FFDAD6] text-[#D71920]">
-                      <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <svg
+                        className="h-5 w-5"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
                         <path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
                       </svg>
                     </span>
                     <div>
-                      <p className="text-base font-semibold text-[#211F1F]">Manufacturing Plant</p>
+                      <p className="text-base font-semibold text-[#211F1F]">
+                        Manufacturing Plant
+                      </p>
                       <p className="mt-0.5 text-sm text-[#211F1F]">
                         Dwarkadhish Paper Products
                       </p>
@@ -377,7 +518,16 @@ export default function ContactPage() {
 
                   <div className="flex items-start gap-4 pt-4">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FFDAD6] text-[#D71920]">
-                      <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <svg
+                        className="h-5 w-5"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
                         <rect x="1" y="3" width="15" height="13" />
                         <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
                         <circle cx="5.5" cy="18.5" r="2.5" />
@@ -385,9 +535,12 @@ export default function ContactPage() {
                       </svg>
                     </span>
                     <div>
-                      <p className="text-base font-semibold text-[#211F1F]">Pan-India Dispatch</p>
+                      <p className="text-base font-semibold text-[#211F1F]">
+                        Pan-India Dispatch
+                      </p>
                       <p className="mt-0.5 text-sm text-[#6E6966]">
-                        Moisture-safe shrink-wrapped cartons shipped across Gujarat &amp; India.
+                        Moisture-safe shrink-wrapped cartons shipped across
+                        Gujarat &amp; India.
                       </p>
                     </div>
                   </div>

@@ -23,7 +23,8 @@ const STAGES: ProductionStage[] = [
     number: "01",
     badge: "STAGE 01 / 04",
     title: "Paper Selection",
-    shortDesc: "High-bright, smooth GSM writing paper checked for uniform shade and opacity.",
+    shortDesc:
+      "High-bright, smooth GSM writing paper checked for uniform shade and opacity.",
     desc: "Every batch begins with high-brightness, acid-free writing paper reels tested for uniform GSM weight, smooth pen glide, and zero ink bleed-through.",
     image: "/images/hero/hero_banner_3_3d_bulk_classic-2400x1080.png",
     alt: "Stage 1 Paper Selection",
@@ -34,7 +35,8 @@ const STAGES: ProductionStage[] = [
     number: "02",
     badge: "STAGE 02 / 04",
     title: "Precision Ruling & Cutting",
-    shortDesc: "Crisp single-line ruling and margin alignment trimmed accurately to 21.5 × 29.5 cm.",
+    shortDesc:
+      "Crisp single-line ruling and margin alignment trimmed accurately to 21.5 × 29.5 cm.",
     desc: "Sheets are ruled with crisp single-line margins and trimmed on automated guillotines to an exact 21.5 × 29.5 cm King Size format.",
     image: "/images/hero/customize_book_steps_guide-2400x1080.png",
     alt: "Stage 2 Precision Ruling and Cutting",
@@ -45,7 +47,8 @@ const STAGES: ProductionStage[] = [
     number: "03",
     badge: "STAGE 03 / 04",
     title: "Cover Print & Lamination",
-    shortDesc: "Custom photos, names, and themes printed on thick art board with protective lamination.",
+    shortDesc:
+      "Custom photos, names, and themes printed on thick art board with protective lamination.",
     desc: "Your custom photo, name, and selected Classic, Nature, or Birthday artwork are printed in rich CMYK and sealed with protective lamination.",
     image: "/images/hero/hero_banner_2_3d_custom_birthday-2400x1080.png",
     alt: "Stage 3 Cover Print and Lamination",
@@ -56,7 +59,8 @@ const STAGES: ProductionStage[] = [
     number: "04",
     badge: "STAGE 04 / 04",
     title: "Binding & Dispatch",
-    shortDesc: "176-page centre-pin or sewn binding followed by corner finishing and safe carton dispatch.",
+    shortDesc:
+      "176-page centre-pin or sewn binding followed by corner finishing and safe carton dispatch.",
     desc: "176 pages are centre-pin or sewn-bound so every notebook opens flat, then shrink-wrapped in moisture-safe cartons for pan-India delivery.",
     image: "/images/hero/hero_banner_1_3d_collection-2400x1080.png",
     alt: "Stage 4 Binding and Dispatch",
@@ -64,11 +68,26 @@ const STAGES: ProductionStage[] = [
   },
 ];
 
-function StageIcon({ stageKey, className = "h-5 w-5" }: { stageKey: StageKey; className?: string }) {
+function StageIcon({
+  stageKey,
+  className = "h-5 w-5",
+}: {
+  stageKey: StageKey;
+  className?: string;
+}) {
   switch (stageKey) {
     case "paper":
       return (
-        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <svg
+          className={className}
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
           <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
           <polyline points="14 2 14 8 20 8" />
           <line x1="16" y1="13" x2="8" y2="13" />
@@ -77,14 +96,32 @@ function StageIcon({ stageKey, className = "h-5 w-5" }: { stageKey: StageKey; cl
       );
     case "ruling":
       return (
-        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <svg
+          className={className}
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
           <path d="M21 6H3a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1z" />
           <path d="M6 6v4M10 6v3M14 6v4M18 6v3" />
         </svg>
       );
     case "cover":
       return (
-        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <svg
+          className={className}
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
           <polygon points="12 2 2 7 12 12 22 7 12 2" />
           <polyline points="2 17 12 22 22 17" />
           <polyline points="2 12 12 17 22 12" />
@@ -92,7 +129,16 @@ function StageIcon({ stageKey, className = "h-5 w-5" }: { stageKey: StageKey; cl
       );
     case "binding":
       return (
-        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <svg
+          className={className}
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
           <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
           <path d="m3.3 7 8.7 5 8.7-5" />
           <path d="M12 22V12" />
@@ -116,7 +162,16 @@ export default function AboutPage() {
                 href="/"
                 className="inline-flex items-center gap-2 rounded-full border border-[#E9E3DD] bg-white px-4 py-2 text-sm font-semibold text-[#211F1F] shadow-sm transition-colors hover:border-[#D71920] hover:text-[#D71920]"
               >
-                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <svg
+                  className="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
                   <line x1="19" y1="12" x2="5" y2="12" />
                   <polyline points="12 19 5 12 12 5" />
                 </svg>
@@ -135,9 +190,10 @@ export default function AboutPage() {
                 </h1>
 
                 <p className="max-w-prose text-base leading-relaxed text-[#6E6966] sm:text-lg text-pretty">
-                  Headquartered in Jamnagar, Gujarat, Dwarkadhish Paper Products manufactures custom-printed notebooks,
-                  executive diaries, office stationery, and corporate print essentials—built for everyday reliability
-                  and a sharp finish.
+                  Headquartered in Jamnagar, Gujarat, Dwarkadhish Paper Products
+                  manufactures custom-printed notebooks, executive diaries,
+                  office stationery, and corporate print essentials—built for
+                  everyday reliability and a sharp finish.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -145,7 +201,16 @@ export default function AboutPage() {
                     href="/customize"
                     className="inline-flex items-center justify-center gap-2 rounded bg-[#D71920] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#B01217] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D71920]"
                   >
-                    <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <svg
+                      className="h-5 w-5"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
                       <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
                       <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
                     </svg>
@@ -153,7 +218,16 @@ export default function AboutPage() {
                   </Link>
 
                   <span className="inline-flex items-center gap-2 rounded-full border border-[#E9E3DD] bg-white px-4 py-2.5 font-mono text-xs font-medium text-[#6E6966]">
-                    <svg className="h-4 w-4 text-[#D71920]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <svg
+                      className="h-4 w-4 text-[#D71920]"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
                       <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                       <polyline points="22 4 12 14.01 9 11.01" />
                     </svg>
@@ -176,16 +250,28 @@ export default function AboutPage() {
                   </div>
                   <div className="mt-3 grid grid-cols-3 gap-2 rounded-xl bg-[#211F1F] p-4 text-center text-white">
                     <div>
-                      <p className="font-mono text-sm font-medium text-white tabular-nums">21.5 × 29.5 cm</p>
-                      <p className="mt-1 text-xs text-[#FFDAD6]">Standard Size</p>
+                      <p className="font-mono text-sm font-medium text-white tabular-nums">
+                        21.5 × 29.5 cm
+                      </p>
+                      <p className="mt-1 text-xs text-[#FFDAD6]">
+                        Standard Size
+                      </p>
                     </div>
                     <div className="border-x border-white/15 px-2">
-                      <p className="font-mono text-sm font-medium text-white tabular-nums">176 Pages</p>
-                      <p className="mt-1 text-xs text-[#FFDAD6]">High-Bright Paper</p>
+                      <p className="font-mono text-sm font-medium text-white tabular-nums">
+                        176 Pages
+                      </p>
+                      <p className="mt-1 text-xs text-[#FFDAD6]">
+                        High-Bright Paper
+                      </p>
                     </div>
                     <div>
-                      <p className="font-mono text-sm font-medium text-white tabular-nums">10+ Books</p>
-                      <p className="mt-1 text-xs text-[#FFDAD6]">Custom Minimum</p>
+                      <p className="font-mono text-sm font-medium text-white tabular-nums">
+                        10+ Books
+                      </p>
+                      <p className="mt-1 text-xs text-[#FFDAD6]">
+                        Custom Minimum
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -198,24 +284,48 @@ export default function AboutPage() {
         <section className="bg-[#211F1F] text-white">
           <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-6 py-12 md:grid-cols-4 md:px-12">
             <div className="flex flex-col gap-1 border-l-2 border-[#D71920] pl-4">
-              <span className="text-2xl font-extrabold text-white tabular-nums sm:text-3xl">5+ Years</span>
-              <span className="text-sm font-semibold text-[#FFDAD6]">Manufacturing Heritage</span>
-              <span className="text-xs text-white/80">Based in Jamnagar, Gujarat</span>
+              <span className="text-2xl font-extrabold text-white tabular-nums sm:text-3xl">
+                5+ Years
+              </span>
+              <span className="text-sm font-semibold text-[#FFDAD6]">
+                Manufacturing Heritage
+              </span>
+              <span className="text-xs text-white/80">
+                Based in Jamnagar, Gujarat
+              </span>
             </div>
             <div className="flex flex-col gap-1 border-l-2 border-[#D71920] pl-4">
-              <span className="text-2xl font-extrabold text-white tabular-nums sm:text-3xl">50,000+</span>
-              <span className="text-sm font-semibold text-[#FFDAD6]">Monthly Capacity</span>
-              <span className="text-xs text-white/80">Notebooks, diaries &amp; registers</span>
+              <span className="text-2xl font-extrabold text-white tabular-nums sm:text-3xl">
+                50,000+
+              </span>
+              <span className="text-sm font-semibold text-[#FFDAD6]">
+                Monthly Capacity
+              </span>
+              <span className="text-xs text-white/80">
+                Notebooks, diaries &amp; registers
+              </span>
             </div>
             <div className="flex flex-col gap-1 border-l-2 border-[#D71920] pl-4">
-              <span className="text-2xl font-extrabold text-white tabular-nums sm:text-3xl">176 Pages</span>
-              <span className="text-sm font-semibold text-[#FFDAD6]">High-Bright Paper</span>
-              <span className="text-xs text-white/80">Crisp single-line ruled sheets</span>
+              <span className="text-2xl font-extrabold text-white tabular-nums sm:text-3xl">
+                176 Pages
+              </span>
+              <span className="text-sm font-semibold text-[#FFDAD6]">
+                High-Bright Paper
+              </span>
+              <span className="text-xs text-white/80">
+                Crisp single-line ruled sheets
+              </span>
             </div>
             <div className="flex flex-col gap-1 border-l-2 border-[#D71920] pl-4">
-              <span className="text-2xl font-extrabold text-white tabular-nums sm:text-3xl">10 Books</span>
-              <span className="text-sm font-semibold text-[#FFDAD6]">Low Custom Minimum</span>
-              <span className="text-xs text-white/80">Personalised gifts &amp; batches</span>
+              <span className="text-2xl font-extrabold text-white tabular-nums sm:text-3xl">
+                10 Books
+              </span>
+              <span className="text-sm font-semibold text-[#FFDAD6]">
+                Low Custom Minimum
+              </span>
+              <span className="text-xs text-white/80">
+                Personalised gifts &amp; batches
+              </span>
             </div>
           </div>
         </section>
@@ -231,30 +341,39 @@ export default function AboutPage() {
                 In-House Paper Conversion, Printing &amp; Binding Under One Roof
               </h2>
               <p className="text-sm leading-relaxed text-[#6E6966] sm:text-base text-pretty">
-                Dwarkadhish Paper Products started in Jamnagar with a clear focus: producing clean, durable writing
-                notebooks that feel great to write on and hold up to daily use. Over the years, our unit has expanded
-                into full-range commercial stationery and custom-printed notebooks.
+                Dwarkadhish Paper Products started in Jamnagar with a clear
+                focus: producing clean, durable writing notebooks that feel
+                great to write on and hold up to daily use. Over the years, our
+                unit has expanded into full-range commercial stationery and
+                custom-printed notebooks.
               </p>
               <p className="text-sm leading-relaxed text-[#6E6966] sm:text-base text-pretty">
-                From sourcing high-brightness, acid-free paper reels to precision ruling, full-colour cover printing,
-                protective lamination, and sturdy binding—every stage happens inside our Jamnagar facility under
-                strict quality checks.
+                From sourcing high-brightness, acid-free paper reels to
+                precision ruling, full-colour cover printing, protective
+                lamination, and sturdy binding—every stage happens inside our
+                Jamnagar facility under strict quality checks.
               </p>
 
               {/* Editorial Mission & Vision Split */}
               <div className="mt-4 grid grid-cols-1 gap-6 border-t border-[#E9E3DD] pt-6 sm:grid-cols-2">
                 <div className="border-l-4 border-[#D71920] pl-4">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#D71920]">OUR MISSION</p>
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#D71920]">
+                    OUR MISSION
+                  </p>
                   <p className="mt-2 text-sm leading-relaxed text-[#211F1F] text-pretty">
-                    Deliver consistent paper quality, sharp custom cover printing, and dependable turnaround for both
-                    10-book personal orders and bulk supply.
+                    Deliver consistent paper quality, sharp custom cover
+                    printing, and dependable turnaround for both 10-book
+                    personal orders and bulk supply.
                   </p>
                 </div>
                 <div className="border-l-4 border-[#E9E3DD] pl-4">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#6E6966]">OUR VISION</p>
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#6E6966]">
+                    OUR VISION
+                  </p>
                   <p className="mt-2 text-sm leading-relaxed text-[#6E6966] text-pretty">
-                    Make personalised, factory-direct stationery effortless to design online and trusted across homes,
-                    schools, and offices in India.
+                    Make personalised, factory-direct stationery effortless to
+                    design online and trusted across homes, schools, and offices
+                    in India.
                   </p>
                 </div>
               </div>
@@ -279,39 +398,72 @@ export default function AboutPage() {
                 <div className="divide-y divide-[#E9E3DD] px-6">
                   <div className="flex items-start gap-4 py-5">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FFDAD6] text-[#D71920]">
-                      <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <svg
+                        className="h-5 w-5"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
                         <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                         <polyline points="22 4 12 14.01 9 11.01" />
                       </svg>
                     </span>
                     <div>
-                      <h3 className="text-base font-semibold text-[#211F1F]">High-Brightness Paper &amp; Crisp Ruling</h3>
+                      <h3 className="text-base font-semibold text-[#211F1F]">
+                        High-Brightness Paper &amp; Crisp Ruling
+                      </h3>
                       <p className="mt-1 text-sm leading-relaxed text-[#6E6966] text-pretty">
-                        Smooth, acid-free writing sheets paired with clean margin and single-line ruling so ink glides
-                        smoothly without bleed-through.
+                        Smooth, acid-free writing sheets paired with clean
+                        margin and single-line ruling so ink glides smoothly
+                        without bleed-through.
                       </p>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-4 py-5">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FFDAD6] text-[#D71920]">
-                      <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <svg
+                        className="h-5 w-5"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
                         <rect x="3" y="3" width="18" height="18" rx="2" />
                         <path d="M3 9h18M9 21V9" />
                       </svg>
                     </span>
                     <div>
-                      <h3 className="text-base font-semibold text-[#211F1F]">In-House Cover Printing &amp; Lamination</h3>
+                      <h3 className="text-base font-semibold text-[#211F1F]">
+                        In-House Cover Printing &amp; Lamination
+                      </h3>
                       <p className="mt-1 text-sm leading-relaxed text-[#6E6966] text-pretty">
-                        High-resolution CMYK cover printing with protective gloss or matte lamination—whether for
-                        Classic, Nature, Birthday, or custom designs.
+                        High-resolution CMYK cover printing with protective
+                        gloss or matte lamination—whether for Classic, Nature,
+                        Birthday, or custom designs.
                       </p>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-4 py-5">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FFDAD6] text-[#D71920]">
-                      <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <svg
+                        className="h-5 w-5"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
                         <rect x="1" y="3" width="15" height="13" />
                         <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
                         <circle cx="5.5" cy="18.5" r="2.5" />
@@ -319,10 +471,13 @@ export default function AboutPage() {
                       </svg>
                     </span>
                     <div>
-                      <h3 className="text-base font-semibold text-[#211F1F]">Moisture-Safe Packing &amp; Pan-India Dispatch</h3>
+                      <h3 className="text-base font-semibold text-[#211F1F]">
+                        Moisture-Safe Packing &amp; Pan-India Dispatch
+                      </h3>
                       <p className="mt-1 text-sm leading-relaxed text-[#6E6966] text-pretty">
-                        Every order is shrink-wrapped, packed in sturdy corrugated cartons, and dispatched from Jamnagar
-                        with live order tracking.
+                        Every order is shrink-wrapped, packed in sturdy
+                        corrugated cartons, and dispatched from Jamnagar with
+                        live order tracking.
                       </p>
                     </div>
                   </div>
@@ -345,7 +500,8 @@ export default function AboutPage() {
                 </h2>
               </div>
               <p className="max-w-sm text-sm text-[#6E6966] text-balance">
-                Select a stage to inspect how each notebook is crafted in Jamnagar.
+                Select a stage to inspect how each notebook is crafted in
+                Jamnagar.
               </p>
             </div>
 
@@ -358,12 +514,19 @@ export default function AboutPage() {
                       {currentStage.badge}
                     </span>
                     <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-[#FFDAD6]">
-                      <StageIcon stageKey={currentStage.key} className="h-5 w-5" />
+                      <StageIcon
+                        stageKey={currentStage.key}
+                        className="h-5 w-5"
+                      />
                     </span>
                   </div>
 
-                  <h3 className="mt-5 text-2xl font-bold text-white">{currentStage.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-white/85 text-pretty">{currentStage.desc}</p>
+                  <h3 className="mt-5 text-2xl font-bold text-white">
+                    {currentStage.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-white/85 text-pretty">
+                    {currentStage.desc}
+                  </p>
 
                   <div className="mt-5 overflow-hidden rounded-xl border border-white/10 bg-black/20">
                     <img
@@ -375,16 +538,31 @@ export default function AboutPage() {
                 </div>
 
                 <div className="mt-5 flex items-center gap-3 rounded-xl bg-white/10 px-4 py-3">
-                  <svg className="h-5 w-5 shrink-0 text-[#FFDAD6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <svg
+                    className="h-5 w-5 shrink-0 text-[#FFDAD6]"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
                     <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                     <polyline points="22 4 12 14.01 9 11.01" />
                   </svg>
-                  <p className="font-mono text-xs text-[#FFDAD6]">{currentStage.check}</p>
+                  <p className="font-mono text-xs text-[#FFDAD6]">
+                    {currentStage.check}
+                  </p>
                 </div>
               </div>
 
               {/* Right: 4 Interactive Stage Selector Rows */}
-              <div className="flex flex-col justify-between gap-3 lg:col-span-7" role="tablist" aria-label="Notebook manufacturing stages">
+              <div
+                className="flex flex-col justify-between gap-3 lg:col-span-7"
+                role="tablist"
+                aria-label="Notebook manufacturing stages"
+              >
                 {STAGES.map((stage, idx) => {
                   const isActive = idx === activeIndex;
                   return (
@@ -411,17 +589,33 @@ export default function AboutPage() {
                       </span>
                       <div className="flex-1">
                         <div className="flex items-center justify-between gap-2">
-                          <h3 className="text-base font-semibold text-[#211F1F]">{stage.title}</h3>
+                          <h3 className="text-base font-semibold text-[#211F1F]">
+                            {stage.title}
+                          </h3>
                           {isActive ? (
-                            <svg className="h-5 w-5 text-[#D71920]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <svg
+                              className="h-5 w-5 text-[#D71920]"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              aria-hidden="true"
+                            >
                               <line x1="5" y1="12" x2="19" y2="12" />
                               <polyline points="12 5 19 12 12 19" />
                             </svg>
                           ) : (
-                            <StageIcon stageKey={stage.key} className="h-5 w-5 text-[#6E6966]" />
+                            <StageIcon
+                              stageKey={stage.key}
+                              className="h-5 w-5 text-[#6E6966]"
+                            />
                           )}
                         </div>
-                        <p className="mt-1 text-sm text-[#6E6966]">{stage.shortDesc}</p>
+                        <p className="mt-1 text-sm text-[#6E6966]">
+                          {stage.shortDesc}
+                        </p>
                       </div>
                     </button>
                   );
@@ -443,31 +637,51 @@ export default function AboutPage() {
                   Standard Build &amp; Print Details
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-[#6E6966] text-pretty">
-                  Every custom notebook is built to uniform King Size dimensions with high-bright ruled sheets and
-                  laminated cover protection.
+                  Every custom notebook is built to uniform King Size dimensions
+                  with high-bright ruled sheets and laminated cover protection.
                 </p>
               </div>
 
               <dl className="space-y-2 lg:col-span-8">
                 <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[#F5F2ED]/60 px-4 py-3">
-                  <dt className="text-sm font-semibold text-[#6E6966]">Notebook Size</dt>
-                  <dd className="font-mono text-sm font-medium text-[#211F1F] tabular-nums">21.5 × 29.5 cm (King Size)</dd>
+                  <dt className="text-sm font-semibold text-[#6E6966]">
+                    Notebook Size
+                  </dt>
+                  <dd className="font-mono text-sm font-medium text-[#211F1F] tabular-nums">
+                    21.5 × 29.5 cm (King Size)
+                  </dd>
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg px-4 py-3">
-                  <dt className="text-sm font-semibold text-[#6E6966]">Page Count</dt>
-                  <dd className="font-mono text-sm font-medium text-[#211F1F] tabular-nums">176 Pages</dd>
+                  <dt className="text-sm font-semibold text-[#6E6966]">
+                    Page Count
+                  </dt>
+                  <dd className="font-mono text-sm font-medium text-[#211F1F] tabular-nums">
+                    176 Pages
+                  </dd>
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[#F5F2ED]/60 px-4 py-3">
-                  <dt className="text-sm font-semibold text-[#6E6966]">Inner Ruling</dt>
-                  <dd className="text-sm text-[#211F1F]">Single Line with Crisp Margin</dd>
+                  <dt className="text-sm font-semibold text-[#6E6966]">
+                    Inner Ruling
+                  </dt>
+                  <dd className="text-sm text-[#211F1F]">
+                    Single Line with Crisp Margin
+                  </dd>
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg px-4 py-3">
-                  <dt className="text-sm font-semibold text-[#6E6966]">Cover Collections</dt>
-                  <dd className="text-sm text-[#211F1F]">Classic, Nature &amp; Birthday Themes</dd>
+                  <dt className="text-sm font-semibold text-[#6E6966]">
+                    Cover Collections
+                  </dt>
+                  <dd className="text-sm text-[#211F1F]">
+                    Classic, Nature &amp; Birthday Themes
+                  </dd>
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[#F5F2ED]/60 px-4 py-3">
-                  <dt className="text-sm font-semibold text-[#6E6966]">Minimum Custom Order</dt>
-                  <dd className="font-mono text-sm font-medium text-[#211F1F] tabular-nums">10 Notebooks</dd>
+                  <dt className="text-sm font-semibold text-[#6E6966]">
+                    Minimum Custom Order
+                  </dt>
+                  <dd className="font-mono text-sm font-medium text-[#211F1F] tabular-nums">
+                    10 Notebooks
+                  </dd>
                 </div>
               </dl>
             </div>
@@ -485,7 +699,8 @@ export default function AboutPage() {
                 Design Your Custom Notebook Online
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-white/80 text-pretty">
-                Pick from Classic, Nature, or Birthday covers, upload your photo, and order from just 10 notebooks.
+                Pick from Classic, Nature, or Birthday covers, upload your
+                photo, and order from just 10 notebooks.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">

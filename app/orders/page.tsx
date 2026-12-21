@@ -220,8 +220,7 @@ function Book3DPreview({ item }: { item: OrderItem }) {
                 left: "103px",
                 transform: "translateX(-50%)",
               }}
-            >
-            </div>
+            ></div>
           </div>
 
           {/* Right Paper Fore-edge */}
