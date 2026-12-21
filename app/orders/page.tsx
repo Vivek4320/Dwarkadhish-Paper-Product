@@ -166,7 +166,7 @@ function Book3DPreview({ item }: { item: OrderItem }) {
           {/* Front Cover (Right 48.423% of spread) */}
           <div
             className="pointer-events-none absolute inset-0 overflow-hidden rounded-r-[4px] bg-white shadow-md"
-            style={{ transform: "translateZ(13px)" }}
+            style={{ transform: "translateZ(7px)" }}
           >
             <div className="relative h-full w-full overflow-hidden">
               <div className="absolute right-0 top-0 h-full w-[206.51%]">
@@ -191,7 +191,7 @@ function Book3DPreview({ item }: { item: OrderItem }) {
           {/* Back Cover (Left 48.423% of spread) */}
           <div
             className="pointer-events-none absolute inset-0 overflow-hidden rounded-l-[4px] bg-white shadow-md"
-            style={{ transform: "rotateY(180deg) translateZ(13px)" }}
+            style={{ transform: "rotateY(180deg) translateZ(7px)" }}
           >
             <div className="relative h-full w-full overflow-hidden">
               <div className="absolute left-0 top-0 h-full w-[206.51%]">
@@ -207,56 +207,53 @@ function Book3DPreview({ item }: { item: OrderItem }) {
 
           {/* Spine (Middle 3.154% of spread) */}
           <div
-            className="pointer-events-none absolute top-0 h-[310px] w-[26px] overflow-hidden bg-[#2c2523]"
+            className="absolute top-0 h-[308px] w-[14px] overflow-hidden bg-[#7c1818] shadow-[inset_0_0_8px_rgba(0,0,0,0.25)]"
             style={{
-              left: "97px",
+              left: "102.5px",
               transform: "rotateY(-90deg) translateZ(110px)",
-              boxShadow: "inset 0 0 8px rgba(0,0,0,0.25)",
             }}
           >
-            <div className="relative h-full w-full overflow-hidden">
-              <div className="absolute left-1/2 top-0 h-full w-[3170.5%] -translate-x-1/2">
-                <BookCoverSpread
-                  design={item}
-                  defaultFit="cover"
-                  ariaLabel="3D Spine"
-                  className="h-full w-full"
-                />
-              </div>
+            <div
+              className="pointer-events-none absolute top-0 h-full"
+              style={{
+                width: "10px",
+                left: "103px",
+                transform: "translateX(-50%)",
+              }}
+            >
             </div>
           </div>
 
           {/* Right Paper Fore-edge */}
           <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-[3px] h-[304px] w-[24px]"
+            className="absolute top-[3px] h-[305px] w-[12px] shadow-[inset_0_0_10px_rgba(0,0,0,0.08)]"
             style={{
-              left: "98px",
+              left: "102px",
               transform: "rotateY(90deg) translateZ(108px)",
-              background: paperGradient,
-              boxShadow: "inset 0 0 10px rgba(0,0,0,0.08)",
+              background:
+                "repeating-linear-gradient(to right, #f8f4ec 0px, #f8f4ec 1px, #e6dfd3 1px, #e6dfd3 2px)",
             }}
           />
 
           {/* Top Paper Edge */}
           <div
-            aria-hidden="true"
-            className="pointer-events-none absolute left-[1px] h-[24px] w-[217px]"
+            className="absolute left-[1px] h-[12px] w-[215px]"
             style={{
-              top: "143px",
+              top: "149px",
               transform: "rotateX(90deg) translateZ(153px)",
-              background: paperGradientVertical,
+              background:
+                "repeating-linear-gradient(to bottom, #f8f4ec 0px, #f8f4ec 1px, #e6dfd3 1px, #e6dfd3 2px)",
             }}
           />
 
           {/* Bottom Paper Edge */}
           <div
-            aria-hidden="true"
-            className="pointer-events-none absolute left-[1px] h-[24px] w-[217px]"
+            className="absolute left-[1px] h-[12px] w-[215px]"
             style={{
-              top: "143px",
+              top: "149px",
               transform: "rotateX(-90deg) translateZ(153px)",
-              background: paperGradientVertical,
+              background:
+                "repeating-linear-gradient(to bottom, #f8f4ec 0px, #f8f4ec 1px, #e6dfd3 1px, #e6dfd3 2px)",
             }}
           />
         </div>

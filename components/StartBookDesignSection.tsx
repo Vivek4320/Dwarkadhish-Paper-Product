@@ -3,26 +3,30 @@
 import Link from "next/link";
 import { useState } from "react";
 import BookCoverSpread from "./BookCoverSpread";
-import { BOOK_TEMPLATES } from "../lib/templates";
+import {
+  BOOK_TEMPLATES,
+  PRODUCT_LABEL_PATH,
+  WARRIOR_LOGO_PATH,
+} from "../lib/templates";
 
 const NATURE_PREVIEW_TEMPLATES = [
   {
     id: "nature-youva-yellow",
     name: "Youva Yellow",
     color: "#FBBF04",
-    overlayUrl: "/templates/nature/overlay_1_youva_yellow_transparent_png.png",
+    overlayUrl: "/templates/nature/overlay1_youvayellow_clean.png",
   },
   {
     id: "nature-royal-blue",
     name: "Royal Blue",
     color: "#1D4ED8",
-    overlayUrl: "/templates/nature/overlay_2_royal_blue_transparent_png.png",
+    overlayUrl: "/templates/nature/overlay2_royalblue_clean.png",
   },
   {
     id: "nature-emerald-green",
     name: "Emerald Green",
     color: "#059669",
-    overlayUrl: "/templates/nature/overlay_3_emerald_green_transparent_png.png",
+    overlayUrl: "/templates/nature/overlay3_emeraldgreen_clean.png",
   },
 ];
 
@@ -200,11 +204,25 @@ export default function StartBookDesignSection() {
                   className="rounded-[3px]"
                 />
               ) : (
-                <div className="aspect-[888/590] w-full overflow-hidden rounded-[3px] bg-white">
+                <div className="relative aspect-[888/590] w-full overflow-hidden rounded-[3px] bg-white">
                   <img
                     src={activeNature.overlayUrl}
                     alt={`${activeNature.name} notebook spread preview`}
                     className="block h-full w-full object-fill"
+                  />
+
+                  {/* Bottom-left Product Label (back cover) */}
+                  <img
+                    src={`/${PRODUCT_LABEL_PATH}`}
+                    alt="Dwarkadhish Paper Products Label"
+                    className="pointer-events-none absolute bottom-0 left-0 z-10 w-[48.5%] select-none object-contain"
+                  />
+
+                  {/* Top-right Warrior Logo (front cover) */}
+                  <img
+                    src={`/${WARRIOR_LOGO_PATH}`}
+                    alt="Warrior Logo"
+                    className="pointer-events-none absolute right-[2.2%] top-[4.2%] z-10 w-[12%] select-none object-contain"
                   />
                 </div>
               )}

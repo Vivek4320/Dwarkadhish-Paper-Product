@@ -1,528 +1,511 @@
-import type { Metadata } from "next";
+"use client";
+
+import React, { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 
-export const metadata: Metadata = {
-  title: "About Us | Dwarkadhish Paper Products",
-  description:
-    "Learn about Dwarkadhish Paper Products, a Jamnagar-based paper products manufacturing and customized printing business.",
-};
+type StageKey = "paper" | "ruling" | "cover" | "binding";
 
-const values = [
+interface ProductionStage {
+  key: StageKey;
+  number: string;
+  badge: string;
+  title: string;
+  shortDesc: string;
+  desc: string;
+  image: string;
+  alt: string;
+  check: string;
+}
+
+const STAGES: ProductionStage[] = [
   {
-    icon: "✦",
-    title: "Quality Focus",
-    description:
-      "We emphasize product quality and consistency throughout our production process.",
+    key: "paper",
+    number: "01",
+    badge: "STAGE 01 / 04",
+    title: "Paper Selection",
+    shortDesc: "High-bright, smooth GSM writing paper checked for uniform shade and opacity.",
+    desc: "Every batch begins with high-brightness, acid-free writing paper reels tested for uniform GSM weight, smooth pen glide, and zero ink bleed-through.",
+    image: "/images/hero/hero_banner_3_3d_bulk_classic-2400x1080.png",
+    alt: "Stage 1 Paper Selection",
+    check: "QC: Shade & opacity verified per reel",
   },
   {
-    icon: "◎",
-    title: "Customer First",
-    description:
-      "We understand individual requirements and work to deliver suitable solutions for every customer.",
+    key: "ruling",
+    number: "02",
+    badge: "STAGE 02 / 04",
+    title: "Precision Ruling & Cutting",
+    shortDesc: "Crisp single-line ruling and margin alignment trimmed accurately to 21.5 × 29.5 cm.",
+    desc: "Sheets are ruled with crisp single-line margins and trimmed on automated guillotines to an exact 21.5 × 29.5 cm King Size format.",
+    image: "/images/hero/customize_book_steps_guide-2400x1080.png",
+    alt: "Stage 2 Precision Ruling and Cutting",
+    check: "QC: ±0.5 mm trim & ruling alignment",
   },
   {
-    icon: "↗",
-    title: "Continuous Improvement",
-    description:
-      "We work to improve manufacturing practices, product quality, and operational efficiency.",
+    key: "cover",
+    number: "03",
+    badge: "STAGE 03 / 04",
+    title: "Cover Print & Lamination",
+    shortDesc: "Custom photos, names, and themes printed on thick art board with protective lamination.",
+    desc: "Your custom photo, name, and selected Classic, Nature, or Birthday artwork are printed in rich CMYK and sealed with protective lamination.",
+    image: "/images/hero/hero_banner_2_3d_custom_birthday-2400x1080.png",
+    alt: "Stage 3 Cover Print and Lamination",
+    check: "QC: Scratch-resistant laminated finish",
+  },
+  {
+    key: "binding",
+    number: "04",
+    badge: "STAGE 04 / 04",
+    title: "Binding & Dispatch",
+    shortDesc: "176-page centre-pin or sewn binding followed by corner finishing and safe carton dispatch.",
+    desc: "176 pages are centre-pin or sewn-bound so every notebook opens flat, then shrink-wrapped in moisture-safe cartons for pan-India delivery.",
+    image: "/images/hero/hero_banner_1_3d_collection-2400x1080.png",
+    alt: "Stage 4 Binding and Dispatch",
+    check: "QC: Flat-lay binding & carton seal",
   },
 ];
 
-const products = [
-  [
-    "▤",
-    "Notebooks & Exercise Books",
-    "Quality notebooks for schools, students, and everyday use.",
-  ],
-  [
-    "▧",
-    "School Diaries",
-    "Customized diaries designed for educational institutions.",
-  ],
-  [
-    "▤",
-    "Examination Answer Books",
-    "Answer books and examination stationery for schools, colleges, and institutions.",
-  ],
-  [
-    "▥",
-    "Registers & Record Books",
-    "Practical registers for offices, organizations, and government departments.",
-  ],
-  [
-    "✎",
-    "Drawing Books & Writing Pads",
-    "Paper products for educational, professional, and everyday applications.",
-  ],
-  [
-    "▣",
-    "Bill Books & Business Stationery",
-    "Customized bill books, letterheads, and essential business stationery.",
-  ],
-  [
-    "♧",
-    "Paper Bags",
-    "Paper-based packaging solutions for different business requirements.",
-  ],
-  [
-    "✳",
-    "Customized Printing Solutions",
-    "Printing tailored to customer specifications, including sizes, page counts, layouts, and designs.",
-  ],
-];
-
-const reasons = [
-  [
-    "01",
-    "Quality-Focused Approach",
-    "We emphasize product quality and consistency at every stage.",
-  ],
-  [
-    "02",
-    "Customized Solutions",
-    "We work to meet customer requirements for sizes, specifications, designs, and quantities.",
-  ],
-  [
-    "03",
-    "Wide Product Range",
-    "From notebooks and examination answer books to office stationery and customized printing.",
-  ],
-  [
-    "04",
-    "Customer-Centric Service",
-    "We value customer requirements and aim to provide responsive, dependable service.",
-  ],
-  [
-    "05",
-    "Commitment to Excellence",
-    'Our principle, "Give More Than Expected," reflects our dedication to customer satisfaction.',
-  ],
-];
-
-const missions = [
-  "Provide reliable and quality paper products at competitive prices.",
-  "Understand and fulfil the specific requirements of every customer.",
-  "Support schools, educational institutions, businesses, and government organizations.",
-  "Improve manufacturing efficiency through better processes and technology.",
-  "Build lasting relationships through transparency, integrity, and professional service.",
-];
+function StageIcon({ stageKey, className = "h-5 w-5" }: { stageKey: StageKey; className?: string }) {
+  switch (stageKey) {
+    case "paper":
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+          <line x1="16" y1="13" x2="8" y2="13" />
+          <line x1="16" y1="17" x2="8" y2="17" />
+        </svg>
+      );
+    case "ruling":
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M21 6H3a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1z" />
+          <path d="M6 6v4M10 6v3M14 6v4M18 6v3" />
+        </svg>
+      );
+    case "cover":
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <polygon points="12 2 2 7 12 12 22 7 12 2" />
+          <polyline points="2 17 12 22 22 17" />
+          <polyline points="2 12 12 17 22 12" />
+        </svg>
+      );
+    case "binding":
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+          <path d="m3.3 7 8.7 5 8.7-5" />
+          <path d="M12 22V12" />
+        </svg>
+      );
+  }
+}
 
 export default function AboutPage() {
-  return (
-    <main className="min-h-screen overflow-hidden bg-white text-[#202020]">
-      <div className="border-b border-[#E9E3DD] bg-white px-5 py-4 sm:px-8 lg:px-10">
-        <div className="mx-auto max-w-7xl">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 rounded-lg border border-[#E9E3DD] px-4 py-2.5 text-sm font-semibold text-[#211F1E] transition hover:border-[#D71920] hover:text-[#D71920]"
-          >
-            <span aria-hidden="true">←</span> Back to Home
-          </Link>
-        </div>
-      </div>
+  const [activeIndex, setActiveIndex] = useState(0);
+  const currentStage = STAGES[activeIndex];
 
-      <section className="relative isolate overflow-hidden bg-[radial-gradient(ellipse_at_85%_35%,rgba(255,240,210,0.8),transparent_42%),linear-gradient(94deg,#fff5f5,#faf7f1)]">
-        <div className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-[#ED1C2E]/[0.03] sm:right-10 sm:top-16" />
-        <div className="relative mx-auto grid min-h-[440px] w-full max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:px-10 lg:py-20">
-          <div>
-            <p className="text-[10px] font-extrabold tracking-[0.19em] text-[#ED1C2E]">
-              ABOUT OUR COMPANY
-            </p>
-            <h1 className="mt-4 text-5xl font-extrabold tracking-[-0.045em] text-black sm:text-6xl">
-              About Us.
-            </h1>
-            <p className="mt-5 max-w-xl text-sm leading-7 text-[#666] sm:text-base">
-              Quality Paper Products for Schools, Offices &amp; Businesses.
-              Reliable paper manufacturing and customized printing solutions
-              built around your needs.
-            </p>
-            <p className="mt-5 text-[10px] font-extrabold tracking-[0.15em] text-[#ED1C2E]">
-              GIVE MORE THAN EXPECTED.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <a
-                href="#who-we-are"
-                className="inline-flex min-h-11 items-center justify-center rounded-sm border border-[#ED1C2E] bg-[#ED1C2E] px-5 text-xs font-semibold text-white transition hover:bg-[#c91829]"
-                style={{ color: "#FFFFFF" }}
-              >
-                Discover Our Story →
-              </a>
+  return (
+    <div className="min-h-screen flex flex-col bg-[#FAF8F4] text-[#211F1F] antialiased">
+      <main id="about" className="flex-1">
+        {/* Editorial Hero */}
+        <section className="border-b border-[#E9E3DD] bg-[#F5F2ED]/60">
+          <div className="mx-auto max-w-7xl px-6 py-12 md:px-12 md:py-16">
+            <div className="mb-8 flex items-center">
               <Link
-                href="/products"
-                className="inline-flex min-h-11 items-center justify-center rounded-sm border border-[#dedede] bg-white px-5 text-xs font-semibold text-[#202020] transition hover:border-[#ED1C2E] hover:text-[#ED1C2E]"
+                href="/"
+                className="inline-flex items-center gap-2 rounded-full border border-[#E9E3DD] bg-white px-4 py-2 text-sm font-semibold text-[#211F1F] shadow-sm transition-colors hover:border-[#D71920] hover:text-[#D71920]"
               >
-                Our Products
+                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <line x1="19" y1="12" x2="5" y2="12" />
+                  <polyline points="12 19 5 12 12 5" />
+                </svg>
+                <span>Back to Home</span>
               </Link>
             </div>
-          </div>
-          <div className="relative mx-auto flex min-h-64 w-full max-w-md items-center justify-center">
-            <div className="absolute right-4 top-4 h-56 w-56 rounded-full bg-[#ED1C2E]/[0.04] sm:right-12" />
-            <div className="relative flex h-56 w-full max-w-[320px] items-center justify-center rounded-md border border-[#eee5df] bg-white/90 p-8 shadow-[0_15px_45px_rgba(0,0,0,0.07)]">
-              <Image
-                src="/Main-Logo.png"
-                alt="Dwarkadhish Paper Products"
-                width={340}
-                height={276}
-                priority
-                className="h-full w-full object-contain"
-              />
-            </div>
-            <div className="absolute -bottom-2 right-0 flex items-center gap-2 border border-[#eee] bg-white px-4 py-3 text-[10px] font-semibold shadow-[0_5px_18px_rgba(0,0,0,0.04)] sm:right-3">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#ED1C2E]" />
-              Give More Than Expected
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-b border-[#eee] bg-white">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-[#eee] px-5 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-8 lg:px-10">
-          {[
-            ["Quality", "Our everyday priority"],
-            ["India", "Jamnagar, Gujarat"],
-            ["Paper", "Products & Printing"],
-          ].map(([title, description]) => (
-            <div key={title} className="py-7 text-center">
-              <p className="text-xl font-extrabold text-[#ED1C2E]">{title}</p>
-              <p className="mt-1 text-xs text-[#666]">{description}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section id="who-we-are" className="scroll-mt-8 bg-white py-20 sm:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:px-10">
-          <div className="flex min-h-[300px] flex-col items-center justify-center rounded-md bg-[#202020] p-8 text-center">
-            <div className="flex h-44 w-48 items-center justify-center rounded-lg bg-white p-5">
-              <Image
-                src="/Logo.png"
-                alt="Dwarkadhish Paper Products"
-                width={340}
-                height={276}
-                className="h-full w-full object-contain"
-              />
-            </div>
-            <p className="mt-5 text-[9px] font-medium tracking-[0.19em] text-[#ddd]">
-              PAPER PRODUCTS &amp; PRINTING SOLUTIONS
-            </p>
-          </div>
-          <div>
-            <p className="text-[10px] font-extrabold tracking-[0.19em] text-[#ED1C2E]">
-              WHO WE ARE
-            </p>
-            <h2 className="mt-3 text-3xl font-extrabold leading-tight tracking-[-0.04em] text-[#202020] sm:text-4xl">
-              Creating Paper Products for Everyday Possibilities.
-            </h2>
-            <p className="mt-5 text-sm leading-7 text-[#666]">
-              Dwarkadhish Paper Products is a paper products manufacturing and
-              printing business based in Jamnagar, Gujarat, India. We are
-              committed to delivering quality paper products and reliable
-              printing solutions that meet the diverse requirements of
-              educational institutions, government departments, corporate
-              offices, businesses, and individual customers.
-            </p>
-            <p className="mt-4 text-sm leading-7 text-[#666]">
-              With a strong focus on quality, customer satisfaction, and
-              continuous improvement, we strive to build long-term relationships
-              with our customers by providing dependable products, professional
-              service, and value for money.
-            </p>
-            <p className="mt-4 text-sm leading-7 text-[#666]">
-              Our philosophy is simple: understand our customers&apos; needs,
-              maintain quality standards, and deliver more than expected.
-            </p>
-            <p className="mt-6 text-[10px] font-bold tracking-[0.14em] text-[#ED1C2E]">
-              GIVE MORE THAN EXPECTED.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-[#FAF8F5] py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-[10px] font-extrabold tracking-[0.19em] text-[#ED1C2E]">
-              WHAT WE STAND FOR
-            </p>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.04em] text-[#202020] sm:text-4xl">
-              Our Values Guide Our Work.
-            </h2>
-            <p className="mt-4 text-sm leading-6 text-[#666]">
-              We focus on quality, dependable service, and continuous
-              improvement in everything we do.
-            </p>
-          </div>
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {values.map((value) => (
-              <article
-                key={value.title}
-                className="border border-[#eee] bg-white p-7 transition duration-200 hover:-translate-y-1 hover:shadow-lg"
-              >
-                <span className="flex h-10 w-10 items-center justify-center rounded-sm bg-[#fff0ef] text-xl text-[#ED1C2E]">
-                  {value.icon}
+            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+              <div className="flex flex-col items-start gap-5 lg:col-span-6">
+                <span className="inline-flex items-center gap-2 rounded-full bg-[#FFDAD6] px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-[#211F1F]">
+                  <span className="h-2 w-2 rounded-full bg-[#D71920]" />
+                  ABOUT DWARKADHISH PAPER PRODUCTS
                 </span>
-                <h3 className="mt-6 text-base font-extrabold">{value.title}</h3>
-                <p className="mt-3 text-sm leading-6 text-[#666]">
-                  {value.description}
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      <section className="bg-white py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-[10px] font-extrabold tracking-[0.19em] text-[#ED1C2E]">
-              OUR PRODUCT RANGE
-            </p>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.04em] sm:text-4xl">
-              Paper Products for Every Need.
-            </h2>
-            <p className="mt-4 text-sm leading-6 text-[#666]">
-              Discover our range of paper products and customized printing
-              solutions for education, business, and everyday use.
-            </p>
-          </div>
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            {products.map(([icon, title, description]) => (
-              <article
-                key={title}
-                className="min-h-44 border border-[#eee] p-6 transition duration-200 hover:-translate-y-1 hover:border-[#f2b8bd] hover:shadow-md"
-              >
-                <span className="flex h-9 w-9 items-center justify-center rounded-sm bg-[#fff0ef] text-lg text-[#ED1C2E]">
-                  {icon}
-                </span>
-                <h3 className="mt-5 text-sm font-extrabold leading-6">
-                  {title}
-                </h3>
-                <p className="mt-2 text-xs leading-5 text-[#666]">
-                  {description}
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+                <h1 className="text-4xl font-extrabold tracking-tight text-[#211F1F] sm:text-5xl text-balance leading-[1.12]">
+                  Quality Paper Conversion &amp; Custom Stationery Since Day One
+                </h1>
 
-      <section className="bg-[#FAF8F5] py-20 sm:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.35fr_0.65fr] lg:px-10">
-          <div>
-            <p className="text-[10px] font-extrabold tracking-[0.19em] text-[#ED1C2E]">
-              OUR COMMITMENT TO QUALITY
-            </p>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.04em] sm:text-4xl">
-              Quality in Every Step We Take.
-            </h2>
-            <p className="mt-5 max-w-3xl text-sm leading-7 text-[#666]">
-              At Dwarkadhish Paper Products, quality is at the heart of
-              everything we do. From selecting suitable paper and raw materials
-              to printing, binding, finishing, and final inspection, we aim to
-              maintain consistency and reliability throughout our production
-              process.
-            </p>
-            <p className="mt-4 max-w-3xl text-sm leading-7 text-[#666]">
-              We continuously work to improve our manufacturing practices,
-              product quality, and operational efficiency to meet customer
-              expectations.
-            </p>
-            <div className="mt-7 grid gap-3 text-xs text-[#444] sm:grid-cols-2">
-              {[
-                "✓ Suitable paper and raw materials",
-                "✓ Consistent production and finishing",
-                "✓ Reliable printing solutions",
-                "✓ Continuous quality improvement",
-              ].map((item) => (
-                <p key={item}>{item}</p>
-              ))}
-            </div>
-          </div>
-          <div className="mx-auto w-full max-w-xs">
-            <div className="translate-x-4 translate-y-4 border border-[#e8e2dc] bg-[#e9e5df] p-4 shadow-xl">
-              <div className="flex min-h-64 flex-col justify-between border border-[#eee] bg-white p-6 shadow-md">
-                <p className="text-3xl font-extrabold tracking-[-0.1em] text-[#ED1C2E]">
-                  DP
+                <p className="max-w-prose text-base leading-relaxed text-[#6E6966] sm:text-lg text-pretty">
+                  Headquartered in Jamnagar, Gujarat, Dwarkadhish Paper Products manufactures custom-printed notebooks,
+                  executive diaries, office stationery, and corporate print essentials—built for everyday reliability
+                  and a sharp finish.
                 </p>
-                <div>
-                  <p className="text-2xl font-bold tracking-wider">QUALITY</p>
-                  <p className="mt-2 text-[9px] tracking-[0.19em]">
-                    IN EVERY SHEET.
-                  </p>
-                  <div className="mt-5 h-1 w-10 bg-[#ED1C2E]" />
+
+                <div className="flex flex-wrap items-center gap-4 pt-2">
+                  <Link
+                    href="/customize"
+                    className="inline-flex items-center justify-center gap-2 rounded bg-[#D71920] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#B01217] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D71920]"
+                  >
+                    <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                      <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                    </svg>
+                    <span>Start Your Book Design</span>
+                  </Link>
+
+                  <span className="inline-flex items-center gap-2 rounded-full border border-[#E9E3DD] bg-white px-4 py-2.5 font-mono text-xs font-medium text-[#6E6966]">
+                    <svg className="h-4 w-4 text-[#D71920]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                      <polyline points="22 4 12 14.01 9 11.01" />
+                    </svg>
+                    Jamnagar · Pan-India Dispatch
+                  </span>
+                </div>
+              </div>
+
+              <div className="lg:col-span-6">
+                <div className="overflow-hidden rounded-2xl border border-[#E9E3DD] bg-white p-3 shadow-md">
+                  <div className="relative overflow-hidden rounded-xl bg-[#F5F2ED]">
+                    <span className="absolute left-4 top-4 z-10 rounded-full bg-[#211F1F] px-3 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-sm">
+                      IN-HOUSE PLANT · JAMNAGAR
+                    </span>
+                    <img
+                      src="/About Image/About Image 1.png"
+                      alt="Dwarkadhish Paper Products notebooks and corporate stationery manufacturing suite"
+                      className="aspect-[16/9] w-full object-cover"
+                    />
+                  </div>
+                  <div className="mt-3 grid grid-cols-3 gap-2 rounded-xl bg-[#211F1F] p-4 text-center text-white">
+                    <div>
+                      <p className="font-mono text-sm font-medium text-white tabular-nums">21.5 × 29.5 cm</p>
+                      <p className="mt-1 text-xs text-[#FFDAD6]">Standard Size</p>
+                    </div>
+                    <div className="border-x border-white/15 px-2">
+                      <p className="font-mono text-sm font-medium text-white tabular-nums">176 Pages</p>
+                      <p className="mt-1 text-xs text-[#FFDAD6]">High-Bright Paper</p>
+                    </div>
+                    <div>
+                      <p className="font-mono text-sm font-medium text-white tabular-nums">10+ Books</p>
+                      <p className="mt-1 text-xs text-[#FFDAD6]">Custom Minimum</p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="bg-white py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-[10px] font-extrabold tracking-[0.19em] text-[#ED1C2E]">
-              OUR FUTURE
-            </p>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.04em] sm:text-4xl">
-              Our Vision &amp; Mission.
-            </h2>
-          </div>
-          <div className="mt-12 grid gap-5 lg:grid-cols-2">
-            <article className="relative overflow-hidden border border-[#eee] p-8 sm:p-10">
-              <span className="absolute right-6 top-0 text-7xl font-extrabold text-[#f3f0ed]">
-                01
-              </span>
-              <p className="text-[10px] font-extrabold tracking-[0.19em] text-[#ED1C2E]">
-                OUR VISION
-              </p>
-              <h3 className="relative mt-5 text-xl font-bold">
-                To Become a Trusted Name.
-              </h3>
-              <p className="relative mt-5 text-sm leading-7 text-[#666]">
-                To become a trusted and preferred name in the paper products and
-                printing industry by delivering quality products, embracing
-                innovation, and building lasting customer relationships across
-                India.
-              </p>
-            </article>
-            <article className="relative overflow-hidden border border-[#eee] p-8 sm:p-10">
-              <span className="absolute right-6 top-0 text-7xl font-extrabold text-[#f3f0ed]">
-                02
-              </span>
-              <p className="text-[10px] font-extrabold tracking-[0.19em] text-[#ED1C2E]">
-                OUR MISSION
-              </p>
-              <h3 className="relative mt-5 text-xl font-bold">
-                Delivering Quality and Value.
-              </h3>
-              <ul className="relative mt-5 space-y-3 text-sm leading-6 text-[#666]">
-                {missions.map((mission) => (
-                  <li key={mission} className="flex gap-3">
-                    <span className="mt-0.5 text-[#ED1C2E]">✓</span>
-                    <span>{mission}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-[#FAF8F5] py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-[10px] font-extrabold tracking-[0.19em] text-[#ED1C2E]">
-              WHY CHOOSE US
-            </p>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.04em] sm:text-4xl">
-              More Than Products. More Than Expected.
-            </h2>
-            <p className="mt-4 text-sm leading-6 text-[#666]">
-              We combine quality-focused production with customized solutions
-              and customer-oriented service.
-            </p>
-          </div>
-          <div className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {reasons.map(([number, title, description]) => (
-              <article
-                key={number}
-                className="border border-[#eee] bg-white p-6"
-              >
-                <p className="text-xs font-extrabold text-[#ED1C2E]">
-                  {number}
-                </p>
-                <h3 className="mt-4 text-sm font-extrabold">{title}</h3>
-                <p className="mt-3 text-xs leading-5 text-[#666]">
-                  {description}
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="border-t border-[#eee] bg-white py-20 sm:py-24">
-        <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-2 lg:px-10">
-          <div>
-            <p className="text-[10px] font-extrabold tracking-[0.19em] text-[#ED1C2E]">
-              WHO WE SERVE
-            </p>
-            <h2 className="mt-3 max-w-lg text-3xl font-extrabold leading-tight tracking-[-0.04em] sm:text-4xl">
-              Supporting Education, Business &amp; Government.
-            </h2>
-          </div>
-          <div>
-            <p className="text-sm leading-7 text-[#666]">
-              We understand the importance of quality stationery and printed
-              materials in education, administration, and business operations.
-              Our goal is to support these sectors with dependable paper
-              products that meet their functional requirements and
-              specifications.
-            </p>
-            <p className="mt-4 text-sm leading-7 text-[#666]">
-              We are committed to expanding our capabilities, strengthening our
-              production processes, and serving customers with professionalism
-              and responsibility.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              {[
-                "Educational Institutions",
-                "Government Departments",
-                "Corporate Offices",
-                "Businesses",
-              ].map((sector) => (
-                <span
-                  key={sector}
-                  className="border border-[#eee] bg-[#FAF8F5] px-3 py-2 text-[10px] font-medium text-[#444]"
-                >
-                  {sector}
-                </span>
-              ))}
+        {/* High-Contrast Dark Metrics Band */}
+        <section className="bg-[#211F1F] text-white">
+          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-6 py-12 md:grid-cols-4 md:px-12">
+            <div className="flex flex-col gap-1 border-l-2 border-[#D71920] pl-4">
+              <span className="text-2xl font-extrabold text-white tabular-nums sm:text-3xl">5+ Years</span>
+              <span className="text-sm font-semibold text-[#FFDAD6]">Manufacturing Heritage</span>
+              <span className="text-xs text-white/80">Based in Jamnagar, Gujarat</span>
+            </div>
+            <div className="flex flex-col gap-1 border-l-2 border-[#D71920] pl-4">
+              <span className="text-2xl font-extrabold text-white tabular-nums sm:text-3xl">50,000+</span>
+              <span className="text-sm font-semibold text-[#FFDAD6]">Monthly Capacity</span>
+              <span className="text-xs text-white/80">Notebooks, diaries &amp; registers</span>
+            </div>
+            <div className="flex flex-col gap-1 border-l-2 border-[#D71920] pl-4">
+              <span className="text-2xl font-extrabold text-white tabular-nums sm:text-3xl">176 Pages</span>
+              <span className="text-sm font-semibold text-[#FFDAD6]">High-Bright Paper</span>
+              <span className="text-xs text-white/80">Crisp single-line ruled sheets</span>
+            </div>
+            <div className="flex flex-col gap-1 border-l-2 border-[#D71920] pl-4">
+              <span className="text-2xl font-extrabold text-white tabular-nums sm:text-3xl">10 Books</span>
+              <span className="text-sm font-semibold text-[#FFDAD6]">Low Custom Minimum</span>
+              <span className="text-xs text-white/80">Personalised gifts &amp; batches</span>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="border-y border-[#f0ece6] bg-[#FAF8F5] px-5 py-20 text-center sm:py-24">
-        <div className="mx-auto max-w-2xl">
-          <p className="text-[10px] font-extrabold tracking-[0.19em] text-[#ED1C2E]">
-            OUR PROMISE
-          </p>
-          <h2 className="mt-4 text-3xl font-extrabold leading-tight tracking-[-0.04em] sm:text-5xl">
-            Every Product. Every Order. Every Promise.
-          </h2>
-          <p className="mt-5 text-sm leading-7 text-[#666]">
-            At Dwarkadhish Paper Products, we believe that every product
-            represents our commitment to quality and trust. We aim to deliver
-            products that meet expectations, service that builds confidence, and
-            value that encourages long-term partnerships.
-          </p>
-          <p className="mt-6 text-[10px] font-bold tracking-[0.15em] text-[#ED1C2E]">
-            GIVE MORE THAN EXPECTED.
-          </p>
-        </div>
-      </section>
+        {/* Company Story, Mission & Vision */}
+        <section className="mx-auto max-w-7xl px-6 py-16 md:px-12">
+          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
+            <div className="flex flex-col gap-5 lg:col-span-6">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#D71920]">
+                WHO WE ARE
+              </p>
+              <h2 className="text-3xl font-bold tracking-tight text-[#211F1F] text-balance">
+                In-House Paper Conversion, Printing &amp; Binding Under One Roof
+              </h2>
+              <p className="text-sm leading-relaxed text-[#6E6966] sm:text-base text-pretty">
+                Dwarkadhish Paper Products started in Jamnagar with a clear focus: producing clean, durable writing
+                notebooks that feel great to write on and hold up to daily use. Over the years, our unit has expanded
+                into full-range commercial stationery and custom-printed notebooks.
+              </p>
+              <p className="text-sm leading-relaxed text-[#6E6966] sm:text-base text-pretty">
+                From sourcing high-brightness, acid-free paper reels to precision ruling, full-colour cover printing,
+                protective lamination, and sturdy binding—every stage happens inside our Jamnagar facility under
+                strict quality checks.
+              </p>
 
-      <footer className="bg-white">
-        <div className="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
-          <div>
-            <p className="text-xs font-extrabold tracking-[0.06em]">
-              DWARKADHISH PAPER PRODUCTS
-            </p>
-            <p className="mt-2 max-w-sm text-xs leading-5 text-[#666]">
-              Quality Paper Products for Schools, Offices &amp; Businesses.
-              Jamnagar, Gujarat, India.
-            </p>
+              {/* Editorial Mission & Vision Split */}
+              <div className="mt-4 grid grid-cols-1 gap-6 border-t border-[#E9E3DD] pt-6 sm:grid-cols-2">
+                <div className="border-l-4 border-[#D71920] pl-4">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#D71920]">OUR MISSION</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#211F1F] text-pretty">
+                    Deliver consistent paper quality, sharp custom cover printing, and dependable turnaround for both
+                    10-book personal orders and bulk supply.
+                  </p>
+                </div>
+                <div className="border-l-4 border-[#E9E3DD] pl-4">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#6E6966]">OUR VISION</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#6E6966] text-pretty">
+                    Make personalised, factory-direct stationery effortless to design online and trusted across homes,
+                    schools, and offices in India.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Unified Craft & Visual Showcase Panel */}
+            <div className="lg:col-span-6">
+              <div className="overflow-hidden rounded-2xl border border-[#E9E3DD] bg-white shadow-md">
+                <div className="relative overflow-hidden bg-[#F5F2ED]">
+                  <img
+                    src="/About Image/About Image 2.png"
+                    alt="Dwarkadhish Paper Products notebook covers and paper quality"
+                    className="aspect-[16/9] w-full object-cover"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-[#211F1F]/90 px-5 py-3 text-white">
+                    <p className="text-xs font-bold uppercase tracking-wider text-[#FFDAD6]">
+                      CRAFTED IN JAMNAGAR · QUALITY PILLARS
+                    </p>
+                  </div>
+                </div>
+
+                <div className="divide-y divide-[#E9E3DD] px-6">
+                  <div className="flex items-start gap-4 py-5">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FFDAD6] text-[#D71920]">
+                      <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                        <polyline points="22 4 12 14.01 9 11.01" />
+                      </svg>
+                    </span>
+                    <div>
+                      <h3 className="text-base font-semibold text-[#211F1F]">High-Brightness Paper &amp; Crisp Ruling</h3>
+                      <p className="mt-1 text-sm leading-relaxed text-[#6E6966] text-pretty">
+                        Smooth, acid-free writing sheets paired with clean margin and single-line ruling so ink glides
+                        smoothly without bleed-through.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-4 py-5">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FFDAD6] text-[#D71920]">
+                      <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18" rx="2" />
+                        <path d="M3 9h18M9 21V9" />
+                      </svg>
+                    </span>
+                    <div>
+                      <h3 className="text-base font-semibold text-[#211F1F]">In-House Cover Printing &amp; Lamination</h3>
+                      <p className="mt-1 text-sm leading-relaxed text-[#6E6966] text-pretty">
+                        High-resolution CMYK cover printing with protective gloss or matte lamination—whether for
+                        Classic, Nature, Birthday, or custom designs.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-4 py-5">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FFDAD6] text-[#D71920]">
+                      <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <rect x="1" y="3" width="15" height="13" />
+                        <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+                        <circle cx="5.5" cy="18.5" r="2.5" />
+                        <circle cx="18.5" cy="18.5" r="2.5" />
+                      </svg>
+                    </span>
+                    <div>
+                      <h3 className="text-base font-semibold text-[#211F1F]">Moisture-Safe Packing &amp; Pan-India Dispatch</h3>
+                      <p className="mt-1 text-sm leading-relaxed text-[#6E6966] text-pretty">
+                        Every order is shrink-wrapped, packed in sturdy corrugated cartons, and dispatched from Jamnagar
+                        with live order tracking.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-          <Link
-            href="/"
-            className="text-xs font-semibold text-[#ED1C2E] transition hover:text-[#b81726]"
-          >
-            Back to Home ↑
-          </Link>
-        </div>
+        </section>
+
+        {/* Interactive Production Process Showcase */}
+        <section className="border-y border-[#E9E3DD] bg-[#F5F2ED] py-16">
+          <div className="mx-auto max-w-7xl px-6 md:px-12">
+            <div className="mb-10 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+              <div className="max-w-2xl">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#D71920]">
+                  HOW WE MAKE EVERY NOTEBOOK
+                </p>
+                <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#211F1F] text-balance">
+                  From Raw Paper Reel to Finished Custom Book
+                </h2>
+              </div>
+              <p className="max-w-sm text-sm text-[#6E6966] text-balance">
+                Select a stage to inspect how each notebook is crafted in Jamnagar.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
+              {/* Left: Dark Stage Spotlight Card */}
+              <div className="flex flex-col justify-between rounded-2xl bg-[#211F1F] p-6 text-white shadow-md lg:col-span-5 md:p-8">
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="inline-flex items-center gap-2 rounded-full bg-[#D71920] px-3.5 py-1 font-mono text-xs font-medium text-white">
+                      {currentStage.badge}
+                    </span>
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-[#FFDAD6]">
+                      <StageIcon stageKey={currentStage.key} className="h-5 w-5" />
+                    </span>
+                  </div>
+
+                  <h3 className="mt-5 text-2xl font-bold text-white">{currentStage.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-white/85 text-pretty">{currentStage.desc}</p>
+
+                  <div className="mt-5 overflow-hidden rounded-xl border border-white/10 bg-black/20">
+                    <img
+                      src={currentStage.image}
+                      alt={currentStage.alt}
+                      className="aspect-[16/9] w-full object-cover"
+                    />
+                  </div>
+                </div>
+
+                <div className="mt-5 flex items-center gap-3 rounded-xl bg-white/10 px-4 py-3">
+                  <svg className="h-5 w-5 shrink-0 text-[#FFDAD6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                    <polyline points="22 4 12 14.01 9 11.01" />
+                  </svg>
+                  <p className="font-mono text-xs text-[#FFDAD6]">{currentStage.check}</p>
+                </div>
+              </div>
+
+              {/* Right: 4 Interactive Stage Selector Rows */}
+              <div className="flex flex-col justify-between gap-3 lg:col-span-7" role="tablist" aria-label="Notebook manufacturing stages">
+                {STAGES.map((stage, idx) => {
+                  const isActive = idx === activeIndex;
+                  return (
+                    <button
+                      key={stage.key}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setActiveIndex(idx)}
+                      className={
+                        isActive
+                          ? "flex w-full items-start gap-4 rounded-xl border border-[#E9E3DD] border-l-4 border-l-[#D71920] bg-white p-5 text-left shadow-sm transition-all"
+                          : "flex w-full items-start gap-4 rounded-xl border border-[#E9E3DD] bg-white/70 p-5 text-left transition-all hover:bg-white"
+                      }
+                    >
+                      <span
+                        className={
+                          isActive
+                            ? "flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#D71920] font-mono text-xs font-semibold text-white"
+                            : "flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FFDAD6] font-mono text-xs font-semibold text-[#D71920]"
+                        }
+                      >
+                        {stage.number}
+                      </span>
+                      <div className="flex-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <h3 className="text-base font-semibold text-[#211F1F]">{stage.title}</h3>
+                          {isActive ? (
+                            <svg className="h-5 w-5 text-[#D71920]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                              <line x1="5" y1="12" x2="19" y2="12" />
+                              <polyline points="12 5 19 12 12 19" />
+                            </svg>
+                          ) : (
+                            <StageIcon stageKey={stage.key} className="h-5 w-5 text-[#6E6966]" />
+                          )}
+                        </div>
+                        <p className="mt-1 text-sm text-[#6E6966]">{stage.shortDesc}</p>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Technical Specifications */}
+        <section className="mx-auto max-w-7xl px-6 py-16 md:px-12">
+          <div className="rounded-2xl border border-[#E9E3DD] bg-white p-6 shadow-sm md:p-10">
+            <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+              <div className="lg:col-span-4">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#D71920]">
+                  NOTEBOOK SPECIFICATIONS
+                </p>
+                <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#211F1F] text-balance">
+                  Standard Build &amp; Print Details
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-[#6E6966] text-pretty">
+                  Every custom notebook is built to uniform King Size dimensions with high-bright ruled sheets and
+                  laminated cover protection.
+                </p>
+              </div>
+
+              <dl className="space-y-2 lg:col-span-8">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[#F5F2ED]/60 px-4 py-3">
+                  <dt className="text-sm font-semibold text-[#6E6966]">Notebook Size</dt>
+                  <dd className="font-mono text-sm font-medium text-[#211F1F] tabular-nums">21.5 × 29.5 cm (King Size)</dd>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg px-4 py-3">
+                  <dt className="text-sm font-semibold text-[#6E6966]">Page Count</dt>
+                  <dd className="font-mono text-sm font-medium text-[#211F1F] tabular-nums">176 Pages</dd>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[#F5F2ED]/60 px-4 py-3">
+                  <dt className="text-sm font-semibold text-[#6E6966]">Inner Ruling</dt>
+                  <dd className="text-sm text-[#211F1F]">Single Line with Crisp Margin</dd>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg px-4 py-3">
+                  <dt className="text-sm font-semibold text-[#6E6966]">Cover Collections</dt>
+                  <dd className="text-sm text-[#211F1F]">Classic, Nature &amp; Birthday Themes</dd>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[#F5F2ED]/60 px-4 py-3">
+                  <dt className="text-sm font-semibold text-[#6E6966]">Minimum Custom Order</dt>
+                  <dd className="font-mono text-sm font-medium text-[#211F1F] tabular-nums">10 Notebooks</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        {/* Closing CTA Banner */}
+        <section className="mx-auto max-w-7xl px-6 pb-16 md:px-12">
+          <div className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-[#211F1F] p-8 text-white shadow-md md:flex-row md:items-center md:p-10">
+            <div className="max-w-xl">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#FFDAD6]">
+                READY TO ORDER
+              </p>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-white text-balance">
+                Design Your Custom Notebook Online
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-white/80 text-pretty">
+                Pick from Classic, Nature, or Birthday covers, upload your photo, and order from just 10 notebooks.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/customize"
+                className="inline-flex items-center justify-center gap-2 rounded bg-[#D71920] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#B01217]"
+              >
+                <span>Start Your Book Design</span>
+              </Link>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-[#211F1F] px-6 py-8 text-center">
+        <p className="text-xs font-bold uppercase tracking-wider text-white">
+          DWARKADHISH PAPER PRODUCTS · JAMNAGAR, GUJARAT
+        </p>
       </footer>
-    </main>
+    </div>
   );
 }

@@ -94,7 +94,7 @@
 .bannerStage {
   position: relative;
   width: min(100% - 36px, 1540px);
-  height: clamp(245px, 33vw, 440px);
+  height: clamp(245px, 33vw, 400px);
   margin: clamp(12px, 1.8vw, 24px) auto 0;
   overflow: hidden;
   border-radius: 4px;

@@ -223,16 +223,16 @@ function Checkout3DBookPreview({ item }: { item: CheckoutItem }) {
 
           {/* Spine */}
           <div
-            className="absolute top-0 h-[300px] w-[26px] overflow-hidden bg-[#7c1818] shadow-[inset_0_0_8px_rgba(0,0,0,0.25)]"
+            className="absolute top-0 h-[300px] w-[14px] overflow-hidden bg-[#7c1818] shadow-[inset_0_0_8px_rgba(0,0,0,0.25)]"
             style={{
-              left: "93.5px",
+              left: "103px",
               transform: "rotateY(-90deg) translateZ(110px)",
             }}
           >
             <div
               className="pointer-events-none absolute top-0 h-full"
               style={{
-                width: "14px",
+                width: "10px",
                 left: "103px",
                 transform: "translateX(-50%)",
               }}
@@ -245,7 +245,7 @@ function Checkout3DBookPreview({ item }: { item: CheckoutItem }) {
           <div
             className="absolute top-[3px] h-[294px] w-[12px] shadow-[inset_0_0_10px_rgba(0,0,0,0.08)]"
             style={{
-              left: "104px",
+              left: "96px",
               transform: "rotateY(90deg) translateZ(108px)",
               background:
                 "repeating-linear-gradient(to right, #f8f4ec 0px, #f8f4ec 1px, #e6dfd3 1px, #e6dfd3 2px)",
@@ -267,7 +267,7 @@ function Checkout3DBookPreview({ item }: { item: CheckoutItem }) {
           <div
             className="absolute left-[1px] h-[12px] w-[210px]"
             style={{
-              top: "149px",
+              top: "139px",
               transform: "rotateX(-90deg) translateZ(153px)",
               background:
                 "repeating-linear-gradient(to bottom, #f8f4ec 0px, #f8f4ec 1px, #e6dfd3 1px, #e6dfd3 2px)",
