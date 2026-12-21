@@ -19,7 +19,7 @@ export default function SiteHeader({
       <header className="relative z-20 h-[72px] bg-white sm:h-[88px]">
         <div className="mx-auto flex h-full max-w-[1340px] items-center justify-between px-3 sm:px-6">
           <Link
-            className="absolute left-1/2 top-1/2 flex h-full w-[104px] -translate-x-1/2 -translate-y-1/2 items-center justify-center sm:static sm:w-[105px] sm:translate-x-0 sm:translate-y-0"
+            className="relative flex h-full w-[104px] shrink-0 items-center justify-start sm:w-[105px]"
             href="/"
             aria-label="Dwarkadhish Paper Products home"
           >
