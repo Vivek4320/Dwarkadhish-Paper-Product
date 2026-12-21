@@ -7,12 +7,14 @@ export const COVER_WIDTH_PX_300DPI = Math.round(
 export const COVER_HEIGHT_PX_300DPI = Math.round(
   (COVER_HEIGHT_CM / 2.54) * PRINT_DPI,
 ); // 3484 px
-export const SPINE_WIDTH_CM = 1.4;
-export const SPREAD_WIDTH_CM = COVER_WIDTH_CM * 2 + SPINE_WIDTH_CM; // 44.4 cm
+export const SPREAD_WIDTH_CM = 29.5;
+export const SPREAD_HEIGHT_CM = 21.5;
 export const SPREAD_WIDTH_PX_300DPI = Math.round(
   (SPREAD_WIDTH_CM / 2.54) * PRINT_DPI,
-); // 5244 px
-export const SPREAD_HEIGHT_PX_300DPI = COVER_HEIGHT_PX_300DPI; // 3484 px
+); // 3484 px
+export const SPREAD_HEIGHT_PX_300DPI = Math.round(
+  (SPREAD_HEIGHT_CM / 2.54) * PRINT_DPI,
+); // 2539 px
 
 /**
  * Stamps DPI metadata into a JPEG's JFIF APP0 header so print apps

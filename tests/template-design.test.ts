@@ -180,11 +180,11 @@ test("buildPdfFromJpeg emits a valid PDF 1.4 structure with xref and EOF", async
   assert.ok(text.trimEnd().endsWith("%%EOF"));
 });
 
-test("300 DPI print dimensions match 21.5 x 29.5 cm and setJpegDpi writes APP0 DPI", () => {
+test("300 DPI print dimensions match 29.5 x 21.5 cm landscape and setJpegDpi writes APP0 DPI", () => {
   assert.equal(COVER_WIDTH_PX_300DPI, 2539);
   assert.equal(COVER_HEIGHT_PX_300DPI, 3484);
-  assert.equal(SPREAD_WIDTH_PX_300DPI, 5244);
-  assert.equal(SPREAD_HEIGHT_PX_300DPI, 3484);
+  assert.equal(SPREAD_WIDTH_PX_300DPI, 3484);
+  assert.equal(SPREAD_HEIGHT_PX_300DPI, 2539);
 
   // JPEG with existing JFIF APP0 header (72 DPI initially)
   const jfifJpeg = new Uint8Array([

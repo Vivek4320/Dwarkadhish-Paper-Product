@@ -425,7 +425,7 @@ export default function AdminOrderDesignDownload({
 
       triggerDownload(
         new Blob([new Uint8Array(jpegBytes)], { type: "image/jpeg" }),
-        `Dwarkadhish-Order-${order.id.slice(0, 8)}-21.5x29.5cm-300DPI.jpg`,
+        `Dwarkadhish-Order-${order.id.slice(0, 8)}-29.5x21.5cm-300DPI.jpg`,
       );
     } catch (error) {
       window.alert(
@@ -458,10 +458,10 @@ export default function AdminOrderDesignDownload({
         type="button"
         onClick={() => void downloadJpg()}
         disabled={busy !== null}
-        title="Combined Back + Spine + Front cover JPG (21.5 × 29.5 cm per cover @ 300 DPI)"
+        title="Combined Back + Spine + Front cover JPG (Landscape 29.5 × 21.5 cm @ 300 DPI)"
         className="whitespace-nowrap rounded-lg border border-[#211F1F] bg-[#211F1F] px-3 py-2 text-[10px] font-bold text-white hover:bg-[#383535] disabled:opacity-50"
       >
-        {busy === "jpg" ? "Preparing..." : "Print JPG (21.5×29.5cm)"}
+        {busy === "jpg" ? "Preparing..." : "Print JPG (29.5×21.5cm)"}
       </button>
     </div>
   );
