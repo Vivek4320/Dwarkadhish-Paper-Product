@@ -16,17 +16,17 @@ export default function SiteHeader({
 }: SiteHeaderProps) {
   return (
     <>
-      <header className="relative z-20 h-[88px] bg-white">
-        <div className="mx-auto flex h-full max-w-[1340px] items-center justify-between px-4 sm:px-6">
+      <header className="relative z-20 h-[72px] bg-white sm:h-[88px]">
+        <div className="mx-auto flex h-full max-w-[1340px] items-center justify-between px-3 sm:px-6">
           <Link
-            className="flex h-full w-[105px] shrink-0 items-center"
+            className="flex h-full w-[76px] shrink-0 items-center justify-center sm:w-[105px]"
             href="/"
             aria-label="Dwarkadhish Paper Products home"
           >
             <img
               src="/Logo.png"
               alt="Dwarkadhish Paper Products"
-              className="h-[110px] w-[110px] object-contain"
+              className="h-[68px] w-[68px] object-contain sm:h-[110px] sm:w-[110px]"
             />
           </Link>
           <nav
@@ -43,7 +43,7 @@ export default function SiteHeader({
               </Link>
             ))}
           </nav>
-          <div className="ml-auto flex shrink-0 items-center gap-2 lg:ml-0 lg:gap-3">
+          <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2 lg:ml-0 lg:gap-3">
             {isSignedIn && (
               <>
                 <CartLink isSignedIn={isSignedIn} />
@@ -76,7 +76,7 @@ export default function SiteHeader({
               </div>
             ) : (
               <Link
-                className="inline-flex h-[46px] w-[138px] items-center justify-center rounded-[7px] bg-[#d9252b] text-sm font-bold text-white transition hover:-translate-y-px hover:bg-[#bd1e24] sm:w-[155px] sm:text-base"
+                className="inline-flex h-[40px] w-[112px] items-center justify-center rounded-[7px] bg-[#d9252b] text-xs font-bold text-white transition hover:-translate-y-px hover:bg-[#bd1e24] sm:h-[46px] sm:w-[155px] sm:text-base"
                 href="/sign-in"
               >
                 Get Started <span className="ml-1">↗</span>
