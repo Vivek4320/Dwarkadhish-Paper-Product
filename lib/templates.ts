@@ -19,6 +19,8 @@ export const CANVAS_HEIGHT = 1000;
 /** Public asset paths used by the notebook branding layer and design tests. */
 export const PRODUCT_LABEL_PATH = "branding/product-label.svg";
 export const WARRIOR_LOGO_PATH = "branding/warrior-logo.png";
+export const PRODUCT_LABEL_ASPECT = 2400 / 533;
+export const WARRIOR_LOGO_ASPECT = 2172 / 724;
 
 /** Active Classic cover templates shown in the customizer (IDs 1–14). */
 export const BOOK_TEMPLATES: readonly BookTemplate[] = [
@@ -70,7 +72,7 @@ export const BOOK_TEMPLATES: readonly BookTemplate[] = [
     id: "5",
     name: "Crimson Edge",
     image: "/Templates/classic/Crimson Edge.png",
-    overlay: "/Templates/classic/Crimson Edge Overlay.png",
+    overlay: "/Templates/classic/Crimson Edge Overley.png",
     spine: { start: 48.5, end: 51.5 },
     safeArea: { top: 18.0, bottom: 18.0 },
     color: "#FFFFFF",
@@ -178,14 +180,14 @@ export const BOOK_TEMPLATES: readonly BookTemplate[] = [
   },
 ];
 
-/** Nature & Birthday templates registered for Order List, 3D Preview & PDF Export. */
+/** Nature & Special Occasions (Birthday) templates registered for Order List, 3D Preview & PDF Export. */
 const EXTRA_TEMPLATES: readonly BookTemplate[] = [
   // --- Nature (nature-1 to nature-3) ---
   {
     id: "nature-1",
     name: "Youva Yellow",
-    image: "/templates/nature/overlay1_youvayellow_clean.png",
-    overlay: "/templates/nature/overlay1_youvayellow_clean.png",
+    image: "/Templates/nature/overlay1_youvayellow_clean.png",
+    overlay: "/Templates/nature/overlay1_youvayellow_clean.png",
     spine: { start: 48.5, end: 51.5 },
     safeArea: { top: 18.0, bottom: 18.0 },
     color: "#FBBF04",
@@ -195,8 +197,8 @@ const EXTRA_TEMPLATES: readonly BookTemplate[] = [
   {
     id: "nature-2",
     name: "Royal Blue",
-    image: "/templates/nature/overlay2_royalblue_clean.png",
-    overlay: "/templates/nature/overlay2_royalblue_clean.png",
+    image: "/Templates/nature/overlay2_royalblue_clean.png",
+    overlay: "/Templates/nature/overlay2_royalblue_clean.png",
     spine: { start: 48.5, end: 51.5 },
     safeArea: { top: 18.0, bottom: 18.0 },
     color: "#1D4ED8",
@@ -206,8 +208,8 @@ const EXTRA_TEMPLATES: readonly BookTemplate[] = [
   {
     id: "nature-3",
     name: "Emerald Green",
-    image: "/templates/nature/overlay3_emeraldgreen_clean.png",
-    overlay: "/templates/nature/overlay3_emeraldgreen_clean.png",
+    image: "/Templates/nature/overlay3_emeraldgreen_clean.png",
+    overlay: "/Templates/nature/overlay3_emeraldgreen_clean.png",
     spine: { start: 48.5, end: 51.5 },
     safeArea: { top: 18.0, bottom: 18.0 },
     color: "#059669",
@@ -215,12 +217,12 @@ const EXTRA_TEMPLATES: readonly BookTemplate[] = [
     textColor: "#202020",
   },
 
-  // --- Birthday (bday-1 to bday-7) ---
+  // --- Special Occasions / Birthday (bday-1 to bday-6) ---
   {
     id: "bday-1",
     name: "Cake & Satin Ribbons",
-    image: "/templates/birthday/cake_satin_ribbons.png",
-    overlay: "/templates/birthday/cake_satin_ribbons.png",
+    image: "/Templates/birthday/cake_satin_ribbons.png",
+    overlay: "/Templates/birthday/cake_satin_ribbons.png",
     spine: { start: 48.5, end: 51.5 },
     safeArea: { top: 18.0, bottom: 18.0 },
     color: "#E8B4B8",
@@ -230,8 +232,8 @@ const EXTRA_TEMPLATES: readonly BookTemplate[] = [
   {
     id: "bday-2",
     name: "Cherry Blossom & Butterflies",
-    image: "/templates/birthday/cherry_blossom_butterflies.png",
-    overlay: "/templates/birthday/cherry_blossom_butterflies.png",
+    image: "/Templates/birthday/cherry_blossom_butterflies.png",
+    overlay: "/Templates/birthday/cherry_blossom_butterflies.png",
     spine: { start: 48.5, end: 51.5 },
     safeArea: { top: 18.0, bottom: 18.0 },
     color: "#F4C2C2",
@@ -241,8 +243,8 @@ const EXTRA_TEMPLATES: readonly BookTemplate[] = [
   {
     id: "bday-3",
     name: "Watercolor Bunting",
-    image: "/templates/birthday/watercolor_bunting.png",
-    overlay: "/templates/birthday/watercolor_bunting.png",
+    image: "/Templates/birthday/watercolor_bunting.png",
+    overlay: "/Templates/birthday/watercolor_bunting.png",
     spine: { start: 48.5, end: 51.5 },
     safeArea: { top: 18.0, bottom: 18.0 },
     color: "#60A5FA",
@@ -252,8 +254,8 @@ const EXTRA_TEMPLATES: readonly BookTemplate[] = [
   {
     id: "bday-4",
     name: "Peach Champagne",
-    image: "/templates/birthday/peach_champagne.png",
-    overlay: "/templates/birthday/peach_champagne.png",
+    image: "/Templates/birthday/peach_champagne.png",
+    overlay: "/Templates/birthday/peach_champagne.png",
     spine: { start: 48.5, end: 51.5 },
     safeArea: { top: 18.0, bottom: 18.0 },
     color: "#FDBA74",
@@ -263,8 +265,8 @@ const EXTRA_TEMPLATES: readonly BookTemplate[] = [
   {
     id: "bday-5",
     name: "Lavender Dream",
-    image: "/templates/birthday/lavender_dream.png",
-    overlay: "/templates/birthday/lavender_dream.png",
+    image: "/Templates/birthday/lavender_dream.png",
+    overlay: "/Templates/birthday/lavender_dream.png",
     spine: { start: 48.5, end: 51.5 },
     safeArea: { top: 18.0, bottom: 18.0 },
     color: "#C084FC",
@@ -274,8 +276,8 @@ const EXTRA_TEMPLATES: readonly BookTemplate[] = [
   {
     id: "bday-6",
     name: "Party Polaroid",
-    image: "/templates/birthday/party_polaroid.png",
-    overlay: "/templates/birthday/party_polaroid.png",
+    image: "/Templates/birthday/party_polaroid.png",
+    overlay: "/Templates/birthday/party_polaroid.png",
     spine: { start: 48.5, end: 51.5 },
     safeArea: { top: 18.0, bottom: 18.0 },
     color: "#F43F5E",
@@ -309,13 +311,20 @@ const LEGACY_TEMPLATE_IDS: Record<string, string> = {
   "nature-royal-blue": "nature-2",
   "nature-emerald-green": "nature-3",
   "bday-crimson-gold-festive": "bday-1",
-  "bday-cake-satin-ribbons": "bday-2",
-  "bday-cherry-blossom-butterflies": "bday-3",
-  "bday-watercolor-bunting": "bday-4",
-  "bday-peach-champagne": "bday-5",
-  "bday-lavender-dream": "bday-6",
-  "bday-party-polaroid": "bday-7",
+  "bday-cake-satin-ribbons": "bday-1",
+  "bday-cherry-blossom-butterflies": "bday-2",
+  "bday-watercolor-bunting": "bday-3",
+  "bday-peach-champagne": "bday-4",
+  "bday-lavender-dream": "bday-5",
+  "bday-party-polaroid": "bday-6",
 };
+
+export function isValidTemplateId(templateId: unknown): templateId is string {
+  return (
+    typeof templateId === "string" &&
+    (templateId in TEMPLATE_ART || templateId in LEGACY_TEMPLATE_IDS)
+  );
+}
 
 export function getTemplate(templateId?: string | null): BookTemplate {
   const resolvedId = templateId
@@ -334,22 +343,22 @@ export function getBrandingBoxes(spineStart: number): {
   label: Rect;
   logo: Rect;
 } {
-  const spineX = (spineStart / 100) * CANVAS_WIDTH;
-  const frontStart = ((100 - spineStart) / 100) * CANVAS_WIDTH;
-  const labelWidth = Math.min(300, Math.max(180, spineX - 24));
-  const logoWidth = 118;
+  const labelWidth = (spineStart / 100) * CANVAS_WIDTH;
+  const labelHeight = labelWidth / PRODUCT_LABEL_ASPECT;
+  const logoWidth = 0.115 * CANVAS_WIDTH;
+  const logoHeight = logoWidth / WARRIOR_LOGO_ASPECT;
   return {
     label: {
-      x: 12,
-      y: CANVAS_HEIGHT - 112,
+      x: 0,
+      y: CANVAS_HEIGHT - labelHeight,
       width: labelWidth,
-      height: 96,
+      height: labelHeight,
     },
     logo: {
-      x: Math.max(frontStart + 12, CANVAS_WIDTH - logoWidth - 18),
-      y: 18,
+      x: CANVAS_WIDTH * (1 - 0.028) - logoWidth,
+      y: 0.032 * CANVAS_HEIGHT,
       width: logoWidth,
-      height: 54,
+      height: logoHeight,
     },
   };
 }

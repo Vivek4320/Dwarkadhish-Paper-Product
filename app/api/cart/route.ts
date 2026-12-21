@@ -11,6 +11,7 @@ import {
   MIN_ORDER_QUANTITY,
   unitPriceFor,
 } from "../../../lib/pricing";
+import { isValidTemplateId } from "../../../lib/templates";
 
 /** The current visitor's cart. `?summary=1` returns just the item count. */
 export async function GET(request: Request) {
@@ -36,7 +37,7 @@ export async function POST(request: Request) {
     if (!body) return jsonError("Invalid request.", 400);
 
     const templateId = body.templateId;
-    if (typeof templateId !== "string" || !/^\d{1,2}$/.test(templateId)) {
+    if (!isValidTemplateId(templateId)) {
       return jsonError("Invalid template.", 400);
     }
     const pages = Number(body.pages);

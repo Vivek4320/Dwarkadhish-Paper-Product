@@ -4,7 +4,12 @@ import CustomizeBookPage, {
   type BookCategory,
 } from "../../../components/CustomizeBookPage";
 
-const categories: BookCategory[] = ["classic", "nature", "birthday"];
+const categoryMap: Record<string, BookCategory> = {
+  classic: "classic",
+  nature: "nature",
+  birthday: "birthday",
+  "special-occasions": "birthday",
+};
 
 export default function CategoryEditorPage({
   params,
@@ -30,6 +35,7 @@ async function CategoryEditor({
   params: Promise<{ category: string }>;
 }) {
   const { category } = await params;
-  if (!categories.includes(category as BookCategory)) notFound();
-  return <CustomizeBookPage category={category as BookCategory} />;
+  const resolved = categoryMap[category];
+  if (!resolved) notFound();
+  return <CustomizeBookPage category={resolved} />;
 }

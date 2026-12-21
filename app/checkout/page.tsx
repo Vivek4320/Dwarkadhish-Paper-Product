@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@clerk/nextjs";
 import BookCoverSpread from "../../components/BookCoverSpread";
-import NatureBookCoverSpread from "../../components/NatureBookCoverSpread";
 import type { PhotoFitMode } from "../../lib/templates";
 import indiaLocations from "../../lib/india-states-districts.json";
 import { PointerEvent as ReactPointerEvent, useRef } from "react";
@@ -81,17 +80,15 @@ const money = (value: number) =>
   }).format(value);
 
 function CheckoutBookFaceSpread({ item }: { item: CheckoutItem }) {
-  if (item.category === "nature") {
-    return (
-      <NatureBookCoverSpread
-        templateId={item.templateId}
-        uploadedImage={item.uploadedImage}
-      />
-    );
-  }
   return (
     <BookCoverSpread
-      design={item}
+      design={{
+        ...item,
+        backUploadedImage:
+          item.category && item.category !== "classic"
+            ? null
+            : item.backUploadedImage,
+      }}
       defaultFit="cover"
       ariaLabel="Customised notebook preview"
     />

@@ -368,12 +368,13 @@ export default function BookCoverSpread({
         className="pointer-events-none absolute inset-0 z-20 h-full w-full select-none"
       />
 
-      {/* Fixed Back Cover Product Label (Bottom-Left, Ultra-HQ PNG for crisp website display) */}
+      {/* Fixed Back Cover Product Label (Bottom-Left, Vector Sharp) */}
       <img
-        src="/branding/product-label.png"
+        src="/branding/product-label.svg"
         alt="Dwarkadhish Product Label"
         draggable={false}
-        className="pointer-events-none absolute bottom-0 left-0 z-[21] w-[48.423%] select-none"
+        className="pointer-events-none absolute bottom-0 left-0 z-[21] select-none"
+        style={{ width: `${start}%` }}
       />
 
       {/* Fixed Front Cover Warrior Logo (Top-Right) */}

@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 const categories = [
   {
     id: "classic",
+    number: "01",
     name: "Classic",
     description: "Explore classic notebook cover designs.",
     theme: "classic",
@@ -22,6 +23,7 @@ const categories = [
   },
   {
     id: "nature",
+    number: "02",
     name: "Nature",
     description: "Explore nature-inspired notebook designs.",
     theme: "nature",
@@ -31,6 +33,19 @@ const categories = [
       "Live preview",
     ],
     cta: "Explore collection",
+  },
+  {
+    id: "special-occasions",
+    number: "03",
+    name: "Special Occasions",
+    description: "Explore Happy Birthday & celebration cover designs.",
+    theme: "birthday",
+    features: [
+      "Happy Birthday templates",
+      "Personal front cover photo",
+      "Live preview",
+    ],
+    cta: "Explore occasions",
   },
 ] as const;
 
@@ -51,7 +66,7 @@ function CategoryArtwork({
       ? "TIMELESS COLLECTION"
       : theme === "nature"
         ? "NATURE COLLECTION"
-        : "BIRTHDAY COLLECTION";
+        : "SPECIAL OCCASIONS";
 
   const imageSrc =
     theme === "classic"

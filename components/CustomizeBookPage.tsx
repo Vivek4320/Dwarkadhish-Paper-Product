@@ -45,8 +45,8 @@ const bookCategories: {
   },
   {
     id: "birthday",
-    label: "Birthday",
-    description: "Birthday collection · fixed back & customisable front",
+    label: "Special Occasions",
+    description: "Special Occasions · Happy Birthday collection with fixed back & customisable front",
   },
 ];
 
@@ -62,19 +62,19 @@ const NATURE_TEMPLATES: OverlayTemplate[] = [
     id: "nature-1",
     name: "Youva Yellow",
     color: "#FBBF04",
-    overlayUrl: "/templates/nature/overlay1_youvayellow_clean.png",
+    overlayUrl: "/Templates/nature/overlay1_youvayellow_clean.png",
   },
   {
     id: "nature-2",
     name: "Royal Blue",
     color: "#1D4ED8",
-    overlayUrl: "/templates/nature/overlay2_royalblue_clean.png",
+    overlayUrl: "/Templates/nature/overlay2_royalblue_clean.png",
   },
   {
     id: "nature-3",
     name: "Emerald Green",
     color: "#059669",
-    overlayUrl: "/templates/nature/overlay3_emeraldgreen_clean.png",
+    overlayUrl: "/Templates/nature/overlay3_emeraldgreen_clean.png",
   },
 ];
 
@@ -83,37 +83,37 @@ const BIRTHDAY_TEMPLATES: OverlayTemplate[] = [
     id: "bday-1",
     name: "Cake & Satin Ribbons",
     color: "#E8B4B8",
-    overlayUrl: "/templates/birthday/cake_satin_ribbons.png",
+    overlayUrl: "/Templates/birthday/cake_satin_ribbons.png",
   },
   {
     id: "bday-2",
     name: "Cherry Blossom & Butterflies",
     color: "#F4C2C2",
-    overlayUrl: "/templates/birthday/cherry_blossom_butterflies.png",
+    overlayUrl: "/Templates/birthday/cherry_blossom_butterflies.png",
   },
   {
     id: "bday-3",
     name: "Watercolor Bunting",
     color: "#60A5FA",
-    overlayUrl: "/templates/birthday/watercolor_bunting.png",
+    overlayUrl: "/Templates/birthday/watercolor_bunting.png",
   },
   {
     id: "bday-4",
     name: "Peach Champagne",
     color: "#FDBA74",
-    overlayUrl: "/templates/birthday/peach_champagne.png",
+    overlayUrl: "/Templates/birthday/peach_champagne.png",
   },
   {
     id: "bday-5",
     name: "Lavender Dream",
     color: "#C084FC",
-    overlayUrl: "/templates/birthday/lavender_dream.png",
+    overlayUrl: "/Templates/birthday/lavender_dream.png",
   },
   {
     id: "bday-6",
     name: "Party Polaroid",
     color: "#F43F5E",
-    overlayUrl: "/templates/birthday/party_polaroid.png",
+    overlayUrl: "/Templates/birthday/party_polaroid.png",
   },
 ];
 
@@ -245,7 +245,7 @@ function OverlaySpreadPreview({
 
       {/* Fixed Back Cover Product Label (Bottom-Left, 100% Vector Sharp) */}
       <img
-        src="/branding/product-label.png"
+        src="/branding/product-label.svg"
         alt="Dwarkadhish Product Label"
         className="pointer-events-none absolute bottom-0 left-0 z-20 w-[48.423%] select-none"
       />
@@ -1066,7 +1066,7 @@ export default function CustomizeBookPage({
 
               <p className="mt-5 text-center text-[11px] leading-5 text-[#77716E]">
                 {isOverlayCategory
-                  ? `Back cover stays fixed with the selected ${category === "birthday" ? "Birthday" : "Nature"} template. Click the front cover to upload or change your photo.`
+                  ? `Back cover stays fixed with the selected ${category === "birthday" ? "Special Occasions" : "Nature"} template. Click the front cover to upload or change your photo.`
                   : "Both covers are shown as one open notebook. Choose Front or Back above, then upload and adjust that page."}
               </p>
             </div>

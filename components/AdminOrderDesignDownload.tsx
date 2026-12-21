@@ -13,7 +13,13 @@ import {
   type CoverSide,
   type PhotoFitMode,
 } from "../lib/templates";
-import { buildPdfFromJpeg } from "../lib/pdf-export";
+import {
+  buildPdfFromJpeg,
+  PRINT_DPI,
+  setJpegDpi,
+  SPREAD_HEIGHT_PX_300DPI,
+  SPREAD_WIDTH_PX_300DPI,
+} from "../lib/pdf-export";
 
 type DesignOrder = {
   id: string;
@@ -77,18 +83,26 @@ async function toDataUrl(path: string): Promise<string> {
   });
 }
 
-async function fetchSvgLayer(path: string): Promise<string> {
+async function fetchSvgLayer(
+  path: string,
+  box: { x: number; y: number; width: number; height: number } = {
+    x: 0,
+    y: 0,
+    width: CANVAS_WIDTH,
+    height: CANVAS_HEIGHT,
+  },
+): Promise<string> {
   const response = await fetch(path);
   if (!response.ok)
     throw new Error("Template vector layer could not be loaded.");
   const raw = await response.text();
   const openTagMatch = raw.match(/<svg\b([^>]*)>/i);
   const viewBoxMatch = openTagMatch?.[1]?.match(/viewBox=["']([^"']+)["']/i);
-  const viewBox = viewBoxMatch?.[1] || `0 0 ${CANVAS_WIDTH} ${CANVAS_HEIGHT}`;
+  const viewBox = viewBoxMatch?.[1] || `0 0 ${box.width} ${box.height}`;
   const inner = raw
     .replace(/^[\s\S]*?<svg\b[^>]*>/i, "")
     .replace(/<\/svg>\s*$/i, "");
-  return `<svg x="0" y="0" width="${CANVAS_WIDTH}" height="${CANVAS_HEIGHT}" viewBox="${escapeXml(viewBox)}" preserveAspectRatio="none">${inner}</svg>`;
+  return `<svg x="${box.x.toFixed(2)}" y="${box.y.toFixed(2)}" width="${box.width.toFixed(2)}" height="${box.height.toFixed(2)}" viewBox="${escapeXml(viewBox)}" preserveAspectRatio="none">${inner}</svg>`;
 }
 
 function measureImage(src: string): Promise<{ width: number; height: number }> {
@@ -139,7 +153,62 @@ export default function AdminOrderDesignDownload({
 }: {
   order: DesignOrder;
 }) {
-  const [busy, setBusy] = useState<"svg" | "pdf" | null>(null);
+  const [busy, setBusy] = useState<"svg" | "pdf" | "jpg" | null>(null);
+
+  async function renderSvgToJpegBytes(
+    svg: string,
+    target: {
+      width: number;
+      height: number;
+      viewBox?: string;
+      quality?: number;
+    },
+  ): Promise<Uint8Array> {
+    const viewBox = target.viewBox || `0 0 ${CANVAS_WIDTH} ${CANVAS_HEIGHT}`;
+    const sizedSvg = svg.replace(
+      /<svg\b([^>]*)>/i,
+      `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${target.width}" height="${target.height}" viewBox="${viewBox}" preserveAspectRatio="none">`,
+    );
+
+    const svgUrl = URL.createObjectURL(
+      new Blob([sizedSvg], { type: "image/svg+xml;charset=utf-8" }),
+    );
+    try {
+      const img = new window.Image();
+      await new Promise<void>((resolve, reject) => {
+        img.onload = () => resolve();
+        img.onerror = () =>
+          reject(new Error("Could not render design for export."));
+        img.src = svgUrl;
+      });
+
+      const canvas = document.createElement("canvas");
+      canvas.width = target.width;
+      canvas.height = target.height;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) throw new Error("Canvas is unavailable in this browser.");
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, target.width, target.height);
+      ctx.drawImage(img, 0, 0, target.width, target.height);
+
+      const jpegBlob = await new Promise<Blob>((resolve, reject) => {
+        canvas.toBlob(
+          (blob) =>
+            blob
+              ? resolve(blob)
+              : reject(new Error("Could not encode JPG image.")),
+          "image/jpeg",
+          target.quality ?? 0.98,
+        );
+      });
+      const rawBytes = new Uint8Array(await jpegBlob.arrayBuffer());
+      return setJpegDpi(rawBytes, PRINT_DPI);
+    } finally {
+      URL.revokeObjectURL(svgUrl);
+    }
+  }
 
   async function buildSvg() {
     const item = order.item || {};
@@ -148,16 +217,19 @@ export default function AdminOrderDesignDownload({
     const brandingBoxes = getBrandingBoxes(start);
 
     const isSvgTemplate = template.overlay.toLowerCase().endsWith(".svg");
+    const isSingleOverlayTemplate = template.image === template.overlay;
+    const labelPublicPath = toPublicAssetPath(PRODUCT_LABEL_PATH);
+    const isSvgLabel = labelPublicPath.toLowerCase().endsWith(".svg");
 
     const [
       baseLayer,
       overlayLayer,
       backPhotoData,
       frontPhotoData,
-      labelData,
+      labelLayer,
       logoData,
     ] = await Promise.all([
-      isSvgTemplate
+      isSvgTemplate || isSingleOverlayTemplate
         ? Promise.resolve(
             `<rect width="${CANVAS_WIDTH}" height="${CANVAS_HEIGHT}" fill="#ffffff"/>`,
           )
@@ -177,7 +249,14 @@ export default function AdminOrderDesignDownload({
       item.uploadedImage
         ? toDataUrl(item.uploadedImage)
         : Promise.resolve(null),
-      toDataUrl(toPublicAssetPath(PRODUCT_LABEL_PATH)).catch(() => null),
+      isSvgLabel
+        ? fetchSvgLayer(labelPublicPath, brandingBoxes.label).catch(() => "")
+        : toDataUrl(labelPublicPath)
+            .then(
+              (href) =>
+                `<image x="${brandingBoxes.label.x.toFixed(2)}" y="${brandingBoxes.label.y.toFixed(2)}" width="${brandingBoxes.label.width.toFixed(2)}" height="${brandingBoxes.label.height.toFixed(2)}" preserveAspectRatio="none" xlink:href="${href}"/>`,
+            )
+            .catch(() => ""),
       toDataUrl(toPublicAssetPath(WARRIOR_LOGO_PATH)).catch(() => null),
     ]);
 
@@ -266,11 +345,9 @@ export default function AdminOrderDesignDownload({
     );
 
     const brandingSvg = [
-      labelData
-        ? `<image x="${brandingBoxes.label.x}" y="${brandingBoxes.label.y}" width="${brandingBoxes.label.width}" height="${brandingBoxes.label.height}" preserveAspectRatio="xMidYMid meet" xlink:href="${labelData}"/>`
-        : "",
+      labelLayer,
       logoData
-        ? `<image x="${brandingBoxes.logo.x}" y="${brandingBoxes.logo.y}" width="${brandingBoxes.logo.width}" height="${brandingBoxes.logo.height}" preserveAspectRatio="xMidYMid meet" xlink:href="${logoData}"/>`
+        ? `<image x="${brandingBoxes.logo.x.toFixed(2)}" y="${brandingBoxes.logo.y.toFixed(2)}" width="${brandingBoxes.logo.width.toFixed(2)}" height="${brandingBoxes.logo.height.toFixed(2)}" preserveAspectRatio="xMidYMid meet" xlink:href="${logoData}"/>`
         : "",
     ].join("");
 
@@ -312,48 +389,20 @@ export default function AdminOrderDesignDownload({
     setBusy("pdf");
     try {
       const svg = await buildSvg();
-      const svgUrl = URL.createObjectURL(
-        new Blob([svg], { type: "image/svg+xml;charset=utf-8" }),
+      const jpegBytes = await renderSvgToJpegBytes(svg, {
+        width: CANVAS_WIDTH * 2,
+        height: CANVAS_HEIGHT * 2,
+        quality: 0.95,
+      });
+      const pdfBlob = buildPdfFromJpeg(
+        jpegBytes,
+        CANVAS_WIDTH * 2,
+        CANVAS_HEIGHT * 2,
       );
-      try {
-        const img = new window.Image();
-        await new Promise<void>((resolve, reject) => {
-          img.onload = () => resolve();
-          img.onerror = () =>
-            reject(new Error("Could not render design for PDF export."));
-          img.src = svgUrl;
-        });
-
-        const pdfWidth = CANVAS_WIDTH * 2;
-        const pdfHeight = CANVAS_HEIGHT * 2;
-        const canvas = document.createElement("canvas");
-        canvas.width = pdfWidth;
-        canvas.height = pdfHeight;
-        const ctx = canvas.getContext("2d");
-        if (!ctx) throw new Error("Canvas is unavailable in this browser.");
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, pdfWidth, pdfHeight);
-        ctx.drawImage(img, 0, 0, pdfWidth, pdfHeight);
-
-        const jpegBlob = await new Promise<Blob>((resolve, reject) => {
-          canvas.toBlob(
-            (blob) =>
-              blob
-                ? resolve(blob)
-                : reject(new Error("Could not encode PDF image.")),
-            "image/jpeg",
-            0.95,
-          );
-        });
-        const jpegBytes = new Uint8Array(await jpegBlob.arrayBuffer());
-        const pdfBlob = buildPdfFromJpeg(jpegBytes, pdfWidth, pdfHeight);
-        triggerDownload(
-          pdfBlob,
-          `Dwarkadhish-Order-${order.id.slice(0, 8)}-Print.pdf`,
-        );
-      } finally {
-        URL.revokeObjectURL(svgUrl);
-      }
+      triggerDownload(
+        pdfBlob,
+        `Dwarkadhish-Order-${order.id.slice(0, 8)}-Print.pdf`,
+      );
     } catch (error) {
       window.alert(
         error instanceof Error ? error.message : "PDF export failed.",
@@ -363,15 +412,39 @@ export default function AdminOrderDesignDownload({
     }
   }
 
+  async function downloadJpg() {
+    setBusy("jpg");
+    try {
+      const svg = await buildSvg();
+      const jpegBytes = await renderSvgToJpegBytes(svg, {
+        width: SPREAD_WIDTH_PX_300DPI,
+        height: SPREAD_HEIGHT_PX_300DPI,
+        viewBox: `0 0 ${CANVAS_WIDTH} ${CANVAS_HEIGHT}`,
+        quality: 0.98,
+      });
+
+      triggerDownload(
+        new Blob([new Uint8Array(jpegBytes)], { type: "image/jpeg" }),
+        `Dwarkadhish-Order-${order.id.slice(0, 8)}-21.5x29.5cm-300DPI.jpg`,
+      );
+    } catch (error) {
+      window.alert(
+        error instanceof Error ? error.message : "JPG export failed.",
+      );
+    } finally {
+      setBusy(null);
+    }
+  }
+
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="flex flex-wrap gap-1.5">
       <button
         type="button"
         onClick={() => void downloadSvg()}
         disabled={busy !== null}
         className="whitespace-nowrap rounded-lg border border-[#d71920] px-3 py-2 text-[10px] font-bold text-[#d71920] hover:bg-[#fff2f2] disabled:opacity-50"
       >
-        {busy === "svg" ? "Preparing..." : "Download Editable SVG"}
+        {busy === "svg" ? "Preparing..." : "Editable SVG"}
       </button>
       <button
         type="button"
@@ -379,7 +452,16 @@ export default function AdminOrderDesignDownload({
         disabled={busy !== null}
         className="whitespace-nowrap rounded-lg bg-[#d71920] px-3 py-2 text-[10px] font-bold text-white hover:bg-[#b9151b] disabled:opacity-50"
       >
-        {busy === "pdf" ? "Preparing..." : "Download Print PDF"}
+        {busy === "pdf" ? "Preparing..." : "Print PDF"}
+      </button>
+      <button
+        type="button"
+        onClick={() => void downloadJpg()}
+        disabled={busy !== null}
+        title="Combined Back + Spine + Front cover JPG (21.5 × 29.5 cm per cover @ 300 DPI)"
+        className="whitespace-nowrap rounded-lg border border-[#211F1F] bg-[#211F1F] px-3 py-2 text-[10px] font-bold text-white hover:bg-[#383535] disabled:opacity-50"
+      >
+        {busy === "jpg" ? "Preparing..." : "Print JPG (21.5×29.5cm)"}
       </button>
     </div>
   );

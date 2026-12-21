@@ -1,3 +1,91 @@
+export const PRINT_DPI = 300;
+export const COVER_WIDTH_CM = 21.5;
+export const COVER_HEIGHT_CM = 29.5;
+export const COVER_WIDTH_PX_300DPI = Math.round(
+  (COVER_WIDTH_CM / 2.54) * PRINT_DPI,
+); // 2539 px
+export const COVER_HEIGHT_PX_300DPI = Math.round(
+  (COVER_HEIGHT_CM / 2.54) * PRINT_DPI,
+); // 3484 px
+export const SPINE_WIDTH_CM = 1.4;
+export const SPREAD_WIDTH_CM = COVER_WIDTH_CM * 2 + SPINE_WIDTH_CM; // 44.4 cm
+export const SPREAD_WIDTH_PX_300DPI = Math.round(
+  (SPREAD_WIDTH_CM / 2.54) * PRINT_DPI,
+); // 5244 px
+export const SPREAD_HEIGHT_PX_300DPI = COVER_HEIGHT_PX_300DPI; // 3484 px
+
+/**
+ * Stamps DPI metadata into a JPEG's JFIF APP0 header so print apps
+ * (Photoshop, CorelDRAW, Illustrator) open the file at exact physical cm size.
+ */
+export function setJpegDpi(jpegBytes: Uint8Array, dpi = PRINT_DPI): Uint8Array {
+  if (
+    jpegBytes.length < 4 ||
+    jpegBytes[0] !== 0xff ||
+    jpegBytes[1] !== 0xd8
+  ) {
+    return jpegBytes;
+  }
+
+  const hi = (dpi >> 8) & 0xff;
+  const lo = dpi & 0xff;
+  const out = new Uint8Array(jpegBytes);
+  let pos = 2;
+
+  while (pos + 4 < out.length) {
+    if (out[pos] !== 0xff) break;
+    const marker = out[pos + 1];
+    if (marker === 0xda || marker === 0xd9) break;
+    const segLen = (out[pos + 2] << 8) | out[pos + 3];
+    if (segLen < 2 || pos + 2 + segLen > out.length) break;
+
+    if (
+      marker === 0xe0 &&
+      segLen >= 16 &&
+      out[pos + 4] === 0x4a && // J
+      out[pos + 5] === 0x46 && // F
+      out[pos + 6] === 0x49 && // I
+      out[pos + 7] === 0x46 && // F
+      out[pos + 8] === 0x00
+    ) {
+      out[pos + 11] = 1; // pixels per inch
+      out[pos + 12] = hi;
+      out[pos + 13] = lo;
+      out[pos + 14] = hi;
+      out[pos + 15] = lo;
+      return out;
+    }
+    pos += 2 + segLen;
+  }
+
+  // Insert a standard 18-byte JFIF APP0 segment right after SOI (0xFF 0xD8).
+  const app0 = new Uint8Array([
+    0xff,
+    0xe0,
+    0x00,
+    0x10,
+    0x4a,
+    0x46,
+    0x49,
+    0x46,
+    0x00,
+    0x01,
+    0x01,
+    0x01,
+    hi,
+    lo,
+    hi,
+    lo,
+    0x00,
+    0x00,
+  ]);
+  const spliced = new Uint8Array(out.length + app0.length);
+  spliced.set(out.subarray(0, 2), 0);
+  spliced.set(app0, 2);
+  spliced.set(out.subarray(2), 2 + app0.length);
+  return spliced;
+}
+
 /**
  * Builds a single-page PDF 1.4 binary wrapping a JPEG image at exact page dimensions.
  * Zero external dependencies and deterministic xref offsets.
