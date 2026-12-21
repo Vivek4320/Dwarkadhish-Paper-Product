@@ -13,21 +13,24 @@ const categories = [
     name: "Classic",
     description: "Explore classic notebook cover designs.",
     theme: "classic",
-    number: "01",
+    features: [
+      "Signature cover designs",
+      "Personal photo & text",
+      "Live preview",
+    ],
+    cta: "Explore classic designs",
   },
   {
     id: "nature",
     name: "Nature",
     description: "Explore nature-inspired notebook designs.",
     theme: "nature",
-    number: "02",
-  },
-  {
-    id: "birthday",
-    name: "Birthday",
-    description: "Explore festive birthday photo cover designs.",
-    theme: "birthday",
-    number: "03",
+    features: [
+      "Nature-inspired direction",
+      "Personalised cover",
+      "Live preview",
+    ],
+    cta: "Explore collection",
   },
 ] as const;
 
