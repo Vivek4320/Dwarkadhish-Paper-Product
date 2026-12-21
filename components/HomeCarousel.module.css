@@ -247,16 +247,7 @@
 }
 @media (max-width: 760px) {
   .hero {
-    min-height: 100vh;
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: clamp(18px, 4vh, 34px) 0 72px;
-  }
-  .copy {
-    flex: 0 0 auto;
-    padding: 0 16px;
+    padding: 22px 0 62px;
   }
   .copy h1 {
     font-size: clamp(22px, 6vw, 32px);
@@ -267,16 +258,9 @@
     font-size: 12px;
   }
   .bannerStage {
-    flex: 1 1 auto;
-    width: calc(100% - 12px);
-    min-height: 0;
-    height: auto;
-    max-height: none;
-    margin: 14px auto 0;
-  }
-  .bannerImage {
-    object-fit: contain;
-    object-position: center;
+    width: calc(100% - 20px);
+    height: clamp(220px, 66vw, 330px);
+    margin-top: 14px;
   }
   /* One row under the banner: previous arrow, dots, next arrow. */
   .controls {
