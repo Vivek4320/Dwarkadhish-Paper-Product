@@ -46,7 +46,8 @@ const bookCategories: {
   {
     id: "birthday",
     label: "Special Occasions",
-    description: "Special Occasions · Happy Birthday collection with fixed back & customisable front",
+    description:
+      "Special Occasions · Happy Birthday collection with fixed back & customisable front",
   },
 ];
 

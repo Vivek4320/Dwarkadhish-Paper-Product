@@ -197,7 +197,9 @@ test("300 DPI print dimensions match 21.5 x 29.5 cm and setJpegDpi writes APP0 D
   assert.equal((updated[16] << 8) | updated[17], 300);
 
   // JPEG without APP0 header gets one spliced after SOI
-  const rawJpeg = new Uint8Array([0xff, 0xd8, 0xff, 0xda, 0x00, 0x02, 0xff, 0xd9]);
+  const rawJpeg = new Uint8Array([
+    0xff, 0xd8, 0xff, 0xda, 0x00, 0x02, 0xff, 0xd9,
+  ]);
   const spliced = setJpegDpi(rawJpeg, PRINT_DPI);
   assert.equal(spliced[2], 0xff);
   assert.equal(spliced[3], 0xe0);

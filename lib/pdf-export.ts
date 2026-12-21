@@ -19,11 +19,7 @@ export const SPREAD_HEIGHT_PX_300DPI = COVER_HEIGHT_PX_300DPI; // 3484 px
  * (Photoshop, CorelDRAW, Illustrator) open the file at exact physical cm size.
  */
 export function setJpegDpi(jpegBytes: Uint8Array, dpi = PRINT_DPI): Uint8Array {
-  if (
-    jpegBytes.length < 4 ||
-    jpegBytes[0] !== 0xff ||
-    jpegBytes[1] !== 0xd8
-  ) {
+  if (jpegBytes.length < 4 || jpegBytes[0] !== 0xff || jpegBytes[1] !== 0xd8) {
     return jpegBytes;
   }
 

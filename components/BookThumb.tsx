@@ -20,8 +20,7 @@ export default function BookThumb({
       design={{
         templateId,
         uploadedImage: frontPhotoUrl,
-        backUploadedImage:
-          design.category === "classic" ? backPhotoUrl : null,
+        backUploadedImage: design.category === "classic" ? backPhotoUrl : null,
         ...design,
       }}
       defaultFit="cover"
