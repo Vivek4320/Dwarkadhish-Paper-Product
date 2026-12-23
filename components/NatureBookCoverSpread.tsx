@@ -3,15 +3,15 @@ import Image from "next/image";
 const NATURE_ARTWORK: Record<string, { name: string; overlay: string }> = {
   "nature-youva-yellow": {
     name: "Youva Yellow",
-    overlay: "/templates/nature/overlay_1_youva_yellow_transparent_png.png",
+    overlay: "/Templates/nature/overlay1_youvayellow_clean.png",
   },
   "nature-royal-blue": {
     name: "Royal Blue",
-    overlay: "/templates/nature/overlay_2_royal_blue_transparent_png.png",
+    overlay: "/Templates/nature/overlay2_royalblue_clean.png",
   },
   "nature-emerald-green": {
     name: "Emerald Green",
-    overlay: "/templates/nature/overlay_3_emerald_green_transparent_png.png",
+    overlay: "/Templates/nature/overlay3_emeraldgreen_clean.png",
   },
 };
 
