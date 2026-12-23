@@ -206,15 +206,17 @@ export async function POST(request: Request) {
     }
     if (result.email && result.orderId) {
       const isRefund = result.notice === "refund_processed";
-      void sendOrderNotification(
-        result.orderId,
-        result.email,
-        isRefund ? "Refund processed" : "Order confirmed",
-        isRefund
-          ? `A refund of INR ${(result.amount / 100).toFixed(2)} was processed.`
-          : `Your order ${result.orderCode} is confirmed.`,
-        isRefund ? `refund-processed:${result.orderCode}` : "order",
-      ).catch(console.error);
+      after(async () => {
+        await sendOrderNotification(
+          result.orderId!,
+          result.email!,
+          isRefund ? "Dwarkadhish refund update" : "Your Dwarkadhish order is confirmed",
+          isRefund
+            ? `A refund of INR ${(result.amount / 100).toFixed(2)} was processed.`
+            : `Your order ${result.orderCode} is confirmed.`,
+          isRefund ? `refund-processed:${result.orderCode}` : "order",
+        );
+      });
     }
     return NextResponse.json({ received: true, duplicate: result.duplicate });
   } catch (error) {
