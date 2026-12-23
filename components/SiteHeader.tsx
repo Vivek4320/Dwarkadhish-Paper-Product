@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { UserButton } from "@clerk/nextjs";
 import Link from "next/link";
 import CartLink from "./CartLink";
@@ -14,6 +15,31 @@ export default function SiteHeader({
   isSignedIn,
   showAnnouncement = false,
 }: SiteHeaderProps) {
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    if (!isSignedIn) {
+      setIsAdmin(false);
+      return () => {
+        active = false;
+      };
+    }
+
+    fetch("/api/admin/access", { cache: "no-store" })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => {
+        if (active) setIsAdmin(data?.isAdmin === true);
+      })
+      .catch(() => {
+        if (active) setIsAdmin(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [isSignedIn]);
+
   return (
     <>
       <header className="relative z-20 h-[72px] bg-white sm:h-[88px]">
@@ -69,6 +95,14 @@ export default function SiteHeader({
                   </svg>
                 </Link>
               </>
+            )}
+            {isAdmin && (
+              <Link
+                href="/admin"
+                className="rounded-lg px-2 py-2 text-xs font-bold text-[#d9252b] transition hover:bg-[#fff0f0] sm:px-3 sm:text-sm"
+              >
+                Dashboard
+              </Link>
             )}
             {isSignedIn ? (
               <div className="flex items-center" aria-label="Your account">
