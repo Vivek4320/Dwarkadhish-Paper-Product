@@ -3,6 +3,8 @@ import { auth } from "@clerk/nextjs/server";
 import { query } from "../../../lib/db";
 import { rateLimit } from "../../../lib/operations";
 
+export const dynamic = "force-dynamic";
+
 export async function GET() {
   try {
     // Use the auth context established by Clerk's Next.js proxy middleware.
