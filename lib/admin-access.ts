@@ -1,7 +1,11 @@
 import { auth, currentUser } from "@clerk/nextjs/server";
 
 // Add another address here only after the owner explicitly provides it.
-const ADMIN_EMAILS = new Set(["vivekpankhaniya43@gmail.com"]);
+const ADMIN_EMAILS = new Set([
+  "vivekpankhaniya43@gmail.com",
+  "dwarkadhishpaperproducts@gmail.com",
+  "kedarthakar5278@gmail.com",
+]);
 
 export async function getAdminAccess() {
   const { userId } = await auth();
