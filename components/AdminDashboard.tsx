@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useClerk } from "@clerk/nextjs";
 import AdminOrderDesignDownload from "./AdminOrderDesignDownload";
 import AdminTrackingEditor from "./AdminTrackingEditor";
 import AdminOrderStatus from "./AdminOrderStatus";
@@ -94,7 +94,7 @@ export default function AdminDashboard({
   const [search, setSearch] = useState("");
   const [range, setRange] = useState("7");
   const [menuOpen, setMenuOpen] = useState(false);
-  const router = useRouter();
+  const { signOut } = useClerk();
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -233,10 +233,8 @@ export default function AdminDashboard({
           <div className="flex shrink-0 items-center gap-3 border-l border-[#eee] pl-3">
             <span className="hidden text-xs text-[#777] sm:inline">Admin</span>
             <button
-              onClick={async () => {
-                await fetch("/api/admin/logout", { method: "POST" });
-                router.replace("/admin/login");
-                router.refresh();
+              onClick={() => {
+                void signOut({ redirectUrl: "/" });
               }}
               className="rounded-lg border border-[#e5e5e5] px-3 py-2 text-xs font-semibold text-[#444] hover:bg-[#f7f7f7]"
             >
