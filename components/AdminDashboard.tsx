@@ -159,14 +159,8 @@ export default function AdminDashboard({
               width={180}
               height={180}
               priority
-              className="h-[88px] w-[88px] object-contain"
+              className="h-[130px] w-[130px] object-contain"
             />
-          </span>
-          <span className="mt-3 text-center text-[10px] font-bold tracking-[.16em] text-[#211f1f]">
-            DWARKADHISH PAPER PRODUCTS
-          </span>
-          <span className="mt-1 text-[10px] font-medium tracking-wide text-[#9a7a42]">
-            ADMIN PANEL
           </span>
         </Link>
         <nav className="mt-7 space-y-1 text-sm">
@@ -206,16 +200,6 @@ export default function AdminDashboard({
             <span>%</span>Coupons
           </Link>
         </nav>
-        <div className="mt-auto overflow-hidden rounded-xl border border-[#eee1ca] bg-[#f8f1e5] p-4">
-          <p className="max-w-[110px] text-sm font-bold leading-5 text-[#9b6b22]">
-            Give more than expected.
-          </p>
-          <div className="mt-5 flex h-20 items-end justify-end gap-1.5">
-            <span className="h-12 w-9 rounded-t border border-[#d7b56d] bg-[#d9252b]" />
-            <span className="h-16 w-9 rounded-t border border-[#d7b56d] bg-[#d9ad4e]" />
-            <span className="h-14 w-9 rounded-t border border-[#d7b56d] bg-white" />
-          </div>
-        </div>
       </aside>
 
       {menuOpen && (
