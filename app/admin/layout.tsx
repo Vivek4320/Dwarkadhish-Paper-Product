@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 import { redirect } from "next/navigation";
 import { getAdminAccess } from "../../lib/admin-access";
 
+export const instant = false;
+
 export default async function AdminLayout({
   children,
 }: {
