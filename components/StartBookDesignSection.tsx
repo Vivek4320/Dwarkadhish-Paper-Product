@@ -14,19 +14,19 @@ const NATURE_PREVIEW_TEMPLATES = [
     id: "nature-youva-yellow",
     name: "Youva Yellow",
     color: "#FBBF04",
-    overlayUrl: "/templates/nature/overlay1_youvayellow_clean.png",
+    overlayUrl: "/Templates/nature/overlay1_youvayellow_clean.png",
   },
   {
     id: "nature-royal-blue",
     name: "Royal Blue",
     color: "#1D4ED8",
-    overlayUrl: "/templates/nature/overlay2_royalblue_clean.png",
+    overlayUrl: "/Templates/nature/overlay2_royalblue_clean.png",
   },
   {
     id: "nature-emerald-green",
     name: "Emerald Green",
     color: "#059669",
-    overlayUrl: "/templates/nature/overlay3_emeraldgreen_clean.png",
+    overlayUrl: "/Templates/nature/overlay3_emeraldgreen_clean.png",
   },
 ];
 
