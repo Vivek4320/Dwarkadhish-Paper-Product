@@ -187,21 +187,21 @@ export default function AdminDashboard({
           <Link
             href="/products"
             onClick={() => setMenuOpen(false)}
-            className="flex items-center gap-3 rounded-lg px-4 py-3 text-[#e3e3e3] hover:bg-white/10"
+            className="flex items-center gap-3 rounded-lg px-4 py-3 text-[#514b45] transition-colors hover:bg-[#f5eee3] hover:text-[#d9252b]"
           >
             <span>⬡</span>Products
           </Link>
           <Link
             href="/admin/customers"
             onClick={() => setMenuOpen(false)}
-            className="flex items-center gap-3 rounded-lg px-4 py-3 text-[#e3e3e3] hover:bg-white/10"
+            className="flex items-center gap-3 rounded-lg px-4 py-3 text-[#514b45] transition-colors hover:bg-[#f5eee3] hover:text-[#d9252b]"
           >
             <span>♙</span>Customers
           </Link>
           <Link
             href="/admin/coupons"
             onClick={() => setMenuOpen(false)}
-            className="flex items-center gap-3 rounded-lg px-4 py-3 text-[#e3e3e3] hover:bg-white/10"
+            className="flex items-center gap-3 rounded-lg px-4 py-3 text-[#514b45] transition-colors hover:bg-[#f5eee3] hover:text-[#d9252b]"
           >
             <span>%</span>Coupons
           </Link>
