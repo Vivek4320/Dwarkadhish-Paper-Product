@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import { useClerk } from "@clerk/nextjs";
 import AdminOrderDesignDownload from "./AdminOrderDesignDownload";
 import AdminTrackingEditor from "./AdminTrackingEditor";
@@ -95,6 +96,7 @@ export default function AdminDashboard({
   const [range, setRange] = useState("7");
   const [menuOpen, setMenuOpen] = useState(false);
   const { signOut } = useClerk();
+  const router = useRouter();
 
   useEffect(() => {
     const timer = window.setInterval(() => {
