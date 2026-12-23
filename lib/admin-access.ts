@@ -8,10 +8,12 @@ export async function getAdminAccess() {
 
   const configuredEmails = process.env.ADMIN_EMAILS ?? DEFAULT_ADMIN_EMAILS;
   const allowedEmails = new Set(
-    configuredEmails.split(",").map((email) => email.trim().toLowerCase()).filter(Boolean),
+    configuredEmails
+      .split(",")
+      .map((email) => email.trim().toLowerCase())
+      .filter(Boolean),
   );
-  if (allowedEmails.size === 0)
-    return { authenticated: true, isAdmin: false };
+  if (allowedEmails.size === 0) return { authenticated: true, isAdmin: false };
 
   const user = await currentUser();
   const isAdmin = Boolean(
