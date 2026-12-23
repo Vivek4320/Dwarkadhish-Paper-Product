@@ -67,7 +67,9 @@ export async function sendOrderNotification(
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.ORDER_EMAIL_FROM;
   if (!apiKey || !from || !email) {
-    console.warn("Order email skipped: RESEND_API_KEY, ORDER_EMAIL_FROM, or customer email is missing.");
+    console.warn(
+      "Order email skipped: RESEND_API_KEY, ORDER_EMAIL_FROM, or customer email is missing.",
+    );
     return false;
   }
 
@@ -92,16 +94,24 @@ export async function sendOrderNotification(
     );
     const order = orderResult.rows[0];
     const customer = order?.customer
-      ? (typeof order.customer === "string" ? JSON.parse(order.customer) : order.customer) as Record<string, unknown>
+      ? ((typeof order.customer === "string"
+          ? JSON.parse(order.customer)
+          : order.customer) as Record<string, unknown>)
       : {};
     const item = order?.item
-      ? (typeof order.item === "string" ? JSON.parse(order.item) : order.item) as Record<string, unknown>
+      ? ((typeof order.item === "string"
+          ? JSON.parse(order.item)
+          : order.item) as Record<string, unknown>)
       : {};
 
     const customerName = escapeEmailHtml(customer.fullName || "Customer");
     const publicOrderId = escapeEmailHtml(order?.razorpay_order_id || orderId);
     const productName = escapeEmailHtml(
-      item.productName || item.product_name || item.name || item.title || "Custom notebook",
+      item.productName ||
+        item.product_name ||
+        item.name ||
+        item.title ||
+        "Custom notebook",
     );
     const pages = escapeEmailHtml(item.pages || "—");
     const quantity = escapeEmailHtml(item.quantity || "—");
@@ -118,7 +128,9 @@ export async function sendOrderNotification(
     const intro = isRefund
       ? safeMessage
       : "Thank you for choosing Dwarkadhish Paper Products. We have received your payment and confirmed your order.";
-    const itemRows = isRefund ? "" : `
+    const itemRows = isRefund
+      ? ""
+      : `
       <tr><td style="padding:12px 0;color:#64748b;border-bottom:1px solid #e2e8f0">Product</td><td style="padding:12px 0;text-align:right;color:#0f172a;font-weight:600;border-bottom:1px solid #e2e8f0">${productName}</td></tr>
       <tr><td style="padding:12px 0;color:#64748b;border-bottom:1px solid #e2e8f0">Pages / Size</td><td style="padding:12px 0;text-align:right;color:#0f172a;border-bottom:1px solid #e2e8f0">${pages}</td></tr>
       <tr><td style="padding:12px 0;color:#64748b">Quantity</td><td style="padding:12px 0;text-align:right;color:#0f172a">${quantity}</td></tr>`;
@@ -166,7 +178,9 @@ export async function sendOrderNotification(
     });
     if (!response.ok) {
       const providerError = await response.text();
-      throw new Error(`Resend email failed (${response.status}): ${providerError.slice(0, 500)}`);
+      throw new Error(
+        `Resend email failed (${response.status}): ${providerError.slice(0, 500)}`,
+      );
     }
     await query("UPDATE notification_outbox SET sent_at=now() WHERE id=$1", [
       claimed.rows[0].id,

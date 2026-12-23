@@ -210,7 +210,9 @@ export async function POST(request: Request) {
         await sendOrderNotification(
           result.orderId!,
           result.email!,
-          isRefund ? "Dwarkadhish refund update" : "Your Dwarkadhish order is confirmed",
+          isRefund
+            ? "Dwarkadhish refund update"
+            : "Your Dwarkadhish order is confirmed",
           isRefund
             ? `A refund of INR ${(result.amount / 100).toFixed(2)} was processed.`
             : `Your order ${result.orderCode} is confirmed.`,
