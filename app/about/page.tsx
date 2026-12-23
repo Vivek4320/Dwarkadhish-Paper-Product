@@ -26,7 +26,7 @@ const STAGES: ProductionStage[] = [
     shortDesc:
       "High-bright, smooth GSM writing paper checked for uniform shade and opacity.",
     desc: "Every batch begins with high-brightness, acid-free writing paper reels tested for uniform GSM weight, smooth pen glide, and zero ink bleed-through.",
-    image: "/images/hero/hero_banner_3_3d_bulk_classic-2400x1080.png",
+    image: "/images/about/paper-selection.webp",
     alt: "Stage 1 Paper Selection",
     check: "QC: Shade & opacity verified per reel",
   },
