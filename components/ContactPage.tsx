@@ -511,7 +511,8 @@ export default function ContactPage() {
                         Dwarkadhish Paper Products
                       </p>
                       <p className="mt-0.5 text-sm text-[#6E6966]">
-                        H230, OPP. PANCHKOSHI 'B' POLICE STATAION, DARED GIDC, PHASE 2, JAMANGAR, GUJARAT - 361004
+                        H230, OPP. PANCHKOSHI 'B' POLICE STATAION, DARED GIDC,
+                        PHASE 2, JAMANGAR, GUJARAT - 361004
                       </p>
                     </div>
                   </div>
