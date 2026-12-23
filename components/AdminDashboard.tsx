@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import AdminOrderDesignDownload from "./AdminOrderDesignDownload";
@@ -144,31 +145,42 @@ export default function AdminDashboard({
   return (
     <div className="min-h-screen bg-[#f7f7f7] text-[#171717]">
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-[238px] flex-col bg-gradient-to-b from-[#191919] to-[#101010] px-3 py-5 text-white transition-transform lg:translate-x-0 ${menuOpen ? "translate-x-0" : "-translate-x-full"}`}
+        className={`fixed inset-y-0 left-0 z-40 flex w-[238px] flex-col border-r border-[#eee5d8] bg-[#fffdf9] px-3 py-5 text-[#211f1f] shadow-[8px_0_30px_rgba(33,31,31,0.04)] transition-transform lg:translate-x-0 ${menuOpen ? "translate-x-0" : "-translate-x-full"}`}
       >
         <Link
           href="/admin"
-          className="flex flex-col items-center border-b border-white/10 pb-7"
+          className="flex flex-col items-center border-b border-[#eee5d8] pb-6"
+          aria-label="Dwarkadhish Paper Products dashboard"
         >
-          <span className="grid h-11 w-11 place-items-center rounded-full border-2 border-[#d9ad4e] text-2xl font-bold tracking-[-.16em] text-[#e7b84e]">
-            dp
+          <span className="grid h-[104px] w-full place-items-center rounded-xl bg-white p-2">
+            <Image
+              src="/Logo.png"
+              alt="Dwarkadhish Paper Products"
+              width={180}
+              height={180}
+              priority
+              className="h-[88px] w-[88px] object-contain"
+            />
           </span>
-          <span className="mt-3 text-center text-[9px] tracking-[.28em] text-[#eee]">
+          <span className="mt-3 text-center text-[10px] font-bold tracking-[.16em] text-[#211f1f]">
             DWARKADHISH PAPER PRODUCTS
+          </span>
+          <span className="mt-1 text-[10px] font-medium tracking-wide text-[#9a7a42]">
+            ADMIN PANEL
           </span>
         </Link>
         <nav className="mt-7 space-y-1 text-sm">
           <a
             href="#overview"
             onClick={() => setMenuOpen(false)}
-            className="flex items-center gap-3 rounded-lg bg-gradient-to-r from-[#ed1c24] to-[#c90d16] px-4 py-3 text-white"
+            className="flex items-center gap-3 rounded-lg bg-[#d9252b] px-4 py-3 font-semibold text-white shadow-sm"
           >
             <span>⌂</span>Dashboard
           </a>
           <Link
             href="/admin/orders"
             onClick={() => setMenuOpen(false)}
-            className="flex items-center gap-3 rounded-lg px-4 py-3 text-[#e3e3e3] hover:bg-white/10"
+            className="flex items-center gap-3 rounded-lg px-4 py-3 text-[#514b45] transition-colors hover:bg-[#f5eee3] hover:text-[#d9252b]"
           >
             <span>▣</span>Orders
           </Link>
@@ -194,14 +206,14 @@ export default function AdminDashboard({
             <span>%</span>Coupons
           </Link>
         </nav>
-        <div className="mt-auto overflow-hidden rounded-xl border border-[#3a3022] bg-[radial-gradient(ellipse_at_bottom_right,#44301a,#161616_70%)] p-4">
-          <p className="max-w-[110px] text-sm font-bold leading-5 text-[#e9c363]">
+        <div className="mt-auto overflow-hidden rounded-xl border border-[#eee1ca] bg-[#f8f1e5] p-4">
+          <p className="max-w-[110px] text-sm font-bold leading-5 text-[#9b6b22]">
             Give more than expected.
           </p>
           <div className="mt-5 flex h-20 items-end justify-end gap-1.5">
-            <span className="h-12 w-9 rounded-t border border-[#bca16a] bg-[#c90d18]" />
-            <span className="h-16 w-9 rounded-t border border-[#bca16a] bg-[#171717]" />
-            <span className="h-14 w-9 rounded-t border border-[#bca16a] bg-[#e8d5ad]" />
+            <span className="h-12 w-9 rounded-t border border-[#d7b56d] bg-[#d9252b]" />
+            <span className="h-16 w-9 rounded-t border border-[#d7b56d] bg-[#d9ad4e]" />
+            <span className="h-14 w-9 rounded-t border border-[#d7b56d] bg-white" />
           </div>
         </div>
       </aside>
