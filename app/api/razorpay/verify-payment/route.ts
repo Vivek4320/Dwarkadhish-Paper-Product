@@ -252,13 +252,16 @@ export async function POST(request: Request) {
         typeof state.customer === "string"
           ? JSON.parse(state.customer)
           : state.customer;
-      if (customer?.email)
-        void sendOrderNotification(
-          state.id,
-          customer.email,
-          "Order confirmed",
-          `Your order ${order.id} is confirmed. We will email you when its status changes.`,
-        ).catch(console.error);
+      if (customer?.email) {
+        after(async () => {
+          await sendOrderNotification(
+            state.id,
+            customer.email,
+            "Your Dwarkadhish order is confirmed",
+            `Your order ${order.id} is confirmed. We will email you when its status changes.`,
+          );
+        });
+      }
     }
 
     return NextResponse.json({
