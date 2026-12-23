@@ -26,7 +26,7 @@ const STAGES: ProductionStage[] = [
     shortDesc:
       "High-bright, smooth GSM writing paper checked for uniform shade and opacity.",
     desc: "Every batch begins with high-brightness, acid-free writing paper reels tested for uniform GSM weight, smooth pen glide, and zero ink bleed-through.",
-    image: "/images/about/paper-selection.webp",
+    image: "/About%20Image/step1.png",
     alt: "Stage 1 Paper Selection",
     check: "QC: Shade & opacity verified per reel",
   },
@@ -38,7 +38,7 @@ const STAGES: ProductionStage[] = [
     shortDesc:
       "Crisp single-line ruling and margin alignment trimmed accurately to 21.5 × 29.5 cm.",
     desc: "Sheets are ruled with crisp single-line margins and trimmed on automated guillotines to an exact 21.5 × 29.5 cm King Size format.",
-    image: "/images/hero/customize_book_steps_guide-2400x1080.png",
+    image: "/About%20Image/step2.png",
     alt: "Stage 2 Precision Ruling and Cutting",
     check: "QC: ±0.5 mm trim & ruling alignment",
   },
@@ -50,7 +50,7 @@ const STAGES: ProductionStage[] = [
     shortDesc:
       "Custom photos, names, and themes printed on thick art board with protective lamination.",
     desc: "Your custom photo, name, and selected Classic, Nature, or Birthday artwork are printed in rich CMYK and sealed with protective lamination.",
-    image: "/images/hero/hero_banner_2_3d_custom_birthday-2400x1080.png",
+    image: "/About%20Image/step3.png",
     alt: "Stage 3 Cover Print and Lamination",
     check: "QC: Scratch-resistant laminated finish",
   },
@@ -62,7 +62,7 @@ const STAGES: ProductionStage[] = [
     shortDesc:
       "176-page centre-pin or sewn binding followed by corner finishing and safe carton dispatch.",
     desc: "176 pages are centre-pin or sewn-bound so every notebook opens flat, then shrink-wrapped in moisture-safe cartons for pan-India delivery.",
-    image: "/images/hero/hero_banner_1_3d_collection-2400x1080.png",
+    image: "/About%20Image/step4.png",
     alt: "Stage 4 Binding and Dispatch",
     check: "QC: Flat-lay binding & carton seal",
   },
