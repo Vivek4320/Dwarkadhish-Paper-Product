@@ -78,6 +78,31 @@ const money = (value: number) =>
     maximumFractionDigits: 0,
   }).format(value);
 
+let razorpayScriptPromise: Promise<void> | null = null;
+
+function loadRazorpayCheckout(): Promise<void> {
+  if (typeof window === "undefined" || window.Razorpay) return Promise.resolve();
+  if (razorpayScriptPromise) return razorpayScriptPromise;
+
+  razorpayScriptPromise = new Promise<void>((resolve, reject) => {
+    const existing = document.querySelector<HTMLScriptElement>(
+      'script[src="https://checkout.razorpay.com/v1/checkout.js"]',
+    );
+    const script = existing || document.createElement("script");
+    script.addEventListener("load", () => resolve(), { once: true });
+    script.addEventListener("error", () => {
+      razorpayScriptPromise = null;
+      reject(new Error("Razorpay checkout failed to load."));
+    }, { once: true });
+    if (!existing) {
+      script.src = "https://checkout.razorpay.com/v1/checkout.js";
+      script.async = true;
+      document.body.appendChild(script);
+    }
+  });
+  return razorpayScriptPromise;
+}
+
 function CheckoutBookFaceSpread({ item }: { item: CheckoutItem }) {
   return (
     <BookCoverSpread
@@ -342,6 +367,10 @@ export default function CheckoutPage() {
   const [districtOpen, setDistrictOpen] = useState(false);
 
   useEffect(() => {
+    void loadRazorpayCheckout().catch((error) => console.warn("Razorpay checkout preload failed:", error));
+  }, []);
+
+  useEffect(() => {
     const saved = sessionStorage.getItem("dwarkadhish-checkout-item");
     if (!saved) return;
 
@@ -500,28 +529,7 @@ export default function CheckoutPage() {
         throw new Error(orderData.error || "Unable to create payment order.");
       }
 
-      if (!window.Razorpay) {
-        await new Promise<void>((resolve, reject) => {
-          const existing = document.querySelector<HTMLScriptElement>(
-            'script[src="https://checkout.razorpay.com/v1/checkout.js"]',
-          );
-          if (existing) {
-            existing.addEventListener("load", () => resolve(), { once: true });
-            existing.addEventListener(
-              "error",
-              () => reject(new Error("Razorpay checkout failed to load.")),
-              { once: true },
-            );
-            return;
-          }
-          const script = document.createElement("script");
-          script.src = "https://checkout.razorpay.com/v1/checkout.js";
-          script.onload = () => resolve();
-          script.onerror = () =>
-            reject(new Error("Razorpay checkout failed to load."));
-          document.body.appendChild(script);
-        });
-      }
+      await loadRazorpayCheckout();
 
       if (!window.Razorpay) {
         throw new Error(
