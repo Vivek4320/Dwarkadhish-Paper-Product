@@ -181,9 +181,30 @@ export default function AdminDashboard({
             onClick={() => setMenuOpen(false)}
             className="flex items-center gap-3 rounded-lg px-4 py-3 text-[#514b45] transition-colors hover:bg-[#f5eee3] hover:text-[#d9252b]"
           >
-            <span aria-hidden="true" className="grid h-5 w-5 place-items-center">
-              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7"><path strokeLinecap="round" strokeLinejoin="round" d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path strokeLinecap="round" strokeLinejoin="round" d="m4.3 7.7 7.7 4.4 7.7-4.4M12 21v-8.9"/></svg>
-            </span>Orders
+            <span
+              aria-hidden="true"
+              className="grid h-5 w-5 place-items-center"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                className="h-5 w-5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"
+                />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="m4.3 7.7 7.7 4.4 7.7-4.4M12 21v-8.9"
+                />
+              </svg>
+            </span>
+            Orders
           </Link>
           <Link
             href="/products"

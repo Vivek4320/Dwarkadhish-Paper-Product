@@ -43,7 +43,10 @@ export async function POST(request: Request) {
         trackingNumber: trackingNumber || null,
       });
     } catch (auditError) {
-      console.error("Tracking number saved, but audit logging failed:", auditError);
+      console.error(
+        "Tracking number saved, but audit logging failed:",
+        auditError,
+      );
     }
     const customer = before.rows[0]?.customer;
     if (trackingNumber && customer?.email)

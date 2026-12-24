@@ -58,7 +58,10 @@ export default function AdminTrackingEditor({
         {busy ? "Saving..." : "Save Tracking"}
       </button>
       {message && (
-        <p role="status" className={`text-[10px] ${message.toLowerCase().includes("saved") || message.toLowerCase().includes("removed") ? "text-green-700" : "text-red-600"}`}>
+        <p
+          role="status"
+          className={`text-[10px] ${message.toLowerCase().includes("saved") || message.toLowerCase().includes("removed") ? "text-green-700" : "text-red-600"}`}
+        >
           {message}
         </p>
       )}
