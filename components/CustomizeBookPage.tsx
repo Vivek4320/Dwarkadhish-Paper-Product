@@ -759,7 +759,7 @@ export default function CustomizeBookPage({
                 )}
               </div>
 
-              <div className="customize-preview-frame relative mx-auto w-full max-w-[680px] rounded-md bg-[#c9beb0] p-[7px] shadow-[0_18px_35px_rgba(55,42,30,0.18)]">
+              <div className="customize-preview-frame relative isolate z-0 mx-auto w-full max-w-[680px] rounded-md bg-[#c9beb0] p-[7px] shadow-[0_18px_35px_rgba(55,42,30,0.18)]">
                 {category === "classic" ? (
                   <div className="relative w-full">
                     <BookCoverSpread
