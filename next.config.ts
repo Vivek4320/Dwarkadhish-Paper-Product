@@ -1,9 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* Keep hero and product imagery crisp after Next.js image optimization. */
+  /* Serve responsive images in modern formats with a balanced quality budget. */
   images: {
-    qualities: [75, 90, 100],
+    formats: ["image/avif", "image/webp"],
+    qualities: [75, 85],
   },
   experimental: {
     agentUpgrade: "security",
