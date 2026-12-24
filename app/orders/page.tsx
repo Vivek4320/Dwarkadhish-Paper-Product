@@ -508,7 +508,7 @@ export default function OrdersPage() {
                         className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[#D71920] px-2.5 py-1.5 text-[10px] font-bold text-[#D71920] transition hover:bg-[#fff0f0]"
                         aria-label="Copy tracking number"
                       >
-                        {copiedTrackingOrder === o.id ? "Copied!" : "Copy ID"}
+                        {copiedTrackingOrder === o.id ? "Copied!" : "Copy Tracking ID"}
                       </button>
                     </div>
                     <a
