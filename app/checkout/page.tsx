@@ -325,6 +325,7 @@ export default function CheckoutPage() {
   const [previewOpen, setPreviewOpen] = useState(false);
   const [previewMode, setPreviewMode] = useState<"3d" | "2d">("3d");
   const [paymentLoading, setPaymentLoading] = useState(false);
+  const [termsAccepted, setTermsAccepted] = useState(false);
   const [paymentMessage, setPaymentMessage] = useState("");
   const [successOrderId, setSuccessOrderId] = useState("");
   const [successPaymentId, setSuccessPaymentId] = useState("");
@@ -385,6 +386,10 @@ export default function CheckoutPage() {
   }, [successOrderId, router]);
 
   const handlePayment = async () => {
+    if (!termsAccepted) {
+      setPaymentMessage("Please accept the Terms & Conditions and Return & Refund Policy before payment.");
+      return;
+    }
     if (!item) {
       setPaymentMessage(
         "Please customise a notebook before placing your order.",
@@ -1046,10 +1051,30 @@ export default function CheckoutPage() {
               This sample uses a demo shipping rate.
             </div>
 
+            <label className="mb-4 flex cursor-pointer items-start gap-3 rounded-xl border border-[#E9E3DD] bg-[#FDFBF9] p-3 text-xs leading-5 text-[#514B47]">
+              <input
+                type="checkbox"
+                checked={termsAccepted}
+                onChange={(event) => setTermsAccepted(event.target.checked)}
+                className="mt-1 h-4 w-4 shrink-0 accent-[#D71920]"
+                required
+              />
+              <span>
+                I have read and agree to the{" "}
+                <Link href="/terms-and-conditions" target="_blank" className="font-bold text-[#D71920] underline">
+                  Terms &amp; Conditions
+                </Link>{" "}
+                and{" "}
+                <Link href="/return-refund-policy" target="_blank" className="font-bold text-[#D71920] underline">
+                  Return &amp; Refund Policy
+                </Link>{" "}
+                for customised notebook orders.
+              </span>
+            </label>
             <button
               type="button"
               onClick={handlePayment}
-              disabled={!item || paymentLoading}
+              disabled={!item || paymentLoading || !termsAccepted}
               className="min-h-12 w-full rounded-lg bg-[#D71920] px-4 text-sm font-bold text-white transition hover:bg-[#B91620] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {paymentLoading
@@ -1064,10 +1089,6 @@ export default function CheckoutPage() {
                 {paymentMessage}
               </p>
             )}
-            <p className="mt-3 text-center text-[10px] leading-5 text-[#8A817A]">
-              By continuing, you agree to the store&apos;s Terms &amp;
-              Conditions and Privacy Policy.
-            </p>
             <Link
               href="/customize-book"
               className="mt-4 block text-center text-xs font-semibold text-[#D71920] hover:underline"
