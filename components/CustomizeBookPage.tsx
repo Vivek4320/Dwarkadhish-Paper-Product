@@ -1086,6 +1086,92 @@ export default function CustomizeBookPage({
                   ? `Back cover stays fixed with the selected ${category === "birthday" ? "Special Occasions" : "Nature"} template. Click the front cover to upload or change your photo.`
                   : "Both covers are shown as one open notebook. Choose Front or Back above, then upload and adjust that page."}
               </p>
+                        <div
+                          className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3"
+                          aria-label="Product quality and custom order policies"
+                        >
+                          <div className="flex items-start gap-3 rounded-xl border border-[#E9E3DD] bg-[#FDFBF8] p-3">
+                            <span
+                              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EAF5EC] text-[#27834A]"
+                              aria-hidden="true"
+                            >
+                              <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                className="h-5 w-5"
+                                stroke="currentColor"
+                                strokeWidth="1.8"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              >
+                                <path d="m5 12 4 4L19 6" />
+                                <path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z" />
+                              </svg>
+                            </span>
+                            <div>
+                              <p className="text-xs font-bold text-[#302B28]">
+                                High Quality Assurance
+                              </p>
+                              <p className="mt-1 text-[10px] leading-4 text-[#77716E]">
+                                Quality checked before dispatch.
+                              </p>
+                            </div>
+                          </div>
+                          <div className="flex items-start gap-3 rounded-xl border border-[#E9E3DD] bg-[#FDFBF8] p-3">
+                            <span
+                              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FFF2E5] text-[#B66A20]"
+                              aria-hidden="true"
+                            >
+                              <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                className="h-5 w-5"
+                                stroke="currentColor"
+                                strokeWidth="1.8"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              >
+                                <path d="M12 3 20 7v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4Z" />
+                                <path d="m9 9 6 6m0-6-6 6" />
+                              </svg>
+                            </span>
+                            <div>
+                              <p className="text-xs font-bold text-[#302B28]">
+                                Custom Made · Non-Returnable
+                              </p>
+                              <p className="mt-1 text-[10px] leading-4 text-[#77716E]">
+                                No return for change of mind.
+                              </p>
+                            </div>
+                          </div>
+                          <div className="flex items-start gap-3 rounded-xl border border-[#E9E3DD] bg-[#FDFBF8] p-3">
+                            <span
+                              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EAF2FF] text-[#3569B5]"
+                              aria-hidden="true"
+                            >
+                              <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                className="h-5 w-5"
+                                stroke="currentColor"
+                                strokeWidth="1.8"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              >
+                                <path d="M12 3 3 7v5c0 5 3.8 8 9 9 5.2-1 9-4 9-9V7l-9-4Z" />
+                                <path d="M8 12h8m-4-4v8" />
+                              </svg>
+                            </span>
+                            <div>
+                              <p className="text-xs font-bold text-[#302B28]">
+                                Defect / Damage Support
+                              </p>
+                              <p className="mt-1 text-[10px] leading-4 text-[#77716E]">
+                                Eligible issues reviewed for remedy.
+                              </p>
+                            </div>
+                          </div>
+                        </div>
             </div>
           </section>
 
@@ -1290,92 +1376,7 @@ export default function CustomizeBookPage({
               )}
             </div>
 
-            <div
-              className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3"
-              aria-label="Product quality and custom order policies"
-            >
-              <div className="flex items-start gap-3 rounded-xl border border-[#E9E3DD] bg-[#FDFBF8] p-3">
-                <span
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EAF5EC] text-[#27834A]"
-                  aria-hidden="true"
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    className="h-5 w-5"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="m5 12 4 4L19 6" />
-                    <path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z" />
-                  </svg>
-                </span>
-                <div>
-                  <p className="text-xs font-bold text-[#302B28]">
-                    High Quality Assurance
-                  </p>
-                  <p className="mt-1 text-[10px] leading-4 text-[#77716E]">
-                    Quality checked before dispatch.
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3 rounded-xl border border-[#E9E3DD] bg-[#FDFBF8] p-3">
-                <span
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FFF2E5] text-[#B66A20]"
-                  aria-hidden="true"
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    className="h-5 w-5"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M12 3 20 7v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4Z" />
-                    <path d="m9 9 6 6m0-6-6 6" />
-                  </svg>
-                </span>
-                <div>
-                  <p className="text-xs font-bold text-[#302B28]">
-                    Custom Made · Non-Returnable
-                  </p>
-                  <p className="mt-1 text-[10px] leading-4 text-[#77716E]">
-                    No return for change of mind.
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3 rounded-xl border border-[#E9E3DD] bg-[#FDFBF8] p-3">
-                <span
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EAF2FF] text-[#3569B5]"
-                  aria-hidden="true"
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    className="h-5 w-5"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M12 3 3 7v5c0 5 3.8 8 9 9 5.2-1 9-4 9-9V7l-9-4Z" />
-                    <path d="M8 12h8m-4-4v8" />
-                  </svg>
-                </span>
-                <div>
-                  <p className="text-xs font-bold text-[#302B28]">
-                    Defect / Damage Support
-                  </p>
-                  <p className="mt-1 text-[10px] leading-4 text-[#77716E]">
-                    Eligible issues reviewed for remedy.
-                  </p>
-                </div>
-              </div>
-            </div>
+
 
             <button
               type="button"
