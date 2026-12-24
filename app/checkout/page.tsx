@@ -1058,6 +1058,26 @@ export default function CheckoutPage() {
               This sample uses a demo shipping rate.
             </div>
 
+            <div className="mb-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
+              <div className="flex items-center gap-3 rounded-xl border border-[#E5EDE5] bg-[#F7FBF7] p-3">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#E6F4E8] text-[#247A3B]" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8"><path strokeLinecap="round" strokeLinejoin="round" d="m5 12 4 4L19 6"/><path strokeLinecap="round" strokeLinejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+                </span>
+                <span className="min-w-0"><strong className="block text-[11px] font-bold text-[#285B35]">High Quality Assurance</strong><span className="mt-0.5 block text-[10px] leading-4 text-[#657568]">Quality checked before dispatch</span></span>
+              </div>
+              <div className="flex items-center gap-3 rounded-xl border border-[#F0E4D7] bg-[#FFFAF4] p-3">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#F8EBDD] text-[#A66A2C]" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8"><path strokeLinecap="round" strokeLinejoin="round" d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z"/><path strokeLinecap="round" strokeLinejoin="round" d="m4.5 7.8 7.5 4.3 7.5-4.3M12 21v-8.9"/></svg>
+                </span>
+                <span className="min-w-0"><strong className="block text-[11px] font-bold text-[#805225]">Custom Made · Non-Returnable</strong><span className="mt-0.5 block text-[10px] leading-4 text-[#806F5D]">No return for change of mind</span></span>
+              </div>
+              <div className="flex items-center gap-3 rounded-xl border border-[#E1EAF4] bg-[#F6FAFF] p-3">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#E5EFFA] text-[#28649A]" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8"><path strokeLinecap="round" strokeLinejoin="round" d="M12 3 20 6v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-3Z"/><path strokeLinecap="round" strokeLinejoin="round" d="M12 8v5m0 3h.01"/></svg>
+                </span>
+                <span className="min-w-0"><strong className="block text-[11px] font-bold text-[#28577F]">Defect / Damage Support</strong><span className="mt-0.5 block text-[10px] leading-4 text-[#65788A]">Eligible issues reviewed for remedy</span></span>
+              </div>
+            </div>
             <label
               className={`mb-4 flex cursor-pointer items-start gap-3 rounded-xl border ${termsError ? "border-[#D71920] bg-[#FFF2F2]" : "border-[#E9E3DD] bg-[#FDFBF9]"} p-3 text-xs leading-5 text-[#514B47]`}
             >
