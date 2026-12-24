@@ -597,6 +597,7 @@ export default function CheckoutPage() {
   const subtotal = item?.total ?? 0;
   const shipping = item ? 50 : 0;
   const finalAmount = subtotal - couponDiscount + shipping;
+  const customiseHref = `/customize-book/${item?.category ?? "classic"}`;
 
   const applyCoupon = async () => {
     if (!item || !couponInput.trim()) return;
@@ -631,8 +632,8 @@ export default function CheckoutPage() {
       <header className="border-b border-[#E9E3DD] bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-start px-4 py-3 sm:px-8 sm:py-4 lg:px-10">
           <Link
-            href="/customize-book"
-            className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#D71920] bg-white px-4 text-xs font-bold text-[#D71920] transition hover:bg-[#FFF5F4]"
+            href={customiseHref}
+            className="inline-flex items-center gap-2 rounded-full border border-[#e5ded4] bg-white px-4 py-2.5 text-xs font-bold text-[#514c45] shadow-sm transition hover:border-[#d9252b] hover:text-[#d9252b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d9252b] focus-visible:ring-offset-2"
           >
             <span aria-hidden="true">←</span>
             Back to customise

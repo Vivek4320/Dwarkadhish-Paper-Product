@@ -387,7 +387,7 @@ export default function CustomizeBookPage({
           </div>
           <Link
             href="/customize-book"
-            className="mt-5 inline-block text-xs font-semibold text-[#D71920]"
+            className="inline-flex items-center gap-2 rounded-full border border-[#e5ded4] bg-white px-4 py-2.5 text-xs font-bold text-[#514c45] shadow-sm transition hover:border-[#d9252b] hover:text-[#d9252b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d9252b] focus-visible:ring-offset-2"
           >
             ← Back to Categories
           </Link>
@@ -676,7 +676,7 @@ export default function CustomizeBookPage({
         <div className="mx-auto max-w-7xl">
           <Link
             href="/customize-book"
-            className="inline-flex items-center gap-2 rounded-lg border border-[#E9E3DD] px-4 py-2.5 text-sm font-semibold text-[#211F1F] transition hover:border-[#D71920] hover:text-[#D71920]"
+            className="inline-flex items-center gap-2 ml-9 rounded-full border border-[#e5ded4] bg-white px-4 py-2.5 text-xs font-bold text-[#514c45] shadow-sm transition hover:border-[#d9252b] hover:text-[#d9252b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d9252b] focus-visible:ring-offset-2"
           >
             <span aria-hidden="true">←</span> Back to Categories
           </Link>
@@ -713,7 +713,7 @@ export default function CustomizeBookPage({
             </div>
             <Link
               href="/customize-book"
-              className="rounded-lg border border-[#D71920] bg-white px-4 py-2.5 text-xs font-bold text-[#D71920] transition hover:bg-[#FFF5F4]"
+              className="rounded-full border border-[#D71920] bg-white px-4 py-2.5 text-xs font-bold text-[#D71920] transition hover:bg-[#FFF5F4]"
             >
               ← Change category
             </Link>
