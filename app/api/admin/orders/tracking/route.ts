@@ -31,7 +31,7 @@ export async function POST(request: Request) {
       [orderId],
     );
     const result = await query(
-      "UPDATE customer_orders SET tracking_number = $2, status=CASE WHEN $2 IS NOT NULL AND status='processing' THEN 'shipped' ELSE status END, updated_at=now() WHERE id = $1 RETURNING id, tracking_number, status",
+      "UPDATE customer_orders SET tracking_number = $2::text, status=CASE WHEN $2::text IS NOT NULL AND status='processing' THEN 'shipped' ELSE status END, updated_at=now() WHERE id = $1 RETURNING id, tracking_number, status",
       [orderId, trackingNumber || null],
     );
     if (!result.rowCount) {
