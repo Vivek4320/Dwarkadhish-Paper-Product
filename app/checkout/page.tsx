@@ -220,7 +220,7 @@ function Checkout3DBookPreview({ item }: { item: CheckoutItem }) {
 
           {/* Spine */}
           <div
-            className="absolute top-0 h-[300px] w-[14px] overflow-hidden bg-[#7c1818] shadow-[inset_0_0_8px_rgba(0,0,0,0.25)]"
+            className="absolute top-0 h-[300px] w-[14px] overflow-hidden bg-white"
             style={{
               left: "103px",
               transform: "rotateY(-90deg) translateZ(110px)",
@@ -228,14 +228,17 @@ function Checkout3DBookPreview({ item }: { item: CheckoutItem }) {
           >
             <div
               className="pointer-events-none absolute top-0 h-full"
-              style={{
-                width: "10px",
-                left: "103px",
-                transform: "translateX(-50%)",
-              }}
+              style={{ width: "440px", left: "-213px" }}
             >
               <CheckoutBookFaceSpread item={item} />
             </div>
+            <div
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(to right, rgba(0,0,0,0.16), rgba(255,255,255,0.08) 50%, rgba(0,0,0,0.16))",
+              }}
+            />
           </div>
 
           {/* Right Paper Fore-edge */}
@@ -288,11 +291,10 @@ function Checkout3DBookPreview({ item }: { item: CheckoutItem }) {
             key={preset.id}
             type="button"
             onClick={() => setPreset(preset.id, preset.rx, preset.ry)}
-            className={`rounded-lg border px-2.5 py-1.5 text-[11px] font-bold transition ${
-              activePreset === preset.id
-                ? "border-[#D71920] bg-[#FFF2F0] text-[#D71920]"
-                : "border-[#E5DDD3] bg-white text-[#514B47] hover:border-[#D71920] hover:text-[#D71920]"
-            }`}
+            className={`rounded-lg border px-2.5 py-1.5 text-[11px] font-bold transition ${activePreset === preset.id
+              ? "border-[#D71920] bg-[#FFF2F0] text-[#D71920]"
+              : "border-[#E5DDD3] bg-white text-[#514B47] hover:border-[#D71920] hover:text-[#D71920]"
+              }`}
           >
             {preset.label}
           </button>
@@ -303,11 +305,10 @@ function Checkout3DBookPreview({ item }: { item: CheckoutItem }) {
             setActivePreset("");
             setAutoSpin((v) => !v);
           }}
-          className={`rounded-lg border px-2.5 py-1.5 text-[11px] font-bold transition ${
-            autoSpin
-              ? "border-[#D71920] bg-[#FFF2F0] text-[#D71920]"
-              : "border-[#E5DDD3] bg-white text-[#514B47] hover:border-[#D71920] hover:text-[#D71920]"
-          }`}
+          className={`rounded-lg border px-2.5 py-1.5 text-[11px] font-bold transition ${autoSpin
+            ? "border-[#D71920] bg-[#FFF2F0] text-[#D71920]"
+            : "border-[#E5DDD3] bg-white text-[#514B47] hover:border-[#D71920] hover:text-[#D71920]"
+            }`}
         >
           {autoSpin ? "Stop Spin" : "Auto Spin"}
         </button>
@@ -361,8 +362,8 @@ export default function CheckoutPage() {
         if (typeof unitPrice !== "number") return;
         setItem((current) =>
           current &&
-          current.pages === selectedPages &&
-          current.quantity === selectedQuantity
+            current.pages === selectedPages &&
+            current.quantity === selectedQuantity
             ? { ...current, unitPrice, total: unitPrice * selectedQuantity }
             : current,
         );
@@ -626,26 +627,13 @@ export default function CheckoutPage() {
   return (
     <main className="min-h-screen bg-[#F8F6F2] font-[Arial,Helvetica,sans-serif] text-[#211F1F]">
       <header className="border-b border-[#E9E3DD] bg-white">
-        <div className="mx-auto flex min-h-[76px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
-          <Link
-            href="/"
-            aria-label="Dwarkadhish Paper Products home"
-            className="flex h-12 w-40 items-center"
-          >
-            <Image
-              src="/Logo.png"
-              alt="Dwarkadhish Paper Products"
-              width={340}
-              height={276}
-              priority
-              className="h-full w-auto max-w-full object-contain"
-            />
-          </Link>
+        <div className="mx-auto flex max-w-7xl items-center justify-start px-4 py-3 sm:px-8 sm:py-4 lg:px-10">
           <Link
             href="/customize-book"
-            className="text-xs font-semibold text-[#D71920] hover:underline"
+            className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#D71920] bg-white px-4 text-xs font-bold text-[#D71920] transition hover:bg-[#FFF5F4]"
           >
-            ← Back to customise
+            <span aria-hidden="true">←</span>
+            Back to customise
           </Link>
         </div>
       </header>
@@ -807,10 +795,10 @@ export default function CheckoutPage() {
                               .toLowerCase()
                               .includes(districtSearch.trim().toLowerCase()),
                         ) && (
-                        <p className="px-3 py-2 text-sm font-normal text-[#77716E]">
-                          No matching district found.
-                        </p>
-                      )}
+                          <p className="px-3 py-2 text-sm font-normal text-[#77716E]">
+                            No matching district found.
+                          </p>
+                        )}
                     </div>
                   )}
                 </div>
@@ -876,10 +864,10 @@ export default function CheckoutPage() {
                             .toLowerCase()
                             .includes(stateSearch.trim().toLowerCase()),
                       ) && (
-                        <p className="px-3 py-2 text-sm font-normal text-[#77716E]">
-                          No matching state found.
-                        </p>
-                      )}
+                          <p className="px-3 py-2 text-sm font-normal text-[#77716E]">
+                            No matching state found.
+                          </p>
+                        )}
                     </div>
                   )}
                 </div>
@@ -1112,22 +1100,20 @@ export default function CheckoutPage() {
                   <button
                     type="button"
                     onClick={() => setPreviewMode("3d")}
-                    className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${
-                      previewMode === "3d"
-                        ? "bg-[#D71920] text-white shadow-sm"
-                        : "text-[#6E6966]"
-                    }`}
+                    className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${previewMode === "3d"
+                      ? "bg-[#D71920] text-white shadow-sm"
+                      : "text-[#6E6966]"
+                      }`}
                   >
                     3D Preview
                   </button>
                   <button
                     type="button"
                     onClick={() => setPreviewMode("2d")}
-                    className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${
-                      previewMode === "2d"
-                        ? "bg-[#D71920] text-white shadow-sm"
-                        : "text-[#6E6966]"
-                    }`}
+                    className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${previewMode === "2d"
+                      ? "bg-[#D71920] text-white shadow-sm"
+                      : "text-[#6E6966]"
+                      }`}
                   >
                     Flat Spread
                   </button>
