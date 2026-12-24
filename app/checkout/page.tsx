@@ -1058,13 +1058,17 @@ export default function CheckoutPage() {
               This sample uses a demo shipping rate.
             </div>
 
-            <label className={`mb-4 flex cursor-pointer items-start gap-3 rounded-xl border ${termsError ? "border-[#D71920] bg-[#FFF2F2]" : "border-[#E9E3DD] bg-[#FDFBF9]"} p-3 text-xs leading-5 text-[#514B47]`}>
+            <label
+              className={`mb-4 flex cursor-pointer items-start gap-3 rounded-xl border ${termsError ? "border-[#D71920] bg-[#FFF2F2]" : "border-[#E9E3DD] bg-[#FDFBF9]"} p-3 text-xs leading-5 text-[#514B47]`}
+            >
               <input
                 id="checkout-terms-checkbox"
                 type="checkbox"
                 checked={termsAccepted}
                 aria-invalid={termsError}
-                aria-describedby={termsError ? "checkout-terms-error" : undefined}
+                aria-describedby={
+                  termsError ? "checkout-terms-error" : undefined
+                }
                 onChange={(event) => {
                   setTermsAccepted(event.target.checked);
                   if (event.target.checked) setTermsError(false);
@@ -1093,8 +1097,13 @@ export default function CheckoutPage() {
               </span>
             </label>
             {termsError && (
-              <p id="checkout-terms-error" role="alert" className="-mt-2 mb-4 text-xs font-semibold text-[#D71920]">
-                Please tick this checkbox to agree to the Terms &amp; Conditions and Return &amp; Refund Policy before continuing to payment.
+              <p
+                id="checkout-terms-error"
+                role="alert"
+                className="-mt-2 mb-4 text-xs font-semibold text-[#D71920]"
+              >
+                Please tick this checkbox to agree to the Terms &amp; Conditions
+                and Return &amp; Refund Policy before continuing to payment.
               </p>
             )}
             <button
