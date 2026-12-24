@@ -225,11 +225,11 @@ function OverlaySpreadPreview({
               ＋ Upload front photo
             </span>
             <span className="hidden text-[9px] text-[#8A817A] sm:block">
-              JPG, PNG or WEBP (max 5 MB)
+              JPG or PNG only (max 3 MB)
             </span>
             <input
               type="file"
-              accept="image/jpeg,image/png,image/webp"
+              accept=".jpg,.png"
               onChange={onPickFrontPhoto}
               className="sr-only"
             />
@@ -265,7 +265,7 @@ function OverlaySpreadPreview({
             Change
             <input
               type="file"
-              accept="image/jpeg,image/png,image/webp"
+              accept=".jpg,.png"
               onChange={onPickFrontPhoto}
               className="sr-only"
             />
@@ -485,27 +485,44 @@ export default function CustomizeBookPage({
     setMessage("");
   }
 
-  function handleUpload(
+    async function handleUpload(
     event: ChangeEvent<HTMLInputElement>,
     side: "front" | "back",
   ) {
-    if (isOverlayCategory && side === "back") {
-      event.target.value = "";
+    const input = event.target;
+    const file = input.files?.[0];
+    input.value = "";
+    if (!file || (isOverlayCategory && side === "back")) return;
+
+    function reject(text: string) {
+      setMessage(text);
+      window.alert(text);
+    }
+
+    // File na naam nu extension ane andar no data banne check
+    const extension = file.name.split(".").pop()?.toLowerCase();
+    const bytes = new Uint8Array(await file.slice(0, 4).arrayBuffer());
+    const isJpg =
+      extension === "jpg" &&
+      bytes[0] === 0xff &&
+      bytes[1] === 0xd8 &&
+      bytes[2] === 0xff;
+    const isPng =
+      extension === "png" &&
+      bytes[0] === 0x89 &&
+      bytes[1] === 0x50 &&
+      bytes[2] === 0x4e &&
+      bytes[3] === 0x47;
+
+    if (!isJpg && !isPng) {
+      reject("Only JPG and PNG images are allowed.");
+      return;
+    }
+    if (file.size > 3 * 1024 * 1024) {
+      reject("The selected image must be 3 MB or smaller.");
       return;
     }
 
-    const file = event.target.files?.[0];
-    if (!file) return;
-    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-      setMessage("Please choose a JPG, PNG or WEBP image.");
-      event.target.value = "";
-      return;
-    }
-    if (file.size > 5 * 1024 * 1024) {
-      setMessage("The selected image must be 5 MB or smaller.");
-      event.target.value = "";
-      return;
-    }
     const reader = new FileReader();
     reader.onload = () => {
       const image = typeof reader.result === "string" ? reader.result : null;
@@ -525,7 +542,6 @@ export default function CustomizeBookPage({
       );
     };
     reader.readAsDataURL(file);
-    event.target.value = "";
   }
 
   function removeImage(side: "front" | "back") {
@@ -816,11 +832,11 @@ export default function CustomizeBookPage({
                               ＋ Upload back photo
                             </span>
                             <span className="hidden rounded bg-white/80 px-1.5 py-0.5 text-[9px] text-[#8A817A] sm:block">
-                              JPG, PNG or WEBP (max 5 MB)
+                              JPG or PNG only (max 3 MB)
                             </span>
                             <input
                               type="file"
-                              accept="image/jpeg,image/png,image/webp"
+                              accept=".jpg,.png"
                               onChange={(event) => {
                                 setActiveCover("back");
                                 handleUpload(event, "back");
@@ -835,7 +851,7 @@ export default function CustomizeBookPage({
                             Change
                             <input
                               type="file"
-                              accept="image/jpeg,image/png,image/webp"
+                              accept=".jpg,.png"
                               onChange={(event) => {
                                 setActiveCover("back");
                                 handleUpload(event, "back");
@@ -866,11 +882,11 @@ export default function CustomizeBookPage({
                               ＋ Upload front photo
                             </span>
                             <span className="rounded bg-white/80 px-1.5 py-0.5 text-[9px] text-[#8A817A]">
-                              JPG, PNG or WEBP (max 5 MB)
+                              JPG or PNG only (max 3 MB)
                             </span>
                             <input
                               type="file"
-                              accept="image/jpeg,image/png,image/webp"
+                              accept=".jpg,.png"
                               onChange={(event) => {
                                 setActiveCover("front");
                                 handleUpload(event, "front");
@@ -885,7 +901,7 @@ export default function CustomizeBookPage({
                             Change
                             <input
                               type="file"
-                              accept="image/jpeg,image/png,image/webp"
+                              accept=".jpg,.png"
                               onChange={(event) => {
                                 setActiveCover("front");
                                 handleUpload(event, "front");

@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { clearFieldError, validateForm } from "../lib/validation";
 
 const INQUIRY_TOPICS = [
   { id: "custom", label: "Custom Order (10+ Books)", icon: "check" as const },
@@ -126,6 +127,10 @@ export default function ContactPage() {
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (!validateForm(e.currentTarget)) {
+      e.currentTarget.reportValidity();
+      return;
+    }
     const name = fullName.trim() || "there";
     const lines = [
       "*New Inquiry — Dwarkadhish Paper Products*",
@@ -247,7 +252,7 @@ export default function ContactPage() {
                 </p>
               </div>
 
-              <form onSubmit={handleSubmit} className="space-y-6">
+              <form onSubmit={handleSubmit} onInput={clearFieldError} className="space-y-6">
                 {/* Inquiry Type Selector */}
                 <div>
                   <span className="mb-2.5 block text-sm font-semibold text-[#211F1F]">

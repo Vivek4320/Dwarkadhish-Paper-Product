@@ -1,6 +1,4 @@
 "use client";
-
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -9,6 +7,7 @@ import BookCoverSpread from "../../components/BookCoverSpread";
 import type { PhotoFitMode } from "../../lib/templates";
 import indiaLocations from "../../lib/india-states-districts.json";
 import { PointerEvent as ReactPointerEvent, useRef } from "react";
+import { clearFieldError, validateForm } from "../../lib/validation";
 
 type RazorpayPaymentResponse = {
   razorpay_payment_id: string;
@@ -406,6 +405,7 @@ export default function CheckoutPage() {
     const detailsForm = document.getElementById(
       "checkout-details",
     ) as HTMLFormElement | null;
+    if (detailsForm) validateForm(detailsForm);
     if (!detailsForm || !detailsForm.reportValidity()) {
       setPaymentMessage(
         "Please complete all required contact and delivery details before placing your order.",
@@ -656,7 +656,7 @@ export default function CheckoutPage() {
         </div>
 
         <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_390px]">
-          <form id="checkout-details" className="space-y-6">
+          <form id="checkout-details" className="space-y-6" onInput={clearFieldError}>
             <div className="rounded-2xl border border-[#E9E3DD] bg-white p-5 shadow-sm sm:p-7">
               <div className="mb-6 flex items-center gap-3">
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FFF0F0] text-sm font-bold text-[#D71920]">
