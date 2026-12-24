@@ -485,6 +485,7 @@ export default function CheckoutPage() {
           item: orderItem,
           couponCode: appliedCoupon,
           idempotencyKey,
+          termsAccepted,
         }),
       });
       const orderData = await orderResponse.json();
