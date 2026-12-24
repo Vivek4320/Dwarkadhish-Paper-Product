@@ -128,6 +128,7 @@ function OverlaySpreadPreview({
   onPickFrontPhoto,
   onRemoveFrontPhoto,
   onChangeFrontPhotoPosition,
+  imageAccept = ".jpg,.jpeg,.png",
 }: {
   template: OverlayTemplate;
   uploadedImage?: string | null;
@@ -138,6 +139,7 @@ function OverlaySpreadPreview({
   onPickFrontPhoto?: (event: ChangeEvent<HTMLInputElement>) => void;
   onRemoveFrontPhoto?: () => void;
   onChangeFrontPhotoPosition?: (pos: { x: number; y: number }) => void;
+  imageAccept?: string;
 }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const dragRef = useRef<{
@@ -958,6 +960,7 @@ export default function CustomizeBookPage({
                   <OverlaySpreadPreview
                     template={selectedOverlayTemplate}
                     uploadedImage={uploadedImage}
+                    imageAccept={imageAccept}
                     frontZoom={frontZoom}
                     frontPhotoFit={frontPhotoFit}
                     frontPhotoPosition={frontPhotoPosition}
