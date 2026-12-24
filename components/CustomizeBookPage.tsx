@@ -692,7 +692,7 @@ export default function CustomizeBookPage({
         <div className="mx-auto max-w-7xl">
           <Link
             href="/customize-book"
-            className="inline-flex items-center gap-2 rounded-full border border-[#e5ded4] bg-white px-4 py-2.5 text-xs font-bold text-[#514c45] shadow-sm transition hover:border-[#d9252b] hover:text-[#d9252b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d9252b] focus-visible:ring-offset-2"
+            className="inline-flex items-center gap-2 md:ml-9 rounded-full border border-[#e5ded4] bg-white px-4 py-2.5 text-xs font-bold text-[#514c45] shadow-sm transition hover:border-[#d9252b] hover:text-[#d9252b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d9252b] focus-visible:ring-offset-2"
           >
             <span aria-hidden="true">←</span> Back to Categories
           </Link>
