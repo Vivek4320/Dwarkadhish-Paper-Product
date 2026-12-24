@@ -512,12 +512,12 @@ export default function OrdersPage() {
                       </button>
                     </div>
                     <a
-                      href="https://www.indiapost.gov.in/"
+                      href="https://www.indiapost.gov.in/track-result/article-number/"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="mt-3 inline-flex items-center gap-2 rounded-lg bg-[#D71920] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#B9151B]"
                     >
-                      Track Your Order
+                      Track Your Order on India Post
                       <span aria-hidden="true">↗</span>
                     </a>
                   </div>
