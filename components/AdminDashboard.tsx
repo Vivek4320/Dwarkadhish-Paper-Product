@@ -219,7 +219,12 @@ export default function AdminDashboard({
         <header className="sticky top-0 z-20 flex h-[62px] items-center justify-between gap-3 border-b border-[#eaeaea] bg-white px-4 sm:px-7">
           <div
             className="sticky top-0 z-20 border-b border-[#eaeaea] bg-white px-3 py-2.5 sm:px-7"
-            style={{ display: "flex", flexWrap: "nowrap", alignItems: "center", gap: 8 }}
+            style={{
+              display: "flex",
+              flexWrap: "nowrap",
+              alignItems: "center",
+              gap: 8,
+            }}
           >
             <button
               type="button"
@@ -232,9 +237,18 @@ export default function AdminDashboard({
 
             <div
               className="h-10 rounded-lg border border-[#e4e4e4] px-3 text-[#777]"
-              style={{ display: "flex", alignItems: "center", gap: 8, flex: "1 1 0%", minWidth: 0, maxWidth: 450 }}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 8,
+                flex: "1 1 0%",
+                minWidth: 0,
+                maxWidth: 450,
+              }}
             >
-              <span aria-hidden="true" className="shrink-0 text-xl">⌕</span>
+              <span aria-hidden="true" className="shrink-0 text-xl">
+                ⌕
+              </span>
               <input
                 type="search"
                 aria-label="Search orders"
@@ -257,7 +271,9 @@ export default function AdminDashboard({
             </div>
 
             <div className="ml-auto flex shrink-0 items-center gap-3">
-              <span className="hidden text-xs text-[#777] sm:inline">Admin</span>
+              <span className="hidden text-xs text-[#777] sm:inline">
+                Admin
+              </span>
               <button
                 type="button"
                 onClick={() => void signOut({ redirectUrl: "/" })}
