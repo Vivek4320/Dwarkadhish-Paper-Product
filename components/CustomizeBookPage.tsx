@@ -225,7 +225,7 @@ function OverlaySpreadPreview({
               ＋ Upload front photo
             </span>
             <span className="hidden text-[9px] text-[#8A817A] sm:block">
-              JPG or PNG only (max 3 MB)
+              JPG or PNG only (max 5 MB)
             </span>
             <input
               type="file"
@@ -832,7 +832,7 @@ export default function CustomizeBookPage({
                               ＋ Upload back photo
                             </span>
                             <span className="hidden rounded bg-white/80 px-1.5 py-0.5 text-[9px] text-[#8A817A] sm:block">
-                              JPG or PNG only (max 3 MB)
+                              JPG or PNG only (max 5 MB)
                             </span>
                             <input
                               type="file"
@@ -882,7 +882,7 @@ export default function CustomizeBookPage({
                               ＋ Upload front photo
                             </span>
                             <span className="rounded bg-white/80 px-1.5 py-0.5 text-[9px] text-[#8A817A]">
-                              JPG or PNG only (max 3 MB)
+                              JPG or PNG only (max 5 MB)
                             </span>
                             <input
                               type="file"

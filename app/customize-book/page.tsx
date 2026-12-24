@@ -103,7 +103,7 @@ export default function CustomizeBookCategoriesPage() {
             <Link
               key={category.id}
               href={`/customize-book/${category.id}`}
-              className="group mx-auto flex aspect-square w-full max-w-[340px] flex-col overflow-hidden rounded-2xl border border-[#e5ded4] bg-white shadow-[0_5px_18px_rgba(33,31,31,0.045)] transition duration-300 hover:-translate-y-1 hover:border-[#d4a84a] hover:shadow-[0_18px_40px_rgba(33,31,31,0.11)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d9252b] focus-visible:ring-offset-4 md:max-w-none"
+              className="group mx-auto flex aspect-square w-full max-w-[340px] flex-col overflow-hidden rounded-2xl border border-[#e ded4] bg-white shadow-[0_5px_18px_rgba(33,31,31,0.045)] transition duration-300 hover:-translate-y-1 hover:border-[#d4a84a] hover:shadow-[0_18px_40px_rgba(33,31,31,0.11)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d9252b] focus-visible:ring-offset-4 md:max-w-none"
             >
               <div className="relative min-h-0 flex-1">
                 <CategoryArtwork theme={category.theme} />
