@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { redirect } from "next/navigation";
 import { getAdminAccess } from "../../lib/admin-access";
+import AdminBottomNav from "../../components/AdminBottomNav";
 
 export const instant = false;
 
@@ -12,5 +13,10 @@ export default async function AdminLayout({
   const access = await getAdminAccess();
   if (!access.authenticated) redirect("/sign-in?redirect_url=%2Fadmin");
   if (!access.isAdmin) redirect("/");
-  return children;
+  return (
+    <>
+      {children}
+      <AdminBottomNav />
+    </>
+  );
 }
