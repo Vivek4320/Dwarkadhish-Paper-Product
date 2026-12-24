@@ -512,7 +512,7 @@ export default function OrdersPage() {
                       </button>
                     </div>
                     <a
-                      href="https://www.indiapost.gov.in/track-result/article-number/"
+                      href={`https://www.indiapost.gov.in/track-result/article-number/${encodeURIComponent(o.tracking_number)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="mt-3 inline-flex items-center gap-2 rounded-lg bg-[#D71920] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#B9151B]"
