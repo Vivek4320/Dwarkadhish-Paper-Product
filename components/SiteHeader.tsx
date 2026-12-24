@@ -1,20 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { UserButton } from "@clerk/nextjs";
+import { UserButton, useUser } from "@clerk/nextjs";
 import Link from "next/link";
 import CartLink from "./CartLink";
 import { navItems } from "./site-data";
 
 type SiteHeaderProps = {
-  isSignedIn: boolean;
   showAnnouncement?: boolean;
 };
 
 export default function SiteHeader({
-  isSignedIn,
   showAnnouncement = false,
 }: SiteHeaderProps) {
+  const { isSignedIn } = useUser();
   const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
