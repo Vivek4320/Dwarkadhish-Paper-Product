@@ -424,8 +424,12 @@ export default function AdminOrderDesignDownload({
         quality: 0.98,
       });
 
+      const stampedBytes = setJpegDpi(jpegBytes, PRINT_DPI);
+      const blobBuffer = new ArrayBuffer(stampedBytes.byteLength);
+      new Uint8Array(blobBuffer).set(stampedBytes);
+
       triggerDownload(
-        new Blob([setJpegDpi(jpegBytes, PRINT_DPI)], { type: "image/jpeg" }),
+        new Blob([blobBuffer], { type: "image/jpeg" }),
         `Dwarkadhish-Order-${order.id.slice(0, 8)}-43x29.5cm-300DPI.jpg`,
       );
     } catch (error) {
