@@ -493,7 +493,7 @@ export default function AboutPage() {
             <div className="lg:col-span-4">
               <div className="overflow-hidden rounded-xl bg-[#F5F2ED]">
                 <img
-                  src="/About%20Image/founder.webp"
+                  src="/About%20Image/CEO.png"
                   alt="Founder and CEO of Dwarkadhish Paper Products"
                   className="aspect-[4/5] w-full object-cover object-top"
                 />
