@@ -282,7 +282,7 @@ export default function AboutPage() {
 
         {/* High-Contrast Dark Metrics Band */}
         <section className="bg-[#211F1F] text-white">
-          <div className="mx-auto grid max-w-3xl grid-cols-2 gap-5 px-4 py-8 sm:gap-8 sm:px-6 sm:py-12">
+          <div className="mx-auto flex max-w-3xl flex-wrap gap-x-4 gap-y-8 px-4 py-8 sm:px-6 sm:py-12 [&>div]:w-[calc(50%-0.5rem)]">
             <div className="flex flex-col gap-1 border-l-2 border-[#D71920] pl-4">
               <span className="text-2xl font-extrabold text-white tabular-nums sm:text-3xl">
                 5+ Years
