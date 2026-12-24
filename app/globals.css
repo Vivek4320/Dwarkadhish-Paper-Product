@@ -3936,3 +3936,20 @@ button {
     min-height: 0;
   }
 }
+
+@layer base {
+  button,
+  [role="button"],
+  a[class*="rounded"],
+  label:has(input[type="file"]) {
+    transition: scale 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:not(:disabled):active,
+  [role="button"]:active,
+  a[class*="rounded"]:active,
+  label:has(input[type="file"]):active {
+    scale: 0.95;
+  }
+}

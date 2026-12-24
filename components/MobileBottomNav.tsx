@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { useEffect } from "react";
 
 const items = [
   { href: "/", label: "Home", icon: "⌂" },
@@ -14,6 +15,11 @@ const HIDDEN_PREFIXES = ["/admin", "/checkout", "/sign-in", "/sign-up"];
 
 export default function MobileBottomNav() {
   const pathname = usePathname();
+  useEffect(() => {
+    const noop = () => { };
+    document.addEventListener("touchstart", noop, { passive: true });
+    return () => document.removeEventListener("touchstart", noop);
+  }, []);
   if (HIDDEN_PREFIXES.some((prefix) => pathname.startsWith(prefix)))
     return null;
 
