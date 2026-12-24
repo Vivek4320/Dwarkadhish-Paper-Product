@@ -83,6 +83,9 @@ function statusStyle(status: string) {
   return "bg-rose-50 text-rose-700";
 }
 
+const cell =
+  "block min-w-0 px-3 py-2 before:mb-1 before:block before:text-[10px] before:font-semibold before:text-[#999] before:content-[attr(data-label)] md:table-cell md:py-4 md:before:hidden";
+
 export default function AdminDashboard({
   orders,
   totalOrders,
@@ -147,7 +150,7 @@ export default function AdminDashboard({
   return (
     <div className="min-h-screen bg-[#f7f7f7] text-[#171717]">
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-[238px] flex-col border-r border-[#eee5d8] bg-[#fffdf9] px-3 py-5 text-[#211f1f] shadow-[8px_0_30px_rgba(33,31,31,0.04)] transition-transform lg:translate-x-0 ${menuOpen ? "translate-x-0" : "-translate-x-full"}`}
+        className={`fixed inset-y-0 left-0 z-40 flex w-[238px] flex-col overflow-y-auto border-r border-[#eee5d8] bg-[#fffdf9] px-3 py-5 text-[#211f1f] shadow-[8px_0_30px_rgba(33,31,31,0.04)] transition-transform lg:translate-x-0 ${menuOpen ? "translate-x-0" : "-translate-x-full"}`}
       >
         <Link
           href="/admin"
@@ -161,7 +164,7 @@ export default function AdminDashboard({
               width={180}
               height={180}
               priority
-              className="h-[130px] w-[130px] object-contain"
+              className="h-[88px] w-[88px] object-contain"
             />
           </span>
         </Link>
@@ -228,7 +231,7 @@ export default function AdminDashboard({
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Search orders, products, customers..."
-                className="w-full bg-transparent text-xs outline-none placeholder:text-[#aaa]"
+                className="w-full min-w-0 bg-transparent text-base outline-none placeholder:text-[#aaa] sm:text-xs"
               />
             </label>
           </div>
@@ -285,7 +288,7 @@ export default function AdminDashboard({
             </div>
           )}
 
-          <section className="mt-7 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <section className="mt-5 grid grid-cols-2 gap-3 sm:mt-7 xl:grid-cols-4">
             <article className="rounded-xl border border-[#f9e8e8] bg-gradient-to-br from-[#fff0f0] to-white p-5">
               <p className="text-xs text-[#555]">Total Orders</p>
               <p className="mt-2 text-3xl font-bold">
@@ -400,95 +403,61 @@ export default function AdminDashboard({
                 View All →
               </Link>
             </div>
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[720px] border-collapse text-left text-xs">
-                <thead className="bg-[#f6f6f6] text-[#666]">
+            <div className="md:overflow-x-auto">
+              <table className="block w-full border-collapse text-left text-xs md:table md:min-w-[900px]">
+                <thead className="hidden bg-[#f6f6f6] text-[#666] md:table-header-group">
                   <tr>
-                    {[
-                      "Order ID",
-                      "Customer",
-                      "Product",
-                      "Amount",
-                      "Status",
-                      "Order Actions",
-                      "Date",
-                      "Design File",
-                      "Shipment Tracking",
-                    ].map((heading) => (
-                      <th key={heading} className="px-3 py-3 font-semibold">
-                        {heading}
-                      </th>
+                    {["Order ID", "Customer", "Product", "Amount", "Status", "Order Actions", "Date", "Design File", "Shipment Tracking"].map((heading) => (
+                      <th key={heading} className="px-3 py-3 font-semibold">{heading}</th>
                     ))}
                   </tr>
                 </thead>
-                <tbody>
+                <tbody className="block space-y-3 md:table-row-group">
                   {filteredOrders.slice(0, 8).map((order) => (
-                    <tr
-                      key={order.id}
-                      className="border-b border-[#f0f0f0] last:border-0"
-                    >
-                      <td className="px-3 py-4 font-semibold text-[#333]">
+                    <tr key={order.id} className="grid grid-cols-2 rounded-xl border border-[#eee] py-1 md:table-row md:rounded-none md:border-x-0 md:border-t-0">
+                      <td data-label="Order ID" className={`${cell} font-semibold text-[#333]`}>
                         #{order.id.slice(0, 8).toUpperCase()}
                       </td>
-                      <td className="px-3 py-4">
-                        <div className="font-medium">
-                          {order.customer?.fullName || "Customer"}
-                        </div>
-                        <div className="mt-1 text-[10px] text-[#888]">
+                      <td data-label="Date" className={`${cell} text-[#666] md:order-none`}>
+                        {dateLabel(order.created_at)}
+                      </td>
+                      <td data-label="Customer" className={`${cell} break-words`}>
+                        <div className="font-medium">{order.customer?.fullName || "Customer"}</div>
+                        <div className="mt-1 break-all text-[10px] text-[#888]">
                           {order.customer?.email || order.customer?.phone || ""}
                         </div>
                       </td>
-                      <td className="px-3 py-4">
+                      <td data-label="Product" className={cell}>
                         {order.item?.templateName || "Custom Notebook"}
                         <div className="mt-1 text-[10px] text-[#888]">
-                          {order.item?.category === "nature"
-                            ? "Nature"
-                            : order.item?.category === "birthday"
-                              ? "Birthday"
-                              : "Classic"}
+                          {order.item?.category === "nature" ? "Nature" : order.item?.category === "birthday" ? "Birthday" : "Classic"}
                           {" · "}
                           {order.item?.quantity || 1} item(s)
                         </div>
                       </td>
-                      <td className="px-3 py-4 font-semibold">
+                      <td data-label="Amount" className={`${cell} font-semibold`}>
                         {money(order.amount_paise, order.currency)}
                       </td>
-                      <td className="px-3 py-4">
-                        <span
-                          className={`inline-flex rounded-md px-2 py-1 text-[10px] font-semibold capitalize ${statusStyle(order.status)}`}
-                        >
+                      <td data-label="Status" className={cell}>
+                        <span className={`inline-flex rounded-md px-2 py-1 text-[10px] font-semibold capitalize ${statusStyle(order.status)}`}>
                           {order.status}
                         </span>
                       </td>
-                      <td className="px-3 py-4">
-                        <AdminOrderStatus
-                          orderId={order.id}
-                          status={order.status}
-                        />
+                      <td data-label="Order Actions" className={`${cell} col-span-2`}>
+                        <AdminOrderStatus orderId={order.id} status={order.status} />
                       </td>
-                      <td className="px-3 py-4 text-[#666]">
-                        {dateLabel(order.created_at)}
-                      </td>
-                      <td className="px-3 py-4">
+                      <td data-label="Design File" className={`${cell} col-span-2`}>
                         <AdminOrderDesignDownload order={order} />
                       </td>
-                      <td className="px-3 py-4">
-                        <AdminTrackingEditor
-                          orderId={order.id}
-                          initialTrackingNumber={order.tracking_number}
-                        />
+                      <td data-label="Shipment Tracking" className={`${cell} col-span-2`}>
+                        <AdminTrackingEditor orderId={order.id} initialTrackingNumber={order.tracking_number} />
                       </td>
                     </tr>
                   ))}
                   {filteredOrders.length === 0 && (
-                    <tr>
-                      <td
-                        colSpan={9}
-                        className="px-3 py-10 text-center text-[#888]"
-                      >
-                        {search
-                          ? "No matching orders found."
-                          : "No orders have been recorded yet."}
+                    <tr className="block md:table-row">
+                      <td colSpan={9} className="block px-3 py-10 text-center text-[#888] md:table-cell">
+                        {search ? "No matching orders found." : "No orders have been recorded yet."}
                       </td>
                     </tr>
                   )}
