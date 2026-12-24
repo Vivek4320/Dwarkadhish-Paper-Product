@@ -625,10 +625,6 @@ export default function CheckoutPage() {
 
   return (
     <main className="min-h-screen bg-[#F8F6F2] font-[Arial,Helvetica,sans-serif] text-[#211F1F]">
-      <div className="bg-[#211F1F] px-5 py-2 text-center text-[10px] font-semibold tracking-[0.16em] text-[#D4A84A]">
-        DWARKADHISH PAPER PRODUCTS · SECURE CHECKOUT
-      </div>
-
       <header className="border-b border-[#E9E3DD] bg-white">
         <div className="mx-auto flex min-h-[76px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
           <Link
@@ -637,7 +633,7 @@ export default function CheckoutPage() {
             className="flex h-12 w-40 items-center"
           >
             <Image
-              src="/Main-Logo.png"
+              src="/Logo.png"
               alt="Dwarkadhish Paper Products"
               width={340}
               height={276}
@@ -1228,10 +1224,6 @@ export default function CheckoutPage() {
           </section>
         </div>
       )}
-
-      <footer className="bg-[#211F1F] px-5 py-8 text-center text-[10px] tracking-wider text-[#D4A84A]">
-        DWARKADHISH PAPER PRODUCTS · JAMNAGAR, GUJARAT
-      </footer>
     </main>
   );
 }
