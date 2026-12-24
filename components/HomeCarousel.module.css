@@ -14,9 +14,11 @@
   inset: -80% -30%;
   pointer-events: none;
   opacity: 0.26;
-  background: repeating-conic-gradient(from -8deg at 50% 50%,
-      rgba(255, 255, 255, 0.7) 0deg 2deg,
-      transparent 2deg 13deg);
+  background: repeating-conic-gradient(
+    from -8deg at 50% 50%,
+    rgba(255, 255, 255, 0.7) 0deg 2deg,
+    transparent 2deg 13deg
+  );
   animation: hero-rays 45s linear infinite;
 }
 
@@ -30,28 +32,34 @@
 
 .bg0 {
   background:
-    radial-gradient(ellipse at 50% 46%,
+    radial-gradient(
+      ellipse at 50% 46%,
       rgba(255, 255, 255, 0.85) 0%,
       rgba(255, 255, 255, 0.2) 48%,
-      transparent 74%),
+      transparent 74%
+    ),
     linear-gradient(180deg, #fff7cf 0%, #ffe892 55%, #ffd34f 100%);
 }
 
 .bg1 {
   background:
-    radial-gradient(ellipse at 50% 46%,
+    radial-gradient(
+      ellipse at 50% 46%,
       rgba(255, 255, 255, 0.88) 0%,
       rgba(255, 255, 255, 0.2) 48%,
-      transparent 74%),
+      transparent 74%
+    ),
     linear-gradient(180deg, #c4edff 0%, #8bd8f8 55%, #39b8eb 100%);
 }
 
 .bg2 {
   background:
-    radial-gradient(ellipse at 50% 46%,
+    radial-gradient(
+      ellipse at 50% 46%,
       rgba(255, 255, 255, 0.85) 0%,
       rgba(255, 255, 255, 0.2) 48%,
-      transparent 74%),
+      transparent 74%
+    ),
     linear-gradient(180deg, #d9f7f2 0%, #9fe4dd 55%, #52c8c3 100%);
 }
 
@@ -254,7 +262,6 @@
 }
 
 @keyframes hero-image-float {
-
   0%,
   100% {
     translate: 0 0;
@@ -366,7 +373,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   .hero::before,
   .letter,
   .copy p,
