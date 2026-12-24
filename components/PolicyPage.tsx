@@ -97,8 +97,16 @@ const policies = {
         "An order is subject to successful payment verification and our confirmation. Prices, availability, specifications, delivery charges and any applicable taxes should be confirmed at checkout or with our team before purchase. Payments are processed by Razorpay.",
       ],
       [
-        "Delivery, cancellation and returns",
-        "Delivery estimates and applicable shipping charges will be communicated during the order process or by our team. Custom-made products may require special handling. Please review our Shipping Policy and Return & Refund Policy and contact us before confirming an order if you have questions.",
+        "Customised notebook quality assurance",
+        "Each customised notebook is checked for production and printing quality before dispatch. Colours and print appearance may vary slightly from the on-screen preview because of screen settings and production processes. If your delivered notebook has a manufacturing defect or is materially different from the confirmed design, contact us with your order reference and supporting photographs so our team can review it and arrange an appropriate resolution in accordance with applicable law.",
+      ],
+      [
+        "Customised notebook returns",
+        "Because a customised notebook is made using the customer's selected specifications, uploaded artwork and personalisation, it cannot be returned or exchanged simply because of a change of mind, a preference change, or an error in content or artwork supplied or approved by the customer. This does not limit rights or remedies available under applicable consumer law for defective, damaged or incorrectly supplied products.",
+      ],
+      [
+        "Customised notebook refunds",
+        "A refund is not normally available for a correctly produced customised notebook where the product matches the order details approved by the customer. If a product is defective, damaged in transit or materially different from the confirmed order, contact us promptly. Each request will be reviewed and any eligible refund or replacement will be handled in accordance with applicable law and the circumstances of the order.",
       ],
       [
         "Intellectual property",
@@ -128,16 +136,16 @@ const policies = {
         "If an item arrives damaged, defective or different from the confirmed order, contact us at info@dwarkadhishpaper.in with your order reference, a description of the issue and clear supporting photographs as soon as reasonably possible.",
       ],
       [
-        "Customised products",
-        "Products made to a customer's submitted design or specifications may not be suitable for resale. Any return, replacement or refund request for a customised item will be reviewed based on the issue, the confirmed order details and applicable law.",
+        "Return policy for customised notebooks",
+        "Customised notebooks are produced according to the customer's selected template, page count, quantity, text and uploaded artwork. For this reason, returns or exchanges are not accepted for change of mind, preference changes, or customer-provided spelling, design or artwork errors once the order has been confirmed. If the notebook arrives damaged, has a manufacturing defect or is materially different from the confirmed order, contact info@dwarkadhishpaper.in with the order reference and clear photographs for review. Eligible remedies will be provided in accordance with applicable law.",
+      ],
+      [
+        "Refund policy for customised notebooks",
+        "A refund is not normally provided for a correctly manufactured customised notebook that matches the confirmed order. Where a verified manufacturing defect, transit damage or incorrect product is reported, our team will review the request and determine an appropriate remedy, which may include a replacement or refund, in accordance with applicable law. Approved refunds are returned through the original payment method where possible; bank or payment-provider processing times may apply.",
       ],
       [
         "Cancellation requests",
-        "Contact us as soon as possible if you need to request cancellation. Whether an order can be cancelled may depend on whether production or dispatch has started. We will confirm the available options.",
-      ],
-      [
-        "Refund processing",
-        "Where a refund is approved, the method and expected processing time will be communicated to the customer. Payment-provider or bank processing times may also apply.",
+        "Contact us as soon as possible if you need to request cancellation. Once custom production has started, cancellation may not be possible. We will review the order stage and confirm any available option.",
       ],
       [
         "Contact",
