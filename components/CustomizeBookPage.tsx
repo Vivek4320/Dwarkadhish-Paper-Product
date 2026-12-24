@@ -701,57 +701,67 @@ export default function CustomizeBookPage({
       const toDataUrl = (blob: Blob) =>
         new Promise<string>((resolve, reject) => {
           const reader = new FileReader();
-          reader.onload = () => typeof reader.result === "string"
-            ? resolve(reader.result)
-            : reject(new Error("Could not prepare the cover image."));
-          reader.onerror = () => reject(new Error("Could not prepare the cover image."));
+          reader.onload = () =>
+            typeof reader.result === "string"
+              ? resolve(reader.result)
+              : reject(new Error("Could not prepare the cover image."));
+          reader.onerror = () =>
+            reject(new Error("Could not prepare the cover image."));
           reader.readAsDataURL(blob);
         });
       const [optimizedFront, optimizedBack] = await Promise.all([
-        uploadedImage ? prepareImage(uploadedImage).then(toDataUrl) : Promise.resolve(null),
-        backUploadedImage ? prepareImage(backUploadedImage).then(toDataUrl) : Promise.resolve(null),
+        uploadedImage
+          ? prepareImage(uploadedImage).then(toDataUrl)
+          : Promise.resolve(null),
+        backUploadedImage
+          ? prepareImage(backUploadedImage).then(toDataUrl)
+          : Promise.resolve(null),
       ]);
 
       const checkoutItem = {
-      category,
-      templateId: isOverlayCategory ? activeOverlayTemplateId : templateId,
-      templateName: isOverlayCategory
-        ? selectedOverlayTemplate.name
-        : selectedTemplate.name,
-      coverColor,
-      coverText,
-      uploadedImage: optimizedFront,
-      backCoverColor,
-      backCoverText,
-      backUploadedImage: isOverlayCategory ? null : optimizedBack,
-      frontTextColor,
-      backTextColor,
-      frontBold,
-      backBold,
-      frontItalic,
-      backItalic,
-      frontTextPosition,
-      backTextPosition,
-      frontTextSize,
-      backTextSize,
-      frontZoom,
-      backZoom,
-      frontPhotoFit,
-      backPhotoFit,
-      frontPhotoPosition,
-      backPhotoPosition,
-      pages,
-      quantity,
-      unitPrice,
-      total,
-    };
+        category,
+        templateId: isOverlayCategory ? activeOverlayTemplateId : templateId,
+        templateName: isOverlayCategory
+          ? selectedOverlayTemplate.name
+          : selectedTemplate.name,
+        coverColor,
+        coverText,
+        uploadedImage: optimizedFront,
+        backCoverColor,
+        backCoverText,
+        backUploadedImage: isOverlayCategory ? null : optimizedBack,
+        frontTextColor,
+        backTextColor,
+        frontBold,
+        backBold,
+        frontItalic,
+        backItalic,
+        frontTextPosition,
+        backTextPosition,
+        frontTextSize,
+        backTextSize,
+        frontZoom,
+        backZoom,
+        frontPhotoFit,
+        backPhotoFit,
+        frontPhotoPosition,
+        backPhotoPosition,
+        pages,
+        quantity,
+        unitPrice,
+        total,
+      };
       sessionStorage.setItem(
         "dwarkadhish-checkout-item",
         JSON.stringify(checkoutItem),
       );
       router.push("/checkout");
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Could not prepare your images. Please try again.");
+      setMessage(
+        error instanceof Error
+          ? error.message
+          : "Could not prepare your images. Please try again.",
+      );
       setCheckoutBusy(false);
     }
   }
