@@ -571,19 +571,27 @@ export default function AboutPage() {
                           setActiveIndex(idx);
                           if (window.innerWidth < 1024) {
                             window.setTimeout(
-                              () => row?.scrollIntoView({ behavior: "smooth", block: "start" }),
+                              () =>
+                                row?.scrollIntoView({
+                                  behavior: "smooth",
+                                  block: "start",
+                                }),
                               50,
                             );
                           }
                         }}
-                        className={`flex w-full items-start gap-3 rounded-xl border border-[#E9E3DD] p-4 text-left transition-all sm:gap-4 sm:p-5 ${isActive
+                        className={`flex w-full items-start gap-3 rounded-xl border border-[#E9E3DD] p-4 text-left transition-all sm:gap-4 sm:p-5 ${
+                          isActive
                             ? "border-l-4 border-l-[#D71920] bg-white shadow-sm"
                             : "bg-white/70 hover:bg-white"
-                          }`}
+                        }`}
                       >
                         <span
-                          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-mono text-xs font-semibold ${isActive ? "bg-[#D71920] text-white" : "bg-[#FFDAD6] text-[#D71920]"
-                            }`}
+                          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-mono text-xs font-semibold ${
+                            isActive
+                              ? "bg-[#D71920] text-white"
+                              : "bg-[#FFDAD6] text-[#D71920]"
+                          }`}
                         >
                           {stage.number}
                         </span>
