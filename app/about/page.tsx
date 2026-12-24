@@ -487,6 +487,174 @@ export default function AboutPage() {
           </div>
         </section>
 
+        {/* Founder & CEO */}
+        <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 md:px-12">
+          <div className="grid grid-cols-1 items-center gap-8 overflow-hidden rounded-2xl border border-[#E9E3DD] bg-white p-5 shadow-sm sm:p-8 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-4">
+              <div className="overflow-hidden rounded-xl bg-[#F5F2ED]">
+                <img
+                  src="/About%20Image/founder.webp"
+                  alt="Founder and CEO of Dwarkadhish Paper Products"
+                  className="aspect-[4/5] w-full object-cover object-top"
+                />
+              </div>
+              <p className="mt-3 text-center text-xs font-semibold uppercase tracking-wider text-[#6E6966]">
+                Founder &amp; Chief Executive Officer
+              </p>
+            </div>
+            <div className="lg:col-span-8">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#D71920]">
+                LEADERSHIP &amp; LEGACY
+              </p>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#211F1F] sm:text-4xl">
+                Meet Our Founder
+              </h2>
+              <p className="mt-5 text-sm leading-relaxed text-[#6E6966] sm:text-base">
+                A retired Indian Army personnel, our founder brings the values
+                of discipline, responsibility, teamwork and commitment into the
+                world of manufacturing. The experience and leadership developed
+                during his service continue to shape the way our company works.
+              </p>
+              <p className="mt-4 text-sm leading-relaxed text-[#6E6966] sm:text-base">
+                In 2020, with a vision to build a dependable paper-products
+                business, he established Dwarkadhish Paper Products in Jamnagar,
+                Gujarat. Today, as Founder and CEO, he leads the team with a
+                focus on product quality, customer trust, continuous improvement
+                and creating meaningful work opportunities.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-2">
+                <span className="rounded-full bg-[#FFDAD6] px-3 py-2 text-xs font-semibold text-[#8D171B]">
+                  Discipline
+                </span>
+                <span className="rounded-full bg-[#F5F2ED] px-3 py-2 text-xs font-semibold text-[#514B47]">
+                  Leadership
+                </span>
+                <span className="rounded-full bg-[#F5F2ED] px-3 py-2 text-xs font-semibold text-[#514B47]">
+                  Commitment
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Our People */}
+        <section className="border-y border-[#E9E3DD] bg-[#F5F2ED] py-12 sm:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-12">
+            <div className="mx-auto max-w-3xl text-center">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#D71920]">
+                THE PEOPLE BEHIND OUR PRODUCTS
+              </p>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#211F1F] sm:text-4xl">
+                15 Women. One Dedicated Team.
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-[#6E6966] sm:text-base">
+                Our people are at the heart of every product we make. We are
+                proud to have 15 women working across our operations, bringing
+                care, skill and dedication to the work they do.
+              </p>
+            </div>
+            <div className="mt-9 grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div className="rounded-xl border border-[#E9E3DD] bg-white p-5">
+                <span
+                  className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FFDAD6] text-lg text-[#D71920]"
+                  aria-hidden="true"
+                >
+                  ✦
+                </span>
+                <h3 className="mt-4 text-base font-semibold text-[#211F1F]">
+                  Care in Every Detail
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#6E6966]">
+                  Their attention and steady work help us maintain consistency
+                  throughout our production process.
+                </p>
+              </div>
+              <div className="rounded-xl border border-[#E9E3DD] bg-white p-5">
+                <span
+                  className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FFDAD6] text-lg text-[#D71920]"
+                  aria-hidden="true"
+                >
+                  ◎
+                </span>
+                <h3 className="mt-4 text-base font-semibold text-[#211F1F]">
+                  Teamwork That Matters
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#6E6966]">
+                  From preparation and finishing to checking and packing, every
+                  contribution helps the team move forward.
+                </p>
+              </div>
+              <div className="rounded-xl border border-[#E9E3DD] bg-white p-5">
+                <span
+                  className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FFDAD6] text-lg text-[#D71920]"
+                  aria-hidden="true"
+                >
+                  ↗
+                </span>
+                <h3 className="mt-4 text-base font-semibold text-[#211F1F]">
+                  Opportunities to Grow
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#6E6966]">
+                  We value an inclusive workplace where women can contribute,
+                  build experience and grow with the company.
+                </p>
+              </div>
+            </div>
+            <p className="mt-7 text-center text-sm font-semibold text-[#514B47]">
+              They are an essential part of the Dwarkadhish Paper Products
+              family.
+            </p>
+          </div>
+        </section>
+
+        {/* Our Journey Since 2020 */}
+        <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 md:px-12">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:items-center">
+            <div className="md:col-span-4">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#D71920]">
+                OUR STORY
+              </p>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#211F1F]">
+                Growing Since 2020
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-[#6E6966]">
+                What began as a vision in Jamnagar continues to grow through the
+                dedication of our team and the trust of our customers.
+              </p>
+            </div>
+            <div className="space-y-5 md:col-span-8">
+              <div className="flex gap-4 rounded-xl border border-[#E9E3DD] bg-white p-5">
+                <span className="font-mono text-xl font-bold text-[#D71920]">
+                  2020
+                </span>
+                <div>
+                  <h3 className="font-semibold text-[#211F1F]">
+                    The Beginning
+                  </h3>
+                  <p className="mt-1 text-sm text-[#6E6966]">
+                    Dwarkadhish Paper Products was established with a commitment
+                    to quality paper products.
+                  </p>
+                </div>
+              </div>
+              <div className="flex gap-4 rounded-xl border border-[#E9E3DD] bg-white p-5">
+                <span className="font-mono text-xl font-bold text-[#D71920]">
+                  Today
+                </span>
+                <div>
+                  <h3 className="font-semibold text-[#211F1F]">
+                    Moving Forward Together
+                  </h3>
+                  <p className="mt-1 text-sm text-[#6E6966]">
+                    Our team continues to strengthen production, serve customers
+                    and create opportunities together.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Interactive Production Process Showcase */}
         <section className="border-y border-[#E9E3DD] bg-[#F5F2ED] py-10 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-12">

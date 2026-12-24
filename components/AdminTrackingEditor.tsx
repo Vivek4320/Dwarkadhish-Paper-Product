@@ -20,6 +20,7 @@ export default function AdminTrackingEditor({
       const response = await fetch("/api/admin/orders/tracking", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
         body: JSON.stringify({ orderId, trackingNumber: value }),
       });
       const data = await response.json();
@@ -57,7 +58,10 @@ export default function AdminTrackingEditor({
         {busy ? "Saving..." : "Save Tracking"}
       </button>
       {message && (
-        <p role="status" className="text-[10px] text-[#666]">
+        <p
+          role="status"
+          className={`text-[10px] ${message.toLowerCase().includes("saved") || message.toLowerCase().includes("removed") ? "text-green-700" : "text-red-600"}`}
+        >
           {message}
         </p>
       )}
