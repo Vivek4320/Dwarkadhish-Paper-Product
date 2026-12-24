@@ -10,6 +10,15 @@ import {
 import { rateLimit, reportError } from "../../../../lib/operations";
 
 export async function POST(request: Request) {
+  const requestStartedAt = performance.now();
+  const timings: Record<string, number> = {};
+  let stageStartedAt = requestStartedAt;
+  const markStage = (name: string) => {
+    const now = performance.now();
+    timings[name] = Math.round(now - stageStartedAt);
+    stageStartedAt = now;
+  };
+
   try {
     const { isAuthenticated, userId } = await auth();
     if (!isAuthenticated || !userId)
@@ -22,6 +31,7 @@ export async function POST(request: Request) {
         { error: "Too many checkout attempts. Please try again later." },
         { status: 429 },
       );
+    markStage("auth_and_rate_limit_ms");
     const keyId = process.env.RAZORPAY_KEY_ID;
     const keySecret = process.env.RAZORPAY_KEY_SECRET;
     if (!keyId || !keySecret)
@@ -65,6 +75,7 @@ export async function POST(request: Request) {
             WHERE x.coupon_reserved AND x.coupon_code IS NOT NULL GROUP BY x.coupon_code) e
       WHERE c.code=e.coupon_code RETURNING c.code
     ) SELECT 1`);
+    markStage("expired_reservation_cleanup_ms");
     const pages = Number(body.pages);
     const quantity = Number(body.quantity);
     const idempotencyKey =
@@ -149,6 +160,7 @@ export async function POST(request: Request) {
       "SELECT request_hash,razorpay_order_id,amount_paise,status,coupon_code,coupon_reserved FROM payment_attempts WHERE idempotency_key=$1",
       [idempotencyKey],
     );
+    markStage("existing_attempt_lookup_ms");
     if (prior.rows[0]) {
       const p = prior.rows[0];
       const retryHash = createHash("sha256")
@@ -177,6 +189,11 @@ export async function POST(request: Request) {
           },
           { status: 409 },
         );
+      console.info("[checkout:create-order] timing", {
+        ...timings,
+        total_ms: Math.round(performance.now() - requestStartedAt),
+        result: "idempotent_reuse",
+      });
       return NextResponse.json({
         orderId: p.razorpay_order_id,
         amount: p.amount_paise,
@@ -218,6 +235,7 @@ export async function POST(request: Request) {
           ? Math.floor((subtotal * Math.min(c.discount_value, 100)) / 100)
           : Math.min(subtotal, c.discount_value);
     }
+    markStage("coupon_validation_ms");
     const amount = subtotal - discount;
     const requestHash = createHash("sha256")
       .update(JSON.stringify({ userId, amount, customer, item, couponCode }))
@@ -245,6 +263,7 @@ export async function POST(request: Request) {
         { status: 409 },
       );
 
+    markStage("payment_attempt_insert_ms");
     const inventoryRow = await query<{ sku: string }>(
       "SELECT sku FROM inventory WHERE sku=$1",
       [String(pages)],
@@ -295,6 +314,7 @@ export async function POST(request: Request) {
       );
     }
 
+    markStage("inventory_and_coupon_reservation_ms");
     const authHeader = Buffer.from(`${keyId}:${keySecret}`).toString("base64");
     const gatewayResponse = await fetch("https://api.razorpay.com/v1/orders", {
       method: "POST",
@@ -315,6 +335,7 @@ export async function POST(request: Request) {
       cache: "no-store",
     });
     const gatewayOrder = await gatewayResponse.json();
+    markStage("razorpay_order_api_ms");
     if (!gatewayResponse.ok) {
       if (reserved)
         await query(
@@ -356,6 +377,12 @@ export async function POST(request: Request) {
         }),
       ],
     );
+    markStage("final_database_persistence_ms");
+    console.info("[checkout:create-order] timing", {
+      ...timings,
+      total_ms: Math.round(performance.now() - requestStartedAt),
+      result: "created",
+    });
     return NextResponse.json({
       orderId: gatewayOrder.id,
       amount: gatewayOrder.amount,
@@ -363,6 +390,10 @@ export async function POST(request: Request) {
       keyId,
     });
   } catch (error) {
+    console.error("[checkout:create-order] failed", {
+      total_ms: Math.round(performance.now() - requestStartedAt),
+      ...timings,
+    });
     await reportError(error, { route: "/api/razorpay/create-order" });
     return NextResponse.json(
       { error: "Could not create Razorpay order." },
