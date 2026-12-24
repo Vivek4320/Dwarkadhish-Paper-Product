@@ -137,9 +137,8 @@ function Book3DPreview({ item }: { item: OrderItem }) {
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerEnd}
         onPointerCancel={handlePointerEnd}
-        className={`relative flex h-[340px] w-full select-none items-center justify-center touch-none sm:h-[360px] ${
-          dragging ? "cursor-grabbing" : "cursor-grab"
-        }`}
+        className={`relative flex h-[340px] w-full select-none items-center justify-center touch-none sm:h-[360px] ${dragging ? "cursor-grabbing" : "cursor-grab"
+          }`}
         style={{ perspective: "1400px" }}
       >
         {/* Ground shadow */}
@@ -274,11 +273,10 @@ function Book3DPreview({ item }: { item: OrderItem }) {
               setRy(preset.ry);
               setActivePreset(preset.label);
             }}
-            className={`rounded-lg border px-3 py-1.5 text-[11px] font-bold transition ${
-              activePreset === preset.label
+            className={`rounded-lg border px-3 py-1.5 text-[11px] font-bold transition ${activePreset === preset.label
                 ? "border-[#D71920] bg-[#FFF2F0] text-[#D71920]"
                 : "border-[#E5DDD3] bg-white text-[#514B47] hover:border-[#D71920] hover:text-[#D71920]"
-            }`}
+              }`}
           >
             {preset.label}
           </button>
@@ -290,11 +288,10 @@ function Book3DPreview({ item }: { item: OrderItem }) {
             setActivePreset("");
             setAutoSpin((prev) => !prev);
           }}
-          className={`rounded-lg border px-3 py-1.5 text-[11px] font-bold transition ${
-            autoSpin
+          className={`rounded-lg border px-3 py-1.5 text-[11px] font-bold transition ${autoSpin
               ? "border-[#D71920] bg-[#D71920] text-white"
               : "border-[#E5DDD3] bg-white text-[#514B47] hover:border-[#D71920] hover:text-[#D71920]"
-          }`}
+            }`}
         >
           {autoSpin ? "Stop Spin" : "Auto Spin"}
         </button>
@@ -397,11 +394,15 @@ export default function OrdersPage() {
     );
 
   return (
-    <main className="mx-auto min-h-screen max-w-4xl px-4 py-10 text-[#211F1F]">
-      <Link href="/" className="text-xs font-bold text-[#D71920]">
-        ← Back to Home
+    <main className="mx-auto min-h-screen max-w-4xl px-3 py-5 text-[#211F1F] sm:px-4 sm:py-10">
+      <Link
+        href="/"
+        className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#e5ded4] bg-white px-4 text-xs font-bold text-[#514c45] shadow-sm transition hover:border-[#D71920] hover:text-[#D71920]"
+      >
+        <span aria-hidden="true">←</span>
+        Back to Home
       </Link>
-      <h1 className="mt-4 text-3xl font-bold">My Orders</h1>
+      <h1 className="mt-4 text-2xl font-bold sm:text-3xl">My Orders</h1>
 
       {loading ? (
         <p className="mt-8 text-sm text-[#77716E]">Loading your orders...</p>
@@ -430,7 +431,7 @@ export default function OrdersPage() {
           {orders.map((o) => (
             <article
               key={o.id}
-              className="grid gap-5 rounded-xl border border-[#E9E3DD] bg-white p-4 shadow-sm sm:grid-cols-[190px_minmax(0,1fr)] sm:items-center sm:p-5"
+              className="grid grid-cols-1 gap-4 rounded-xl border border-[#E9E3DD] bg-white p-3 shadow-sm sm:grid-cols-[190px_minmax(0,1fr)] sm:items-center sm:gap-5 sm:p-5"
             >
               <BookPreview item={o.item || {}} />
               <div className="min-w-0">
@@ -514,7 +515,7 @@ export default function OrdersPage() {
                       setPreviewMode("3d");
                       setPreviewOrder(o);
                     }}
-                    className="inline-flex items-center gap-2 rounded-lg border border-[#D71920] px-4 py-2 text-xs font-bold text-[#D71920] transition hover:bg-[#D71920] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#D71920]/30"
+                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 sm:w-auto rounded-lg border border-[#D71920] px-4 py-2 text-xs font-bold text-[#D71920] transition hover:bg-[#D71920] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#D71920]/30"
                     aria-label={`Preview design for order ${o.id}`}
                   >
                     <svg
@@ -543,7 +544,7 @@ export default function OrdersPage() {
 
       {previewOrder && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/65 p-2 backdrop-blur-sm sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="order-preview-title"
@@ -551,7 +552,7 @@ export default function OrdersPage() {
             if (event.target === event.currentTarget) setPreviewOrder(null);
           }}
         >
-          <section className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl sm:p-7">
+          <section className="relative max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-3 shadow-2xl sm:p-7">
             <button
               type="button"
               onClick={() => setPreviewOrder(null)}
@@ -587,22 +588,20 @@ export default function OrdersPage() {
                 <button
                   type="button"
                   onClick={() => setPreviewMode("3d")}
-                  className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${
-                    previewMode === "3d"
+                  className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${previewMode === "3d"
                       ? "bg-[#D71920] text-white shadow-sm"
                       : "text-[#6E6966] hover:text-[#211F1F]"
-                  }`}
+                    }`}
                 >
                   3D Preview
                 </button>
                 <button
                   type="button"
                   onClick={() => setPreviewMode("2d")}
-                  className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${
-                    previewMode === "2d"
+                  className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${previewMode === "2d"
                       ? "bg-[#D71920] text-white shadow-sm"
                       : "text-[#6E6966] hover:text-[#211F1F]"
-                  }`}
+                    }`}
                 >
                   Flat Spread
                 </button>
