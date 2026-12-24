@@ -3,7 +3,9 @@ const NAME_PATTERN = new RegExp("^[\\p{L}\\p{M} .'-]{2,50}$", "u");
 
 const rules: Record<string, (value: string) => string> = {
   fullName: (v) =>
-    NAME_PATTERN.test(v) ? "" : "Enter a valid name (2–50 letters, no numbers).",
+    NAME_PATTERN.test(v)
+      ? ""
+      : "Enter a valid name (2–50 letters, no numbers).",
 
   email: (v) => {
     if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v) || v.includes("..")) {
@@ -45,7 +47,9 @@ export function validateForm(form: HTMLFormElement) {
     }
     const value = field.value.trim();
     // Empty fields are handled by the "required" attribute
-    field.setCustomValidity(value ? rule(value) : field.required ? "Please fill out this field." : "");
+    field.setCustomValidity(
+      value ? rule(value) : field.required ? "Please fill out this field." : "",
+    );
   });
   return form.checkValidity();
 }

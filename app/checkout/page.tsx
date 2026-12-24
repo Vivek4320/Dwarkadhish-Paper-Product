@@ -656,7 +656,11 @@ export default function CheckoutPage() {
         </div>
 
         <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_390px]">
-          <form id="checkout-details" className="space-y-6" onInput={clearFieldError}>
+          <form
+            id="checkout-details"
+            className="space-y-6"
+            onInput={clearFieldError}
+          >
             <div className="rounded-2xl border border-[#E9E3DD] bg-white p-5 shadow-sm sm:p-7">
               <div className="mb-6 flex items-center gap-3">
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FFF0F0] text-sm font-bold text-[#D71920]">

@@ -485,7 +485,7 @@ export default function CustomizeBookPage({
     setMessage("");
   }
 
-    async function handleUpload(
+  async function handleUpload(
     event: ChangeEvent<HTMLInputElement>,
     side: "front" | "back",
   ) {
