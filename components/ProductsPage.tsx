@@ -98,7 +98,7 @@ function matchesCategory(product: Product, category: string) {
   return (
     category === "All Products" ||
     (category === "Notebooks" && name.includes("notebook")) ||
-    (category === "Long Books" && name.includes("book")) ||
+    (category === "Long Books" && name.includes("long book")) ||
     product.category === category
   );
 }
@@ -164,15 +164,15 @@ export default function ProductsPage() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-7xl px-4 pb-16 pt-5 sm:px-8 sm:pt-7 lg:px-10">
+      <div className="mx-auto max-w-7xl px-3 pb-10 pt-3 sm:px-8 sm:pb-16 sm:pt-7 lg:px-10">
         <section className="relative overflow-hidden rounded-3xl bg-[linear-gradient(110deg,#FFF1EB_0%,#FFF8EE_55%,#F3F6FF_100%)] ring-1 ring-[#F0E4D7]">
-          <div className="grid items-center gap-6 px-6 py-9 sm:px-10 sm:py-12 lg:grid-cols-[1.05fr_0.95fr] lg:px-14 lg:py-14">
+          <div className="grid items-center gap-6 px-4 py-6 sm:px-10 sm:py-12 lg:grid-cols-[1.05fr_0.95fr] lg:px-14 lg:py-14">
             <div className="relative z-10">
               <p className="inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1.5 text-[11px] font-bold tracking-[0.16em] text-[#D71920] ring-1 ring-[#F0E4D7]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#D71920]" /> MADE
                 FOR YOUR EVERYDAY
               </p>
-              <h1 className="mt-5 text-[34px] font-bold leading-[1.1] tracking-[-0.035em] text-[#161414] sm:text-5xl">
+              <h1 className="mt-4 text-[28px] font-bold leading-[1.15] tracking-[-0.035em] text-[#161414] sm:text-4xl xl:text-5xl">
                 Notebooks &amp; stationery,{" "}
                 <span className="text-[#D71920]">made your way.</span>
               </h1>
@@ -274,7 +274,7 @@ export default function ProductsPage() {
                   value={sort}
                   onChange={(event) => setSort(event.target.value)}
                   aria-label="Sort products"
-                  className="max-w-32 cursor-pointer bg-transparent font-semibold outline-none sm:max-w-none"
+                  className="w-20 cursor-pointer bg-transparent font-semibold outline-none sm:w-auto"
                 >
                   <option value="featured">Featured</option>
                   <option value="name">Name</option>
@@ -296,7 +296,7 @@ export default function ProductsPage() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setCategory(item)}
-                  className={`inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-[13px] font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D71920] ${active ? "border-[#D71920] bg-[#D71920] text-white shadow-sm" : "border-[#E2DBD3] bg-white text-[#211F1E] hover:border-[#D71920] hover:text-[#D71920]"}`}
+                  className={`inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border px-2 py-2 text-center text-[11px] sm:px-4 sm:text-[13px] font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D71920] ${active ? "border-[#D71920] bg-[#D71920] text-white shadow-sm" : "border-[#E2DBD3] bg-white text-[#211F1E] hover:border-[#D71920] hover:text-[#D71920]"}`}
                 >
                   {item}
                   <span
@@ -336,7 +336,7 @@ export default function ProductsPage() {
         </div>
 
         {visibleProducts.length ? (
-          <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
+          <div className="mt-4 grid grid-cols-2 gap-2 sm:mt-5 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
             {visibleProducts.map((product) => {
               const available = product.status === "Available";
               const discount =
@@ -370,7 +370,7 @@ export default function ProductsPage() {
                       </span>
                     )}
                   </div>
-                  <div className="flex flex-1 flex-col p-3.5 sm:p-5">
+                  <div className="flex flex-1 flex-col p-2.5 sm:p-5">
                     <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#B08A2E]">
                       {product.category}
                     </p>
@@ -401,7 +401,7 @@ export default function ProductsPage() {
                       {available ? (
                         <Link
                           href="/customize-book"
-                          className="flex min-h-11 items-center justify-center rounded-full bg-[#D71920] px-4 text-[13px] font-bold text-white transition hover:bg-[#B81720] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D71920]"
+                          className="flex min-h-11 items-center justify-center rounded-full bg-[#D71920] px-2 py-2 text-center text-[11px] sm:px-4 sm:text-[13px] font-bold text-white transition hover:bg-[#B81720] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D71920]"
                           style={{ color: "#FFFFFF" }}
                         >
                           View &amp; Customise
@@ -414,7 +414,7 @@ export default function ProductsPage() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`Enquire about ${product.name} on WhatsApp`}
-                          className="flex min-h-11 items-center justify-center rounded-full border border-[#D9D2CA] bg-white px-4 text-[13px] font-semibold transition hover:border-[#D71920] hover:text-[#D71920] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D71920]"
+                          className="flex min-h-11 items-center justify-center rounded-full border border-[#D9D2CA] bg-white px-2 py-2 text-center text-[11px] sm:px-4 sm:text-[13px] font-semibold transition hover:border-[#D71920] hover:text-[#D71920] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D71920]"
                         >
                           Enquire on WhatsApp
                         </a>
