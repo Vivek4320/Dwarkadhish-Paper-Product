@@ -88,9 +88,15 @@ export default function HomeCarousel() {
     <section
       className={styles.hero}
       aria-label="Dwarkadhish Paper Products banners"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") setPaused(true);
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType === "mouse") setPaused(false);
+      }}
+      onFocusCapture={(event) => {
+        if (event.target.matches(":focus-visible")) setPaused(true);
+      }}
       onBlurCapture={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null))
           setPaused(false);
