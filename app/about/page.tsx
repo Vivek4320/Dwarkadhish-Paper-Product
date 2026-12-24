@@ -185,7 +185,7 @@ export default function AboutPage() {
                   ABOUT DWARKADHISH PAPER PRODUCTS
                 </span>
 
-                <h1 className="text-4xl font-extrabold tracking-tight text-[#211F1F] sm:text-5xl text-balance leading-[1.12]">
+                <h1 className="text-3xl font-extrabold tracking-tight text-[#211F1F] sm:text-4xl xl:text-5xl text-balance leading-[1.15]">
                   Quality Paper Conversion &amp; Custom Stationery Since Day One
                 </h1>
 
@@ -198,7 +198,7 @@ export default function AboutPage() {
 
                 <div className="flex flex-wrap items-center gap-4 pt-2">
                   <Link
-                    href="/customize"
+                    href="/customize-book"
                     className="inline-flex items-center justify-center gap-2 rounded bg-[#D71920] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#B01217] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D71920]"
                   >
                     <svg
@@ -248,9 +248,9 @@ export default function AboutPage() {
                       className="aspect-[16/9] w-full object-cover"
                     />
                   </div>
-                  <div className="mt-3 grid grid-cols-3 gap-2 rounded-xl bg-[#211F1F] p-4 text-center text-white">
+                  <div className="mt-3 grid grid-cols-3 gap-2 rounded-xl bg-[#211F1F] p-3 text-center text-white sm:p-4">
                     <div>
-                      <p className="font-mono text-sm font-medium text-white tabular-nums">
+                      <p className="font-mono text-[11px] font-medium text-white tabular-nums sm:text-sm">
                         21.5 × 29.5 cm
                       </p>
                       <p className="mt-1 text-xs text-[#FFDAD6]">
@@ -258,7 +258,7 @@ export default function AboutPage() {
                       </p>
                     </div>
                     <div className="border-x border-white/15 px-2">
-                      <p className="font-mono text-sm font-medium text-white tabular-nums">
+                      <p className="font-mono text-[11px] font-medium text-white tabular-nums sm:text-sm">
                         176 Pages
                       </p>
                       <p className="mt-1 text-xs text-[#FFDAD6]">
@@ -266,7 +266,7 @@ export default function AboutPage() {
                       </p>
                     </div>
                     <div>
-                      <p className="font-mono text-sm font-medium text-white tabular-nums">
+                      <p className="font-mono text-[11px] font-medium text-white tabular-nums sm:text-sm">
                         10+ Books
                       </p>
                       <p className="mt-1 text-xs text-[#FFDAD6]">
@@ -331,7 +331,7 @@ export default function AboutPage() {
         </section>
 
         {/* Company Story, Mission & Vision */}
-        <section className="mx-auto max-w-7xl px-6 py-16 md:px-12">
+        <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-12 md:px-12 md:py-16">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
             <div className="flex flex-col gap-5 lg:col-span-6">
               <p className="text-xs font-bold uppercase tracking-wider text-[#D71920]">
@@ -488,8 +488,8 @@ export default function AboutPage() {
         </section>
 
         {/* Interactive Production Process Showcase */}
-        <section className="border-y border-[#E9E3DD] bg-[#F5F2ED] py-16">
-          <div className="mx-auto max-w-7xl px-6 md:px-12">
+        <section className="border-y border-[#E9E3DD] bg-[#F5F2ED] py-10 sm:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-12">
             <div className="mb-10 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
               <div className="max-w-2xl">
                 <p className="text-xs font-bold uppercase tracking-wider text-[#D71920]">
@@ -507,7 +507,7 @@ export default function AboutPage() {
 
             <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
               {/* Left: Dark Stage Spotlight Card */}
-              <div className="flex flex-col justify-between rounded-2xl bg-[#211F1F] p-6 text-white shadow-md lg:col-span-5 md:p-8">
+              <div className="flex flex-col justify-between rounded-2xl bg-[#211F1F] p-4 text-white shadow-md sm:p-6 lg:col-span-5 md:p-8">
                 <div>
                   <div className="flex items-center justify-between gap-3">
                     <span className="inline-flex items-center gap-2 rounded-full bg-[#D71920] px-3.5 py-1 font-mono text-xs font-medium text-white">
@@ -559,7 +559,7 @@ export default function AboutPage() {
 
               {/* Right: 4 Interactive Stage Selector Rows */}
               <div
-                className="flex flex-col justify-between gap-3 lg:col-span-7"
+                className="order-first flex flex-col justify-between gap-3 lg:order-none lg:col-span-7"
                 role="tablist"
                 aria-label="Notebook manufacturing stages"
               >
@@ -613,7 +613,7 @@ export default function AboutPage() {
                             />
                           )}
                         </div>
-                        <p className="mt-1 text-sm text-[#6E6966]">
+                        <p className="mt-1 hidden text-sm text-[#6E6966] sm:block">
                           {stage.shortDesc}
                         </p>
                       </div>
@@ -626,7 +626,7 @@ export default function AboutPage() {
         </section>
 
         {/* Technical Specifications */}
-        <section className="mx-auto max-w-7xl px-6 py-16 md:px-12">
+        <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-16 md:px-12">
           <div className="rounded-2xl border border-[#E9E3DD] bg-white p-6 shadow-sm md:p-10">
             <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
               <div className="lg:col-span-4">
@@ -689,7 +689,7 @@ export default function AboutPage() {
         </section>
 
         {/* Closing CTA Banner */}
-        <section className="mx-auto max-w-7xl px-6 pb-16 md:px-12">
+        <section className="mx-auto max-w-7xl px-4 pb-10 sm:px-6 sm:pb-16 md:px-12">
           <div className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-[#211F1F] p-8 text-white shadow-md md:flex-row md:items-center md:p-10">
             <div className="max-w-xl">
               <p className="text-xs font-bold uppercase tracking-wider text-[#FFDAD6]">
@@ -705,7 +705,7 @@ export default function AboutPage() {
             </div>
             <div className="flex flex-wrap gap-3">
               <Link
-                href="/customize"
+                href="/customize-book"
                 className="inline-flex items-center justify-center gap-2 rounded bg-[#D71920] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#B01217]"
               >
                 <span>Start Your Book Design</span>
@@ -714,13 +714,6 @@ export default function AboutPage() {
           </div>
         </section>
       </main>
-
-      {/* Footer */}
-      <footer className="bg-[#211F1F] px-6 py-8 text-center">
-        <p className="text-xs font-bold uppercase tracking-wider text-white">
-          DWARKADHISH PAPER PRODUCTS · JAMNAGAR, GUJARAT
-        </p>
-      </footer>
     </div>
   );
 }
