@@ -17,7 +17,9 @@ export default function AdminBottomNav() {
   return (
     <div className="lg:hidden">
       {/* Content navbar ni pachhal na chhupay e mate jagya */}
-      <div style={{ height: "calc(68px + env(safe-area-inset-bottom, 0px))" }} />
+      <div
+        style={{ height: "calc(68px + env(safe-area-inset-bottom, 0px))" }}
+      />
       <nav
         aria-label="Admin navigation"
         className="fixed inset-x-0 bottom-0 z-50 border-t border-[#e5ded4] bg-white px-1 pt-2 shadow-[0_-5px_22px_rgba(33,31,31,.08)]"
