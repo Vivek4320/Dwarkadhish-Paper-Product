@@ -407,22 +407,48 @@ export default function AdminDashboard({
               <table className="block w-full border-collapse text-left text-xs md:table md:min-w-[900px]">
                 <thead className="hidden bg-[#f6f6f6] text-[#666] md:table-header-group">
                   <tr>
-                    {["Order ID", "Customer", "Product", "Amount", "Status", "Order Actions", "Date", "Design File", "Shipment Tracking"].map((heading) => (
-                      <th key={heading} className="px-3 py-3 font-semibold">{heading}</th>
+                    {[
+                      "Order ID",
+                      "Customer",
+                      "Product",
+                      "Amount",
+                      "Status",
+                      "Order Actions",
+                      "Date",
+                      "Design File",
+                      "Shipment Tracking",
+                    ].map((heading) => (
+                      <th key={heading} className="px-3 py-3 font-semibold">
+                        {heading}
+                      </th>
                     ))}
                   </tr>
                 </thead>
                 <tbody className="block space-y-3 md:table-row-group">
                   {filteredOrders.slice(0, 8).map((order) => (
-                    <tr key={order.id} className="grid grid-cols-2 rounded-xl border border-[#eee] py-1 md:table-row md:rounded-none md:border-x-0 md:border-t-0">
-                      <td data-label="Order ID" className={`${cell} font-semibold text-[#333]`}>
+                    <tr
+                      key={order.id}
+                      className="grid grid-cols-2 rounded-xl border border-[#eee] py-1 md:table-row md:rounded-none md:border-x-0 md:border-t-0"
+                    >
+                      <td
+                        data-label="Order ID"
+                        className={`${cell} font-semibold text-[#333]`}
+                      >
                         #{order.id.slice(0, 8).toUpperCase()}
                       </td>
-                      <td data-label="Date" className={`${cell} text-[#666] md:order-none`}>
+                      <td
+                        data-label="Date"
+                        className={`${cell} text-[#666] md:order-none`}
+                      >
                         {dateLabel(order.created_at)}
                       </td>
-                      <td data-label="Customer" className={`${cell} break-words`}>
-                        <div className="font-medium">{order.customer?.fullName || "Customer"}</div>
+                      <td
+                        data-label="Customer"
+                        className={`${cell} break-words`}
+                      >
+                        <div className="font-medium">
+                          {order.customer?.fullName || "Customer"}
+                        </div>
                         <div className="mt-1 break-all text-[10px] text-[#888]">
                           {order.customer?.email || order.customer?.phone || ""}
                         </div>
@@ -430,34 +456,63 @@ export default function AdminDashboard({
                       <td data-label="Product" className={cell}>
                         {order.item?.templateName || "Custom Notebook"}
                         <div className="mt-1 text-[10px] text-[#888]">
-                          {order.item?.category === "nature" ? "Nature" : order.item?.category === "birthday" ? "Birthday" : "Classic"}
+                          {order.item?.category === "nature"
+                            ? "Nature"
+                            : order.item?.category === "birthday"
+                              ? "Birthday"
+                              : "Classic"}
                           {" · "}
                           {order.item?.quantity || 1} item(s)
                         </div>
                       </td>
-                      <td data-label="Amount" className={`${cell} font-semibold`}>
+                      <td
+                        data-label="Amount"
+                        className={`${cell} font-semibold`}
+                      >
                         {money(order.amount_paise, order.currency)}
                       </td>
                       <td data-label="Status" className={cell}>
-                        <span className={`inline-flex rounded-md px-2 py-1 text-[10px] font-semibold capitalize ${statusStyle(order.status)}`}>
+                        <span
+                          className={`inline-flex rounded-md px-2 py-1 text-[10px] font-semibold capitalize ${statusStyle(order.status)}`}
+                        >
                           {order.status}
                         </span>
                       </td>
-                      <td data-label="Order Actions" className={`${cell} col-span-2`}>
-                        <AdminOrderStatus orderId={order.id} status={order.status} />
+                      <td
+                        data-label="Order Actions"
+                        className={`${cell} col-span-2`}
+                      >
+                        <AdminOrderStatus
+                          orderId={order.id}
+                          status={order.status}
+                        />
                       </td>
-                      <td data-label="Design File" className={`${cell} col-span-2`}>
+                      <td
+                        data-label="Design File"
+                        className={`${cell} col-span-2`}
+                      >
                         <AdminOrderDesignDownload order={order} />
                       </td>
-                      <td data-label="Shipment Tracking" className={`${cell} col-span-2`}>
-                        <AdminTrackingEditor orderId={order.id} initialTrackingNumber={order.tracking_number} />
+                      <td
+                        data-label="Shipment Tracking"
+                        className={`${cell} col-span-2`}
+                      >
+                        <AdminTrackingEditor
+                          orderId={order.id}
+                          initialTrackingNumber={order.tracking_number}
+                        />
                       </td>
                     </tr>
                   ))}
                   {filteredOrders.length === 0 && (
                     <tr className="block md:table-row">
-                      <td colSpan={9} className="block px-3 py-10 text-center text-[#888] md:table-cell">
-                        {search ? "No matching orders found." : "No orders have been recorded yet."}
+                      <td
+                        colSpan={9}
+                        className="block px-3 py-10 text-center text-[#888] md:table-cell"
+                      >
+                        {search
+                          ? "No matching orders found."
+                          : "No orders have been recorded yet."}
                       </td>
                     </tr>
                   )}
