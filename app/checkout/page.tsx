@@ -326,6 +326,7 @@ export default function CheckoutPage() {
   const [previewMode, setPreviewMode] = useState<"3d" | "2d">("3d");
   const [paymentLoading, setPaymentLoading] = useState(false);
   const [termsAccepted, setTermsAccepted] = useState(false);
+  const [termsError, setTermsError] = useState(false);
   const [paymentMessage, setPaymentMessage] = useState("");
   const [successOrderId, setSuccessOrderId] = useState("");
   const [successPaymentId, setSuccessPaymentId] = useState("");
@@ -387,9 +388,12 @@ export default function CheckoutPage() {
 
   const handlePayment = async () => {
     if (!termsAccepted) {
-      setPaymentMessage(
-        "Please accept the Terms & Conditions and Return & Refund Policy before payment.",
-      );
+      setTermsError(true);
+      setPaymentMessage("");
+      document.getElementById("checkout-terms-checkbox")?.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
       return;
     }
     if (!item) {
@@ -1054,11 +1058,17 @@ export default function CheckoutPage() {
               This sample uses a demo shipping rate.
             </div>
 
-            <label className="mb-4 flex cursor-pointer items-start gap-3 rounded-xl border border-[#E9E3DD] bg-[#FDFBF9] p-3 text-xs leading-5 text-[#514B47]">
+            <label className={`mb-4 flex cursor-pointer items-start gap-3 rounded-xl border ${termsError ? "border-[#D71920] bg-[#FFF2F2]" : "border-[#E9E3DD] bg-[#FDFBF9]"} p-3 text-xs leading-5 text-[#514B47]`}>
               <input
+                id="checkout-terms-checkbox"
                 type="checkbox"
                 checked={termsAccepted}
-                onChange={(event) => setTermsAccepted(event.target.checked)}
+                aria-invalid={termsError}
+                aria-describedby={termsError ? "checkout-terms-error" : undefined}
+                onChange={(event) => {
+                  setTermsAccepted(event.target.checked);
+                  if (event.target.checked) setTermsError(false);
+                }}
                 className="mt-1 h-4 w-4 shrink-0 accent-[#D71920]"
                 required
               />
@@ -1082,10 +1092,15 @@ export default function CheckoutPage() {
                 for customised notebook orders.
               </span>
             </label>
+            {termsError && (
+              <p id="checkout-terms-error" role="alert" className="-mt-2 mb-4 text-xs font-semibold text-[#D71920]">
+                Please tick this checkbox to agree to the Terms &amp; Conditions and Return &amp; Refund Policy before continuing to payment.
+              </p>
+            )}
             <button
               type="button"
               onClick={handlePayment}
-              disabled={!item || paymentLoading || !termsAccepted}
+              disabled={!item || paymentLoading}
               className="min-h-12 w-full rounded-lg bg-[#D71920] px-4 text-sm font-bold text-white transition hover:bg-[#B91620] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {paymentLoading
