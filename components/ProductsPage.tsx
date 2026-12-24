@@ -485,19 +485,6 @@ export default function ProductsPage() {
           </div>
         </section>
       </div>
-
-      <footer className="bg-[#211F1E] px-5 py-9 text-center text-white">
-        <p className="text-base font-bold">DWARKADHISH PAPER PRODUCTS</p>
-        <p className="mt-2 text-xs text-[#E2BD64]">Give more than expected.</p>
-        <p className="mt-3 text-[13px] text-white">
-          Quality stationery · Jamnagar, Gujarat
-        </p>
-        <div className="mt-5 flex justify-center gap-5 text-xs text-white/70">
-          <Link href="/">Home</Link>
-          <Link href="/about">About</Link>
-          <Link href="/contact">Contact</Link>
-        </div>
-      </footer>
     </main>
   );
 }
