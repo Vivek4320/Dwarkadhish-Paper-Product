@@ -14,12 +14,6 @@ const categories = [
     name: "Classic",
     description: "Explore classic notebook cover designs.",
     theme: "classic",
-    features: [
-      "Signature cover designs",
-      "Personal photo & text",
-      "Live preview",
-    ],
-    cta: "Explore classic designs",
   },
   {
     id: "nature",
@@ -27,12 +21,6 @@ const categories = [
     name: "Nature",
     description: "Explore nature-inspired notebook designs.",
     theme: "nature",
-    features: [
-      "Nature-inspired direction",
-      "Personalised cover",
-      "Live preview",
-    ],
-    cta: "Explore collection",
   },
   {
     id: "special-occasions",
@@ -40,47 +28,36 @@ const categories = [
     name: "Special Occasions",
     description: "Explore Happy Birthday & celebration cover designs.",
     theme: "birthday",
-    features: [
-      "Happy Birthday templates",
-      "Personal front cover photo",
-      "Live preview",
-    ],
-    cta: "Explore occasions",
   },
 ] as const;
 
-function CategoryArtwork({
-  theme,
-}: {
-  theme: "classic" | "nature" | "birthday";
-}) {
-  const bgClass =
-    theme === "classic"
-      ? "bg-[#f5e8d5]"
-      : theme === "nature"
-        ? "bg-[#e7eee3]"
-        : "bg-[#fbe9ea]";
+const artwork = {
+  classic: {
+    bgClass: "bg-[#f5e8d5]",
+    badgeText: "TIMELESS COLLECTION",
+    imageSrc: "/classic-krishna.png",
+  },
+  nature: {
+    bgClass: "bg-[#e7eee3]",
+    badgeText: "NATURE COLLECTION",
+    imageSrc: "/nature-mountain.png",
+  },
+  birthday: {
+    bgClass: "bg-[#fbe9ea]",
+    badgeText: "SPECIAL OCCASIONS",
+    imageSrc: "/birthday-cover.png",
+  },
+};
 
-  const badgeText =
-    theme === "classic"
-      ? "TIMELESS COLLECTION"
-      : theme === "nature"
-        ? "NATURE COLLECTION"
-        : "SPECIAL OCCASIONS";
-
-  const imageSrc =
-    theme === "classic"
-      ? "/classic-krishna.png"
-      : theme === "nature"
-        ? "/nature-mountain.png"
-        : "/birthday-cover.png";
+function CategoryArtwork({ theme }: { theme: keyof typeof artwork }) {
+  const { bgClass, badgeText, imageSrc } = artwork[theme];
 
   return (
     <div
       aria-hidden="true"
-      className={`relative flex h-full min-h-[150px] items-center justify-center overflow-hidden md:h-[270px] ${bgClass}`}
+      className={`absolute inset-0 flex items-center justify-center overflow-hidden ${bgClass}`}
     >
-      <div className="absolute left-5 top-5 hidden rounded-full border border-black/5 bg-white/45 px-3 py-1.5 text-[9px] font-bold tracking-[0.18em] text-[#665e53] md:block">
+      <div className="absolute left-5 top-5 rounded-full border border-black/5 bg-white/45 px-3 py-1.5 text-[9px] font-bold tracking-[0.18em] text-[#665e53] md:hidden lg:block">
         {badgeText}
       </div>
       <Image
@@ -88,11 +65,8 @@ function CategoryArtwork({
         alt=""
         width={958}
         height={1414}
-        className="relative h-[112px] w-auto -rotate-[7deg] rounded-[5px] shadow-[14px_18px_28px_rgba(35,27,20,0.22)] transition duration-500 group-hover:-translate-y-2 group-hover:rotate-0 group-active:rotate-0 md:mt-9 md:h-[210px]"
+        className="relative mt-6 h-[72%] w-auto -rotate-[7deg] rounded-[5px] shadow-[14px_18px_28px_rgba(35,27,20,0.22)] transition duration-500 group-hover:-translate-y-2 group-hover:rotate-0 group-active:rotate-0"
       />
-      {/* <span className="absolute bottom-5 right-5 text-[9px] font-bold tracking-[0.16em] text-[#756b5d]/70">
-        DWARKADHISH PAPER PRODUCTS
-      </span> */}
     </div>
   );
 }
@@ -124,25 +98,25 @@ export default function CustomizeBookCategoriesPage() {
           <div className="mx-auto mt-5 h-[3px] w-12 rounded-full bg-[#d4a84a]" />
         </div>
 
-        <div className="grid gap-3 md:grid-cols-3 md:gap-6">
+        <div className="grid gap-4 md:grid-cols-3 md:gap-6">
           {categories.map((category) => (
             <Link
               key={category.id}
               href={`/customize-book/${category.id}`}
-              className="group grid grid-cols-[120px_minmax(0,1fr)] overflow-hidden md:block border border-[#e5ded4] bg-white shadow-[0_5px_18px_rgba(33,31,31,0.045)] transition duration-300 hover:-translate-y-1 hover:border-[#d4a84a] hover:shadow-[0_18px_40px_rgba(33,31,31,0.11)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d9252b] focus-visible:ring-offset-4"
+              className="group mx-auto flex aspect-square w-full max-w-[340px] flex-col overflow-hidden rounded-2xl border border-[#e5ded4] bg-white shadow-[0_5px_18px_rgba(33,31,31,0.045)] transition duration-300 hover:-translate-y-1 hover:border-[#d4a84a] hover:shadow-[0_18px_40px_rgba(33,31,31,0.11)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d9252b] focus-visible:ring-offset-4 md:max-w-none"
             >
-              <div className="relative">
+              <div className="relative min-h-0 flex-1">
                 <CategoryArtwork theme={category.theme} />
                 <span className="absolute right-4 top-4 flex h-8 min-w-8 items-center justify-center rounded-full bg-white/90 px-2 text-[10px] font-extrabold text-[#514c45] shadow-sm">
                   {category.number}
                 </span>
               </div>
-              <div className="flex items-center justify-between gap-2 p-3 md:gap-3 md:p-5">
+              <div className="flex items-center justify-between gap-2 p-4">
                 <div>
-                  <h2 className="text-xl font-extrabold tracking-tight">
+                  <h2 className="text-lg font-extrabold leading-6 tracking-tight">
                     {category.name}
                   </h2>
-                  <p className="mt-1 text-xs leading-5 text-[#77716a]">
+                  <p className="mt-1 text-xs leading-5 text-[#77716a] md:hidden lg:block">
                     {category.description}
                   </p>
                 </div>
