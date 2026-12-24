@@ -390,9 +390,10 @@ export default function AdminOrderDesignDownload({
     try {
       const svg = await buildSvg();
       const jpegBytes = await renderSvgToJpegBytes(svg, {
-        width: CANVAS_WIDTH * 2,
-        height: CANVAS_HEIGHT * 2,
-        quality: 0.95,
+        width: SPREAD_WIDTH_PX_300DPI,
+        height: SPREAD_HEIGHT_PX_300DPI,
+        viewBox: `0 0 ${CANVAS_WIDTH} ${CANVAS_HEIGHT}`,
+        quality: 0.98,
       });
       const pdfBlob = buildPdfFromJpeg(
         jpegBytes,
@@ -424,8 +425,8 @@ export default function AdminOrderDesignDownload({
       });
 
       triggerDownload(
-        new Blob([new Uint8Array(jpegBytes)], { type: "image/jpeg" }),
-        `Dwarkadhish-Order-${order.id.slice(0, 8)}-29.5x21.5cm-300DPI.jpg`,
+        new Blob([setJpegDpi(jpegBytes, PRINT_DPI)], { type: "image/jpeg" }),
+        `Dwarkadhish-Order-${order.id.slice(0, 8)}-43x29.5cm-300DPI.jpg`,
       );
     } catch (error) {
       window.alert(
@@ -458,10 +459,10 @@ export default function AdminOrderDesignDownload({
         type="button"
         onClick={() => void downloadJpg()}
         disabled={busy !== null}
-        title="Combined Back + Spine + Front cover JPG (Landscape 29.5 × 21.5 cm @ 300 DPI)"
+        title="Combined Back + Spine + Front cover JPG (Landscape 43 × 29.5 cm @ 300 DPI)"
         className="whitespace-nowrap rounded-lg border border-[#211F1F] bg-[#211F1F] px-3 py-2 text-[10px] font-bold text-white hover:bg-[#383535] disabled:opacity-50"
       >
-        {busy === "jpg" ? "Preparing..." : "Print JPG (29.5×21.5cm)"}
+        {busy === "jpg" ? "Preparing..." : "Print JPG (43×29.5cm)"}
       </button>
     </div>
   );
