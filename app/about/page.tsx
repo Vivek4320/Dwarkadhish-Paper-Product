@@ -607,7 +607,8 @@ export default function AboutPage() {
                         ×
                       </button>
                     </div>
-                    <div className="space-y-6">
+                    <div className="overflow-y-auto overscroll-contain px-5 py-5 sm:px-8 sm:py-6">
+                      <div className="space-y-6">
                       <div>
                         <h3 className="text-sm font-bold uppercase tracking-wider text-[#D71920]">
                           Our Story
@@ -727,23 +728,22 @@ export default function AboutPage() {
                           QUALITY · TRUST · COMMITMENT · EXCELLENCE · PROUDLY MADE
                           IN INDIA
                         </p>
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                          <span className="rounded-full bg-[#FFDAD6] px-3 py-2 text-xs font-semibold text-[#8D171B]">
+                            Discipline
+                          </span>
+                          <span className="rounded-full bg-[#F5F2ED] px-3 py-2 text-xs font-semibold text-[#514B47]">
+                            Leadership
+                          </span>
+                          <span className="rounded-full bg-[#F5F2ED] px-3 py-2 text-xs font-semibold text-[#514B47]">
+                            Commitment
+                          </span>
+                        </div>
                       </div>
                     </div>
                   </div>
-
-                  <div className="mt-6 flex flex-wrap gap-2">
-                    <span className="rounded-full bg-[#FFDAD6] px-3 py-2 text-xs font-semibold text-[#8D171B]">
-                      Discipline
-                    </span>
-                    <span className="rounded-full bg-[#F5F2ED] px-3 py-2 text-xs font-semibold text-[#514B47]">
-                      Leadership
-                    </span>
-                    <span className="rounded-full bg-[#F5F2ED] px-3 py-2 text-xs font-semibold text-[#514B47]">
-                      Commitment
-                    </span>
-                  </div>
                 </div>
-
               )}
             </div>
           </div>
