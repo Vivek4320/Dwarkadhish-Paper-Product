@@ -499,7 +499,7 @@ export default function AboutPage() {
                 />
               </div>
               <p className="mt-3 text-center text-xs font-semibold uppercase tracking-wider text-[#6E6966]">
-                Founder &amp; Chief Executive Officer
+                N.N.Gojiya (Retd.Army)
               </p>
             </div>
             <div className="lg:col-span-8">
