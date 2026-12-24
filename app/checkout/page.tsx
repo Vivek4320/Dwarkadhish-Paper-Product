@@ -81,7 +81,8 @@ const money = (value: number) =>
 let razorpayScriptPromise: Promise<void> | null = null;
 
 function loadRazorpayCheckout(): Promise<void> {
-  if (typeof window === "undefined" || window.Razorpay) return Promise.resolve();
+  if (typeof window === "undefined" || window.Razorpay)
+    return Promise.resolve();
   if (razorpayScriptPromise) return razorpayScriptPromise;
 
   razorpayScriptPromise = new Promise<void>((resolve, reject) => {
@@ -90,10 +91,14 @@ function loadRazorpayCheckout(): Promise<void> {
     );
     const script = existing || document.createElement("script");
     script.addEventListener("load", () => resolve(), { once: true });
-    script.addEventListener("error", () => {
-      razorpayScriptPromise = null;
-      reject(new Error("Razorpay checkout failed to load."));
-    }, { once: true });
+    script.addEventListener(
+      "error",
+      () => {
+        razorpayScriptPromise = null;
+        reject(new Error("Razorpay checkout failed to load."));
+      },
+      { once: true },
+    );
     if (!existing) {
       script.src = "https://checkout.razorpay.com/v1/checkout.js";
       script.async = true;
@@ -367,7 +372,9 @@ export default function CheckoutPage() {
   const [districtOpen, setDistrictOpen] = useState(false);
 
   useEffect(() => {
-    void loadRazorpayCheckout().catch((error) => console.warn("Razorpay checkout preload failed:", error));
+    void loadRazorpayCheckout().catch((error) =>
+      console.warn("Razorpay checkout preload failed:", error),
+    );
   }, []);
 
   useEffect(() => {
