@@ -527,7 +527,9 @@ export default function CustomizeBookPage({
       ["heic", "heix", "hevc", "hevx", "mif1", "msf1"].includes(heifBrand);
 
     if (isHeic && !isIPhoneOrIPad) {
-      reject("HEIC/HEIF uploads are currently supported on iPhone and iPad. Please choose a JPG or PNG image on this device.");
+      reject(
+        "HEIC/HEIF uploads are currently supported on iPhone and iPad. Please choose a JPG or PNG image on this device.",
+      );
       return;
     }
     if (!isJpg && !isPng && !(isHeic && isIPhoneOrIPad)) {
@@ -662,7 +664,8 @@ export default function CustomizeBookPage({
 
   function submitDesign(action: "cart" | "buy") {
     if (action === "buy" && !uploadedImage) {
-      const text = "Please upload a front cover photo before buying your notebook.";
+      const text =
+        "Please upload a front cover photo before buying your notebook.";
       setActiveCover("front");
       setMessage(text);
       window.alert(text);
