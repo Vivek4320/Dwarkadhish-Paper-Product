@@ -39,6 +39,12 @@ export async function POST(request: Request) {
       );
 
     const body = await request.json();
+    if (body.termsAccepted !== true) {
+      return NextResponse.json(
+        { error: "Accept the Terms & Conditions and Return & Refund Policy before payment." },
+        { status: 400 },
+      );
+    }
     await query(`WITH expired AS (
       SELECT idempotency_key,reservation_sku,reservation_quantity,coupon_code,coupon_reserved
       FROM payment_attempts WHERE expires_at < now() AND status IN ('created','creating')
