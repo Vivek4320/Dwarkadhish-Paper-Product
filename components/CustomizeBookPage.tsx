@@ -337,6 +337,7 @@ export default function CustomizeBookPage({
   const [message, setMessage] = useState("");
   const [addedToCart, setAddedToCart] = useState(false);
   const [cartBusy, setCartBusy] = useState(false);
+  const [checkoutBusy, setCheckoutBusy] = useState(false);
 
   const isIPhoneOrIPad =
     typeof navigator !== "undefined" &&
@@ -665,7 +666,7 @@ export default function CustomizeBookPage({
     }
   }
 
-  function submitDesign(action: "cart" | "buy") {
+  async function submitDesign(action: "cart" | "buy") {
     if (action === "buy") {
       if (!uploadedImage) {
         const text =
@@ -692,7 +693,26 @@ export default function CustomizeBookPage({
       return;
     }
 
-    const checkoutItem = {
+    if (checkoutBusy) return;
+    setCheckoutBusy(true);
+    setMessage("Preparing your cover images...");
+
+    try {
+      const toDataUrl = (blob: Blob) =>
+        new Promise<string>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => typeof reader.result === "string"
+            ? resolve(reader.result)
+            : reject(new Error("Could not prepare the cover image."));
+          reader.onerror = () => reject(new Error("Could not prepare the cover image."));
+          reader.readAsDataURL(blob);
+        });
+      const [optimizedFront, optimizedBack] = await Promise.all([
+        uploadedImage ? prepareImage(uploadedImage).then(toDataUrl) : Promise.resolve(null),
+        backUploadedImage ? prepareImage(backUploadedImage).then(toDataUrl) : Promise.resolve(null),
+      ]);
+
+      const checkoutItem = {
       category,
       templateId: isOverlayCategory ? activeOverlayTemplateId : templateId,
       templateName: isOverlayCategory
@@ -700,10 +720,10 @@ export default function CustomizeBookPage({
         : selectedTemplate.name,
       coverColor,
       coverText,
-      uploadedImage,
+      uploadedImage: optimizedFront,
       backCoverColor,
       backCoverText,
-      backUploadedImage: isOverlayCategory ? null : backUploadedImage,
+      backUploadedImage: isOverlayCategory ? null : optimizedBack,
       frontTextColor,
       backTextColor,
       frontBold,
@@ -725,11 +745,15 @@ export default function CustomizeBookPage({
       unitPrice,
       total,
     };
-    sessionStorage.setItem(
-      "dwarkadhish-checkout-item",
-      JSON.stringify(checkoutItem),
-    );
-    router.push("/checkout");
+      sessionStorage.setItem(
+        "dwarkadhish-checkout-item",
+        JSON.stringify(checkoutItem),
+      );
+      router.push("/checkout");
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Could not prepare your images. Please try again.");
+      setCheckoutBusy(false);
+    }
   }
 
   return (
@@ -1522,10 +1546,10 @@ export default function CustomizeBookPage({
                 <button
                   type="button"
                   onClick={() => submitDesign("buy")}
-                  disabled={!unitPrice}
+                  disabled={!unitPrice || checkoutBusy}
                   className="min-h-12 rounded-lg border border-[#DF151D] bg-[#DF151D] px-4 text-xs font-bold text-white transition hover:bg-[#b91620]"
                 >
-                  Buy Now →
+                  {checkoutBusy ? "Preparing..." : "Buy Now →"}
                 </button>
               </div>
               {message && (
