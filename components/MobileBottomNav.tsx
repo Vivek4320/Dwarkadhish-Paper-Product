@@ -70,7 +70,6 @@ export default function MobileBottomNav() {
               >
                 {label}
               </small>
-              <span style={{ color: "inherit" }}>{label}</span>
             </Link>
           );
         })}
