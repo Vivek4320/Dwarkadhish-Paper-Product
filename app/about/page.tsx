@@ -569,10 +569,10 @@ export default function AboutPage() {
                     <p className="mt-2 text-sm leading-relaxed text-[#6E6966] sm:text-base">
                       Our range includes school and college notebooks, exercise
                       books, long books, school and corporate diaries, office
-                      registers, record books, examination answer books,
-                      drawing and practical books, bill and receipt books,
-                      writing pads, letterheads, paper bags, packaging boxes
-                      and customized printing products.
+                      registers, record books, examination answer books, drawing
+                      and practical books, bill and receipt books, writing pads,
+                      letterheads, paper bags, packaging boxes and customized
+                      printing products.
                     </p>
                   </div>
                   <div>
@@ -581,37 +581,64 @@ export default function AboutPage() {
                     </h3>
                     <ul className="mt-3 grid gap-3 sm:grid-cols-2">
                       {[
-                        ["Quality Manufacturing", "We focus on quality raw materials, accurate printing, strong binding and professional finishing."],
-                        ["Customized Solutions", "Products can be tailored to customer requirements, including paper GSM, sizes, page counts, ruling patterns, designs and branding."],
-                        ["Production Infrastructure", "Our setup combines printing machinery, skilled manpower and systematic production processes."],
-                        ["Institutional & Bulk Orders", "We serve schools, colleges, government departments, corporate organizations, distributors and wholesale buyers."],
-                        ["Customer Commitment", "Customer satisfaction, transparency and timely delivery remain central to our work."],
+                        [
+                          "Quality Manufacturing",
+                          "We focus on quality raw materials, accurate printing, strong binding and professional finishing.",
+                        ],
+                        [
+                          "Customized Solutions",
+                          "Products can be tailored to customer requirements, including paper GSM, sizes, page counts, ruling patterns, designs and branding.",
+                        ],
+                        [
+                          "Production Infrastructure",
+                          "Our setup combines printing machinery, skilled manpower and systematic production processes.",
+                        ],
+                        [
+                          "Institutional & Bulk Orders",
+                          "We serve schools, colleges, government departments, corporate organizations, distributors and wholesale buyers.",
+                        ],
+                        [
+                          "Customer Commitment",
+                          "Customer satisfaction, transparency and timely delivery remain central to our work.",
+                        ],
                       ].map(([title, description]) => (
                         <li key={title} className="rounded-xl bg-[#F8F5F1] p-4">
-                          <h4 className="text-sm font-semibold text-[#211F1F]">{title}</h4>
-                          <p className="mt-1 text-sm leading-relaxed text-[#6E6966]">{description}</p>
+                          <h4 className="text-sm font-semibold text-[#211F1F]">
+                            {title}
+                          </h4>
+                          <p className="mt-1 text-sm leading-relaxed text-[#6E6966]">
+                            {description}
+                          </p>
                         </li>
                       ))}
                     </ul>
                   </div>
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div className="rounded-xl border border-[#E9E3DD] p-4">
-                      <h3 className="text-sm font-bold uppercase tracking-wider text-[#D71920]">Our Vision</h3>
+                      <h3 className="text-sm font-bold uppercase tracking-wider text-[#D71920]">
+                        Our Vision
+                      </h3>
                       <p className="mt-2 text-sm leading-relaxed text-[#6E6966]">
-                        To establish Dwarkadhish Paper Products as a trusted
-                        and recognized name in India&apos;s notebook
-                        manufacturing and paper products industry through
-                        quality, innovation and continuous improvement.
+                        To establish Dwarkadhish Paper Products as a trusted and
+                        recognized name in India&apos;s notebook manufacturing
+                        and paper products industry through quality, innovation
+                        and continuous improvement.
                       </p>
                     </div>
                     <div className="rounded-xl border border-[#E9E3DD] p-4">
-                      <h3 className="text-sm font-bold uppercase tracking-wider text-[#D71920]">Our Mission</h3>
+                      <h3 className="text-sm font-bold uppercase tracking-wider text-[#D71920]">
+                        Our Mission
+                      </h3>
                       <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-[#6E6966]">
-                        <li>Manufacture quality products at competitive prices.</li>
+                        <li>
+                          Manufacture quality products at competitive prices.
+                        </li>
                         <li>Maintain consistency and reliability.</li>
                         <li>Adopt modern manufacturing technologies.</li>
                         <li>Build long-term customer relationships.</li>
-                        <li>Contribute to India&apos;s manufacturing sector.</li>
+                        <li>
+                          Contribute to India&apos;s manufacturing sector.
+                        </li>
                       </ul>
                     </div>
                   </div>
@@ -622,8 +649,8 @@ export default function AboutPage() {
                     <p className="mt-2 text-sm leading-relaxed text-[#6E6966] sm:text-base">
                       We do more than manufacture paper products: we create
                       products that support education, business and everyday
-                      operations. From school notebooks to corporate diaries
-                      and customized printing solutions, our commitment is to
+                      operations. From school notebooks to corporate diaries and
+                      customized printing solutions, our commitment is to
                       deliver value with every product.
                     </p>
                   </div>
@@ -633,13 +660,15 @@ export default function AboutPage() {
                     </p>
                     <p className="mt-2 text-lg font-bold">MR. N. N. GOJIYA</p>
                     <p className="mt-1 text-sm text-white/80">
-                      17 years of service in the Indian Army · Entrepreneur since 2020
+                      17 years of service in the Indian Army · Entrepreneur
+                      since 2020
                     </p>
                     <p className="mt-4 text-xs font-semibold tracking-[0.12em] text-[#FFDAD6]">
                       GIVE MORE THAN EXPECTED.
                     </p>
                     <p className="mt-2 text-[11px] tracking-wide text-white/70">
-                      QUALITY · TRUST · COMMITMENT · EXCELLENCE · PROUDLY MADE IN INDIA
+                      QUALITY · TRUST · COMMITMENT · EXCELLENCE · PROUDLY MADE
+                      IN INDIA
                     </p>
                   </div>
                 </div>
