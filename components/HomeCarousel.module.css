@@ -6,6 +6,7 @@
   padding: clamp(18px, 2.4vw, 32px) 0 54px;
   background: #8bd8f8;
 }
+
 .hero::before {
   content: "";
   position: absolute;
@@ -13,13 +14,12 @@
   inset: -80% -30%;
   pointer-events: none;
   opacity: 0.26;
-  background: repeating-conic-gradient(
-    from -8deg at 50% 50%,
-    rgba(255, 255, 255, 0.7) 0deg 2deg,
-    transparent 2deg 13deg
-  );
+  background: repeating-conic-gradient(from -8deg at 50% 50%,
+      rgba(255, 255, 255, 0.7) 0deg 2deg,
+      transparent 2deg 13deg);
   animation: hero-rays 45s linear infinite;
 }
+
 .bg {
   position: absolute;
   z-index: -2;
@@ -27,36 +27,34 @@
   pointer-events: none;
   transition: opacity 0.9s ease;
 }
+
 .bg0 {
   background:
-    radial-gradient(
-      ellipse at 50% 46%,
+    radial-gradient(ellipse at 50% 46%,
       rgba(255, 255, 255, 0.85) 0%,
       rgba(255, 255, 255, 0.2) 48%,
-      transparent 74%
-    ),
+      transparent 74%),
     linear-gradient(180deg, #fff7cf 0%, #ffe892 55%, #ffd34f 100%);
 }
+
 .bg1 {
   background:
-    radial-gradient(
-      ellipse at 50% 46%,
+    radial-gradient(ellipse at 50% 46%,
       rgba(255, 255, 255, 0.88) 0%,
       rgba(255, 255, 255, 0.2) 48%,
-      transparent 74%
-    ),
+      transparent 74%),
     linear-gradient(180deg, #c4edff 0%, #8bd8f8 55%, #39b8eb 100%);
 }
+
 .bg2 {
   background:
-    radial-gradient(
-      ellipse at 50% 46%,
+    radial-gradient(ellipse at 50% 46%,
       rgba(255, 255, 255, 0.85) 0%,
       rgba(255, 255, 255, 0.2) 48%,
-      transparent 74%
-    ),
+      transparent 74%),
     linear-gradient(180deg, #d9f7f2 0%, #9fe4dd 55%, #52c8c3 100%);
 }
+
 .copy {
   position: relative;
   z-index: 1;
@@ -64,17 +62,21 @@
   text-align: center;
   transition: opacity 0.35s ease;
 }
+
 .leaving {
   opacity: 0;
 }
+
 .word {
   display: inline-block;
   white-space: nowrap;
 }
+
 .letter {
   display: inline-block;
   animation: hero-letter-drop 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
 .copy h1 {
   margin: 0;
   color: #07558d;
@@ -83,6 +85,7 @@
   font-weight: 950;
   letter-spacing: -0.035em;
 }
+
 .copy p {
   margin: 8px 0 0;
   color: #174f78;
@@ -91,6 +94,7 @@
   font-weight: 650;
   animation: hero-fade-up 0.6s ease both;
 }
+
 .bannerStage {
   position: relative;
   width: min(100% - 36px, 1540px);
@@ -100,17 +104,20 @@
   border-radius: 4px;
   animation: hero-image-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
+
 .bannerImage {
   object-fit: contain;
   object-position: center;
   filter: drop-shadow(0 14px 22px rgba(7, 65, 104, 0.12));
   animation: hero-image-float 6s ease-in-out infinite;
 }
+
 /* Desktop: the wrapper has no box, so the arrows and the dots are positioned
    against the hero itself. Phones turn it into a bottom row (see below). */
 .controls {
   display: contents;
 }
+
 .dots {
   position: absolute;
   z-index: 3;
@@ -126,6 +133,7 @@
   box-shadow: 0 4px 14px rgba(7, 65, 104, 0.14);
   backdrop-filter: blur(6px);
 }
+
 .dot,
 .activeDot {
   width: 8px;
@@ -139,13 +147,16 @@
     width 0.3s ease,
     background 0.3s ease;
 }
+
 .dot:hover {
   background: rgba(7, 85, 141, 0.55);
 }
+
 .activeDot {
   width: 26px;
   background: #07558d;
 }
+
 .arrow {
   position: absolute;
   z-index: 4;
@@ -169,82 +180,101 @@
     color 0.2s ease,
     transform 0.2s ease;
 }
+
 .arrow svg {
   width: 20px;
   height: 20px;
 }
+
 .arrowPrev {
   left: clamp(8px, 1.6vw, 24px);
 }
+
 .arrowNext {
   right: clamp(8px, 1.6vw, 24px);
 }
+
 /* Arrows appear while the pointer is over the banner (or when focused). */
 .hero:hover .arrow,
 .arrow:focus-visible {
   opacity: 1;
 }
+
 .arrow:hover {
   background: #07558d;
   color: #fff;
   transform: translateY(-50%) scale(1.06);
 }
+
 /* Touch screens cannot hover, so keep the arrows visible there. */
 @media (hover: none) {
   .arrow {
     opacity: 1;
   }
 }
+
 @keyframes hero-letter-drop {
   from {
     opacity: 0;
     transform: translateY(-0.9em) scale(0.8);
   }
+
   60% {
     opacity: 1;
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
 }
+
 @keyframes hero-fade-up {
   from {
     opacity: 0;
     transform: translateY(8px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
+
 @keyframes hero-image-in {
   from {
     opacity: 0;
     transform: translateY(22px) scale(0.98);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
 }
+
 @keyframes hero-image-float {
+
   0%,
   100% {
     translate: 0 0;
   }
+
   50% {
     translate: 0 -5px;
   }
 }
+
 @keyframes hero-rays {
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
 }
+
 /* Tablet */
 @media (min-width: 761px) and (max-width: 1024px) {
   .bannerStage {
@@ -258,27 +288,33 @@
   .hero {
     padding: 22px 0 66px;
   }
+
   .copy {
     padding: 0 16px;
   }
+
   .copy h1 {
     font-size: clamp(22px, 7vw, 34px);
   }
+
   .copy p {
     max-width: 340px;
     margin: 8px auto 0;
     font-size: clamp(12px, 3.4vw, 14px);
   }
+
   .bannerStage {
-    width: 100%;
+    width: calc(100% - 12px);
     height: auto;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 10;
     max-height: 420px;
     margin: 8px auto 0;
   }
+
   .bannerImage {
-    scale: 1.1;
+    scale: 1;
   }
+
   .controls {
     position: absolute;
     z-index: 3;
@@ -290,10 +326,12 @@
     justify-content: center;
     gap: 14px;
   }
+
   .dots {
     position: static;
     transform: none;
   }
+
   .arrow {
     position: static;
     flex: none;
@@ -302,9 +340,11 @@
     opacity: 1;
     transform: none;
   }
+
   .arrow:hover {
     transform: none;
   }
+
   .arrow svg {
     width: 17px;
     height: 17px;
@@ -318,7 +358,9 @@
     aspect-ratio: auto;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
+
   .hero::before,
   .letter,
   .copy p,
@@ -327,6 +369,7 @@
   .bannerImage {
     animation: none !important;
   }
+
   .dot,
   .activeDot,
   .arrow {
