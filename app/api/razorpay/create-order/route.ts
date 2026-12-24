@@ -41,7 +41,10 @@ export async function POST(request: Request) {
     const body = await request.json();
     if (body.termsAccepted !== true) {
       return NextResponse.json(
-        { error: "Accept the Terms & Conditions and Return & Refund Policy before payment." },
+        {
+          error:
+            "Accept the Terms & Conditions and Return & Refund Policy before payment.",
+        },
         { status: 400 },
       );
     }

@@ -387,7 +387,9 @@ export default function CheckoutPage() {
 
   const handlePayment = async () => {
     if (!termsAccepted) {
-      setPaymentMessage("Please accept the Terms & Conditions and Return & Refund Policy before payment.");
+      setPaymentMessage(
+        "Please accept the Terms & Conditions and Return & Refund Policy before payment.",
+      );
       return;
     }
     if (!item) {
@@ -1062,11 +1064,19 @@ export default function CheckoutPage() {
               />
               <span>
                 I have read and agree to the{" "}
-                <Link href="/terms-and-conditions" target="_blank" className="font-bold text-[#D71920] underline">
+                <Link
+                  href="/terms-and-conditions"
+                  target="_blank"
+                  className="font-bold text-[#D71920] underline"
+                >
                   Terms &amp; Conditions
                 </Link>{" "}
                 and{" "}
-                <Link href="/return-refund-policy" target="_blank" className="font-bold text-[#D71920] underline">
+                <Link
+                  href="/return-refund-policy"
+                  target="_blank"
+                  className="font-bold text-[#D71920] underline"
+                >
                   Return &amp; Refund Policy
                 </Link>{" "}
                 for customised notebook orders.
