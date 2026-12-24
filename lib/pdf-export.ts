@@ -7,8 +7,8 @@ export const COVER_WIDTH_PX_300DPI = Math.round(
 export const COVER_HEIGHT_PX_300DPI = Math.round(
   (COVER_HEIGHT_CM / 2.54) * PRINT_DPI,
 ); // 3484 px
-export const SPREAD_WIDTH_CM = 29.5;
-export const SPREAD_HEIGHT_CM = 21.5;
+export const SPREAD_WIDTH_CM = 43;
+export const SPREAD_HEIGHT_CM = 29.5;
 export const SPREAD_WIDTH_PX_300DPI = Math.round(
   (SPREAD_WIDTH_CM / 2.54) * PRINT_DPI,
 ); // 3484 px
@@ -92,8 +92,8 @@ export function buildPdfFromJpeg(
   jpegBytes: Uint8Array,
   imageWidth: number,
   imageHeight: number,
-  pageWidthPt = 841.89,
-  pageHeightPt = (pageWidthPt * imageHeight) / imageWidth,
+  pageWidthPt = (43 / 2.54) * 72,
+  pageHeightPt = (29.5 / 2.54) * 72,
 ): Blob {
   const enc = new TextEncoder();
   const chunks: BlobPart[] = [];
