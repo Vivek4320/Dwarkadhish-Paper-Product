@@ -252,7 +252,11 @@ export default function ContactPage() {
                 </p>
               </div>
 
-              <form onSubmit={handleSubmit} onInput={clearFieldError} className="space-y-6">
+              <form
+                onSubmit={handleSubmit}
+                onInput={clearFieldError}
+                className="space-y-6"
+              >
                 {/* Inquiry Type Selector */}
                 <div>
                   <span className="mb-2.5 block text-sm font-semibold text-[#211F1F]">
