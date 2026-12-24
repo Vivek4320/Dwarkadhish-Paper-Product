@@ -665,13 +665,26 @@ export default function CustomizeBookPage({
   }
 
   function submitDesign(action: "cart" | "buy") {
-    if (action === "buy" && !uploadedImage) {
-      const text =
-        "Please upload a front cover photo before buying your notebook.";
-      setActiveCover("front");
-      setMessage(text);
-      window.alert(text);
-      return;
+    if (action === "buy") {
+      if (!uploadedImage) {
+        const text =
+          "Please upload a front cover photo before buying your notebook.";
+        setActiveCover("front");
+        setMessage(text);
+        window.alert(text);
+        return;
+      }
+
+      // Nature and Birthday designs use a fixed back cover, so only the
+      // customer photo on the front is required for those categories.
+      if (!isOverlayCategory && !backUploadedImage) {
+        const text =
+          "Please upload a back cover photo too. Both front and back photos are required before checkout.";
+        setActiveCover("back");
+        setMessage(text);
+        window.alert(text);
+        return;
+      }
     }
 
     if (action === "cart") {
