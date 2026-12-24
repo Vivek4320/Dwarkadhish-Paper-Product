@@ -225,11 +225,11 @@ function OverlaySpreadPreview({
               ＋ Upload front photo
             </span>
             <span className="hidden text-[9px] text-[#8A817A] sm:block">
-              JPG or PNG only (max 5 MB)
+              JPG / PNG (max 5 MB) · iPhone: HEIC supported
             </span>
             <input
               type="file"
-              accept=".jpg,.png"
+              accept={imageAccept}
               onChange={onPickFrontPhoto}
               className="sr-only"
             />
@@ -265,7 +265,7 @@ function OverlaySpreadPreview({
             Change
             <input
               type="file"
-              accept=".jpg,.png"
+              accept={imageAccept}
               onChange={onPickFrontPhoto}
               className="sr-only"
             />
@@ -335,6 +335,14 @@ export default function CustomizeBookPage({
   const [message, setMessage] = useState("");
   const [addedToCart, setAddedToCart] = useState(false);
   const [cartBusy, setCartBusy] = useState(false);
+
+  const isIPhoneOrIPad =
+    typeof navigator !== "undefined" &&
+    (/iPhone|iPad|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
+  const imageAccept = isIPhoneOrIPad
+    ? ".jpg,.jpeg,.png,.heic,.heif,image/heic,image/heif"
+    : ".jpg,.jpeg,.png";
 
   const isOverlayCategory = category === "nature" || category === "birthday";
   const overlayTemplates =
@@ -501,9 +509,9 @@ export default function CustomizeBookPage({
 
     // File na naam nu extension ane andar no data banne check
     const extension = file.name.split(".").pop()?.toLowerCase();
-    const bytes = new Uint8Array(await file.slice(0, 4).arrayBuffer());
+    const bytes = new Uint8Array(await file.slice(0, 16).arrayBuffer());
     const isJpg =
-      extension === "jpg" &&
+      (extension === "jpg" || extension === "jpeg") &&
       bytes[0] === 0xff &&
       bytes[1] === 0xd8 &&
       bytes[2] === 0xff;
@@ -513,13 +521,25 @@ export default function CustomizeBookPage({
       bytes[1] === 0x50 &&
       bytes[2] === 0x4e &&
       bytes[3] === 0x47;
+    const heifBrand = new TextDecoder().decode(bytes.slice(8, 12));
+    const isHeic =
+      (extension === "heic" || extension === "heif") &&
+      ["heic", "heix", "hevc", "hevx", "mif1", "msf1"].includes(heifBrand);
 
-    if (!isJpg && !isPng) {
-      reject("Only JPG and PNG images are allowed.");
+    if (isHeic && !isIPhoneOrIPad) {
+      reject("HEIC/HEIF uploads are currently supported on iPhone and iPad. Please choose a JPG or PNG image on this device.");
       return;
     }
-    if (file.size > 3 * 1024 * 1024) {
-      reject("The selected image must be 3 MB or smaller.");
+    if (!isJpg && !isPng && !(isHeic && isIPhoneOrIPad)) {
+      reject(
+        isIPhoneOrIPad
+          ? "Please upload a valid JPG, PNG or iPhone HEIC/HEIF image."
+          : "Please upload a valid JPG or PNG image.",
+      );
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      reject("The selected image must be 5 MB or smaller.");
       return;
     }
 
@@ -641,6 +661,14 @@ export default function CustomizeBookPage({
   }
 
   function submitDesign(action: "cart" | "buy") {
+    if (action === "buy" && !uploadedImage) {
+      const text = "Please upload a front cover photo before buying your notebook.";
+      setActiveCover("front");
+      setMessage(text);
+      window.alert(text);
+      return;
+    }
+
     if (action === "cart") {
       void saveToCart();
       return;
@@ -832,11 +860,11 @@ export default function CustomizeBookPage({
                               ＋ Upload back photo
                             </span>
                             <span className="hidden rounded bg-white/80 px-1.5 py-0.5 text-[9px] text-[#8A817A] sm:block">
-                              JPG or PNG only (max 5 MB)
+                              JPG / PNG (max 5 MB) · iPhone: HEIC supported
                             </span>
                             <input
                               type="file"
-                              accept=".jpg,.png"
+                              accept={imageAccept}
                               onChange={(event) => {
                                 setActiveCover("back");
                                 handleUpload(event, "back");
@@ -851,7 +879,7 @@ export default function CustomizeBookPage({
                             Change
                             <input
                               type="file"
-                              accept=".jpg,.png"
+                              accept={imageAccept}
                               onChange={(event) => {
                                 setActiveCover("back");
                                 handleUpload(event, "back");
@@ -882,11 +910,11 @@ export default function CustomizeBookPage({
                               ＋ Upload front photo
                             </span>
                             <span className="rounded bg-white/80 px-1.5 py-0.5 text-[9px] text-[#8A817A]">
-                              JPG or PNG only (max 5 MB)
+                              JPG / PNG (max 5 MB) · iPhone: HEIC supported
                             </span>
                             <input
                               type="file"
-                              accept=".jpg,.png"
+                              accept={imageAccept}
                               onChange={(event) => {
                                 setActiveCover("front");
                                 handleUpload(event, "front");
@@ -901,7 +929,7 @@ export default function CustomizeBookPage({
                             Change
                             <input
                               type="file"
-                              accept=".jpg,.png"
+                              accept={imageAccept}
                               onChange={(event) => {
                                 setActiveCover("front");
                                 handleUpload(event, "front");
