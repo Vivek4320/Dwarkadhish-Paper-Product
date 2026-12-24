@@ -159,7 +159,7 @@ export default function AdminDashboard({
         >
           <span className="grid h-[104px] w-full place-items-center rounded-xl bg-white p-2">
             <Image
-              src="/Logo.png"
+              src="/logo-web.webp"
               alt="Dwarkadhish Paper Products"
               width={180}
               height={180}

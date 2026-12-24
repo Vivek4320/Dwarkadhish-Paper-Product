@@ -253,7 +253,7 @@ function OverlaySpreadPreview({
 
       {/* Fixed Front Cover Warrior Logo (Top-Right) */}
       <img
-        src="/branding/warrior-logo.png"
+        src="/branding/warrior-logo-web.webp"
         alt="Warrior"
         className="pointer-events-none absolute right-[2.8%] top-[3.2%] z-20 w-[11.5%] select-none"
       />

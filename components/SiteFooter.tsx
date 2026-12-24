@@ -22,7 +22,7 @@ export default function SiteFooter() {
         <div className="col-span-2 lg:col-span-1" id="about">
           <div className="flex items-center sm:pl-10">
             <img
-              src="/Logo.png"
+              src="/logo-web.webp"
               alt="Dwarkadhish Paper Products"
               className="h-32 w-32 object-contain sm:h-50 sm:w-50"
             />

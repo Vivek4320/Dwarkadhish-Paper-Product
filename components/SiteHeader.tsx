@@ -49,7 +49,7 @@ export default function SiteHeader({
             aria-label="Dwarkadhish Paper Products home"
           >
             <img
-              src="/Logo.png"
+              src="/logo-web.webp"
               alt="Dwarkadhish Paper Products"
               className="h-[84px] w-[84px] object-contain sm:h-[110px] sm:w-[110px]"
             />
