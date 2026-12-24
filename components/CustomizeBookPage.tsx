@@ -224,7 +224,7 @@ function OverlaySpreadPreview({
             <span className="rounded-full bg-[#FFF2F0] px-3 py-1 text-[10px] font-bold text-[#D71920]">
               ＋ Upload front photo
             </span>
-            <span className="text-[9px] text-[#8A817A]">
+            <span className="hidden text-[9px] text-[#8A817A] sm:block">
               JPG, PNG or WEBP (max 5 MB)
             </span>
             <input
@@ -672,7 +672,7 @@ export default function CustomizeBookPage({
 
   return (
     <main className="customize-page min-h-screen overflow-x-clip bg-white font-[Arial,Helvetica,sans-serif] text-[#211F1F]">
-      <div className="border-b border-[#E9E3DD] bg-white px-5 py-4 sm:px-8 lg:px-10">
+      <div className="border-b border-[#E9E3DD] bg-white px-3 py-3 sm:px-8 sm:py-4 lg:px-10">
         <div className="mx-auto max-w-7xl">
           <Link
             href="/customize-book"
@@ -683,7 +683,7 @@ export default function CustomizeBookPage({
         </div>
       </div>
 
-      <div className="customize-content mx-auto max-w-7xl px-5 pb-20 pt-8 sm:px-8 lg:px-10">
+      <div className="customize-content mx-auto max-w-7xl px-3 pb-12 pt-5 sm:px-8 sm:pb-20 sm:pt-8 lg:px-10">
         <p className="text-xs text-[#6E6966]">
           <Link href="/" className="hover:text-[#D71920]">
             Home
@@ -695,7 +695,7 @@ export default function CustomizeBookPage({
           / <span className="text-[#D71920]">Customize Book</span>
         </p>
         <div className="mt-7">
-          <h1 className="text-3xl font-bold tracking-tight sm:text-[38px]">
+          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl lg:text-[38px]">
             Customise your notebook
           </h1>
           <p className="mt-3 max-w-3xl text-sm leading-6 text-[#6E6966] sm:text-[15px]">
@@ -720,9 +720,9 @@ export default function CustomizeBookPage({
           </div>
         </div>
 
-        <div className="customize-layout mt-9 grid items-start gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)]">
-          <section className="customize-preview-section xl:sticky xl:top-6">
-            <div className="customize-preview-card rounded-2xl bg-[#F5F2ED] p-5 sm:p-7">
+        <div className="customize-layout mt-6 grid grid-cols-1 items-start gap-5 sm:mt-9 sm:gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)]">
+          <section className="customize-preview-section min-w-0 xl:sticky xl:top-6 xl:max-h-[calc(100vh-3rem)] xl:overflow-y-auto">
+            <div className="customize-preview-card rounded-2xl bg-[#F5F2ED] p-3 sm:p-7">
               <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <p className="text-sm font-bold">Live open-book preview</p>
@@ -815,7 +815,7 @@ export default function CustomizeBookPage({
                             <span className="rounded-full bg-[#FFF2F0]/95 px-3 py-1 text-[10px] font-bold text-[#D71920] shadow-sm ring-1 ring-[#D71920]/15 transition hover:bg-[#FFF2F0]">
                               ＋ Upload back photo
                             </span>
-                            <span className="rounded bg-white/80 px-1.5 py-0.5 text-[9px] text-[#8A817A]">
+                            <span className="hidden rounded bg-white/80 px-1.5 py-0.5 text-[9px] text-[#8A817A] sm:block">
                               JPG, PNG or WEBP (max 5 MB)
                             </span>
                             <input
@@ -1073,7 +1073,7 @@ export default function CustomizeBookPage({
             </div>
           </section>
 
-          <section className="customize-form-card rounded-2xl border border-[#E9E3DD] bg-white p-5 shadow-[0_8px_25px_rgba(0,0,0,0.025)] sm:p-7">
+          <section className="customize-form-card min-w-0 rounded-2xl border border-[#E9E3DD] bg-white p-3 shadow-[0_8px_25px_rgba(0,0,0,0.025)] sm:p-7">
             <div className="border-b border-[#F0ECE8] pb-6">
               {category === "classic" ? (
                 <>
@@ -1348,7 +1348,7 @@ export default function CustomizeBookPage({
                   </div>
                 </div>
               </div>
-              <div className="mt-6 flex items-end justify-between rounded-lg bg-[#F9F6F2] p-4">
+              <div className="mt-6 flex flex-wrap items-end justify-between gap-2 rounded-lg bg-[#F9F6F2] p-4">
                 <div>
                   <p className="text-[11px] text-[#77716E]">Total Price</p>
                   <p className="mt-1 text-[10px] text-[#77716E]">
@@ -1419,7 +1419,7 @@ export default function CustomizeBookPage({
               width={1666}
               height={370}
               sizes="(max-width: 1280px) 100vw, 1280px"
-              className="block border rounded-tr-4xl rounded-bl-4xl border-[#DF151D] mt-3 h-60 w-500"
+              className="mt-3 block h-auto w-full rounded-bl-2xl rounded-tr-2xl border border-[#DF151D] sm:rounded-bl-4xl sm:rounded-tr-4xl"
             />
           </div>
         </section>
