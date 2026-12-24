@@ -282,7 +282,7 @@ export default function AboutPage() {
 
         {/* High-Contrast Dark Metrics Band */}
         <section className="bg-[#211F1F] text-white">
-          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-6 py-12 md:grid-cols-4 md:px-12">
+          <div className="mx-auto grid max-w-3xl grid-cols-2 gap-5 px-4 py-8 sm:gap-8 sm:px-6 sm:py-12">
             <div className="flex flex-col gap-1 border-l-2 border-[#D71920] pl-4">
               <span className="text-2xl font-extrabold text-white tabular-nums sm:text-3xl">
                 5+ Years
@@ -507,7 +507,7 @@ export default function AboutPage() {
 
             <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
               {/* Left: Dark Stage Spotlight Card */}
-              <div className="flex flex-col justify-between rounded-2xl bg-[#211F1F] p-4 text-white shadow-md sm:p-6 lg:col-span-5 md:p-8">
+              <div className="hidden flex-col justify-between rounded-2xl bg-[#211F1F] p-8 text-white shadow-md lg:col-span-5 lg:flex">
                 <div>
                   <div className="flex items-center justify-between gap-3">
                     <span className="inline-flex items-center gap-2 rounded-full bg-[#D71920] px-3.5 py-1 font-mono text-xs font-medium text-white">
@@ -558,66 +558,68 @@ export default function AboutPage() {
               </div>
 
               {/* Right: 4 Interactive Stage Selector Rows */}
-              <div
-                className="order-first flex flex-col justify-between gap-3 lg:order-none lg:col-span-7"
-                role="tablist"
-                aria-label="Notebook manufacturing stages"
-              >
+              <div className="flex flex-col justify-between gap-3 lg:col-span-7">
                 {STAGES.map((stage, idx) => {
                   const isActive = idx === activeIndex;
                   return (
-                    <button
-                      key={stage.key}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      onClick={() => setActiveIndex(idx)}
-                      className={
-                        isActive
-                          ? "flex w-full items-start gap-4 rounded-xl border border-[#E9E3DD] border-l-4 border-l-[#D71920] bg-white p-5 text-left shadow-sm transition-all"
-                          : "flex w-full items-start gap-4 rounded-xl border border-[#E9E3DD] bg-white/70 p-5 text-left transition-all hover:bg-white"
-                      }
-                    >
-                      <span
-                        className={
-                          isActive
-                            ? "flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#D71920] font-mono text-xs font-semibold text-white"
-                            : "flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FFDAD6] font-mono text-xs font-semibold text-[#D71920]"
-                        }
+                    <div key={stage.key} className="scroll-mt-4">
+                      <button
+                        type="button"
+                        aria-expanded={isActive}
+                        onClick={(event) => {
+                          const row = event.currentTarget.parentElement;
+                          setActiveIndex(idx);
+                          if (window.innerWidth < 1024) {
+                            window.setTimeout(
+                              () => row?.scrollIntoView({ behavior: "smooth", block: "start" }),
+                              50,
+                            );
+                          }
+                        }}
+                        className={`flex w-full items-start gap-3 rounded-xl border border-[#E9E3DD] p-4 text-left transition-all sm:gap-4 sm:p-5 ${isActive
+                            ? "border-l-4 border-l-[#D71920] bg-white shadow-sm"
+                            : "bg-white/70 hover:bg-white"
+                          }`}
                       >
-                        {stage.number}
-                      </span>
-                      <div className="flex-1">
-                        <div className="flex items-center justify-between gap-2">
-                          <h3 className="text-base font-semibold text-[#211F1F]">
-                            {stage.title}
-                          </h3>
-                          {isActive ? (
-                            <svg
-                              className="h-5 w-5 text-[#D71920]"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="2"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              aria-hidden="true"
-                            >
-                              <line x1="5" y1="12" x2="19" y2="12" />
-                              <polyline points="12 5 19 12 12 19" />
-                            </svg>
-                          ) : (
+                        <span
+                          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-mono text-xs font-semibold ${isActive ? "bg-[#D71920] text-white" : "bg-[#FFDAD6] text-[#D71920]"
+                            }`}
+                        >
+                          {stage.number}
+                        </span>
+                        <span className="block flex-1">
+                          <span className="flex items-center justify-between gap-2">
+                            <span className="text-base font-semibold text-[#211F1F]">
+                              {stage.title}
+                            </span>
                             <StageIcon
                               stageKey={stage.key}
-                              className="h-5 w-5 text-[#6E6966]"
+                              className={`h-5 w-5 shrink-0 ${isActive ? "text-[#D71920]" : "text-[#6E6966]"}`}
                             />
-                          )}
+                          </span>
+                          <span className="mt-1 hidden text-sm text-[#6E6966] sm:block">
+                            {stage.shortDesc}
+                          </span>
+                        </span>
+                      </button>
+
+                      {/* Mobile ane tablet: step ni niche photo */}
+                      {isActive && (
+                        <div className="mt-2 rounded-xl bg-[#211F1F] p-3 text-white lg:hidden">
+                          <img
+                            src={stage.image}
+                            alt={stage.alt}
+                            className="aspect-[16/9] w-full rounded-lg object-cover"
+                          />
+                          <p className="mt-3 text-sm leading-relaxed text-white/85">
+                            {stage.desc}
+                          </p>
+                          <p className="mt-2 font-mono text-xs text-[#FFDAD6]">
+                            {stage.check}
+                          </p>
                         </div>
-                        <p className="mt-1 hidden text-sm text-[#6E6966] sm:block">
-                          {stage.shortDesc}
-                        </p>
-                      </div>
-                    </button>
+                      )}
+                    </div>
                   );
                 })}
               </div>
