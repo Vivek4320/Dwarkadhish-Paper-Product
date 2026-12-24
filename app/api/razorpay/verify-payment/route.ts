@@ -11,6 +11,15 @@ import {
 } from "../../../../lib/operations";
 
 export async function POST(request: Request) {
+  const requestStartedAt = performance.now();
+  const timings: Record<string, number> = {};
+  let stageStartedAt = requestStartedAt;
+  const markStage = (name: string) => {
+    const now = performance.now();
+    timings[name] = Math.round(now - stageStartedAt);
+    stageStartedAt = now;
+  };
+
   try {
     const keyId = process.env.RAZORPAY_KEY_ID;
     const keySecret = process.env.RAZORPAY_KEY_SECRET;
@@ -46,6 +55,7 @@ export async function POST(request: Request) {
         { status: 429 },
       );
 
+    markStage("auth_and_rate_limit_ms");
     const body = await request.json();
     const orderId = body.razorpay_order_id;
     const paymentId = body.razorpay_payment_id;
@@ -80,6 +90,7 @@ export async function POST(request: Request) {
         { status: 404 },
       );
 
+    markStage("local_order_lookup_ms");
     const expected = createHmac("sha256", keySecret)
       .update(`${orderId}|${paymentId}`)
       .digest("hex");
@@ -123,6 +134,7 @@ export async function POST(request: Request) {
       paymentResponse.json(),
     ]);
 
+    markStage("razorpay_order_and_payment_fetch_ms");
     if (
       payment.order_id !== order.id ||
       payment.amount !== order.amount ||
@@ -162,6 +174,7 @@ export async function POST(request: Request) {
       confirmedPayment = await captureResponse.json();
     }
 
+    markStage("capture_if_required_ms");
     if (confirmedPayment.status !== "captured") {
       return NextResponse.json(
         { error: "Payment has not been captured by Razorpay." },
@@ -235,6 +248,7 @@ export async function POST(request: Request) {
       );
       return { id: row.id, customer: row.customer, newlyPaid: true };
     });
+    markStage("order_confirmation_transaction_ms");
     if ("error" in state)
       return NextResponse.json({ error: state.error }, { status: 409 });
     if (state.newlyPaid) {
@@ -264,6 +278,11 @@ export async function POST(request: Request) {
       }
     }
 
+    console.info("[checkout:verify-payment] timing", {
+      ...timings,
+      total_ms: Math.round(performance.now() - requestStartedAt),
+      result: "verified",
+    });
     return NextResponse.json({
       verified: true,
       paymentId: confirmedPayment.id,
@@ -273,6 +292,10 @@ export async function POST(request: Request) {
       savedOrderId: state.id,
     });
   } catch (error) {
+    console.error("[checkout:verify-payment] failed", {
+      total_ms: Math.round(performance.now() - requestStartedAt),
+      ...timings,
+    });
     await reportError(error, { route: "/api/razorpay/verify-payment" });
     return NextResponse.json(
       { error: "Could not verify Razorpay payment." },
