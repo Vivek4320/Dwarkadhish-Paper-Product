@@ -99,32 +99,6 @@ export default function AdminOrders() {
   return (
     <main className="min-h-screen bg-[#f7f7f7] px-4 py-6 text-[#171717] sm:px-7">
       <div className="mx-auto max-w-[1500px]">
-        <nav className="mb-5 flex flex-wrap gap-2 text-xs font-semibold">
-          <Link
-            href="/admin"
-            className="rounded-lg bg-white px-3 py-2 text-[#555]"
-          >
-            Dashboard
-          </Link>
-          <Link
-            href="/admin/orders"
-            className="rounded-lg bg-[#d71920] px-3 py-2 text-white"
-          >
-            Orders
-          </Link>
-          <Link
-            href="/admin/customers"
-            className="rounded-lg bg-white px-3 py-2 text-[#555]"
-          >
-            Customers
-          </Link>
-          <Link
-            href="/admin/coupons"
-            className="rounded-lg bg-white px-3 py-2 text-[#555]"
-          >
-            Coupons
-          </Link>
-        </nav>
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-[#d71920]">

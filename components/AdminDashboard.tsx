@@ -226,15 +226,6 @@ export default function AdminDashboard({
               gap: 8,
             }}
           >
-            <button
-              type="button"
-              aria-label="Open navigation"
-              onClick={() => setMenuOpen(true)}
-              className="h-10 w-10 shrink-0 rounded-lg border border-[#e4e4e4] text-lg lg:hidden"
-            >
-              ☰
-            </button>
-
             <div
               className="h-10 rounded-lg border border-[#e4e4e4] px-3 text-[#777]"
               style={{
