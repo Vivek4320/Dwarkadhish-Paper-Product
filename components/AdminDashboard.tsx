@@ -226,7 +226,7 @@ export default function AdminDashboard({
               gap: 8,
             }}
           >
-            <img src="/Logo.png" alt="Logo" className="h-8 w-8" />
+            <img src="/Logo.png" alt="Logo" className="h-15 w-15" />
             <div
               className="h-10 rounded-lg border border-[#e4e4e4] px-3 text-[#777]"
               style={{
