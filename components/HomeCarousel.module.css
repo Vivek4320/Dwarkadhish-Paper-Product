@@ -19,7 +19,7 @@
     rgba(255, 255, 255, 0.7) 0deg 2deg,
     transparent 2deg 13deg
   );
-  animation: hero-rays 45s linear infinite;
+  animation: none;
 }
 
 .bg {
@@ -117,7 +117,7 @@
   object-fit: contain;
   object-position: center;
   filter: drop-shadow(0 14px 22px rgba(7, 65, 104, 0.12));
-  animation: hero-image-float 6s ease-in-out infinite;
+  animation: none;
 }
 
 /* Desktop: the wrapper has no box, so the arrows and the dots are positioned
