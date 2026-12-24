@@ -19,7 +19,7 @@ export default function MobileBottomNav() {
 
   // iPhone par tap animation mate
   useEffect(() => {
-    const noop = () => {};
+    const noop = () => { };
     document.addEventListener("touchstart", noop, { passive: true });
     return () => document.removeEventListener("touchstart", noop);
   }, []);
@@ -59,11 +59,17 @@ export default function MobileBottomNav() {
               )}
               <span
                 aria-hidden="true"
-                className={`text-lg leading-none ${active ? "scale-125" : ""}`}
-                style={{ color: "inherit" }}
+                className="leading-none"
+                style={{ fontSize: "20px", color: "inherit" }}
               >
                 {icon}
               </span>
+              <small
+                className="block max-w-full truncate leading-none"
+                style={{ fontSize: "11px", color: "inherit" }}
+              >
+                {label}
+              </small>
               <span style={{ color: "inherit" }}>{label}</span>
             </Link>
           );
