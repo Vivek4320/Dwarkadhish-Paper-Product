@@ -347,6 +347,7 @@ export default function CustomizeBookPage({
     : ".jpg,.jpeg,.png";
 
   const isOverlayCategory = category === "nature" || category === "birthday";
+  const requiresBackPhoto = String(category).toLowerCase() === "classic";
   const overlayTemplates =
     category === "birthday" ? BIRTHDAY_TEMPLATES : NATURE_TEMPLATES;
   const activeOverlayTemplateId =
@@ -675,9 +676,8 @@ export default function CustomizeBookPage({
         return;
       }
 
-      // Nature and Birthday designs use a fixed back cover, so only the
-      // customer photo on the front is required for those categories.
-      if (!isOverlayCategory && !backUploadedImage) {
+      // Classic designs require separate customer photos on both covers.
+      if (requiresBackPhoto && !backUploadedImage) {
         const text =
           "Please upload a back cover photo too. Both front and back photos are required before checkout.";
         setActiveCover("back");
