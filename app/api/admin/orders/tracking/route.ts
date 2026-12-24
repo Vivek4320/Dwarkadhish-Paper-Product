@@ -37,9 +37,14 @@ export async function POST(request: Request) {
     if (!result.rowCount) {
       return NextResponse.json({ error: "Order not found." }, { status: 404 });
     }
-    await audit("admin", "order.tracking_updated", "order", orderId, {
-      trackingNumber: trackingNumber || null,
-    });
+    // Audit logging must not turn a successful database update into a failed save response.
+    try {
+      await audit("admin", "order.tracking_updated", "order", orderId, {
+        trackingNumber: trackingNumber || null,
+      });
+    } catch (auditError) {
+      console.error("Tracking number saved, but audit logging failed:", auditError);
+    }
     const customer = before.rows[0]?.customer;
     if (trackingNumber && customer?.email)
       void sendOrderNotification(
