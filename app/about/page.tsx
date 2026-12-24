@@ -559,9 +559,9 @@ export default function AboutPage() {
                     role="dialog"
                     aria-modal="true"
                     aria-labelledby="founder-story-title"
-                    className="relative z-10 max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[#E9E3DD] bg-[#FFFEFC] p-5 shadow-2xl sm:p-8"
+                    className="relative z-10 flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#E9E3DD] bg-[#FFFEFC] shadow-2xl"
                   >
-                    <div className="sticky top-0 z-20 -mx-5 -mt-5 mb-5 flex items-center justify-between gap-4 border-b border-[#E9E3DD] bg-[#FFFEFC]/95 px-5 py-4 backdrop-blur sm:-mx-8 sm:-mt-8 sm:px-8">
+                    <div className="flex shrink-0 items-center justify-between gap-4 border-b border-[#E9E3DD] bg-[#FFFEFC] px-5 py-4 sm:px-8 sm:py-5">
                       <div>
                         <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#D71920]">Leadership &amp; Legacy</p>
                         <h3 id="founder-story-title" className="mt-1 text-lg font-bold text-[#211F1F] sm:text-xl">Founder&apos;s Full Story</h3>
@@ -575,7 +575,7 @@ export default function AboutPage() {
                         ×
                       </button>
                     </div>
-                    <div className="space-y-6">
+                    <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5 sm:px-8 sm:py-7">
                   <div>
                     <h3 className="text-sm font-bold uppercase tracking-wider text-[#D71920]">
                       Our Story
