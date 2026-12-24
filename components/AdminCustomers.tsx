@@ -31,6 +31,9 @@ const deliveryAddress = (customer: Customer) =>
     .filter(Boolean)
     .join(", ");
 
+const cell =
+  "block min-w-0 px-3 py-2 before:mb-1 before:block before:text-[10px] before:font-semibold before:text-[#999] before:content-[attr(data-label)] md:table-cell md:px-4 md:py-4 md:before:hidden";
+
 export default function AdminCustomers() {
   const [customers, setCustomers] = useState<CustomerRow[]>([]);
   const [error, setError] = useState("");
@@ -81,7 +84,7 @@ export default function AdminCustomers() {
   return (
     <main className="min-h-screen bg-[#f7f7f7] px-4 py-6 text-[#171717] sm:px-7">
       <div className="mx-auto max-w-[1300px]">
-        <nav className="mb-5 flex flex-wrap gap-2 text-xs font-semibold">
+        <nav className="mb-5 grid grid-cols-2 gap-2 text-center text-xs font-semibold sm:flex sm:flex-wrap">
           <Link
             href="/admin"
             className="rounded-lg bg-white px-3 py-2 text-[#555]"
@@ -131,19 +134,16 @@ export default function AdminCustomers() {
             {error}
           </p>
         )}
-        <div className="mt-6 overflow-x-auto rounded-2xl border border-[#e7e3df] bg-white shadow-sm">
-          <table className="w-full min-w-[900px] text-left text-sm">
-            <thead className="bg-[#f5f3f0] text-xs text-[#666]">
+        <div className="mt-6 md:overflow-x-auto md:rounded-2xl md:border md:border-[#e7e3df] md:bg-white md:shadow-sm">
+          <table className="block w-full text-left text-sm md:table md:min-w-[900px]">
+            <thead className="hidden bg-[#f5f3f0] text-xs text-[#666] md:table-header-group">
               <tr>
-                <th className="px-4 py-3">Customer</th>
-                <th className="px-4 py-3">Mobile</th>
-                <th className="px-4 py-3">Email</th>
-                <th className="px-4 py-3">Latest delivery address</th>
-                <th className="px-4 py-3">Orders</th>
-                <th className="px-4 py-3">Last order</th>
+                {["Customer", "Mobile", "Email", "Latest delivery address", "Orders", "Last order"].map((heading) => (
+                  <th key={heading} className="px-4 py-3">{heading}</th>
+                ))}
               </tr>
             </thead>
-            <tbody>
+            <tbody className="block space-y-3 md:table-row-group">
               {customers.map((row) => {
                 const customer =
                   typeof row.customer === "string"
@@ -154,50 +154,37 @@ export default function AdminCustomers() {
                   customer.phone ||
                   `${customer.fullName || "customer"}-${row.created_at}`;
                 return (
-                  <tr key={key} className="border-t border-[#f0ece8] align-top">
-                    <td className="px-4 py-4 font-semibold">
+                  <tr key={key} className="grid grid-cols-2 rounded-xl border border-[#e7e3df] bg-white py-1 align-top shadow-sm md:table-row md:rounded-none md:border-x-0 md:border-b-0 md:shadow-none">
+                    <td data-label="Customer" className={`${cell} col-span-2 break-words font-semibold`}>
                       {customer.fullName || "Customer"}
                     </td>
-                    <td className="px-4 py-4">
+                    <td data-label="Mobile" className={`${cell} col-span-2`}>
                       {customer.phone ? (
-                        <a
-                          className="font-semibold text-[#d71920]"
-                          href={`tel:${customer.phone}`}
-                        >
+                        <a className="font-semibold text-[#d71920]" href={`tel:${customer.phone}`}>
                           {customer.phone}
                         </a>
-                      ) : (
-                        "—"
-                      )}
+                      ) : "—"}
                     </td>
-                    <td className="px-4 py-4 text-xs">
+                    <td data-label="Email" className={`${cell} col-span-2 break-all text-xs`}>
                       {customer.email ? (
-                        <a
-                          href={`mailto:${customer.email}`}
-                          className="text-[#555]"
-                        >
+                        <a href={`mailto:${customer.email}`} className="text-[#555]">
                           {customer.email}
                         </a>
-                      ) : (
-                        "—"
-                      )}
+                      ) : "—"}
                     </td>
-                    <td className="max-w-sm px-4 py-4 text-xs leading-5 text-[#555]">
+                    <td data-label="Latest delivery address" className={`${cell} col-span-2 break-words text-xs leading-5 text-[#555] md:max-w-sm`}>
                       {deliveryAddress(customer) || "—"}
                     </td>
-                    <td className="px-4 py-4">{row.order_count}</td>
-                    <td className="px-4 py-4 text-xs text-[#666]">
+                    <td data-label="Orders" className={cell}>{row.order_count}</td>
+                    <td data-label="Last order" className={`${cell} text-xs text-[#666]`}>
                       {new Date(row.created_at).toLocaleDateString("en-IN")}
                     </td>
                   </tr>
                 );
               })}
               {!error && customers.length === 0 && (
-                <tr>
-                  <td
-                    colSpan={6}
-                    className="px-4 py-10 text-center text-sm text-[#777]"
-                  >
+                <tr className="block md:table-row">
+                  <td colSpan={6} className="block px-4 py-10 text-center text-sm text-[#777] md:table-cell">
                     No customers recorded yet.
                   </td>
                 </tr>
