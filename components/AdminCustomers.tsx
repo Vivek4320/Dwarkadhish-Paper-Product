@@ -138,8 +138,17 @@ export default function AdminCustomers() {
           <table className="block w-full text-left text-sm md:table md:min-w-[900px]">
             <thead className="hidden bg-[#f5f3f0] text-xs text-[#666] md:table-header-group">
               <tr>
-                {["Customer", "Mobile", "Email", "Latest delivery address", "Orders", "Last order"].map((heading) => (
-                  <th key={heading} className="px-4 py-3">{heading}</th>
+                {[
+                  "Customer",
+                  "Mobile",
+                  "Email",
+                  "Latest delivery address",
+                  "Orders",
+                  "Last order",
+                ].map((heading) => (
+                  <th key={heading} className="px-4 py-3">
+                    {heading}
+                  </th>
                 ))}
               </tr>
             </thead>
@@ -154,29 +163,56 @@ export default function AdminCustomers() {
                   customer.phone ||
                   `${customer.fullName || "customer"}-${row.created_at}`;
                 return (
-                  <tr key={key} className="grid grid-cols-2 rounded-xl border border-[#e7e3df] bg-white py-1 align-top shadow-sm md:table-row md:rounded-none md:border-x-0 md:border-b-0 md:shadow-none">
-                    <td data-label="Customer" className={`${cell} col-span-2 break-words font-semibold`}>
+                  <tr
+                    key={key}
+                    className="grid grid-cols-2 rounded-xl border border-[#e7e3df] bg-white py-1 align-top shadow-sm md:table-row md:rounded-none md:border-x-0 md:border-b-0 md:shadow-none"
+                  >
+                    <td
+                      data-label="Customer"
+                      className={`${cell} col-span-2 break-words font-semibold`}
+                    >
                       {customer.fullName || "Customer"}
                     </td>
                     <td data-label="Mobile" className={`${cell} col-span-2`}>
                       {customer.phone ? (
-                        <a className="font-semibold text-[#d71920]" href={`tel:${customer.phone}`}>
+                        <a
+                          className="font-semibold text-[#d71920]"
+                          href={`tel:${customer.phone}`}
+                        >
                           {customer.phone}
                         </a>
-                      ) : "—"}
+                      ) : (
+                        "—"
+                      )}
                     </td>
-                    <td data-label="Email" className={`${cell} col-span-2 break-all text-xs`}>
+                    <td
+                      data-label="Email"
+                      className={`${cell} col-span-2 break-all text-xs`}
+                    >
                       {customer.email ? (
-                        <a href={`mailto:${customer.email}`} className="text-[#555]">
+                        <a
+                          href={`mailto:${customer.email}`}
+                          className="text-[#555]"
+                        >
                           {customer.email}
                         </a>
-                      ) : "—"}
+                      ) : (
+                        "—"
+                      )}
                     </td>
-                    <td data-label="Latest delivery address" className={`${cell} col-span-2 break-words text-xs leading-5 text-[#555] md:max-w-sm`}>
+                    <td
+                      data-label="Latest delivery address"
+                      className={`${cell} col-span-2 break-words text-xs leading-5 text-[#555] md:max-w-sm`}
+                    >
                       {deliveryAddress(customer) || "—"}
                     </td>
-                    <td data-label="Orders" className={cell}>{row.order_count}</td>
-                    <td data-label="Last order" className={`${cell} text-xs text-[#666]`}>
+                    <td data-label="Orders" className={cell}>
+                      {row.order_count}
+                    </td>
+                    <td
+                      data-label="Last order"
+                      className={`${cell} text-xs text-[#666]`}
+                    >
                       {new Date(row.created_at).toLocaleDateString("en-IN")}
                     </td>
                   </tr>
@@ -184,7 +220,10 @@ export default function AdminCustomers() {
               })}
               {!error && customers.length === 0 && (
                 <tr className="block md:table-row">
-                  <td colSpan={6} className="block px-4 py-10 text-center text-sm text-[#777] md:table-cell">
+                  <td
+                    colSpan={6}
+                    className="block px-4 py-10 text-center text-sm text-[#777] md:table-cell"
+                  >
                     No customers recorded yet.
                   </td>
                 </tr>
