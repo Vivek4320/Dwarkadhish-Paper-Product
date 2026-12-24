@@ -547,10 +547,35 @@ export default function AboutPage() {
                 </button>
               </div>
               {founderExpanded && (
-                <div
-                  id="founder-full-story"
-                  className="mt-6 space-y-6 border-t border-[#E9E3DD] pt-6"
-                >
+                <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6">
+                  <button
+                    type="button"
+                    aria-label="Close founder story"
+                    onClick={() => setFounderExpanded(false)}
+                    className="absolute inset-0 bg-[#171412]/65 backdrop-blur-sm"
+                  />
+                  <div
+                    id="founder-full-story"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-labelledby="founder-story-title"
+                    className="relative z-10 max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[#E9E3DD] bg-[#FFFEFC] p-5 shadow-2xl sm:p-8"
+                  >
+                    <div className="sticky top-0 z-20 -mx-5 -mt-5 mb-5 flex items-center justify-between gap-4 border-b border-[#E9E3DD] bg-[#FFFEFC]/95 px-5 py-4 backdrop-blur sm:-mx-8 sm:-mt-8 sm:px-8">
+                      <div>
+                        <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#D71920]">Leadership &amp; Legacy</p>
+                        <h3 id="founder-story-title" className="mt-1 text-lg font-bold text-[#211F1F] sm:text-xl">Founder&apos;s Full Story</h3>
+                      </div>
+                      <button
+                        type="button"
+                        aria-label="Close"
+                        onClick={() => setFounderExpanded(false)}
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E9E3DD] text-xl text-[#514B47] transition-colors hover:bg-[#F5F2ED] hover:text-[#D71920]"
+                      >
+                        ×
+                      </button>
+                    </div>
+                    <div className="space-y-6">
                   <div>
                     <h3 className="text-sm font-bold uppercase tracking-wider text-[#D71920]">
                       Our Story
@@ -670,6 +695,7 @@ export default function AboutPage() {
                       QUALITY · TRUST · COMMITMENT · EXCELLENCE · PROUDLY MADE
                       IN INDIA
                     </p>
+                    </div>
                   </div>
                 </div>
               )}
