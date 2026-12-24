@@ -19,7 +19,7 @@ export default function MobileBottomNav() {
 
   // iPhone par tap animation mate
   useEffect(() => {
-    const noop = () => { };
+    const noop = () => {};
     document.addEventListener("touchstart", noop, { passive: true });
     return () => document.removeEventListener("touchstart", noop);
   }, []);
