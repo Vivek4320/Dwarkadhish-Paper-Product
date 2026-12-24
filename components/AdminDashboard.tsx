@@ -217,34 +217,55 @@ export default function AdminDashboard({
 
       <main className="min-h-screen lg:pl-[238px]">
         <header className="sticky top-0 z-20 flex h-[62px] items-center justify-between gap-3 border-b border-[#eaeaea] bg-white px-4 sm:px-7">
-          <div className="flex min-w-0 flex-1 items-center gap-3">
+          <div
+            className="sticky top-0 z-20 border-b border-[#eaeaea] bg-white px-3 py-2.5 sm:px-7"
+            style={{ display: "flex", flexWrap: "nowrap", alignItems: "center", gap: 8 }}
+          >
             <button
+              type="button"
               aria-label="Open navigation"
               onClick={() => setMenuOpen(true)}
-              className="rounded-lg border border-[#e4e4e4] px-3 py-2 text-lg lg:hidden"
+              className="h-10 w-10 shrink-0 rounded-lg border border-[#e4e4e4] text-lg lg:hidden"
             >
               ☰
             </button>
-            <label className="flex h-10 w-full max-w-[450px] items-center gap-2 rounded-lg border border-[#e4e4e4] px-3 text-[#777]">
-              <span className="text-xl">⌕</span>
+
+            <div
+              className="h-10 rounded-lg border border-[#e4e4e4] px-3 text-[#777]"
+              style={{ display: "flex", alignItems: "center", gap: 8, flex: "1 1 0%", minWidth: 0, maxWidth: 450 }}
+            >
+              <span aria-hidden="true" className="shrink-0 text-xl">⌕</span>
               <input
+                type="search"
+                aria-label="Search orders"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
-                placeholder="Search orders, products, customers..."
-                className="w-full min-w-0 bg-transparent text-base outline-none placeholder:text-[#aaa] sm:text-xs"
+                placeholder="Search orders..."
+                style={{
+                  flex: 1,
+                  minWidth: 0,
+                  width: "100%",
+                  height: "100%",
+                  margin: 0,
+                  padding: 0,
+                  border: 0,
+                  outline: "none",
+                  background: "transparent",
+                  fontSize: 16,
+                }}
               />
-            </label>
-          </div>
-          <div className="flex shrink-0 items-center gap-3 border-l border-[#eee] pl-3">
-            <span className="hidden text-xs text-[#777] sm:inline">Admin</span>
-            <button
-              onClick={() => {
-                void signOut({ redirectUrl: "/" });
-              }}
-              className="rounded-lg border border-[#e5e5e5] px-3 py-2 text-xs font-semibold text-[#444] hover:bg-[#f7f7f7]"
-            >
-              Logout
-            </button>
+            </div>
+
+            <div className="ml-auto flex shrink-0 items-center gap-3">
+              <span className="hidden text-xs text-[#777] sm:inline">Admin</span>
+              <button
+                type="button"
+                onClick={() => void signOut({ redirectUrl: "/" })}
+                className="h-10 rounded-lg border border-[#e5e5e5] px-3 text-xs font-semibold text-[#444]"
+              >
+                Logout
+              </button>
+            </div>
           </div>
         </header>
         <div className="px-4 pt-4 sm:px-7">
