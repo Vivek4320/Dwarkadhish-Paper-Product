@@ -16,7 +16,7 @@ const HIDDEN_PREFIXES = ["/admin", "/checkout", "/sign-in", "/sign-up"];
 export default function MobileBottomNav() {
   const pathname = usePathname();
   useEffect(() => {
-    const noop = () => { };
+    const noop = () => {};
     document.addEventListener("touchstart", noop, { passive: true });
     return () => document.removeEventListener("touchstart", noop);
   }, []);
