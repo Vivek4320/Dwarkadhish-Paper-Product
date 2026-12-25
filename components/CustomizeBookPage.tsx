@@ -341,6 +341,7 @@ export default function CustomizeBookPage({
   const [addedToCart, setAddedToCart] = useState(false);
   const [cartBusy, setCartBusy] = useState(false);
   const [checkoutBusy, setCheckoutBusy] = useState(false);
+  const [showBuyLogin, setShowBuyLogin] = useState(false);
 
   const isIPhoneOrIPad =
     typeof navigator !== "undefined" &&
@@ -356,6 +357,14 @@ export default function CustomizeBookPage({
     category === "birthday" ? BIRTHDAY_TEMPLATES : NATURE_TEMPLATES;
   const activeOverlayTemplateId =
     category === "birthday" ? birthdayTemplateId : natureTemplateId;
+
+  useEffect(() => {
+    if (!isLoaded || !isSignedIn) return;
+    if (sessionStorage.getItem("dwarkadhish-pending-auth-checkout") !== "1") return;
+    sessionStorage.removeItem("dwarkadhish-pending-auth-checkout");
+    setShowBuyLogin(false);
+    router.push("/checkout");
+  }, [isLoaded, isSignedIn, router]);
 
   useEffect(() => {
     fetch("/api/pricing", { cache: "no-store" })
@@ -386,30 +395,6 @@ export default function CustomizeBookPage({
     );
   }
 
-  if (!isSignedIn) {
-    return (
-      <main className="flex min-h-screen items-center justify-center bg-[#F7F5F1] px-4 py-12">
-        <section className="w-full max-w-md rounded-2xl bg-white p-6 text-center shadow-lg sm:p-8">
-          <h1 className="text-2xl font-bold text-[#211F1F]">
-            Login to customise your book
-          </h1>
-          <p className="mt-2 text-sm leading-6 text-[#77716E]">
-            Please sign in to design your notebook, save it to your cart and
-            track your orders.
-          </p>
-          <div className="mt-6 flex justify-center">
-            <SignIn routing="hash" />
-          </div>
-          <Link
-            href="/customize-book"
-            className="inline-flex items-center gap-2 rounded-full border border-[#e5ded4] bg-white px-4 py-2.5 text-xs font-bold text-[#514c45] shadow-sm transition hover:border-[#d9252b] hover:text-[#d9252b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d9252b] focus-visible:ring-offset-2"
-          >
-            ← Back to Categories
-          </Link>
-        </section>
-      </main>
-    );
-  }
 
   const selectedTemplate = getTemplate(templateId);
   const selectedOverlayTemplate =
@@ -758,6 +743,12 @@ export default function CustomizeBookPage({
         "dwarkadhish-checkout-item",
         JSON.stringify(checkoutItem),
       );
+      if (!isSignedIn) {
+        sessionStorage.setItem("dwarkadhish-pending-auth-checkout", "1");
+        setShowBuyLogin(true);
+        setCheckoutBusy(false);
+        return;
+      }
       router.push("/checkout");
     } catch (error) {
       setMessage(
@@ -770,7 +761,43 @@ export default function CustomizeBookPage({
   }
 
   return (
-    <main className="customize-page min-h-screen overflow-x-clip bg-white font-[Arial,Helvetica,sans-serif] text-[#211F1F]">
+    <>
+      {showBuyLogin && !isSignedIn && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 px-4 py-8">
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="buy-login-title"
+            className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl sm:p-7"
+          >
+            <div className="mb-4 flex items-start justify-between gap-3">
+              <div>
+                <h2 id="buy-login-title" className="text-xl font-bold text-[#211F1F]">
+                  Login required to continue
+                </h2>
+                <p className="mt-2 text-sm leading-6 text-[#77716E]">
+                  Your notebook design is saved. Please sign in or create an account to continue to checkout.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowBuyLogin(false);
+                  sessionStorage.removeItem("dwarkadhish-pending-auth-checkout");
+                }}
+                aria-label="Close login dialog"
+                className="rounded-full px-2 py-1 text-xl text-[#77716E] hover:bg-[#F7F5F1]"
+              >
+                ×
+              </button>
+            </div>
+            <div className="flex justify-center">
+              <SignIn routing="hash" />
+            </div>
+          </section>
+        </div>
+      )}
+      <main className="customize-page min-h-screen overflow-x-clip bg-white font-[Arial,Helvetica,sans-serif] text-[#211F1F]">
       <div className="border-b border-[#E9E3DD] bg-white px-3 py-3 sm:px-8 sm:py-4 lg:px-10">
         <div className="mx-auto max-w-7xl">
           <Link
@@ -1648,6 +1675,7 @@ export default function CustomizeBookPage({
           </div>
         </section>
       </div>
-    </main>
+      </main>
+    </>
   );
 }
