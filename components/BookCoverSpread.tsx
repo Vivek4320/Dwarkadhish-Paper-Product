@@ -400,11 +400,11 @@ export default function BookCoverSpread({
         <div className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-black/20" />
       </div>
 
-      {/* Back cover quick actions, positioned inside the page like the front controls */}
+      {/* Back cover quick actions sit at the top-left so the fixed product label stays visible */}
       {interactive && design.backUploadedImage && (
         <div
-          className="absolute bottom-3 z-[50] flex items-center gap-1.5"
-          style={{ left: "1.5%", maxWidth: `calc(${start}% - 12px)` }}
+          className="absolute left-3 top-3 z-[50] flex items-center gap-1.5"
+          style={{ maxWidth: `calc(${start}% - 24px)` }}
         >
           <label className="cursor-pointer rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold text-[#211F1F] shadow ring-1 ring-black/10 transition hover:bg-white">
             Change
