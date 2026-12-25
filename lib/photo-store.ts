@@ -70,7 +70,9 @@ function objectConfig() {
   const secretKey = process.env.AWS_SECRET_ACCESS_KEY;
   const region = process.env.AWS_REGION;
   if (!endpoint || !bucket || !accessKey || !secretKey || !region) {
-    throw new Error("Neon Object Storage is not fully configured. Check the server environment variables.");
+    throw new Error(
+      "Neon Object Storage is not fully configured. Check the server environment variables.",
+    );
   }
   return { endpoint, bucket, accessKey, secretKey, region };
 }
