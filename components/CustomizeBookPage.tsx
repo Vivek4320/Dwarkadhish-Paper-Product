@@ -331,6 +331,7 @@ export default function CustomizeBookPage({
   });
   const [activeCover, setActiveCover] = useState<"front" | "back">("front");
   const [quantity, setQuantity] = useState(MIN_ORDER_QUANTITY);
+  const [quantityInput, setQuantityInput] = useState(String(MIN_ORDER_QUANTITY));
   const [serverPrices, setServerPrices] = useState<Record<number, number>>({});
   const [pages, setPages] = useState(176);
   const [uploadedImage, setUploadedImage] = useState<string | null>(null);
@@ -1503,26 +1504,55 @@ export default function CustomizeBookPage({
                       type="button"
                       aria-label="Decrease quantity"
                       disabled={quantity <= MIN_ORDER_QUANTITY}
-                      onClick={() =>
-                        setQuantity((value) =>
-                          Math.max(MIN_ORDER_QUANTITY, value - 1),
-                        )
-                      }
+                      onClick={() => {
+                        const next = Math.max(MIN_ORDER_QUANTITY, quantity - 1);
+                        setQuantity(next);
+                        setQuantityInput(String(next));
+                      }}
                       className="w-10 bg-[#F5F1ED] text-xl disabled:opacity-40"
                     >
                       −
                     </button>
-                    <span className="flex min-w-14 items-center justify-center px-3 text-sm font-bold">
-                      {quantity}
-                    </span>
+                    <input
+                      type="number"
+                      inputMode="numeric"
+                      min={MIN_ORDER_QUANTITY}
+                      max={MAX_QUANTITY}
+                      step={1}
+                      aria-label="Notebook quantity"
+                      value={quantityInput}
+                      onChange={(event) => {
+                        const nextValue = event.target.value;
+                        if (!/^\\d*$/.test(nextValue)) return;
+                        setQuantityInput(nextValue);
+                        if (nextValue) {
+                          const parsed = Number(nextValue);
+                          if (Number.isSafeInteger(parsed) && parsed > 0) {
+                            setQuantity(Math.min(MAX_QUANTITY, Math.max(MIN_ORDER_QUANTITY, parsed)));
+                          }
+                        }
+                      }}
+                      onBlur={() => {
+                        const parsed = Number(quantityInput);
+                        const next = Number.isSafeInteger(parsed) && parsed > 0
+                          ? Math.min(MAX_QUANTITY, Math.max(MIN_ORDER_QUANTITY, parsed))
+                          : MIN_ORDER_QUANTITY;
+                        setQuantity(next);
+                        setQuantityInput(String(next));
+                      }}
+                      onKeyDown={(event) => {
+                        if (event.key === "Enter") event.currentTarget.blur();
+                      }}
+                      className="w-20 min-w-14 bg-white px-2 text-center text-sm font-bold outline-none"
+                    />
                     <button
                       type="button"
                       aria-label="Increase quantity"
-                      onClick={() =>
-                        setQuantity((value) =>
-                          Math.min(MAX_QUANTITY, value + 1),
-                        )
-                      }
+                      onClick={() => {
+                        const next = Math.min(MAX_QUANTITY, quantity + 1);
+                        setQuantity(next);
+                        setQuantityInput(String(next));
+                      }}
                       disabled={quantity >= MAX_QUANTITY}
                       className="w-10 bg-[#DF151D] text-xl text-white"
                     >
