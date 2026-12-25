@@ -4,6 +4,15 @@ import { query } from "../../../lib/db";
 import { rateLimit } from "../../../lib/operations";
 
 export async function GET() {
+  const requestStartedAt = performance.now();
+  const timings: Record<string, number> = {};
+  let stageStartedAt = requestStartedAt;
+  const markStage = (name: string) => {
+    const now = performance.now();
+    timings[name] = Math.round(now - stageStartedAt);
+    stageStartedAt = now;
+  };
+
   try {
     // Use the auth context established by Clerk's Next.js proxy middleware.
     const { isAuthenticated, userId } = await auth();
@@ -13,6 +22,7 @@ export async function GET() {
         { status: 401, headers: { "Cache-Control": "no-store" } },
       );
     }
+    markStage("auth_ms");
     if (!(await rateLimit(`orders:${userId}`, 120, 3600)))
       return NextResponse.json(
         { error: "Too many order-history requests." },
@@ -24,11 +34,26 @@ export async function GET() {
       ["user:" + userId],
     );
 
+    markStage("database_query_ms");
+    const responseBody = { orders: result.rows };
+    const responseBytes = Buffer.byteLength(JSON.stringify(responseBody), "utf8");
+    markStage("response_serialization_ms");
+    console.info("[orders:list] timing", {
+      ...timings,
+      response_kb: Math.round((responseBytes / 1024) * 10) / 10,
+      order_count: result.rows.length,
+      total_ms: Math.round(performance.now() - requestStartedAt),
+    });
+
     return NextResponse.json(
-      { orders: result.rows },
+      responseBody,
       { headers: { "Cache-Control": "no-store" } },
     );
   } catch (error) {
+    console.error("[orders:list] failed", {
+      total_ms: Math.round(performance.now() - requestStartedAt),
+      ...timings,
+    });
     console.error("Order history error:", error);
     return NextResponse.json(
       {
