@@ -377,8 +377,8 @@ export default function OrdersPage() {
     // If the customer already has My Orders open while admin adds the
     // consignment number, refresh the order list automatically.
     const refreshInterval = window.setInterval(() => {
-      void loadOrders(false);
-    }, 15000);
+      if (document.visibilityState === "visible") void loadOrders(false);
+    }, 60000);
     const refreshOnFocus = () => void loadOrders(false);
     window.addEventListener("focus", refreshOnFocus);
     return () => {
