@@ -21,9 +21,15 @@ export async function POST(
       return NextResponse.json({ error: "Order not found." }, { status: 404 });
     }
 
-    const contentType = request.headers.get("content-type")?.split(";")[0].trim();
+    const contentType = request.headers
+      .get("content-type")
+      ?.split(";")[0]
+      .trim();
     if (contentType !== "image/jpeg") {
-      return NextResponse.json({ error: "A JPG design image is required." }, { status: 415 });
+      return NextResponse.json(
+        { error: "A JPG design image is required." },
+        { status: 415 },
+      );
     }
 
     const data = Buffer.from(await request.arrayBuffer());
@@ -34,15 +40,19 @@ export async function POST(
       data[1] !== 0xd8 ||
       data[2] !== 0xff
     ) {
-      return NextResponse.json({ error: "The final design image is invalid or too large." }, { status: 413 });
+      return NextResponse.json(
+        { error: "The final design image is invalid or too large." },
+        { status: 413 },
+      );
     }
 
-    const found = await query<{ owner: string; item: Record<string, unknown> | string }>(
-      "SELECT owner, item FROM customer_orders WHERE id = $1",
-      [orderId],
-    );
+    const found = await query<{
+      owner: string;
+      item: Record<string, unknown> | string;
+    }>("SELECT owner, item FROM customer_orders WHERE id = $1", [orderId]);
     const order = found.rows[0];
-    if (!order) return NextResponse.json({ error: "Order not found." }, { status: 404 });
+    if (!order)
+      return NextResponse.json({ error: "Order not found." }, { status: 404 });
 
     const item =
       typeof order.item === "string" ? JSON.parse(order.item) : order.item;
@@ -77,9 +87,15 @@ export async function POST(
       });
     }
 
-    return NextResponse.json({ id: photoId, url: "/api/photos/" + photoId }, { status: 201 });
+    return NextResponse.json(
+      { id: photoId, url: "/api/photos/" + photoId },
+      { status: 201 },
+    );
   } catch (error) {
     console.error("Final order design storage failed:", error);
-    return NextResponse.json({ error: "Could not save the final design image." }, { status: 500 });
+    return NextResponse.json(
+      { error: "Could not save the final design image." },
+      { status: 500 },
+    );
   }
 }

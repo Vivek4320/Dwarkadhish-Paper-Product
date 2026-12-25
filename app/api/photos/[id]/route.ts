@@ -13,7 +13,8 @@ export async function GET(
     const { id } = await params;
     if (!isUuid(id)) return jsonError("Not found.", 404);
     const owner = await resolveOwner(false);
-    const authorized = (owner && (await ownsPhoto(owner, id))) || (await hasAdminSession());
+    const authorized =
+      (owner && (await ownsPhoto(owner, id))) || (await hasAdminSession());
     if (!authorized) return jsonError("Not found.", 404);
     const photo = await loadPhoto(id);
     if (!photo) return jsonError("Not found.", 404);

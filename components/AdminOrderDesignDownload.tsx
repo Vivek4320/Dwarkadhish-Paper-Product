@@ -155,7 +155,9 @@ export default function AdminOrderDesignDownload({
   order: DesignOrder;
 }) {
   const [busy, setBusy] = useState<"svg" | "pdf" | "jpg" | "save" | null>(null);
-  const [savedPhotoId, setSavedPhotoId] = useState<string | null>(order.item.finalDesignPhotoId || null);
+  const [savedPhotoId, setSavedPhotoId] = useState<string | null>(
+    order.item.finalDesignPhotoId || null,
+  );
   const [saveMessage, setSaveMessage] = useState("");
 
   async function renderSvgToJpegBytes(
@@ -499,7 +501,11 @@ export default function AdminOrderDesignDownload({
         disabled={busy !== null || Boolean(savedPhotoId)}
         className="whitespace-nowrap rounded-lg border border-[#d9ad4e] bg-[#fff9e9] px-3 py-2 text-[10px] font-bold text-[#76540c] hover:bg-[#fff1c9] disabled:opacity-50"
       >
-        {busy === "save" ? "Saving..." : savedPhotoId ? "Saved ✓" : "Save Final Image"}
+        {busy === "save"
+          ? "Saving..."
+          : savedPhotoId
+            ? "Saved ✓"
+            : "Save Final Image"}
       </button>
       {savedPhotoId && (
         <a

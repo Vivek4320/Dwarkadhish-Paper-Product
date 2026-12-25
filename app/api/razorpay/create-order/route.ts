@@ -2,7 +2,12 @@ import { NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { createHash } from "node:crypto";
 import { query } from "../../../../lib/db";
-import { MAX_PHOTO_BYTES, ownsPhoto, savePhoto, sniffImageType } from "../../../../lib/photo-store";
+import {
+  MAX_PHOTO_BYTES,
+  ownsPhoto,
+  savePhoto,
+  sniffImageType,
+} from "../../../../lib/photo-store";
 import {
   PAGE_PRICES,
   MAX_QUANTITY,
@@ -10,20 +15,29 @@ import {
 } from "../../../../lib/pricing";
 import { rateLimit, reportError } from "../../../../lib/operations";
 
-
-async function storeCheckoutPhoto(value: unknown, owner: string): Promise<string | null> {
+async function storeCheckoutPhoto(
+  value: unknown,
+  owner: string,
+): Promise<string | null> {
   if (value === null || value === undefined || value === "") return null;
-  if (typeof value !== "string") throw new Error("A customer photo is invalid.");
+  if (typeof value !== "string")
+    throw new Error("A customer photo is invalid.");
   if (!value.startsWith("data:")) {
     const existing = value.match(/^\/api\/photos\/([0-9a-f-]{36})$/i);
     if (existing && (await ownsPhoto(owner, existing[1]))) return value;
     throw new Error("Please upload your cover photo again.");
   }
-  const match = value.match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/]+={0,2})$/);
+  const match = value.match(
+    /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/]+={0,2})$/,
+  );
   if (!match) throw new Error("A customer photo has an unsupported format.");
   const mime = match[1];
   const data = Buffer.from(match[2], "base64");
-  if (!data.length || data.length > MAX_PHOTO_BYTES || sniffImageType(data) !== mime) {
+  if (
+    !data.length ||
+    data.length > MAX_PHOTO_BYTES ||
+    sniffImageType(data) !== mime
+  ) {
     throw new Error("A customer photo is invalid or exceeds 5 MB.");
   }
   const id = await savePhoto(owner, mime, data, "customer-photos");
@@ -260,14 +274,28 @@ export async function POST(request: Request) {
     markStage("coupon_validation_ms");
     const amount = subtotal - discount;
     const requestHash = createHash("sha256")
-      .update(JSON.stringify({ userId, amount, customer, item: originalItemForHash, couponCode }))
+      .update(
+        JSON.stringify({
+          userId,
+          amount,
+          customer,
+          item: originalItemForHash,
+          couponCode,
+        }),
+      )
       .digest("hex");
 
     // Store original customer uploads as private objects before persisting the order.
     item = {
       ...item,
-      uploadedImage: await storeCheckoutPhoto(item.uploadedImage, "user:" + userId),
-      backUploadedImage: await storeCheckoutPhoto(item.backUploadedImage, "user:" + userId),
+      uploadedImage: await storeCheckoutPhoto(
+        item.uploadedImage,
+        "user:" + userId,
+      ),
+      backUploadedImage: await storeCheckoutPhoto(
+        item.backUploadedImage,
+        "user:" + userId,
+      ),
     };
 
     const savedAttempt = await query(
