@@ -320,11 +320,10 @@ function Checkout3DBookPreview({ item }: { item: CheckoutItem }) {
             key={preset.id}
             type="button"
             onClick={() => setPreset(preset.id, preset.rx, preset.ry)}
-            className={`rounded-lg border px-2.5 py-1.5 text-[11px] font-bold transition ${
-              activePreset === preset.id
+            className={`rounded-lg border px-2.5 py-1.5 text-[11px] font-bold transition ${activePreset === preset.id
                 ? "border-[#D71920] bg-[#FFF2F0] text-[#D71920]"
                 : "border-[#E5DDD3] bg-white text-[#514B47] hover:border-[#D71920] hover:text-[#D71920]"
-            }`}
+              }`}
           >
             {preset.label}
           </button>
@@ -335,11 +334,10 @@ function Checkout3DBookPreview({ item }: { item: CheckoutItem }) {
             setActivePreset("");
             setAutoSpin((v) => !v);
           }}
-          className={`rounded-lg border px-2.5 py-1.5 text-[11px] font-bold transition ${
-            autoSpin
+          className={`rounded-lg border px-2.5 py-1.5 text-[11px] font-bold transition ${autoSpin
               ? "border-[#D71920] bg-[#FFF2F0] text-[#D71920]"
               : "border-[#E5DDD3] bg-white text-[#514B47] hover:border-[#D71920] hover:text-[#D71920]"
-          }`}
+            }`}
         >
           {autoSpin ? "Stop Spin" : "Auto Spin"}
         </button>
@@ -401,8 +399,8 @@ export default function CheckoutPage() {
         if (typeof unitPrice !== "number") return;
         setItem((current) =>
           current &&
-          current.pages === selectedPages &&
-          current.quantity === selectedQuantity
+            current.pages === selectedPages &&
+            current.quantity === selectedQuantity
             ? { ...current, unitPrice, total: unitPrice * selectedQuantity }
             : current,
         );
@@ -624,7 +622,7 @@ export default function CheckoutPage() {
   const subtotal = item?.total ?? 0;
   const shipping = item ? 50 : 0;
   const finalAmount = subtotal - couponDiscount + shipping;
-  const customiseHref = `/customize-book/${item?.category ?? "classic"}`;
+  const customiseHref = `/customize-book/${item?.category === "birthday" ? "special-occasions" : (item?.category ?? "classic")}`;
 
   const applyCoupon = async () => {
     if (!item || !couponInput.trim()) return;
@@ -829,10 +827,10 @@ export default function CheckoutPage() {
                               .toLowerCase()
                               .includes(districtSearch.trim().toLowerCase()),
                         ) && (
-                        <p className="px-3 py-2 text-sm font-normal text-[#77716E]">
-                          No matching district found.
-                        </p>
-                      )}
+                          <p className="px-3 py-2 text-sm font-normal text-[#77716E]">
+                            No matching district found.
+                          </p>
+                        )}
                     </div>
                   )}
                 </div>
@@ -898,10 +896,10 @@ export default function CheckoutPage() {
                             .toLowerCase()
                             .includes(stateSearch.trim().toLowerCase()),
                       ) && (
-                        <p className="px-3 py-2 text-sm font-normal text-[#77716E]">
-                          No matching state found.
-                        </p>
-                      )}
+                          <p className="px-3 py-2 text-sm font-normal text-[#77716E]">
+                            No matching state found.
+                          </p>
+                        )}
                     </div>
                   )}
                 </div>
@@ -967,7 +965,9 @@ export default function CheckoutPage() {
 
             {item ? (
               <div className="mt-5 space-y-4 border-b border-[#F0ECE8] pb-5">
-                <Checkout3DBookPreview item={item} />
+                <div className="hidden lg:block">
+                  <Checkout3DBookPreview item={item} />
+                </div>
                 <div className="min-w-0">
                   <h3 className="text-sm font-bold">Customised Notebook</h3>
                   <p className="mt-1 text-xs text-[#77716E]">
@@ -982,7 +982,7 @@ export default function CheckoutPage() {
                   <button
                     type="button"
                     onClick={() => setPreviewOpen(true)}
-                    className="mt-3 inline-flex min-h-9 items-center justify-center rounded-lg border border-[#D71920] px-3 text-xs font-bold text-[#D71920] transition hover:bg-[#FFF5F5]"
+                    className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-[#D71920] px-3 text-xs font-bold text-[#D71920] transition hover:bg-[#FFF5F5] lg:min-h-9 lg:w-auto"
                   >
                     View Book Preview
                   </button>
@@ -1158,7 +1158,7 @@ export default function CheckoutPage() {
           onClick={() => setPreviewOpen(false)}
         >
           <div
-            className="relative w-full max-w-3xl rounded-2xl bg-white p-4 shadow-2xl sm:p-6"
+            className="relative max-h-[92dvh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white p-3 shadow-2xl sm:p-6"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -1178,22 +1178,20 @@ export default function CheckoutPage() {
                   <button
                     type="button"
                     onClick={() => setPreviewMode("3d")}
-                    className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${
-                      previewMode === "3d"
+                    className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${previewMode === "3d"
                         ? "bg-[#D71920] text-white shadow-sm"
                         : "text-[#6E6966]"
-                    }`}
+                      }`}
                   >
                     3D Preview
                   </button>
                   <button
                     type="button"
                     onClick={() => setPreviewMode("2d")}
-                    className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${
-                      previewMode === "2d"
+                    className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${previewMode === "2d"
                         ? "bg-[#D71920] text-white shadow-sm"
                         : "text-[#6E6966]"
-                    }`}
+                      }`}
                   >
                     Flat Spread
                   </button>
