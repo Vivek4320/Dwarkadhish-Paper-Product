@@ -4,7 +4,6 @@ import { isUuid } from "../../../../../../lib/cart-owner";
 import { query } from "../../../../../../lib/db";
 import { MAX_PHOTO_BYTES, savePhoto } from "../../../../../../lib/photo-store";
 
-export const runtime = "nodejs";
 
 /** Save the fully composed back + yellow spine + front artwork as a private object. */
 export async function POST(
