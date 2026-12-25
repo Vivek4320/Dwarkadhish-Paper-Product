@@ -290,6 +290,13 @@ export default function AdminDashboard({
               </span>
               <button
                 type="button"
+                onClick={() => window.alert("Hii")}
+                className="h-10 rounded-lg border border-[#e5e5e5] px-3 text-xs font-semibold text-[#444]"
+              >
+                Hii
+              </button>
+              <button
+                type="button"
                 onClick={() => void signOut({ redirectUrl: "/" })}
                 className="h-10 rounded-lg border border-[#e5e5e5] px-3 text-xs font-semibold text-[#444]"
               >
