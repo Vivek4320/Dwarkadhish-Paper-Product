@@ -766,6 +766,75 @@ export default function CheckoutPage() {
                   />
                 </label>
                 <div className="relative text-xs font-semibold text-[#514B47]">
+                  <label htmlFor="checkout-state-search">State</label>
+                  <input
+                    id="checkout-state-search"
+                    type="search"
+                    required
+                    autoComplete="address-level1"
+                    name="state"
+                    role="combobox"
+                    aria-expanded={stateOpen}
+                    aria-controls="checkout-state-options"
+                    value={stateSearch}
+                    onFocus={() => setStateOpen(true)}
+                    onBlur={() =>
+                      window.setTimeout(() => setStateOpen(false), 100)
+                    }
+                    onChange={(event) => {
+                      setStateSearch(event.target.value);
+                      setSelectedState("");
+                      setSelectedDistrict("");
+                      setDistrictSearch("");
+                    }}
+                    placeholder="Search state or union territory"
+                    className="mt-2 h-11 w-full rounded-lg border border-[#E9E3DD] px-3 text-sm font-normal outline-none focus:border-[#D71920]"
+                  />
+                  {stateOpen && (
+                    <div
+                      id="checkout-state-options"
+                      role="listbox"
+                      className="absolute z-20 mt-1 max-h-56 w-full overflow-y-auto rounded-lg border border-[#E9E3DD] bg-white p-1 shadow-lg"
+                    >
+                      {indiaLocations
+                        .filter((location) =>
+                          location.name
+                            .toLowerCase()
+                            .includes(stateSearch.trim().toLowerCase()),
+                        )
+                        .map((location) => (
+                          <button
+                            key={location.code}
+                            type="button"
+                            role="option"
+                            aria-selected={selectedState === location.name}
+                            onMouseDown={(event) => event.preventDefault()}
+                            onClick={() => {
+                              setSelectedState(location.name);
+                              setStateSearch(location.name);
+                              setSelectedDistrict("");
+                              setDistrictSearch("");
+                              setStateOpen(false);
+                            }}
+                            className="block w-full rounded-md px-3 py-2 text-left text-sm font-normal hover:bg-[#FFF0F0]"
+                          >
+                            {location.name}
+                          </button>
+                        ))}
+                      {indiaLocations.every(
+                        (location) =>
+                          !location.name
+                            .toLowerCase()
+                            .includes(stateSearch.trim().toLowerCase()),
+                      ) && (
+                        <p className="px-3 py-2 text-sm font-normal text-[#77716E]">
+                          No matching state found.
+                        </p>
+                      )}
+                    </div>
+                  )}
+                </div>
+                <div className="relative text-xs font-semibold text-[#514B47]">
                   <label htmlFor="checkout-district-search">District</label>
                   <input
                     id="checkout-district-search"
@@ -836,75 +905,6 @@ export default function CheckoutPage() {
                     </div>
                   )}
                 </div>
-                <div className="relative text-xs font-semibold text-[#514B47]">
-                  <label htmlFor="checkout-state-search">State</label>
-                  <input
-                    id="checkout-state-search"
-                    type="search"
-                    required
-                    autoComplete="address-level1"
-                    name="state"
-                    role="combobox"
-                    aria-expanded={stateOpen}
-                    aria-controls="checkout-state-options"
-                    value={stateSearch}
-                    onFocus={() => setStateOpen(true)}
-                    onBlur={() =>
-                      window.setTimeout(() => setStateOpen(false), 100)
-                    }
-                    onChange={(event) => {
-                      setStateSearch(event.target.value);
-                      setSelectedState("");
-                      setSelectedDistrict("");
-                      setDistrictSearch("");
-                    }}
-                    placeholder="Search state or union territory"
-                    className="mt-2 h-11 w-full rounded-lg border border-[#E9E3DD] px-3 text-sm font-normal outline-none focus:border-[#D71920]"
-                  />
-                  {stateOpen && (
-                    <div
-                      id="checkout-state-options"
-                      role="listbox"
-                      className="absolute z-20 mt-1 max-h-56 w-full overflow-y-auto rounded-lg border border-[#E9E3DD] bg-white p-1 shadow-lg"
-                    >
-                      {indiaLocations
-                        .filter((location) =>
-                          location.name
-                            .toLowerCase()
-                            .includes(stateSearch.trim().toLowerCase()),
-                        )
-                        .map((location) => (
-                          <button
-                            key={location.code}
-                            type="button"
-                            role="option"
-                            aria-selected={selectedState === location.name}
-                            onMouseDown={(event) => event.preventDefault()}
-                            onClick={() => {
-                              setSelectedState(location.name);
-                              setStateSearch(location.name);
-                              setSelectedDistrict("");
-                              setDistrictSearch("");
-                              setStateOpen(false);
-                            }}
-                            className="block w-full rounded-md px-3 py-2 text-left text-sm font-normal hover:bg-[#FFF0F0]"
-                          >
-                            {location.name}
-                          </button>
-                        ))}
-                      {indiaLocations.every(
-                        (location) =>
-                          !location.name
-                            .toLowerCase()
-                            .includes(stateSearch.trim().toLowerCase()),
-                      ) && (
-                        <p className="px-3 py-2 text-sm font-normal text-[#77716E]">
-                          No matching state found.
-                        </p>
-                      )}
-                    </div>
-                  )}
-                </div>
                 <label className="text-xs font-semibold text-[#514B47]">
                   PIN code
                   <input
@@ -932,29 +932,6 @@ export default function CheckoutPage() {
                     className="mt-2 h-11 w-full cursor-not-allowed rounded-lg border border-[#E9E3DD] bg-[#F5F2ED] px-3 text-sm font-normal outline-none"
                   />
                 </label>
-              </div>
-            </div>
-
-            <div className="rounded-2xl border border-[#E9E3DD] bg-white p-5 shadow-sm sm:p-7">
-              <div className="mb-4 flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FFF0F0] text-sm font-bold text-[#D71920]">
-                  03
-                </span>
-                <div>
-                  <h2 className="text-base font-bold">Payment method</h2>
-                  <p className="mt-1 text-xs text-[#8A817A]">
-                    Secure online payment powered by Razorpay (Test Mode).
-                  </p>
-                </div>
-              </div>
-              <div className="rounded-xl border border-dashed border-[#D9CEC5] bg-[#FDFBF9] p-4 text-sm text-[#77716E]">
-                <span className="font-semibold text-[#514B47]">
-                  Pay securely with Razorpay
-                </span>
-                <p className="mt-1 text-xs leading-5">
-                  Complete payment in the secure Razorpay checkout window. Test
-                  Mode does not deduct real money.
-                </p>
               </div>
             </div>
           </form>
