@@ -118,9 +118,7 @@ export default function SiteFooter() {
             >
               <FaWhatsapp aria-hidden="true" className="h-5 w-5" />
             </a>
-            <span className="text-xs font-semibold text-slate-500">
-              +91 99815 43499
-            </span>
+
           </div>
         </div>
       </div>
