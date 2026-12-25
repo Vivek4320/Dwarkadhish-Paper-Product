@@ -55,12 +55,14 @@ export default function AdminOrders() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [error, setError] = useState("");
   const [updatedAt, setUpdatedAt] = useState("");
+  const [hasMore, setHasMore] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
 
   useEffect(() => {
     let active = true;
     const refresh = async () => {
       try {
-        const response = await fetch("/api/admin/orders", {
+        const response = await fetch("/api/admin/orders?limit=50&offset=0", {
           cache: "no-store",
         });
         const data = await response.json();
@@ -68,6 +70,7 @@ export default function AdminOrders() {
           throw new Error(data.error || "Could not load orders.");
         if (active) {
           setOrders(data.orders || []);
+          setHasMore(Boolean(data.hasMore));
           setError("");
           setUpdatedAt(
             new Date().toLocaleTimeString("en-IN", {
@@ -86,7 +89,7 @@ export default function AdminOrders() {
     void refresh();
     const timer = window.setInterval(() => {
       if (document.visibilityState === "visible") void refresh();
-    }, 12000);
+    }, 60000);
     const onFocus = () => void refresh();
     window.addEventListener("focus", onFocus);
     return () => {
@@ -95,6 +98,25 @@ export default function AdminOrders() {
       window.removeEventListener("focus", onFocus);
     };
   }, []);
+
+  async function loadMoreOrders() {
+    if (loadingMore || !hasMore) return;
+    setLoadingMore(true);
+    try {
+      const response = await fetch(
+        `/api/admin/orders?limit=50&offset=${orders.length}`,
+        { cache: "no-store" },
+      );
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Could not load more orders.");
+      setOrders((current) => [...current, ...(data.orders || [])]);
+      setHasMore(Boolean(data.hasMore));
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Could not load more orders.");
+    } finally {
+      setLoadingMore(false);
+    }
+  }
 
   return (
     <main className="min-h-screen bg-[#f7f7f7] px-4 py-6 text-[#171717] sm:px-7">
@@ -197,6 +219,18 @@ export default function AdminOrders() {
               </article>
             );
           })}
+          {hasMore && (
+            <div className="flex justify-center pt-2">
+              <button
+                type="button"
+                onClick={() => void loadMoreOrders()}
+                disabled={loadingMore}
+                className="min-h-11 rounded-lg border border-[#d71920] px-5 text-sm font-bold text-[#d71920] disabled:opacity-60"
+              >
+                {loadingMore ? "Loading..." : "Load more orders"}
+              </button>
+            </div>
+          )}
           {!error && orders.length === 0 && (
             <div className="rounded-2xl border border-dashed border-[#ddd] bg-white p-12 text-center text-sm text-[#777]">
               No orders yet.
