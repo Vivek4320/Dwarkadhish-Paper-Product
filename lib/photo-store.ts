@@ -41,11 +41,12 @@ export async function savePhoto(
   owner: string,
   mime: string,
   data: Buffer,
+  folder: "customer-photos" | "images" = "customer-photos",
 ): Promise<string> {
-  const storageKey = await putObject(data, mime);
+  const storageKey = await putObject(data, mime, folder);
   const r = await query<{ id: string }>(
-    "INSERT INTO photos (owner, mime, size, storage_key) VALUES ($1, $2, $3, $4) RETURNING id",
-    [owner, mime, data.length, storageKey],
+    "INSERT INTO photos (owner, mime, size, data, storage_key) VALUES ($1, $2, $3, $4, $5) RETURNING id",
+    [owner, mime, data.length, storageKey ? null : data, storageKey],
   );
   return r.rows[0].id;
 }
@@ -55,12 +56,16 @@ export async function loadPhoto(
 ): Promise<{ mime: string; data: Buffer } | null> {
   const r = await query<{
     mime: string;
+    data: Buffer | null;
     storage_key: string | null;
-  }>("SELECT mime, storage_key FROM photos WHERE id = $1", [id]);
+  }>("SELECT mime, data, storage_key FROM photos WHERE id = $1", [id]);
   const photo = r.rows[0];
-  if (!photo?.storage_key) return null;
-  const data = await getObject(photo.storage_key);
-  return data ? { mime: photo.mime, data } : null;
+  if (!photo) return null;
+  if (photo.storage_key) {
+    const data = await getObject(photo.storage_key);
+    return data ? { mime: photo.mime, data } : null;
+  }
+  return photo.data ? { mime: photo.mime, data: photo.data } : null;
 }
 
 function objectConfig() {
@@ -69,11 +74,7 @@ function objectConfig() {
   const accessKey = process.env.AWS_ACCESS_KEY_ID;
   const secretKey = process.env.AWS_SECRET_ACCESS_KEY;
   const region = process.env.AWS_REGION;
-  if (!endpoint || !bucket || !accessKey || !secretKey || !region) {
-    throw new Error(
-      "Neon Object Storage is not fully configured. Check the server environment variables.",
-    );
-  }
+  if (!endpoint || !bucket || !accessKey || !secretKey || !region) return null;
   return { endpoint, bucket, accessKey, secretKey, region };
 }
 
@@ -84,7 +85,7 @@ async function objectRequest(
   mime?: string,
 ) {
   const config = objectConfig();
-  if (!config) return null;
+  if (!config) throw new Error("Neon Object Storage is not configured.");
   const date = new Date();
   const amzDate = date.toISOString().replace(/[:-]|\.\d{3}/g, "");
   const shortDate = amzDate.slice(0, 8);
@@ -119,7 +120,7 @@ async function objectRequest(
   const hmac = (secret: Buffer | string, value: string) =>
     createHmac("sha256", secret).update(value).digest();
   const signingKey = hmac(
-    hmac(hmac(hmac(`AWS4${config.secretKey}`, shortDate), "auto"), "s3"),
+    hmac(hmac(hmac(`AWS4${config.secretKey}`, shortDate), config.region), "s3"),
     "aws4_request",
   );
   headers.authorization = `AWS4-HMAC-SHA256 Credential=${config.accessKey}/${scope}, SignedHeaders=${signedHeaders}, Signature=${hmac(signingKey, stringToSign).toString("hex")}`;
@@ -134,9 +135,13 @@ async function objectRequest(
   return method === "GET" ? Buffer.from(await response.arrayBuffer()) : true;
 }
 
-async function putObject(data: Buffer, mime: string) {
+async function putObject(
+  data: Buffer,
+  mime: string,
+  folder: "customer-photos" | "images",
+): Promise<string | null> {
   if (!objectConfig()) return null;
-  const key = `customer-photos/${randomUUID()}`;
+  const key = folder + "/" + randomUUID();
   await objectRequest("PUT", key, data, mime);
   return key;
 }
