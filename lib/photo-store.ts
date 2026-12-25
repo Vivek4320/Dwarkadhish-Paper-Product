@@ -136,7 +136,7 @@ async function objectRequest(
 
 async function putObject(data: Buffer, mime: string) {
   if (!objectConfig()) return null;
-  const key = `images/${randomUUID()}`;
+  const key = `customer-photos/${randomUUID()}`;
   await objectRequest("PUT", key, data, mime);
   return key;
 }
