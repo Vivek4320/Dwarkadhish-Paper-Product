@@ -88,10 +88,10 @@ export default function SiteFooter() {
             Have a requirement or a custom idea? We’d be happy to hear from you.
           </p>
           <a
-            href="mailto:info@dwarkadhishpaper.in"
-            className="text-[16px] font-bold text-[#202b3c] transition-colors hover:text-[#c9232b]"
+            href="mailto:dwarkadhishpaperproducts@gmail.com"
+            className="text-[13px] font-bold text-[#202b3c] transition-colors hover:text-[#c9232b]"
           >
-            info@dwarkadhishpaper.in{" "}
+            dwarkadhishpaperproducts@gmail.com{" "}
             <span className="ml-1 text-[#c9232b]">↗</span>
           </a>
           <div
