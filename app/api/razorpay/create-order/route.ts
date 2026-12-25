@@ -13,10 +13,13 @@ import { rateLimit, reportError } from "../../../../lib/operations";
 
 async function storeCheckoutPhoto(value: unknown, owner: string): Promise<string | null> {
   if (value === null || value === undefined || value === "") return null;
-  if (typeof value !== "string" || !value.startsWith("data:")) {
-    return typeof value === "string" ? value : null;
+  if (typeof value !== "string") throw new Error("A customer photo is invalid.");
+  if (!value.startsWith("data:")) {
+    const existing = value.match(/^\/api\/photos\/([0-9a-f-]{36})$/i);
+    if (existing && (await ownsPhoto(owner, existing[1]))) return value;
+    throw new Error("Please upload your cover photo again.");
   }
-  const match = value.match(/^data:(image\\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/]+={0,2})$/);
+  const match = value.match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/]+={0,2})$/);
   if (!match) throw new Error("A customer photo has an unsupported format.");
   const mime = match[1];
   const data = Buffer.from(match[2], "base64");
