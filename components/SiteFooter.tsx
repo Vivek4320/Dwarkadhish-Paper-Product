@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FaInstagram, FaWhatsapp } from "react-icons/fa";
 
 const linkClass =
   "text-[14px] leading-snug text-slate-500 transition-colors hover:text-[#c9232b]";
@@ -105,24 +106,7 @@ export default function SiteFooter() {
               title="Instagram"
               className="grid h-11 w-11 place-items-center rounded-full border border-[#eadfda] bg-white text-[#c9232b] transition hover:border-[#c9232b] hover:bg-[#fff5f4]"
             >
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                className="h-5 w-5"
-              >
-                <rect x="3" y="3" width="18" height="18" rx="5" />
-                <circle cx="12" cy="12" r="4" />
-                <circle
-                  cx="17.5"
-                  cy="6.8"
-                  r="1"
-                  fill="currentColor"
-                  stroke="none"
-                />
-              </svg>
+              <FaInstagram aria-hidden="true" className="h-5 w-5" />
             </a>
             <a
               href="https://wa.me/919981543499"
@@ -132,19 +116,7 @@ export default function SiteFooter() {
               title="WhatsApp: +91 99815 43499"
               className="grid h-11 w-11 place-items-center rounded-full border border-[#eadfda] bg-white text-[#16834a] transition hover:border-[#16834a] hover:bg-[#f0fff6]"
             >
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="h-5 w-5"
-              >
-                <path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3 20l1.2-4.9a8.2 8.2 0 1 1 16-3.4Z" />
-                <path d="M8.6 8.2c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .6.6 1 1.4 1.7 2.4 2.2.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .4-.2 1.1-.7 1.4-.5.4-1.1.6-1.8.5-1-.1-2.2-.6-3.5-1.7-1.1-.9-2-2.2-2.3-3.1-.3-.9-.1-1.7.2-2.1Z" />
-              </svg>
+              <FaWhatsapp aria-hidden="true" className="h-5 w-5" />
             </a>
             <span className="text-xs font-semibold text-slate-500">
               +91 99815 43499
