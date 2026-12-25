@@ -563,25 +563,53 @@ export default function CustomizeBookPage({
       return;
     }
 
-    const reader = new FileReader();
-    reader.onload = () => {
-      const image = typeof reader.result === "string" ? reader.result : null;
+    try {
+      // Resize/compress immediately so mobile browsers don't keep a full-size
+      // camera photo in React state and sessionStorage.
+      const sourceReader = new FileReader();
+      const sourceDataUrl = await new Promise<string>((resolve, reject) => {
+        sourceReader.onload = () =>
+          typeof sourceReader.result === "string"
+            ? resolve(sourceReader.result)
+            : reject(new Error("Could not read the selected image."));
+        sourceReader.onerror = () =>
+          reject(new Error("Could not read the selected image."));
+        sourceReader.readAsDataURL(file);
+      });
+      const optimizedBlob = await prepareImage(sourceDataUrl);
+      const optimizedImage = await new Promise<string>((resolve, reject) => {
+        const optimizedReader = new FileReader();
+        optimizedReader.onload = () =>
+          typeof optimizedReader.result === "string"
+            ? resolve(optimizedReader.result)
+            : reject(new Error("Could not prepare the selected image."));
+        optimizedReader.onerror = () =>
+          reject(new Error("Could not prepare the selected image."));
+        optimizedReader.readAsDataURL(optimizedBlob);
+      });
+
       if (side === "front") {
-        setUploadedImage(image);
+        setUploadedImage(optimizedImage);
         setFrontPhotoFit("cover");
         setFrontZoom(1);
         setFrontPhotoPosition({ x: 50, y: 50 });
       } else {
-        setBackUploadedImage(image);
+        setBackUploadedImage(optimizedImage);
         setBackPhotoFit("cover");
         setBackZoom(1);
         setBackPhotoPosition({ x: 50, y: 50 });
       }
       setMessage(
-        `${side === "front" ? "Front" : "Back"} cover image added and fitted to fill the cover.`,
+        `${side === "front" ? "Front" : "Back"} cover image added and optimized for mobile.`,
       );
-    };
-    reader.readAsDataURL(file);
+    } catch (error) {
+      const text =
+        error instanceof Error
+          ? error.message
+          : "Could not prepare the selected image. Please try another JPG or PNG.";
+      setMessage(text);
+      window.alert(text);
+    }
   }
 
   function removeImage(side: "front" | "back") {
