@@ -23,7 +23,14 @@ Set `RESEND_API_KEY` and `ORDER_EMAIL_FROM` to enable order confirmation, shipme
 
 ## Customer image storage
 
-Set `OBJECT_STORAGE_ENDPOINT`, `OBJECT_STORAGE_BUCKET`, `OBJECT_STORAGE_ACCESS_KEY`, and `OBJECT_STORAGE_SECRET_KEY` for an S3-compatible bucket (Cloudflare R2 works). New uploads are stored in the bucket; existing photos continue to load from PostgreSQL. The default is PostgreSQL storage until all four settings are present.
+Configure the private Neon Object Storage bucket in Vercel and local `.env.local`:
+
+- `AWS_ENDPOINT_URL_S3`: the branch S3 endpoint from Neon.
+- `AWS_REGION`: the matching Neon project region.
+- `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`: a Neon credential with `storage:read` and `storage:write` scopes.
+- `NEON_STORAGE_BUCKET`: the existing private bucket name.
+
+Keep the bucket private. Credentials are used only on the server and must never be exposed to browser code. Customer originals are stored under `customer-photos/` when checkout is created. The composed print spread (back cover + spine + front cover, including the template artwork and branding) is stored under `images/` when an admin clicks **Save Final Image** on an order. PostgreSQL stores the photo owner and object key; the app serves the bytes through the authenticated `/api/photos/<id>` route. Local development can use PostgreSQL `bytea` when object-storage variables are absent; production requires the Neon storage variables.
 
 ## Backups
 
