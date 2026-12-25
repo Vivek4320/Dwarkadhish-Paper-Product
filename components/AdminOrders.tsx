@@ -108,11 +108,14 @@ export default function AdminOrders() {
         { cache: "no-store" },
       );
       const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "Could not load more orders.");
+      if (!response.ok)
+        throw new Error(data.error || "Could not load more orders.");
       setOrders((current) => [...current, ...(data.orders || [])]);
       setHasMore(Boolean(data.hasMore));
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Could not load more orders.");
+      setError(
+        cause instanceof Error ? cause.message : "Could not load more orders.",
+      );
     } finally {
       setLoadingMore(false);
     }
