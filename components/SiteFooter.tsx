@@ -173,19 +173,31 @@ export default function SiteFooter() {
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-1">
             <p className="text-sm font-bold text-[#202b3c]">Vivek Pankhaniya</p>
-            <a className="block text-xs text-slate-500 transition hover:text-[#c9232b]" href="tel:+919327370047">
+            <a
+              className="block text-xs text-slate-500 transition hover:text-[#c9232b]"
+              href="tel:+919327370047"
+            >
               +91 93273 70047
             </a>
-            <a className="block break-all text-xs text-slate-500 transition hover:text-[#c9232b]" href="mailto:vivekpankhaniya43@gmail.com">
+            <a
+              className="block break-all text-xs text-slate-500 transition hover:text-[#c9232b]"
+              href="mailto:vivekpankhaniya43@gmail.com"
+            >
               vivekpankhaniya43@gmail.com
             </a>
           </div>
           <div className="space-y-1">
             <p className="text-sm font-bold text-[#202b3c]">Kedar Thakar</p>
-            <a className="block text-xs text-slate-500 transition hover:text-[#c9232b]" href="tel:+919662955278">
+            <a
+              className="block text-xs text-slate-500 transition hover:text-[#c9232b]"
+              href="tel:+919662955278"
+            >
               +91 96629 55278
             </a>
-            <a className="block break-all text-xs text-slate-500 transition hover:text-[#c9232b]" href="mailto:kedarthakar5278@gmail.com">
+            <a
+              className="block break-all text-xs text-slate-500 transition hover:text-[#c9232b]"
+              href="mailto:kedarthakar5278@gmail.com"
+            >
               kedarthakar5278@gmail.com
             </a>
           </div>
