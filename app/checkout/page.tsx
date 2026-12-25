@@ -320,10 +320,11 @@ function Checkout3DBookPreview({ item }: { item: CheckoutItem }) {
             key={preset.id}
             type="button"
             onClick={() => setPreset(preset.id, preset.rx, preset.ry)}
-            className={`rounded-lg border px-2.5 py-1.5 text-[11px] font-bold transition ${activePreset === preset.id
+            className={`rounded-lg border px-2.5 py-1.5 text-[11px] font-bold transition ${
+              activePreset === preset.id
                 ? "border-[#D71920] bg-[#FFF2F0] text-[#D71920]"
                 : "border-[#E5DDD3] bg-white text-[#514B47] hover:border-[#D71920] hover:text-[#D71920]"
-              }`}
+            }`}
           >
             {preset.label}
           </button>
@@ -334,10 +335,11 @@ function Checkout3DBookPreview({ item }: { item: CheckoutItem }) {
             setActivePreset("");
             setAutoSpin((v) => !v);
           }}
-          className={`rounded-lg border px-2.5 py-1.5 text-[11px] font-bold transition ${autoSpin
+          className={`rounded-lg border px-2.5 py-1.5 text-[11px] font-bold transition ${
+            autoSpin
               ? "border-[#D71920] bg-[#FFF2F0] text-[#D71920]"
               : "border-[#E5DDD3] bg-white text-[#514B47] hover:border-[#D71920] hover:text-[#D71920]"
-            }`}
+          }`}
         >
           {autoSpin ? "Stop Spin" : "Auto Spin"}
         </button>
@@ -399,8 +401,8 @@ export default function CheckoutPage() {
         if (typeof unitPrice !== "number") return;
         setItem((current) =>
           current &&
-            current.pages === selectedPages &&
-            current.quantity === selectedQuantity
+          current.pages === selectedPages &&
+          current.quantity === selectedQuantity
             ? { ...current, unitPrice, total: unitPrice * selectedQuantity }
             : current,
         );
@@ -827,10 +829,10 @@ export default function CheckoutPage() {
                               .toLowerCase()
                               .includes(districtSearch.trim().toLowerCase()),
                         ) && (
-                          <p className="px-3 py-2 text-sm font-normal text-[#77716E]">
-                            No matching district found.
-                          </p>
-                        )}
+                        <p className="px-3 py-2 text-sm font-normal text-[#77716E]">
+                          No matching district found.
+                        </p>
+                      )}
                     </div>
                   )}
                 </div>
@@ -896,10 +898,10 @@ export default function CheckoutPage() {
                             .toLowerCase()
                             .includes(stateSearch.trim().toLowerCase()),
                       ) && (
-                          <p className="px-3 py-2 text-sm font-normal text-[#77716E]">
-                            No matching state found.
-                          </p>
-                        )}
+                        <p className="px-3 py-2 text-sm font-normal text-[#77716E]">
+                          No matching state found.
+                        </p>
+                      )}
                     </div>
                   )}
                 </div>
@@ -1178,20 +1180,22 @@ export default function CheckoutPage() {
                   <button
                     type="button"
                     onClick={() => setPreviewMode("3d")}
-                    className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${previewMode === "3d"
+                    className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${
+                      previewMode === "3d"
                         ? "bg-[#D71920] text-white shadow-sm"
                         : "text-[#6E6966]"
-                      }`}
+                    }`}
                   >
                     3D Preview
                   </button>
                   <button
                     type="button"
                     onClick={() => setPreviewMode("2d")}
-                    className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${previewMode === "2d"
+                    className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${
+                      previewMode === "2d"
                         ? "bg-[#D71920] text-white shadow-sm"
                         : "text-[#6E6966]"
-                      }`}
+                    }`}
                   >
                     Flat Spread
                   </button>
