@@ -44,6 +44,7 @@ type InteractiveProps = {
   activeCover: CoverSide;
   onSelectSide?: (side: CoverSide) => void;
   onPickPhoto?: (side: CoverSide, event: ChangeEvent<HTMLInputElement>) => void;
+  onRemovePhoto?: (side: CoverSide) => void;
   onChangeTextPosition?: (
     side: CoverSide,
     pos: { x: number; y: number },
@@ -398,6 +399,31 @@ export default function BookCoverSpread({
       >
         <div className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-black/20" />
       </div>
+
+      {/* Back cover quick actions, positioned inside the page like the front controls */}
+      {interactive && design.backUploadedImage && (
+        <div
+          className="absolute bottom-3 z-[50] flex items-center gap-1.5"
+          style={{ left: "1.5%", maxWidth: `calc(${start}% - 12px)` }}
+        >
+          <label className="cursor-pointer rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold text-[#211F1F] shadow ring-1 ring-black/10 transition hover:bg-white">
+            Change
+            <input
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              onChange={(event) => interactive.onPickPhoto?.("back", event)}
+              className="sr-only"
+            />
+          </label>
+          <button
+            type="button"
+            onClick={() => interactive.onRemovePhoto?.("back")}
+            className="rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold text-[#D71920] shadow ring-1 ring-black/10 transition hover:bg-white"
+          >
+            Remove
+          </button>
+        </div>
+      )}
 
       {/* Customer cover text */}
       {renderText("back")}
