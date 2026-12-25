@@ -952,6 +952,35 @@ export default function CustomizeBookPage({
                   )}
                 </div>
 
+                {category === "classic" && (
+                  <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+                    <span className="text-xs font-semibold text-[#6E6966]">
+                      {activeCover === "back" ? "Back cover photo:" : "Front cover photo:"}
+                    </span>
+                    <label className="cursor-pointer rounded-full border border-[#D71920] bg-white px-3 py-2 text-xs font-bold text-[#D71920] shadow-sm transition hover:bg-[#FFF2F0]">
+                      {activeCover === "back"
+                        ? backUploadedImage ? "Change back image" : "Upload back image"
+                        : uploadedImage ? "Change front image" : "Upload front image"}
+                      <input
+                        type="file"
+                        accept={imageAccept}
+                        onChange={(event) => handleUpload(event, activeCover)}
+                        className="sr-only"
+                      />
+                    </label>
+                    {((activeCover === "back" && backUploadedImage) ||
+                      (activeCover === "front" && uploadedImage)) && (
+                      <button
+                        type="button"
+                        onClick={() => removeImage(activeCover)}
+                        className="rounded-full border border-[#D71920]/30 bg-white px-3 py-2 text-xs font-bold text-[#D71920] shadow-sm transition hover:bg-[#FFF2F0]"
+                      >
+                        Remove {activeCover} image
+                      </button>
+                    )}
+                  </div>
+                )}
+
                 <div className="customize-preview-frame relative isolate z-0 mx-auto w-full max-w-[680px] rounded-md bg-[#c9beb0] p-[7px] shadow-[0_18px_35px_rgba(55,42,30,0.18)]">
                   {category === "classic" ? (
                     <div className="relative w-full">
