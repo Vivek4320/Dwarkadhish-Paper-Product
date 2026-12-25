@@ -140,7 +140,12 @@ async function putObject(
   mime: string,
   folder: "customer-photos" | "images",
 ): Promise<string | null> {
-  if (!objectConfig()) return null;
+  if (!objectConfig()) {
+    if (process.env.NODE_ENV === "production") {
+      throw new Error("Neon Object Storage environment variables are missing.");
+    }
+    return null;
+  }
   const key = folder + "/" + randomUUID();
   await objectRequest("PUT", key, data, mime);
   return key;
