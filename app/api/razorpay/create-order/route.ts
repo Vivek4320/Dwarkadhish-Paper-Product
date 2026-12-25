@@ -2,12 +2,30 @@ import { NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { createHash } from "node:crypto";
 import { query } from "../../../../lib/db";
+import { MAX_PHOTO_BYTES, savePhoto, sniffImageType } from "../../../../lib/photo-store";
 import {
   PAGE_PRICES,
   MAX_QUANTITY,
   MIN_ORDER_QUANTITY,
 } from "../../../../lib/pricing";
 import { rateLimit, reportError } from "../../../../lib/operations";
+
+
+async function storeCheckoutPhoto(value: unknown, owner: string): Promise<string | null> {
+  if (value === null || value === undefined || value === "") return null;
+  if (typeof value !== "string" || !value.startsWith("data:")) {
+    return typeof value === "string" ? value : null;
+  }
+  const match = value.match(/^data:(image\\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/]+={0,2})$/);
+  if (!match) throw new Error("A customer photo has an unsupported format.");
+  const mime = match[1];
+  const data = Buffer.from(match[2], "base64");
+  if (!data.length || data.length > MAX_PHOTO_BYTES || sniffImageType(data) !== mime) {
+    throw new Error("A customer photo is invalid or exceeds 5 MB.");
+  }
+  const id = await savePhoto(owner, mime, data, "customer-photos");
+  return "/api/photos/" + id;
+}
 
 export async function POST(request: Request) {
   const requestStartedAt = performance.now();
@@ -138,13 +156,14 @@ export async function POST(request: Request) {
         { status: 400 },
       );
     const unitPrice = PAGE_PRICES[pages];
-    const item = {
+    const originalItemForHash = {
       ...submittedItem,
       pages,
       quantity,
       unitPrice,
       total: unitPrice * quantity,
     };
+    let item = { ...originalItemForHash };
     const couponCode =
       typeof body.couponCode === "string" && body.couponCode.trim()
         ? body.couponCode.trim().toUpperCase()
@@ -169,7 +188,7 @@ export async function POST(request: Request) {
             userId,
             amount: p.amount_paise,
             customer,
-            item,
+            item: originalItemForHash,
             couponCode,
           }),
         )
@@ -238,8 +257,16 @@ export async function POST(request: Request) {
     markStage("coupon_validation_ms");
     const amount = subtotal - discount;
     const requestHash = createHash("sha256")
-      .update(JSON.stringify({ userId, amount, customer, item, couponCode }))
+      .update(JSON.stringify({ userId, amount, customer, item: originalItemForHash, couponCode }))
       .digest("hex");
+
+    // Store original customer uploads as private objects before persisting the order.
+    item = {
+      ...item,
+      uploadedImage: await storeCheckoutPhoto(item.uploadedImage, "user:" + userId),
+      backUploadedImage: await storeCheckoutPhoto(item.backUploadedImage, "user:" + userId),
+    };
+
     const savedAttempt = await query(
       "INSERT INTO payment_attempts(idempotency_key,owner,request_hash,amount_paise,customer,item,coupon_code) VALUES($1,$2,$3,$4,$5::jsonb,$6::jsonb,$7) ON CONFLICT DO NOTHING RETURNING idempotency_key",
       [
