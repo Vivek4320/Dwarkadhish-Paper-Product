@@ -1516,7 +1516,7 @@ export default function CustomizeBookPage({
                       −
                     </button>
                     <input
-                      type="number"
+                      type="text"
                       inputMode="numeric"
                       min={MIN_ORDER_QUANTITY}
                       max={MAX_QUANTITY}
@@ -1525,7 +1525,7 @@ export default function CustomizeBookPage({
                       value={quantityInput}
                       onChange={(event) => {
                         const nextValue = event.target.value;
-                        if (!/^\\d*$/.test(nextValue)) return;
+                        if (!/^\d*$/.test(nextValue)) return;
                         setQuantityInput(nextValue);
                         if (nextValue) {
                           const parsed = Number(nextValue);
