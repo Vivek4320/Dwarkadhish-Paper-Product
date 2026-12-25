@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { createHash } from "node:crypto";
 import { query } from "../../../../lib/db";
-import { MAX_PHOTO_BYTES, savePhoto, sniffImageType } from "../../../../lib/photo-store";
+import { MAX_PHOTO_BYTES, ownsPhoto, savePhoto, sniffImageType } from "../../../../lib/photo-store";
 import {
   PAGE_PRICES,
   MAX_QUANTITY,
