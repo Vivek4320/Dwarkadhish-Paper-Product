@@ -360,7 +360,8 @@ export default function CustomizeBookPage({
 
   useEffect(() => {
     if (!isLoaded || !isSignedIn) return;
-    if (sessionStorage.getItem("dwarkadhish-pending-auth-checkout") !== "1") return;
+    if (sessionStorage.getItem("dwarkadhish-pending-auth-checkout") !== "1")
+      return;
     sessionStorage.removeItem("dwarkadhish-pending-auth-checkout");
     setShowBuyLogin(false);
     router.push("/checkout");
@@ -394,7 +395,6 @@ export default function CustomizeBookPage({
       </main>
     );
   }
-
 
   const selectedTemplate = getTemplate(templateId);
   const selectedOverlayTemplate =
@@ -772,18 +772,24 @@ export default function CustomizeBookPage({
           >
             <div className="mb-4 flex items-start justify-between gap-3">
               <div>
-                <h2 id="buy-login-title" className="text-xl font-bold text-[#211F1F]">
+                <h2
+                  id="buy-login-title"
+                  className="text-xl font-bold text-[#211F1F]"
+                >
                   Login required to continue
                 </h2>
                 <p className="mt-2 text-sm leading-6 text-[#77716E]">
-                  Your notebook design is saved. Please sign in or create an account to continue to checkout.
+                  Your notebook design is saved. Please sign in or create an
+                  account to continue to checkout.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => {
                   setShowBuyLogin(false);
-                  sessionStorage.removeItem("dwarkadhish-pending-auth-checkout");
+                  sessionStorage.removeItem(
+                    "dwarkadhish-pending-auth-checkout",
+                  );
                 }}
                 aria-label="Close login dialog"
                 className="rounded-full px-2 py-1 text-xl text-[#77716E] hover:bg-[#F7F5F1]"
@@ -798,662 +804,568 @@ export default function CustomizeBookPage({
         </div>
       )}
       <main className="customize-page min-h-screen overflow-x-clip bg-white font-[Arial,Helvetica,sans-serif] text-[#211F1F]">
-      <div className="border-b border-[#E9E3DD] bg-white px-3 py-3 sm:px-8 sm:py-4 lg:px-10">
-        <div className="mx-auto max-w-7xl">
-          <Link
-            href="/customize-book"
-            className="inline-flex items-center gap-2 md:ml-9 rounded-full border border-[#e5ded4] bg-white px-4 py-2.5 text-xs font-bold text-[#514c45] shadow-sm transition hover:border-[#d9252b] hover:text-[#d9252b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d9252b] focus-visible:ring-offset-2"
-          >
-            <span aria-hidden="true">←</span> Back to Categories
-          </Link>
-        </div>
-      </div>
-
-      <div className="customize-content mx-auto max-w-7xl px-3 pb-12 pt-5 sm:px-8 sm:pb-20 sm:pt-8 lg:px-10">
-        <p className="text-xs text-[#6E6966]">
-          <Link href="/" className="hover:text-[#D71920]">
-            Home
-          </Link>{" "}
-          /{" "}
-          <Link href="/products" className="hover:text-[#D71920]">
-            Products
-          </Link>{" "}
-          / <span className="text-[#D71920]">Customize Book</span>
-        </p>
-        <div className="mt-7">
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl lg:text-[38px]">
-            Customise your notebook
-          </h1>
-          <p className="mt-3 max-w-3xl text-sm leading-6 text-[#6E6966] sm:text-[15px]">
-            Personalise your cover, adjust quantity and prepare your notebook
-            design.
-          </p>
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E9E3DD] bg-[#FDFBF8] p-4">
-            <div>
-              <span className="block text-[10px] font-bold uppercase tracking-wider text-[#8A7A69]">
-                Selected category
-              </span>
-              <span className="mt-1 block text-sm font-bold">
-                {bookCategories.find((item) => item.id === category)?.label}
-              </span>
-            </div>
+        <div className="border-b border-[#E9E3DD] bg-white px-3 py-3 sm:px-8 sm:py-4 lg:px-10">
+          <div className="mx-auto max-w-7xl">
             <Link
               href="/customize-book"
-              className="rounded-full border border-[#D71920] bg-white px-4 py-2.5 text-xs font-bold text-[#D71920] transition hover:bg-[#FFF5F4]"
+              className="inline-flex items-center gap-2 md:ml-9 rounded-full border border-[#e5ded4] bg-white px-4 py-2.5 text-xs font-bold text-[#514c45] shadow-sm transition hover:border-[#d9252b] hover:text-[#d9252b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d9252b] focus-visible:ring-offset-2"
             >
-              ← Change category
+              <span aria-hidden="true">←</span> Back to Categories
             </Link>
           </div>
         </div>
 
-        <div className="customize-layout mt-6 grid grid-cols-1 items-start gap-5 sm:mt-9 sm:gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)]">
-          <section className="customize-preview-section min-w-0 xl:sticky xl:top-6 xl:max-h-[calc(100vh-3rem)] xl:overflow-y-auto">
-            <div className="customize-preview-card rounded-2xl bg-[#F5F2ED] p-3 sm:p-7">
-              <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <p className="text-sm font-bold">Live open-book preview</p>
-                  <p className="mt-1 text-[10px] text-[#77716E]">
-                    {isOverlayCategory
-                      ? "Back cover stays fixed. Upload your photo on the front cover, then drag or use controls below to zoom and slide."
-                      : "Uploaded photos fill the cover beneath the template artwork. Drag or use controls below to zoom and slide."}
-                  </p>
-                  <p className="mt-1 text-[10px] text-[#77716E]">
-                    A single notebook opened flat on a table
-                  </p>
-                </div>
-                {category === "classic" ? (
-                  <div className="flex rounded-full bg-white p-1">
-                    <button
-                      type="button"
-                      onClick={() => setActiveCover("back")}
-                      className={`rounded-full px-3 py-1.5 text-[10px] font-bold transition ${activeCover === "back" ? "bg-[#D71920] text-white" : "text-[#6E6966]"}`}
-                    >
-                      Edit back
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setActiveCover("front")}
-                      className={`rounded-full px-3 py-1.5 text-[10px] font-bold transition ${activeCover === "front" ? "bg-[#D71920] text-white" : "text-[#6E6966]"}`}
-                    >
-                      Edit front
-                    </button>
-                  </div>
-                ) : (
-                  <span className="rounded-full bg-[#D71920] px-3 py-1.5 text-[10px] font-bold text-white">
-                    Front cover photo only
-                  </span>
-                )}
+        <div className="customize-content mx-auto max-w-7xl px-3 pb-12 pt-5 sm:px-8 sm:pb-20 sm:pt-8 lg:px-10">
+          <p className="text-xs text-[#6E6966]">
+            <Link href="/" className="hover:text-[#D71920]">
+              Home
+            </Link>{" "}
+            /{" "}
+            <Link href="/products" className="hover:text-[#D71920]">
+              Products
+            </Link>{" "}
+            / <span className="text-[#D71920]">Customize Book</span>
+          </p>
+          <div className="mt-7">
+            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl lg:text-[38px]">
+              Customise your notebook
+            </h1>
+            <p className="mt-3 max-w-3xl text-sm leading-6 text-[#6E6966] sm:text-[15px]">
+              Personalise your cover, adjust quantity and prepare your notebook
+              design.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E9E3DD] bg-[#FDFBF8] p-4">
+              <div>
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-[#8A7A69]">
+                  Selected category
+                </span>
+                <span className="mt-1 block text-sm font-bold">
+                  {bookCategories.find((item) => item.id === category)?.label}
+                </span>
               </div>
-
-              <div className="customize-preview-frame relative isolate z-0 mx-auto w-full max-w-[680px] rounded-md bg-[#c9beb0] p-[7px] shadow-[0_18px_35px_rgba(55,42,30,0.18)]">
-                {category === "classic" ? (
-                  <div className="relative w-full">
-                    <BookCoverSpread
-                      design={{
-                        templateId,
-                        uploadedImage,
-                        backUploadedImage,
-                        coverText,
-                        backCoverText,
-                        frontTextColor,
-                        backTextColor,
-                        frontBold,
-                        backBold,
-                        frontItalic,
-                        backItalic,
-                        frontTextPosition,
-                        backTextPosition,
-                        frontTextSize,
-                        backTextSize,
-                        frontZoom,
-                        backZoom,
-                        frontPhotoFit,
-                        backPhotoFit,
-                        frontPhotoPosition,
-                        backPhotoPosition,
-                      }}
-                      showUploadPrompts={false}
-                      ariaLabel="Live open-book preview"
-                      className="rounded-[3px]"
-                      interactive={{
-                        activeCover,
-                        onSelectSide: setActiveCover,
-                        onPickPhoto: (side, event) => {
-                          setActiveCover(side);
-                          handleUpload(event, side);
-                        },
-                        onChangeTextPosition: (side, pos) => {
-                          if (side === "front") setFrontTextPosition(pos);
-                          else setBackTextPosition(pos);
-                        },
-                        onChangePhotoPosition: (side, pos) => {
-                          if (side === "front") setFrontPhotoPosition(pos);
-                          else setBackPhotoPosition(pos);
-                        },
-                      }}
-                    />
-
-                    {/* Back cover (Left) upload / change / remove controls */}
-                    <div className="pointer-events-none absolute bottom-0 left-0 top-0 z-20 w-[48.423%]">
-                      {!backUploadedImage ? (
-                        <div className="flex h-full w-full items-center justify-center px-3">
-                          <label className="pointer-events-auto flex cursor-pointer flex-col items-center gap-1.5 text-center">
-                            <span className="rounded-full bg-[#FFF2F0]/95 px-3 py-1 text-[10px] font-bold text-[#D71920] shadow-sm ring-1 ring-[#D71920]/15 transition hover:bg-[#FFF2F0]">
-                              ＋ Upload back photo
-                            </span>
-                            <span className="hidden rounded bg-white/80 px-1.5 py-0.5 text-[9px] text-[#8A817A] sm:block">
-                              JPG / PNG (max 5 MB) · iPhone: HEIC supported
-                            </span>
-                            <input
-                              type="file"
-                              accept={imageAccept}
-                              onChange={(event) => {
-                                setActiveCover("back");
-                                handleUpload(event, "back");
-                              }}
-                              className="sr-only"
-                            />
-                          </label>
-                        </div>
-                      ) : (
-                        <div className="pointer-events-auto absolute bottom-3 left-3 flex items-center gap-1.5">
-                          <label className="cursor-pointer rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold text-[#211F1F] shadow ring-1 ring-black/10 transition hover:bg-white">
-                            Change
-                            <input
-                              type="file"
-                              accept={imageAccept}
-                              onChange={(event) => {
-                                setActiveCover("back");
-                                handleUpload(event, "back");
-                              }}
-                              className="sr-only"
-                            />
-                          </label>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setActiveCover("back");
-                              removeImage("back");
-                            }}
-                            className="rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold text-[#D71920] shadow ring-1 ring-black/10 transition hover:bg-white"
-                          >
-                            Remove
-                          </button>
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Front cover (Right) upload / change / remove controls */}
-                    <div className="pointer-events-none absolute bottom-0 right-0 top-0 z-20 w-[48.423%]">
-                      {!uploadedImage ? (
-                        <div className="flex h-full w-full items-center justify-center px-3">
-                          <label className="pointer-events-auto flex cursor-pointer flex-col items-center gap-1.5 text-center">
-                            <span className="rounded-full bg-[#FFF2F0]/95 px-3 py-1 text-[10px] font-bold text-[#D71920] shadow-sm ring-1 ring-[#D71920]/15 transition hover:bg-[#FFF2F0]">
-                              ＋ Upload front photo
-                            </span>
-                            <span className="rounded bg-white/80 px-1.5 py-0.5 text-[9px] text-[#8A817A]">
-                              JPG / PNG (max 5 MB) · iPhone: HEIC supported
-                            </span>
-                            <input
-                              type="file"
-                              accept={imageAccept}
-                              onChange={(event) => {
-                                setActiveCover("front");
-                                handleUpload(event, "front");
-                              }}
-                              className="sr-only"
-                            />
-                          </label>
-                        </div>
-                      ) : (
-                        <div className="pointer-events-auto absolute bottom-3 right-3 flex items-center gap-1.5">
-                          <label className="cursor-pointer rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold text-[#211F1F] shadow ring-1 ring-black/10 transition hover:bg-white">
-                            Change
-                            <input
-                              type="file"
-                              accept={imageAccept}
-                              onChange={(event) => {
-                                setActiveCover("front");
-                                handleUpload(event, "front");
-                              }}
-                              className="sr-only"
-                            />
-                          </label>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setActiveCover("front");
-                              removeImage("front");
-                            }}
-                            className="rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold text-[#D71920] shadow ring-1 ring-black/10 transition hover:bg-white"
-                          >
-                            Remove
-                          </button>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                ) : (
-                  <OverlaySpreadPreview
-                    template={selectedOverlayTemplate}
-                    uploadedImage={uploadedImage}
-                    imageAccept={imageAccept}
-                    frontZoom={frontZoom}
-                    frontPhotoFit={frontPhotoFit}
-                    frontPhotoPosition={frontPhotoPosition}
-                    interactive={true}
-                    onPickFrontPhoto={(event) => handleUpload(event, "front")}
-                    onRemoveFrontPhoto={() => removeImage("front")}
-                    onChangeFrontPhotoPosition={setFrontPhotoPosition}
-                  />
-                )}
-                <div className="pointer-events-none absolute -bottom-2 left-[3%] right-[3%] h-3 rounded-b-full bg-[#a99b8a]/70 blur-[2px]" />
-              </div>
-
-              {/* Photo Zoom & Horizontal / Vertical Position Controls */}
-              {activeHasPhoto && (
-                <div className="mt-5 rounded-xl border border-[#E5DDD3] bg-white p-4 shadow-sm">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="text-xs font-bold text-[#211F1F]">
-                      {editingSide === "front" ? "Front" : "Back"} Photo
-                      Adjustments
-                    </p>
-                    <div className="flex items-center gap-1.5">
-                      <div className="flex rounded-lg bg-[#F5F2ED] p-0.5 text-[10px] font-bold">
-                        <button
-                          type="button"
-                          onClick={() => updateActivePhotoFit("cover")}
-                          className={`rounded-md px-2 py-1 transition ${
-                            activePhotoFit === "cover"
-                              ? "bg-white text-[#D71920] shadow-sm"
-                              : "text-[#6E6966]"
-                          }`}
-                        >
-                          Fill
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => updateActivePhotoFit("contain")}
-                          className={`rounded-md px-2 py-1 transition ${
-                            activePhotoFit === "contain"
-                              ? "bg-white text-[#D71920] shadow-sm"
-                              : "text-[#6E6966]"
-                          }`}
-                        >
-                          Fit
-                        </button>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={resetActivePhotoFraming}
-                        className="rounded-lg border border-[#E9E3DD] px-2.5 py-1 text-[10px] font-semibold text-[#514B47] transition hover:border-[#D71920] hover:text-[#D71920]"
-                      >
-                        Reset
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Zoom In / Zoom Out */}
-                  <div className="mt-3.5">
-                    <div className="flex items-center justify-between text-[11px]">
-                      <span className="font-semibold text-[#514B47]">
-                        Zoom In / Out
-                      </span>
-                      <span className="font-bold text-[#D71920]">
-                        {Math.round(activeZoom * 100)}%
-                      </span>
-                    </div>
-                    <div className="mt-1.5 flex items-center gap-2">
-                      <button
-                        type="button"
-                        aria-label="Zoom out photo"
-                        disabled={activeZoom <= MIN_ZOOM}
-                        onClick={() => updateActiveZoom(activeZoom - 0.1)}
-                        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[#E5DDD3] bg-[#FAF7F2] text-sm font-bold text-[#211F1F] transition hover:border-[#D71920] hover:text-[#D71920] disabled:opacity-40"
-                      >
-                        −
-                      </button>
-                      <input
-                        type="range"
-                        aria-label="Photo zoom"
-                        min={MIN_ZOOM}
-                        max={MAX_ZOOM}
-                        step={ZOOM_STEP}
-                        value={activeZoom}
-                        onChange={(event) =>
-                          updateActiveZoom(Number(event.target.value))
-                        }
-                        className="h-1.5 w-full cursor-pointer accent-[#D71920]"
-                      />
-                      <button
-                        type="button"
-                        aria-label="Zoom in photo"
-                        disabled={activeZoom >= MAX_ZOOM}
-                        onClick={() => updateActiveZoom(activeZoom + 0.1)}
-                        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[#E5DDD3] bg-[#FAF7F2] text-sm font-bold text-[#211F1F] transition hover:border-[#D71920] hover:text-[#D71920] disabled:opacity-40"
-                      >
-                        +
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Horizontal & Vertical Slide */}
-                  <div className="mt-3.5 grid gap-3 sm:grid-cols-2">
-                    <div>
-                      <div className="flex items-center justify-between text-[11px]">
-                        <span className="font-semibold text-[#514B47]">
-                          Horizontal (Left ↔ Right)
-                        </span>
-                        <span className="font-bold text-[#211F1F]">
-                          {Math.round(activePhotoPosition.x)}%
-                        </span>
-                      </div>
-                      <input
-                        type="range"
-                        aria-label="Horizontal photo position"
-                        min={0}
-                        max={100}
-                        step={1}
-                        value={activePhotoPosition.x}
-                        onChange={(event) =>
-                          updateActivePhotoPosition({
-                            x: Number(event.target.value),
-                          })
-                        }
-                        className="mt-1.5 h-1.5 w-full cursor-pointer accent-[#D71920]"
-                      />
-                    </div>
-
-                    <div>
-                      <div className="flex items-center justify-between text-[11px]">
-                        <span className="font-semibold text-[#514B47]">
-                          Vertical (Top ↕ Bottom)
-                        </span>
-                        <span className="font-bold text-[#211F1F]">
-                          {Math.round(activePhotoPosition.y)}%
-                        </span>
-                      </div>
-                      <input
-                        type="range"
-                        aria-label="Vertical photo position"
-                        min={0}
-                        max={100}
-                        step={1}
-                        value={activePhotoPosition.y}
-                        onChange={(event) =>
-                          updateActivePhotoPosition({
-                            y: Number(event.target.value),
-                          })
-                        }
-                        className="mt-1.5 h-1.5 w-full cursor-pointer accent-[#D71920]"
-                      />
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              <p className="mt-5 text-center text-[11px] leading-5 text-[#77716E]">
-                {isOverlayCategory
-                  ? `Back cover stays fixed with the selected ${category === "birthday" ? "Special Occasions" : "Nature"} template. Click the front cover to upload or change your photo.`
-                  : "Both covers are shown as one open notebook. Choose Front or Back above, then upload and adjust that page."}
-              </p>
-              <div
-                className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3"
-                aria-label="Product quality and custom order policies"
+              <Link
+                href="/customize-book"
+                className="rounded-full border border-[#D71920] bg-white px-4 py-2.5 text-xs font-bold text-[#D71920] transition hover:bg-[#FFF5F4]"
               >
-                <div className="flex items-start gap-3 rounded-xl border border-[#E9E3DD] bg-[#FDFBF8] p-3">
-                  <span
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EAF5EC] text-[#27834A]"
-                    aria-hidden="true"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      className="h-5 w-5"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="m5 12 4 4L19 6" />
-                      <path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z" />
-                    </svg>
-                  </span>
+                ← Change category
+              </Link>
+            </div>
+          </div>
+
+          <div className="customize-layout mt-6 grid grid-cols-1 items-start gap-5 sm:mt-9 sm:gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)]">
+            <section className="customize-preview-section min-w-0 xl:sticky xl:top-6 xl:max-h-[calc(100vh-3rem)] xl:overflow-y-auto">
+              <div className="customize-preview-card rounded-2xl bg-[#F5F2ED] p-3 sm:p-7">
+                <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <p className="text-xs font-bold text-[#302B28]">
-                      High Quality Assurance
+                    <p className="text-sm font-bold">Live open-book preview</p>
+                    <p className="mt-1 text-[10px] text-[#77716E]">
+                      {isOverlayCategory
+                        ? "Back cover stays fixed. Upload your photo on the front cover, then drag or use controls below to zoom and slide."
+                        : "Uploaded photos fill the cover beneath the template artwork. Drag or use controls below to zoom and slide."}
                     </p>
-                    <p className="mt-1 text-[10px] leading-4 text-[#77716E]">
-                      Quality checked before dispatch.
+                    <p className="mt-1 text-[10px] text-[#77716E]">
+                      A single notebook opened flat on a table
                     </p>
                   </div>
+                  {category === "classic" ? (
+                    <div className="flex rounded-full bg-white p-1">
+                      <button
+                        type="button"
+                        onClick={() => setActiveCover("back")}
+                        className={`rounded-full px-3 py-1.5 text-[10px] font-bold transition ${activeCover === "back" ? "bg-[#D71920] text-white" : "text-[#6E6966]"}`}
+                      >
+                        Edit back
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setActiveCover("front")}
+                        className={`rounded-full px-3 py-1.5 text-[10px] font-bold transition ${activeCover === "front" ? "bg-[#D71920] text-white" : "text-[#6E6966]"}`}
+                      >
+                        Edit front
+                      </button>
+                    </div>
+                  ) : (
+                    <span className="rounded-full bg-[#D71920] px-3 py-1.5 text-[10px] font-bold text-white">
+                      Front cover photo only
+                    </span>
+                  )}
                 </div>
-                <div className="flex items-start gap-3 rounded-xl border border-[#E9E3DD] bg-[#FDFBF8] p-3">
-                  <span
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FFF2E5] text-[#B66A20]"
-                    aria-hidden="true"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      className="h-5 w-5"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M12 3 20 7v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4Z" />
-                      <path d="m9 9 6 6m0-6-6 6" />
-                    </svg>
-                  </span>
-                  <div>
-                    <p className="text-xs font-bold text-[#302B28]">
-                      Custom Made · Non-Returnable
-                    </p>
-                    <p className="mt-1 text-[10px] leading-4 text-[#77716E]">
-                      No return for change of mind.
-                    </p>
+
+                <div className="customize-preview-frame relative isolate z-0 mx-auto w-full max-w-[680px] rounded-md bg-[#c9beb0] p-[7px] shadow-[0_18px_35px_rgba(55,42,30,0.18)]">
+                  {category === "classic" ? (
+                    <div className="relative w-full">
+                      <BookCoverSpread
+                        design={{
+                          templateId,
+                          uploadedImage,
+                          backUploadedImage,
+                          coverText,
+                          backCoverText,
+                          frontTextColor,
+                          backTextColor,
+                          frontBold,
+                          backBold,
+                          frontItalic,
+                          backItalic,
+                          frontTextPosition,
+                          backTextPosition,
+                          frontTextSize,
+                          backTextSize,
+                          frontZoom,
+                          backZoom,
+                          frontPhotoFit,
+                          backPhotoFit,
+                          frontPhotoPosition,
+                          backPhotoPosition,
+                        }}
+                        showUploadPrompts={false}
+                        ariaLabel="Live open-book preview"
+                        className="rounded-[3px]"
+                        interactive={{
+                          activeCover,
+                          onSelectSide: setActiveCover,
+                          onPickPhoto: (side, event) => {
+                            setActiveCover(side);
+                            handleUpload(event, side);
+                          },
+                          onChangeTextPosition: (side, pos) => {
+                            if (side === "front") setFrontTextPosition(pos);
+                            else setBackTextPosition(pos);
+                          },
+                          onChangePhotoPosition: (side, pos) => {
+                            if (side === "front") setFrontPhotoPosition(pos);
+                            else setBackPhotoPosition(pos);
+                          },
+                        }}
+                      />
+
+                      {/* Back cover (Left) upload / change / remove controls */}
+                      <div className="pointer-events-none absolute bottom-0 left-0 top-0 z-20 w-[48.423%]">
+                        {!backUploadedImage ? (
+                          <div className="flex h-full w-full items-center justify-center px-3">
+                            <label className="pointer-events-auto flex cursor-pointer flex-col items-center gap-1.5 text-center">
+                              <span className="rounded-full bg-[#FFF2F0]/95 px-3 py-1 text-[10px] font-bold text-[#D71920] shadow-sm ring-1 ring-[#D71920]/15 transition hover:bg-[#FFF2F0]">
+                                ＋ Upload back photo
+                              </span>
+                              <span className="hidden rounded bg-white/80 px-1.5 py-0.5 text-[9px] text-[#8A817A] sm:block">
+                                JPG / PNG (max 5 MB) · iPhone: HEIC supported
+                              </span>
+                              <input
+                                type="file"
+                                accept={imageAccept}
+                                onChange={(event) => {
+                                  setActiveCover("back");
+                                  handleUpload(event, "back");
+                                }}
+                                className="sr-only"
+                              />
+                            </label>
+                          </div>
+                        ) : (
+                          <div className="pointer-events-auto absolute bottom-3 left-3 flex items-center gap-1.5">
+                            <label className="cursor-pointer rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold text-[#211F1F] shadow ring-1 ring-black/10 transition hover:bg-white">
+                              Change
+                              <input
+                                type="file"
+                                accept={imageAccept}
+                                onChange={(event) => {
+                                  setActiveCover("back");
+                                  handleUpload(event, "back");
+                                }}
+                                className="sr-only"
+                              />
+                            </label>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setActiveCover("back");
+                                removeImage("back");
+                              }}
+                              className="rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold text-[#D71920] shadow ring-1 ring-black/10 transition hover:bg-white"
+                            >
+                              Remove
+                            </button>
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Front cover (Right) upload / change / remove controls */}
+                      <div className="pointer-events-none absolute bottom-0 right-0 top-0 z-20 w-[48.423%]">
+                        {!uploadedImage ? (
+                          <div className="flex h-full w-full items-center justify-center px-3">
+                            <label className="pointer-events-auto flex cursor-pointer flex-col items-center gap-1.5 text-center">
+                              <span className="rounded-full bg-[#FFF2F0]/95 px-3 py-1 text-[10px] font-bold text-[#D71920] shadow-sm ring-1 ring-[#D71920]/15 transition hover:bg-[#FFF2F0]">
+                                ＋ Upload front photo
+                              </span>
+                              <span className="rounded bg-white/80 px-1.5 py-0.5 text-[9px] text-[#8A817A]">
+                                JPG / PNG (max 5 MB) · iPhone: HEIC supported
+                              </span>
+                              <input
+                                type="file"
+                                accept={imageAccept}
+                                onChange={(event) => {
+                                  setActiveCover("front");
+                                  handleUpload(event, "front");
+                                }}
+                                className="sr-only"
+                              />
+                            </label>
+                          </div>
+                        ) : (
+                          <div className="pointer-events-auto absolute bottom-3 right-3 flex items-center gap-1.5">
+                            <label className="cursor-pointer rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold text-[#211F1F] shadow ring-1 ring-black/10 transition hover:bg-white">
+                              Change
+                              <input
+                                type="file"
+                                accept={imageAccept}
+                                onChange={(event) => {
+                                  setActiveCover("front");
+                                  handleUpload(event, "front");
+                                }}
+                                className="sr-only"
+                              />
+                            </label>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setActiveCover("front");
+                                removeImage("front");
+                              }}
+                              className="rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold text-[#D71920] shadow ring-1 ring-black/10 transition hover:bg-white"
+                            >
+                              Remove
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  ) : (
+                    <OverlaySpreadPreview
+                      template={selectedOverlayTemplate}
+                      uploadedImage={uploadedImage}
+                      imageAccept={imageAccept}
+                      frontZoom={frontZoom}
+                      frontPhotoFit={frontPhotoFit}
+                      frontPhotoPosition={frontPhotoPosition}
+                      interactive={true}
+                      onPickFrontPhoto={(event) => handleUpload(event, "front")}
+                      onRemoveFrontPhoto={() => removeImage("front")}
+                      onChangeFrontPhotoPosition={setFrontPhotoPosition}
+                    />
+                  )}
+                  <div className="pointer-events-none absolute -bottom-2 left-[3%] right-[3%] h-3 rounded-b-full bg-[#a99b8a]/70 blur-[2px]" />
+                </div>
+
+                {/* Photo Zoom & Horizontal / Vertical Position Controls */}
+                {activeHasPhoto && (
+                  <div className="mt-5 rounded-xl border border-[#E5DDD3] bg-white p-4 shadow-sm">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="text-xs font-bold text-[#211F1F]">
+                        {editingSide === "front" ? "Front" : "Back"} Photo
+                        Adjustments
+                      </p>
+                      <div className="flex items-center gap-1.5">
+                        <div className="flex rounded-lg bg-[#F5F2ED] p-0.5 text-[10px] font-bold">
+                          <button
+                            type="button"
+                            onClick={() => updateActivePhotoFit("cover")}
+                            className={`rounded-md px-2 py-1 transition ${
+                              activePhotoFit === "cover"
+                                ? "bg-white text-[#D71920] shadow-sm"
+                                : "text-[#6E6966]"
+                            }`}
+                          >
+                            Fill
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => updateActivePhotoFit("contain")}
+                            className={`rounded-md px-2 py-1 transition ${
+                              activePhotoFit === "contain"
+                                ? "bg-white text-[#D71920] shadow-sm"
+                                : "text-[#6E6966]"
+                            }`}
+                          >
+                            Fit
+                          </button>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={resetActivePhotoFraming}
+                          className="rounded-lg border border-[#E9E3DD] px-2.5 py-1 text-[10px] font-semibold text-[#514B47] transition hover:border-[#D71920] hover:text-[#D71920]"
+                        >
+                          Reset
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Zoom In / Zoom Out */}
+                    <div className="mt-3.5">
+                      <div className="flex items-center justify-between text-[11px]">
+                        <span className="font-semibold text-[#514B47]">
+                          Zoom In / Out
+                        </span>
+                        <span className="font-bold text-[#D71920]">
+                          {Math.round(activeZoom * 100)}%
+                        </span>
+                      </div>
+                      <div className="mt-1.5 flex items-center gap-2">
+                        <button
+                          type="button"
+                          aria-label="Zoom out photo"
+                          disabled={activeZoom <= MIN_ZOOM}
+                          onClick={() => updateActiveZoom(activeZoom - 0.1)}
+                          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[#E5DDD3] bg-[#FAF7F2] text-sm font-bold text-[#211F1F] transition hover:border-[#D71920] hover:text-[#D71920] disabled:opacity-40"
+                        >
+                          −
+                        </button>
+                        <input
+                          type="range"
+                          aria-label="Photo zoom"
+                          min={MIN_ZOOM}
+                          max={MAX_ZOOM}
+                          step={ZOOM_STEP}
+                          value={activeZoom}
+                          onChange={(event) =>
+                            updateActiveZoom(Number(event.target.value))
+                          }
+                          className="h-1.5 w-full cursor-pointer accent-[#D71920]"
+                        />
+                        <button
+                          type="button"
+                          aria-label="Zoom in photo"
+                          disabled={activeZoom >= MAX_ZOOM}
+                          onClick={() => updateActiveZoom(activeZoom + 0.1)}
+                          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[#E5DDD3] bg-[#FAF7F2] text-sm font-bold text-[#211F1F] transition hover:border-[#D71920] hover:text-[#D71920] disabled:opacity-40"
+                        >
+                          +
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Horizontal & Vertical Slide */}
+                    <div className="mt-3.5 grid gap-3 sm:grid-cols-2">
+                      <div>
+                        <div className="flex items-center justify-between text-[11px]">
+                          <span className="font-semibold text-[#514B47]">
+                            Horizontal (Left ↔ Right)
+                          </span>
+                          <span className="font-bold text-[#211F1F]">
+                            {Math.round(activePhotoPosition.x)}%
+                          </span>
+                        </div>
+                        <input
+                          type="range"
+                          aria-label="Horizontal photo position"
+                          min={0}
+                          max={100}
+                          step={1}
+                          value={activePhotoPosition.x}
+                          onChange={(event) =>
+                            updateActivePhotoPosition({
+                              x: Number(event.target.value),
+                            })
+                          }
+                          className="mt-1.5 h-1.5 w-full cursor-pointer accent-[#D71920]"
+                        />
+                      </div>
+
+                      <div>
+                        <div className="flex items-center justify-between text-[11px]">
+                          <span className="font-semibold text-[#514B47]">
+                            Vertical (Top ↕ Bottom)
+                          </span>
+                          <span className="font-bold text-[#211F1F]">
+                            {Math.round(activePhotoPosition.y)}%
+                          </span>
+                        </div>
+                        <input
+                          type="range"
+                          aria-label="Vertical photo position"
+                          min={0}
+                          max={100}
+                          step={1}
+                          value={activePhotoPosition.y}
+                          onChange={(event) =>
+                            updateActivePhotoPosition({
+                              y: Number(event.target.value),
+                            })
+                          }
+                          className="mt-1.5 h-1.5 w-full cursor-pointer accent-[#D71920]"
+                        />
+                      </div>
+                    </div>
                   </div>
-                </div>
-                <div className="flex items-start gap-3 rounded-xl border border-[#E9E3DD] bg-[#FDFBF8] p-3">
-                  <span
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EAF2FF] text-[#3569B5]"
-                    aria-hidden="true"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      className="h-5 w-5"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
+                )}
+
+                <p className="mt-5 text-center text-[11px] leading-5 text-[#77716E]">
+                  {isOverlayCategory
+                    ? `Back cover stays fixed with the selected ${category === "birthday" ? "Special Occasions" : "Nature"} template. Click the front cover to upload or change your photo.`
+                    : "Both covers are shown as one open notebook. Choose Front or Back above, then upload and adjust that page."}
+                </p>
+                <div
+                  className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3"
+                  aria-label="Product quality and custom order policies"
+                >
+                  <div className="flex items-start gap-3 rounded-xl border border-[#E9E3DD] bg-[#FDFBF8] p-3">
+                    <span
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EAF5EC] text-[#27834A]"
+                      aria-hidden="true"
                     >
-                      <path d="M12 3 3 7v5c0 5 3.8 8 9 9 5.2-1 9-4 9-9V7l-9-4Z" />
-                      <path d="M8 12h8m-4-4v8" />
-                    </svg>
-                  </span>
-                  <div>
-                    <p className="text-xs font-bold text-[#302B28]">
-                      Defect / Damage Support
-                    </p>
-                    <p className="mt-1 text-[10px] leading-4 text-[#77716E]">
-                      Eligible issues reviewed for remedy.
-                    </p>
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        className="h-5 w-5"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="m5 12 4 4L19 6" />
+                        <path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z" />
+                      </svg>
+                    </span>
+                    <div>
+                      <p className="text-xs font-bold text-[#302B28]">
+                        High Quality Assurance
+                      </p>
+                      <p className="mt-1 text-[10px] leading-4 text-[#77716E]">
+                        Quality checked before dispatch.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3 rounded-xl border border-[#E9E3DD] bg-[#FDFBF8] p-3">
+                    <span
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FFF2E5] text-[#B66A20]"
+                      aria-hidden="true"
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        className="h-5 w-5"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M12 3 20 7v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4Z" />
+                        <path d="m9 9 6 6m0-6-6 6" />
+                      </svg>
+                    </span>
+                    <div>
+                      <p className="text-xs font-bold text-[#302B28]">
+                        Custom Made · Non-Returnable
+                      </p>
+                      <p className="mt-1 text-[10px] leading-4 text-[#77716E]">
+                        No return for change of mind.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3 rounded-xl border border-[#E9E3DD] bg-[#FDFBF8] p-3">
+                    <span
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EAF2FF] text-[#3569B5]"
+                      aria-hidden="true"
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        className="h-5 w-5"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M12 3 3 7v5c0 5 3.8 8 9 9 5.2-1 9-4 9-9V7l-9-4Z" />
+                        <path d="M8 12h8m-4-4v8" />
+                      </svg>
+                    </span>
+                    <div>
+                      <p className="text-xs font-bold text-[#302B28]">
+                        Defect / Damage Support
+                      </p>
+                      <p className="mt-1 text-[10px] leading-4 text-[#77716E]">
+                        Eligible issues reviewed for remedy.
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          </section>
+            </section>
 
-          <section className="customize-form-card min-w-0 rounded-2xl border border-[#E9E3DD] bg-white p-3 shadow-[0_8px_25px_rgba(0,0,0,0.025)] sm:p-7">
-            <div className="border-b border-[#F0ECE8] pb-6">
-              {category === "classic" ? (
-                <>
-                  <div className="flex items-center justify-between gap-3">
-                    <h2 className="text-base font-bold">01. Select Template</h2>
-                    <span className="rounded-full bg-[#FFF2F0] px-3 py-1 text-[10px] font-bold text-[#D71920]">
-                      {BOOK_TEMPLATES.length} designs
-                    </span>
-                  </div>
-
-                  <div className="mt-4 rounded-xl border border-[#E9E3DD] bg-[#FDFBF8] p-3 sm:p-4">
-                    <div className="mb-3 flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#8A7A69]">
-                        Currently selected
+            <section className="customize-form-card min-w-0 rounded-2xl border border-[#E9E3DD] bg-white p-3 shadow-[0_8px_25px_rgba(0,0,0,0.025)] sm:p-7">
+              <div className="border-b border-[#F0ECE8] pb-6">
+                {category === "classic" ? (
+                  <>
+                    <div className="flex items-center justify-between gap-3">
+                      <h2 className="text-base font-bold">
+                        01. Select Template
+                      </h2>
+                      <span className="rounded-full bg-[#FFF2F0] px-3 py-1 text-[10px] font-bold text-[#D71920]">
+                        {BOOK_TEMPLATES.length} designs
                       </span>
-                      <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-[#D71920] ring-1 ring-[#E9D5D1]">
+                    </div>
+
+                    <div className="mt-4 rounded-xl border border-[#E9E3DD] bg-[#FDFBF8] p-3 sm:p-4">
+                      <div className="mb-3 flex items-center justify-between gap-2">
+                        <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#8A7A69]">
+                          Currently selected
+                        </span>
+                        <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-[#D71920] ring-1 ring-[#E9D5D1]">
+                          {selectedTemplate.name}
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setShowAllTemplates(false)}
+                        className="group mx-auto block w-full max-w-[520px] text-left"
+                        aria-label={`Selected ${selectedTemplate.name}`}
+                      >
+                        <span className="relative block w-full overflow-hidden rounded-lg bg-white ring-1 ring-[#E8E0D7]">
+                          <BookCoverSpread
+                            design={{ templateId: selectedTemplate.id }}
+                            ariaLabel={`${selectedTemplate.name} preview`}
+                            className="transition-transform duration-300 group-hover:scale-[1.015]"
+                          />
+                        </span>
+                      </button>
+                      <p className="mt-2 text-center text-[11px] font-semibold text-[#514B47]">
                         {selectedTemplate.name}
-                      </span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setShowAllTemplates(false)}
-                      className="group mx-auto block w-full max-w-[520px] text-left"
-                      aria-label={`Selected ${selectedTemplate.name}`}
-                    >
-                      <span className="relative block w-full overflow-hidden rounded-lg bg-white ring-1 ring-[#E8E0D7]">
-                        <BookCoverSpread
-                          design={{ templateId: selectedTemplate.id }}
-                          ariaLabel={`${selectedTemplate.name} preview`}
-                          className="transition-transform duration-300 group-hover:scale-[1.015]"
-                        />
-                      </span>
-                    </button>
-                    <p className="mt-2 text-center text-[11px] font-semibold text-[#514B47]">
-                      {selectedTemplate.name}
-                    </p>
-                  </div>
-
-                  <div className="mt-5">
-                    <div className="mb-3 flex items-center justify-between gap-3">
-                      <p className="text-xs font-bold text-[#302B28]">
-                        More cover designs
-                      </p>
-                      <p className="text-[10px] text-[#8A817A]">
-                        Swipe to explore →
                       </p>
                     </div>
 
-                    <div
-                      className={
-                        showAllTemplates
-                          ? "customize-template-grid grid grid-cols-2 gap-3 sm:grid-cols-3"
-                          : "flex gap-3 overflow-x-auto overscroll-x-contain pb-3 snap-x snap-mandatory"
-                      }
-                      style={{ scrollbarWidth: "thin" }}
-                    >
-                      {BOOK_TEMPLATES.filter(
-                        (template) => template.id !== templateId,
-                      ).map((template) => (
-                        <button
-                          key={template.id}
-                          type="button"
-                          onClick={() => selectTemplate(template.id)}
-                          className={`group rounded-xl border bg-white p-2 text-left transition snap-start ${showAllTemplates ? "w-full" : "w-[148px] shrink-0 sm:w-[160px]"} ${templateId === template.id ? "border-[#D71920] ring-2 ring-[#D71920]/10" : "border-[#E9E3DD] hover:border-[#D7B4A9]"}`}
-                        >
-                          <span className="relative block w-full overflow-hidden rounded-lg bg-[#F5F2ED]">
-                            <BookCoverSpread
-                              design={{ templateId: template.id }}
-                              ariaLabel={template.name}
-                              className="transition-transform duration-300 group-hover:scale-[1.04]"
-                            />
-                          </span>
-                          <span className="mt-2 flex items-center justify-between gap-2">
-                            <span className="text-[11px] font-semibold text-[#514B47]">
-                              {template.name}
-                            </span>
-                            <span
-                              className="text-xs text-[#D71920]"
-                              aria-hidden="true"
-                            >
-                              ↗
-                            </span>
-                          </span>
-                        </button>
-                      ))}
-                    </div>
+                    <div className="mt-5">
+                      <div className="mb-3 flex items-center justify-between gap-3">
+                        <p className="text-xs font-bold text-[#302B28]">
+                          More cover designs
+                        </p>
+                        <p className="text-[10px] text-[#8A817A]">
+                          Swipe to explore →
+                        </p>
+                      </div>
 
-                    <button
-                      type="button"
-                      onClick={() => setShowAllTemplates((value) => !value)}
-                      className="customize-template-toggle mt-3 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#D71920] bg-white px-4 text-xs font-bold text-[#D71920] transition hover:bg-[#FFF5F4]"
-                    >
-                      {showAllTemplates
-                        ? "Show carousel"
-                        : "Browse more templates"}
-                      <span aria-hidden="true">
-                        {showAllTemplates ? "↑" : "→"}
-                      </span>
-                    </button>
-                  </div>
-                </>
-              ) : (
-                <>
-                  <div className="flex items-center justify-between gap-3">
-                    <h2 className="text-base font-bold">01. Select Template</h2>
-                    <span className="rounded-full bg-[#FFF2F0] px-3 py-1 text-[10px] font-bold text-[#D71920]">
-                      {overlayTemplates.length} designs
-                    </span>
-                  </div>
-
-                  <div className="mt-4 rounded-xl border border-[#E9E3DD] bg-[#FDFBF8] p-3 sm:p-4">
-                    <div className="mb-3 flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#8A7A69]">
-                        Currently selected
-                      </span>
-                      <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-[#D71920] ring-1 ring-[#E9D5D1]">
-                        {selectedOverlayTemplate.name}
-                      </span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setShowAllTemplates(false)}
-                      className="group mx-auto block w-full max-w-[520px] text-left"
-                      aria-label={`Selected ${selectedOverlayTemplate.name}`}
-                    >
-                      <span className="relative block w-full overflow-hidden rounded-lg bg-white ring-1 ring-[#E8E0D7]">
-                        <OverlaySpreadPreview
-                          template={selectedOverlayTemplate}
-                        />
-                      </span>
-                    </button>
-                    <p className="mt-2 text-center text-[11px] font-semibold text-[#514B47]">
-                      {selectedOverlayTemplate.name}
-                    </p>
-                  </div>
-
-                  <div className="mt-5">
-                    <div className="mb-3 flex items-center justify-between gap-3">
-                      <p className="text-xs font-bold text-[#302B28]">
-                        More cover designs
-                      </p>
-                      <p className="text-[10px] text-[#8A817A]">
-                        Swipe to explore →
-                      </p>
-                    </div>
-
-                    <div
-                      className={
-                        showAllTemplates
-                          ? "customize-template-grid grid grid-cols-2 gap-3 sm:grid-cols-3"
-                          : "flex gap-3 overflow-x-auto overscroll-x-contain pb-3 snap-x snap-mandatory"
-                      }
-                      style={{ scrollbarWidth: "thin" }}
-                    >
-                      {overlayTemplates
-                        .filter(
-                          (template) => template.id !== activeOverlayTemplateId,
-                        )
-                        .map((template) => (
+                      <div
+                        className={
+                          showAllTemplates
+                            ? "customize-template-grid grid grid-cols-2 gap-3 sm:grid-cols-3"
+                            : "flex gap-3 overflow-x-auto overscroll-x-contain pb-3 snap-x snap-mandatory"
+                        }
+                        style={{ scrollbarWidth: "thin" }}
+                      >
+                        {BOOK_TEMPLATES.filter(
+                          (template) => template.id !== templateId,
+                        ).map((template) => (
                           <button
                             key={template.id}
                             type="button"
                             onClick={() => selectTemplate(template.id)}
-                            className={`group rounded-xl border bg-white p-2 text-left transition snap-start ${showAllTemplates ? "w-full" : "w-[148px] shrink-0 sm:w-[160px]"} ${activeOverlayTemplateId === template.id ? "border-[#D71920] ring-2 ring-[#D71920]/10" : "border-[#E9E3DD] hover:border-[#D7B4A9]"}`}
+                            className={`group rounded-xl border bg-white p-2 text-left transition snap-start ${showAllTemplates ? "w-full" : "w-[148px] shrink-0 sm:w-[160px]"} ${templateId === template.id ? "border-[#D71920] ring-2 ring-[#D71920]/10" : "border-[#E9E3DD] hover:border-[#D7B4A9]"}`}
                           >
                             <span className="relative block w-full overflow-hidden rounded-lg bg-[#F5F2ED]">
-                              <OverlaySpreadPreview template={template} />
+                              <BookCoverSpread
+                                design={{ templateId: template.id }}
+                                ariaLabel={template.name}
+                                className="transition-transform duration-300 group-hover:scale-[1.04]"
+                              />
                             </span>
                             <span className="mt-2 flex items-center justify-between gap-2">
                               <span className="text-[11px] font-semibold text-[#514B47]">
@@ -1468,213 +1380,317 @@ export default function CustomizeBookPage({
                             </span>
                           </button>
                         ))}
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => setShowAllTemplates((value) => !value)}
+                        className="customize-template-toggle mt-3 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#D71920] bg-white px-4 text-xs font-bold text-[#D71920] transition hover:bg-[#FFF5F4]"
+                      >
+                        {showAllTemplates
+                          ? "Show carousel"
+                          : "Browse more templates"}
+                        <span aria-hidden="true">
+                          {showAllTemplates ? "↑" : "→"}
+                        </span>
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="flex items-center justify-between gap-3">
+                      <h2 className="text-base font-bold">
+                        01. Select Template
+                      </h2>
+                      <span className="rounded-full bg-[#FFF2F0] px-3 py-1 text-[10px] font-bold text-[#D71920]">
+                        {overlayTemplates.length} designs
+                      </span>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => setShowAllTemplates((value) => !value)}
-                      className="customize-template-toggle mt-3 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#D71920] bg-white px-4 text-xs font-bold text-[#D71920] transition hover:bg-[#FFF5F4]"
-                    >
-                      {showAllTemplates
-                        ? "Show carousel"
-                        : "Browse more templates"}
-                      <span aria-hidden="true">
-                        {showAllTemplates ? "↑" : "→"}
-                      </span>
-                    </button>
-                  </div>
-                </>
-              )}
-            </div>
+                    <div className="mt-4 rounded-xl border border-[#E9E3DD] bg-[#FDFBF8] p-3 sm:p-4">
+                      <div className="mb-3 flex items-center justify-between gap-2">
+                        <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#8A7A69]">
+                          Currently selected
+                        </span>
+                        <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-[#D71920] ring-1 ring-[#E9D5D1]">
+                          {selectedOverlayTemplate.name}
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setShowAllTemplates(false)}
+                        className="group mx-auto block w-full max-w-[520px] text-left"
+                        aria-label={`Selected ${selectedOverlayTemplate.name}`}
+                      >
+                        <span className="relative block w-full overflow-hidden rounded-lg bg-white ring-1 ring-[#E8E0D7]">
+                          <OverlaySpreadPreview
+                            template={selectedOverlayTemplate}
+                          />
+                        </span>
+                      </button>
+                      <p className="mt-2 text-center text-[11px] font-semibold text-[#514B47]">
+                        {selectedOverlayTemplate.name}
+                      </p>
+                    </div>
 
-            <button
-              type="button"
-              onClick={resetDesign}
-              className="mt-5 rounded-lg border border-[#E9E3DD] px-4 py-3 text-xs font-semibold transition hover:border-[#D71920] hover:text-[#D71920]"
-            >
-              ↶ Reset Design
-            </button>
+                    <div className="mt-5">
+                      <div className="mb-3 flex items-center justify-between gap-3">
+                        <p className="text-xs font-bold text-[#302B28]">
+                          More cover designs
+                        </p>
+                        <p className="text-[10px] text-[#8A817A]">
+                          Swipe to explore →
+                        </p>
+                      </div>
 
-            <div className="pt-6">
-              <h2 className="text-base font-bold">02. Quantity &amp; Price</h2>
-              <div className="mt-4 grid gap-5 sm:grid-cols-2">
-                <div>
-                  <label
-                    htmlFor="page-count"
-                    className="text-[11px] text-[#77716E]"
-                  >
-                    Page option
-                  </label>
-                  <select
-                    id="page-count"
-                    value={pages}
-                    onChange={(event) => setPages(Number(event.target.value))}
-                    className="mt-2 h-10 w-full rounded-lg border border-[#E9E3DD] bg-white px-3 text-sm outline-none focus:border-[#D71920]"
-                  >
-                    {pageOptions.map((option) => (
-                      <option key={option.pages} value={option.pages}>
-                        {option.pages} pages ·{" "}
-                        {serverPrices[option.pages]
-                          ? `₹${serverPrices[option.pages]}`
-                          : "Loading price…"}
-                      </option>
-                    ))}
-                  </select>
-                  <p className="mt-2 text-[10px] text-[#77716E]">
-                    Type of ruling: Single Line · Size: 29.5 × 20.5 cm
-                  </p>
-                </div>
-                <div>
-                  <p className="text-[11px] text-[#77716E]">
-                    Quantity (minimum {MIN_ORDER_QUANTITY} books)
-                  </p>
-                  <div className="mt-2 inline-flex h-10 overflow-hidden rounded-lg border border-[#E9E3DD]">
-                    <button
-                      type="button"
-                      aria-label="Decrease quantity"
-                      disabled={quantity <= MIN_ORDER_QUANTITY}
-                      onClick={() => {
-                        const next = Math.max(MIN_ORDER_QUANTITY, quantity - 1);
-                        setQuantity(next);
-                        setQuantityInput(String(next));
-                      }}
-                      className="w-10 bg-[#F5F1ED] text-xl disabled:opacity-40"
-                    >
-                      −
-                    </button>
-                    <input
-                      type="text"
-                      inputMode="numeric"
-                      min={MIN_ORDER_QUANTITY}
-                      max={MAX_QUANTITY}
-                      step={1}
-                      aria-label="Notebook quantity"
-                      value={quantityInput}
-                      onChange={(event) => {
-                        const nextValue = event.target.value;
-                        if (!/^\d*$/.test(nextValue)) return;
-                        setQuantityInput(nextValue);
-                        if (nextValue) {
-                          const parsed = Number(nextValue);
-                          if (Number.isSafeInteger(parsed) && parsed > 0) {
-                            setQuantity(
-                              Math.min(
-                                MAX_QUANTITY,
-                                Math.max(MIN_ORDER_QUANTITY, parsed),
-                              ),
-                            );
-                          }
+                      <div
+                        className={
+                          showAllTemplates
+                            ? "customize-template-grid grid grid-cols-2 gap-3 sm:grid-cols-3"
+                            : "flex gap-3 overflow-x-auto overscroll-x-contain pb-3 snap-x snap-mandatory"
                         }
-                      }}
-                      onBlur={() => {
-                        const parsed = Number(quantityInput);
-                        const next =
-                          Number.isSafeInteger(parsed) && parsed > 0
-                            ? Math.min(
-                                MAX_QUANTITY,
-                                Math.max(MIN_ORDER_QUANTITY, parsed),
-                              )
-                            : MIN_ORDER_QUANTITY;
-                        setQuantity(next);
-                        setQuantityInput(String(next));
-                      }}
-                      onKeyDown={(event) => {
-                        if (event.key === "Enter") event.currentTarget.blur();
-                      }}
-                      className="w-20 min-w-14 bg-white px-2 text-center text-sm font-bold outline-none"
-                    />
-                    <button
-                      type="button"
-                      aria-label="Increase quantity"
-                      onClick={() => {
-                        const next = Math.min(MAX_QUANTITY, quantity + 1);
-                        setQuantity(next);
-                        setQuantityInput(String(next));
-                      }}
-                      disabled={quantity >= MAX_QUANTITY}
-                      className="w-10 bg-[#DF151D] text-xl text-white"
+                        style={{ scrollbarWidth: "thin" }}
+                      >
+                        {overlayTemplates
+                          .filter(
+                            (template) =>
+                              template.id !== activeOverlayTemplateId,
+                          )
+                          .map((template) => (
+                            <button
+                              key={template.id}
+                              type="button"
+                              onClick={() => selectTemplate(template.id)}
+                              className={`group rounded-xl border bg-white p-2 text-left transition snap-start ${showAllTemplates ? "w-full" : "w-[148px] shrink-0 sm:w-[160px]"} ${activeOverlayTemplateId === template.id ? "border-[#D71920] ring-2 ring-[#D71920]/10" : "border-[#E9E3DD] hover:border-[#D7B4A9]"}`}
+                            >
+                              <span className="relative block w-full overflow-hidden rounded-lg bg-[#F5F2ED]">
+                                <OverlaySpreadPreview template={template} />
+                              </span>
+                              <span className="mt-2 flex items-center justify-between gap-2">
+                                <span className="text-[11px] font-semibold text-[#514B47]">
+                                  {template.name}
+                                </span>
+                                <span
+                                  className="text-xs text-[#D71920]"
+                                  aria-hidden="true"
+                                >
+                                  ↗
+                                </span>
+                              </span>
+                            </button>
+                          ))}
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => setShowAllTemplates((value) => !value)}
+                        className="customize-template-toggle mt-3 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#D71920] bg-white px-4 text-xs font-bold text-[#D71920] transition hover:bg-[#FFF5F4]"
+                      >
+                        {showAllTemplates
+                          ? "Show carousel"
+                          : "Browse more templates"}
+                        <span aria-hidden="true">
+                          {showAllTemplates ? "↑" : "→"}
+                        </span>
+                      </button>
+                    </div>
+                  </>
+                )}
+              </div>
+
+              <button
+                type="button"
+                onClick={resetDesign}
+                className="mt-5 rounded-lg border border-[#E9E3DD] px-4 py-3 text-xs font-semibold transition hover:border-[#D71920] hover:text-[#D71920]"
+              >
+                ↶ Reset Design
+              </button>
+
+              <div className="pt-6">
+                <h2 className="text-base font-bold">
+                  02. Quantity &amp; Price
+                </h2>
+                <div className="mt-4 grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="page-count"
+                      className="text-[11px] text-[#77716E]"
                     >
-                      +
-                    </button>
+                      Page option
+                    </label>
+                    <select
+                      id="page-count"
+                      value={pages}
+                      onChange={(event) => setPages(Number(event.target.value))}
+                      className="mt-2 h-10 w-full rounded-lg border border-[#E9E3DD] bg-white px-3 text-sm outline-none focus:border-[#D71920]"
+                    >
+                      {pageOptions.map((option) => (
+                        <option key={option.pages} value={option.pages}>
+                          {option.pages} pages ·{" "}
+                          {serverPrices[option.pages]
+                            ? `₹${serverPrices[option.pages]}`
+                            : "Loading price…"}
+                        </option>
+                      ))}
+                    </select>
+                    <p className="mt-2 text-[10px] text-[#77716E]">
+                      Type of ruling: Single Line · Size: 29.5 × 20.5 cm
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-[11px] text-[#77716E]">
+                      Quantity (minimum {MIN_ORDER_QUANTITY} books)
+                    </p>
+                    <div className="mt-2 inline-flex h-10 overflow-hidden rounded-lg border border-[#E9E3DD]">
+                      <button
+                        type="button"
+                        aria-label="Decrease quantity"
+                        disabled={quantity <= MIN_ORDER_QUANTITY}
+                        onClick={() => {
+                          const next = Math.max(
+                            MIN_ORDER_QUANTITY,
+                            quantity - 1,
+                          );
+                          setQuantity(next);
+                          setQuantityInput(String(next));
+                        }}
+                        className="w-10 bg-[#F5F1ED] text-xl disabled:opacity-40"
+                      >
+                        −
+                      </button>
+                      <input
+                        type="text"
+                        inputMode="numeric"
+                        min={MIN_ORDER_QUANTITY}
+                        max={MAX_QUANTITY}
+                        step={1}
+                        aria-label="Notebook quantity"
+                        value={quantityInput}
+                        onChange={(event) => {
+                          const nextValue = event.target.value;
+                          if (!/^\d*$/.test(nextValue)) return;
+                          setQuantityInput(nextValue);
+                          if (nextValue) {
+                            const parsed = Number(nextValue);
+                            if (Number.isSafeInteger(parsed) && parsed > 0) {
+                              setQuantity(
+                                Math.min(
+                                  MAX_QUANTITY,
+                                  Math.max(MIN_ORDER_QUANTITY, parsed),
+                                ),
+                              );
+                            }
+                          }
+                        }}
+                        onBlur={() => {
+                          const parsed = Number(quantityInput);
+                          const next =
+                            Number.isSafeInteger(parsed) && parsed > 0
+                              ? Math.min(
+                                  MAX_QUANTITY,
+                                  Math.max(MIN_ORDER_QUANTITY, parsed),
+                                )
+                              : MIN_ORDER_QUANTITY;
+                          setQuantity(next);
+                          setQuantityInput(String(next));
+                        }}
+                        onKeyDown={(event) => {
+                          if (event.key === "Enter") event.currentTarget.blur();
+                        }}
+                        className="w-20 min-w-14 bg-white px-2 text-center text-sm font-bold outline-none"
+                      />
+                      <button
+                        type="button"
+                        aria-label="Increase quantity"
+                        onClick={() => {
+                          const next = Math.min(MAX_QUANTITY, quantity + 1);
+                          setQuantity(next);
+                          setQuantityInput(String(next));
+                        }}
+                        disabled={quantity >= MAX_QUANTITY}
+                        className="w-10 bg-[#DF151D] text-xl text-white"
+                      >
+                        +
+                      </button>
+                    </div>
                   </div>
                 </div>
-              </div>
-              <div className="mt-6 flex flex-wrap items-end justify-between gap-2 rounded-lg bg-[#F9F6F2] p-4">
-                <div>
-                  <p className="text-[11px] text-[#77716E]">Total Price</p>
-                  <p className="mt-1 text-[10px] text-[#77716E]">
-                    All taxes included · Estimate
+                <div className="mt-6 flex flex-wrap items-end justify-between gap-2 rounded-lg bg-[#F9F6F2] p-4">
+                  <div>
+                    <p className="text-[11px] text-[#77716E]">Total Price</p>
+                    <p className="mt-1 text-[10px] text-[#77716E]">
+                      All taxes included · Estimate
+                    </p>
+                  </div>
+                  <p className="text-2xl font-bold text-[#DF151D]">
+                    {unitPrice
+                      ? `₹${total.toLocaleString("en-IN")}`
+                      : "Loading price…"}
                   </p>
                 </div>
-                <p className="text-2xl font-bold text-[#DF151D]">
-                  {unitPrice
-                    ? `₹${total.toLocaleString("en-IN")}`
-                    : "Loading price…"}
+                <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                  <button
+                    type="button"
+                    onClick={() => submitDesign("cart")}
+                    disabled={cartBusy || !unitPrice}
+                    className="min-h-12 rounded-lg border border-[#DF151D] bg-[#FFF5F5] px-4 text-xs font-bold text-[#DF151D] transition hover:bg-[#ffe8e8]"
+                  >
+                    {cartBusy ? "Adding..." : "＋ Add to Cart"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => submitDesign("buy")}
+                    disabled={!unitPrice || checkoutBusy}
+                    className="min-h-12 rounded-lg border border-[#DF151D] bg-[#DF151D] px-4 text-xs font-bold text-white transition hover:bg-[#b91620]"
+                  >
+                    {checkoutBusy ? "Preparing..." : "Buy Now →"}
+                  </button>
+                </div>
+                {message && (
+                  <p
+                    role="status"
+                    className="mt-4 rounded-lg border border-[#ead8bd] bg-[#fffaf1] p-3 text-xs leading-5 text-[#514B47]"
+                  >
+                    {message}
+                    {addedToCart && (
+                      <>
+                        {" "}
+                        <Link href="/cart" className="font-bold text-[#DF151D]">
+                          View cart →
+                        </Link>
+                      </>
+                    )}
+                  </p>
+                )}
+                <p className="mt-4 text-[10px] leading-5 text-[#77716E]">
+                  Orders and final pricing are subject to confirmation by the
+                  Dwarkadhish Paper Products team.
                 </p>
               </div>
-              <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                <button
-                  type="button"
-                  onClick={() => submitDesign("cart")}
-                  disabled={cartBusy || !unitPrice}
-                  className="min-h-12 rounded-lg border border-[#DF151D] bg-[#FFF5F5] px-4 text-xs font-bold text-[#DF151D] transition hover:bg-[#ffe8e8]"
-                >
-                  {cartBusy ? "Adding..." : "＋ Add to Cart"}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => submitDesign("buy")}
-                  disabled={!unitPrice || checkoutBusy}
-                  className="min-h-12 rounded-lg border border-[#DF151D] bg-[#DF151D] px-4 text-xs font-bold text-white transition hover:bg-[#b91620]"
-                >
-                  {checkoutBusy ? "Preparing..." : "Buy Now →"}
-                </button>
-              </div>
-              {message && (
-                <p
-                  role="status"
-                  className="mt-4 rounded-lg border border-[#ead8bd] bg-[#fffaf1] p-3 text-xs leading-5 text-[#514B47]"
-                >
-                  {message}
-                  {addedToCart && (
-                    <>
-                      {" "}
-                      <Link href="/cart" className="font-bold text-[#DF151D]">
-                        View cart →
-                      </Link>
-                    </>
-                  )}
-                </p>
-              )}
-              <p className="mt-4 text-[10px] leading-5 text-[#77716E]">
-                Orders and final pricing are subject to confirmation by the
-                Dwarkadhish Paper Products team.
-              </p>
+            </section>
+          </div>
+
+          <section className="mt-16">
+            <h2 className="text-2xl font-bold">
+              Product details that stay fixed
+            </h2>
+            <p className="mt-3 max-w-4xl text-sm leading-6 text-[#6E6966]">
+              The cover artwork can change with each template. Ruling, size,
+              page options, MRP information and the Dwarkadhish manufacturer
+              block remain permanent product elements.
+            </p>
+            <div className="mt-7 w-full overflow-hidden">
+              <Image
+                src="/branding/product-label.svg"
+                alt="Dwarkadhish notebook product label and fixed manufacturer details"
+                width={1666}
+                height={370}
+                sizes="(max-width: 1280px) 100vw, 1280px"
+                className="mt-3 block h-auto w-full rounded-bl-2xl rounded-tr-2xl border border-[#DF151D] sm:rounded-bl-4xl sm:rounded-tr-4xl"
+              />
             </div>
           </section>
         </div>
-
-        <section className="mt-16">
-          <h2 className="text-2xl font-bold">
-            Product details that stay fixed
-          </h2>
-          <p className="mt-3 max-w-4xl text-sm leading-6 text-[#6E6966]">
-            The cover artwork can change with each template. Ruling, size, page
-            options, MRP information and the Dwarkadhish manufacturer block
-            remain permanent product elements.
-          </p>
-          <div className="mt-7 w-full overflow-hidden">
-            <Image
-              src="/branding/product-label.svg"
-              alt="Dwarkadhish notebook product label and fixed manufacturer details"
-              width={1666}
-              height={370}
-              sizes="(max-width: 1280px) 100vw, 1280px"
-              className="mt-3 block h-auto w-full rounded-bl-2xl rounded-tr-2xl border border-[#DF151D] sm:rounded-bl-4xl sm:rounded-tr-4xl"
-            />
-          </div>
-        </section>
-      </div>
       </main>
     </>
   );
