@@ -68,12 +68,13 @@ export async function loadPhoto(
 }
 
 function objectConfig() {
-  const endpoint = process.env.OBJECT_STORAGE_ENDPOINT?.replace(/\/$/, "");
-  const bucket = process.env.OBJECT_STORAGE_BUCKET;
-  const accessKey = process.env.OBJECT_STORAGE_ACCESS_KEY;
-  const secretKey = process.env.OBJECT_STORAGE_SECRET_KEY;
-  return endpoint && bucket && accessKey && secretKey
-    ? { endpoint, bucket, accessKey, secretKey }
+  const endpoint = process.env.AWS_ENDPOINT_URL_S3?.replace(/\/$/, "");
+  const bucket = process.env.NEON_STORAGE_BUCKET;
+  const accessKey = process.env.AWS_ACCESS_KEY_ID;
+  const secretKey = process.env.AWS_SECRET_ACCESS_KEY;
+  const region = process.env.AWS_REGION;
+  return endpoint && bucket && accessKey && secretKey && region
+    ? { endpoint, bucket, accessKey, secretKey, region }
     : null;
 }
 
@@ -114,7 +115,7 @@ async function objectRequest(
     signedHeaders,
     payloadHash,
   ].join("\n");
-  const scope = `${shortDate}/auto/s3/aws4_request`;
+  const scope = `${shortDate}/${config.region}/s3/aws4_request`;
   const stringToSign = `AWS4-HMAC-SHA256\n${amzDate}\n${scope}\n${createHash("sha256").update(canonicalRequest).digest("hex")}`;
   const hmac = (secret: Buffer | string, value: string) =>
     createHmac("sha256", secret).update(value).digest();
