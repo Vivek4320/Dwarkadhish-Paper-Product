@@ -359,13 +359,11 @@ export default function CustomizeBookPage({
     category === "birthday" ? birthdayTemplateId : natureTemplateId;
 
   useEffect(() => {
-    if (!isLoaded || !isSignedIn) return;
-    if (sessionStorage.getItem("dwarkadhish-pending-auth-checkout") !== "1")
-      return;
-    sessionStorage.removeItem("dwarkadhish-pending-auth-checkout");
-    setShowBuyLogin(false);
-    router.push("/checkout");
-  }, [isLoaded, isSignedIn, router]);
+    if (isLoaded && isSignedIn) {
+      sessionStorage.removeItem("dwarkadhish-pending-auth-checkout");
+      setShowBuyLogin(false);
+    }
+  }, [isLoaded, isSignedIn]);
 
   useEffect(() => {
     fetch("/api/pricing", { cache: "no-store" })
@@ -744,7 +742,7 @@ export default function CustomizeBookPage({
         JSON.stringify(checkoutItem),
       );
       if (!isSignedIn) {
-        sessionStorage.setItem("dwarkadhish-pending-auth-checkout", "1");
+        sessionStorage.removeItem("dwarkadhish-pending-auth-checkout");
         setShowBuyLogin(true);
         setCheckoutBusy(false);
         return;
