@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { query } from "../../../lib/db";
 import { rateLimit } from "../../../lib/operations";
@@ -14,6 +14,10 @@ export async function GET() {
   };
 
   try {
+    // This authenticated GET route must run only for a real request, not during prerendering.
+    // Cache Components can prerender GET handlers; connection() defers request-bound auth().
+    await connection();
+
     // Use the auth context established by Clerk's Next.js proxy middleware.
     const { isAuthenticated, userId } = await auth();
     if (!isAuthenticated || !userId) {
