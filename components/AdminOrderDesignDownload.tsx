@@ -45,6 +45,7 @@ type DesignOrder = {
     backPhotoFit?: PhotoFitMode;
     frontPhotoPosition?: { x: number; y: number };
     backPhotoPosition?: { x: number; y: number };
+    finalDesignPhotoId?: string;
     [key: string]: unknown;
   };
 };
@@ -153,7 +154,9 @@ export default function AdminOrderDesignDownload({
 }: {
   order: DesignOrder;
 }) {
-  const [busy, setBusy] = useState<"svg" | "pdf" | "jpg" | null>(null);
+  const [busy, setBusy] = useState<"svg" | "pdf" | "jpg" | "save" | null>(null);
+  const [savedPhotoId, setSavedPhotoId] = useState<string | null>(order.item.finalDesignPhotoId || null);
+  const [saveMessage, setSaveMessage] = useState("");
 
   async function renderSvgToJpegBytes(
     svg: string,
@@ -413,6 +416,37 @@ export default function AdminOrderDesignDownload({
     }
   }
 
+  async function saveFinalDesign() {
+    setBusy("save");
+    setSaveMessage("");
+    try {
+      const svg = await buildSvg();
+      const jpegBytes = await renderSvgToJpegBytes(svg, {
+        width: SPREAD_WIDTH_PX_300DPI,
+        height: SPREAD_HEIGHT_PX_300DPI,
+        viewBox: `0 0 ${CANVAS_WIDTH} ${CANVAS_HEIGHT}`,
+        quality: 0.96,
+      });
+      const payload = new ArrayBuffer(jpegBytes.byteLength);
+      new Uint8Array(payload).set(jpegBytes);
+      const response = await fetch(`/api/admin/orders/${order.id}/design`, {
+        method: "POST",
+        headers: { "Content-Type": "image/jpeg" },
+        body: payload,
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(result.error || "Could not save final design.");
+      }
+      setSavedPhotoId(result.id);
+      setSaveMessage("Final design saved privately.");
+    } catch (error) {
+      setSaveMessage(error instanceof Error ? error.message : "Save failed.");
+    } finally {
+      setBusy(null);
+    }
+  }
+
   async function downloadJpg() {
     setBusy("jpg");
     try {
@@ -459,6 +493,29 @@ export default function AdminOrderDesignDownload({
       >
         {busy === "pdf" ? "Preparing..." : "Print PDF"}
       </button>
+      <button
+        type="button"
+        onClick={() => void saveFinalDesign()}
+        disabled={busy !== null || Boolean(savedPhotoId)}
+        className="whitespace-nowrap rounded-lg border border-[#d9ad4e] bg-[#fff9e9] px-3 py-2 text-[10px] font-bold text-[#76540c] hover:bg-[#fff1c9] disabled:opacity-50"
+      >
+        {busy === "save" ? "Saving..." : savedPhotoId ? "Saved ✓" : "Save Final Image"}
+      </button>
+      {savedPhotoId && (
+        <a
+          href={`/api/photos/${savedPhotoId}`}
+          target="_blank"
+          rel="noreferrer"
+          className="whitespace-nowrap rounded-lg border border-[#e5e5e5] px-3 py-2 text-[10px] font-bold text-[#444] hover:bg-[#f7f7f7]"
+        >
+          View Saved Image
+        </a>
+      )}
+      {saveMessage && (
+        <span role="status" className="self-center text-[10px] text-[#777]">
+          {saveMessage}
+        </span>
+      )}
       <button
         type="button"
         onClick={() => void downloadJpg()}
