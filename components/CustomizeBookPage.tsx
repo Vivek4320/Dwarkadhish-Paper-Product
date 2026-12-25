@@ -331,7 +331,9 @@ export default function CustomizeBookPage({
   });
   const [activeCover, setActiveCover] = useState<"front" | "back">("front");
   const [quantity, setQuantity] = useState(MIN_ORDER_QUANTITY);
-  const [quantityInput, setQuantityInput] = useState(String(MIN_ORDER_QUANTITY));
+  const [quantityInput, setQuantityInput] = useState(
+    String(MIN_ORDER_QUANTITY),
+  );
   const [serverPrices, setServerPrices] = useState<Record<number, number>>({});
   const [pages, setPages] = useState(176);
   const [uploadedImage, setUploadedImage] = useState<string | null>(null);
@@ -1528,15 +1530,24 @@ export default function CustomizeBookPage({
                         if (nextValue) {
                           const parsed = Number(nextValue);
                           if (Number.isSafeInteger(parsed) && parsed > 0) {
-                            setQuantity(Math.min(MAX_QUANTITY, Math.max(MIN_ORDER_QUANTITY, parsed)));
+                            setQuantity(
+                              Math.min(
+                                MAX_QUANTITY,
+                                Math.max(MIN_ORDER_QUANTITY, parsed),
+                              ),
+                            );
                           }
                         }
                       }}
                       onBlur={() => {
                         const parsed = Number(quantityInput);
-                        const next = Number.isSafeInteger(parsed) && parsed > 0
-                          ? Math.min(MAX_QUANTITY, Math.max(MIN_ORDER_QUANTITY, parsed))
-                          : MIN_ORDER_QUANTITY;
+                        const next =
+                          Number.isSafeInteger(parsed) && parsed > 0
+                            ? Math.min(
+                                MAX_QUANTITY,
+                                Math.max(MIN_ORDER_QUANTITY, parsed),
+                              )
+                            : MIN_ORDER_QUANTITY;
                         setQuantity(next);
                         setQuantityInput(String(next));
                       }}
