@@ -314,10 +314,12 @@ export default function CustomizeBookPage({
   const [backItalic, setBackItalic] = useState(false);
   const [frontTextPosition, setFrontTextPosition] = useState({ x: 50, y: 50 });
   const [backTextPosition, setBackTextPosition] = useState({ x: 50, y: 50 });
-  const [backUploadedImage, setBackUploadedImage] = useState<string | null>(() => {
-    if (typeof window === "undefined") return null;
-    return sessionStorage.getItem("dwarkadhish-customize-back-photo");
-  });
+  const [backUploadedImage, setBackUploadedImage] = useState<string | null>(
+    () => {
+      if (typeof window === "undefined") return null;
+      return sessionStorage.getItem("dwarkadhish-customize-back-photo");
+    },
+  );
   const [frontZoom, setFrontZoom] = useState(1);
   const [backZoom, setBackZoom] = useState(1);
   const [frontPhotoFit, setFrontPhotoFit] = useState<PhotoFitMode>("cover");
@@ -364,7 +366,10 @@ export default function CustomizeBookPage({
 
   useEffect(() => {
     if (uploadedImage) {
-      sessionStorage.setItem("dwarkadhish-customize-front-photo", uploadedImage);
+      sessionStorage.setItem(
+        "dwarkadhish-customize-front-photo",
+        uploadedImage,
+      );
     } else {
       sessionStorage.removeItem("dwarkadhish-customize-front-photo");
     }
@@ -372,7 +377,10 @@ export default function CustomizeBookPage({
 
   useEffect(() => {
     if (backUploadedImage) {
-      sessionStorage.setItem("dwarkadhish-customize-back-photo", backUploadedImage);
+      sessionStorage.setItem(
+        "dwarkadhish-customize-back-photo",
+        backUploadedImage,
+      );
     } else {
       sessionStorage.removeItem("dwarkadhish-customize-back-photo");
     }
