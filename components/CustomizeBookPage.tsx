@@ -955,12 +955,18 @@ export default function CustomizeBookPage({
                 {category === "classic" && (
                   <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
                     <span className="text-xs font-semibold text-[#6E6966]">
-                      {activeCover === "back" ? "Back cover photo:" : "Front cover photo:"}
+                      {activeCover === "back"
+                        ? "Back cover photo:"
+                        : "Front cover photo:"}
                     </span>
                     <label className="cursor-pointer rounded-full border border-[#D71920] bg-white px-3 py-2 text-xs font-bold text-[#D71920] shadow-sm transition hover:bg-[#FFF2F0]">
                       {activeCover === "back"
-                        ? backUploadedImage ? "Change back image" : "Upload back image"
-                        : uploadedImage ? "Change front image" : "Upload front image"}
+                        ? backUploadedImage
+                          ? "Change back image"
+                          : "Upload back image"
+                        : uploadedImage
+                          ? "Change front image"
+                          : "Upload front image"}
                       <input
                         type="file"
                         accept={imageAccept}
