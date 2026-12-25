@@ -36,7 +36,10 @@ export async function GET() {
 
     markStage("database_query_ms");
     const responseBody = { orders: result.rows };
-    const responseBytes = Buffer.byteLength(JSON.stringify(responseBody), "utf8");
+    const responseBytes = Buffer.byteLength(
+      JSON.stringify(responseBody),
+      "utf8",
+    );
     markStage("response_serialization_ms");
     console.info("[orders:list] timing", {
       ...timings,
@@ -45,10 +48,9 @@ export async function GET() {
       total_ms: Math.round(performance.now() - requestStartedAt),
     });
 
-    return NextResponse.json(
-      responseBody,
-      { headers: { "Cache-Control": "no-store" } },
-    );
+    return NextResponse.json(responseBody, {
+      headers: { "Cache-Control": "no-store" },
+    });
   } catch (error) {
     console.error("[orders:list] failed", {
       total_ms: Math.round(performance.now() - requestStartedAt),
