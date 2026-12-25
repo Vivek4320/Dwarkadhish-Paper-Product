@@ -2,6 +2,13 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "About Us | Notebook Manufacturer in Jamnagar | Dwarkadhish",
+  description:
+    "Dwarkadhish Paper Products prints and binds notebooks in Jamnagar, Gujarat.",
+};
 
 type StageKey = "paper" | "ruling" | "cover" | "binding";
 

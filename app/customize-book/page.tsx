@@ -3,8 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Select Category | Dwarkadhish Paper Products",
-  description: "Select a notebook category to customise.",
+  title: "Customise Notebook Online with Photo | Dwarkadhish",
+  description:
+    "Design your own notebook with photo and logo. Customised books for birthdays, schools and offices. Minimum 10 books.",
 };
 
 const categories = [
