@@ -314,9 +314,10 @@ export default function CustomizeBookPage({
   const [backItalic, setBackItalic] = useState(false);
   const [frontTextPosition, setFrontTextPosition] = useState({ x: 50, y: 50 });
   const [backTextPosition, setBackTextPosition] = useState({ x: 50, y: 50 });
-  const [backUploadedImage, setBackUploadedImage] = useState<string | null>(
-    null,
-  );
+  const [backUploadedImage, setBackUploadedImage] = useState<string | null>(() => {
+    if (typeof window === "undefined") return null;
+    return sessionStorage.getItem("dwarkadhish-customize-back-photo");
+  });
   const [frontZoom, setFrontZoom] = useState(1);
   const [backZoom, setBackZoom] = useState(1);
   const [frontPhotoFit, setFrontPhotoFit] = useState<PhotoFitMode>("cover");
@@ -336,7 +337,10 @@ export default function CustomizeBookPage({
   );
   const [serverPrices, setServerPrices] = useState<Record<number, number>>({});
   const [pages, setPages] = useState(176);
-  const [uploadedImage, setUploadedImage] = useState<string | null>(null);
+  const [uploadedImage, setUploadedImage] = useState<string | null>(() => {
+    if (typeof window === "undefined") return null;
+    return sessionStorage.getItem("dwarkadhish-customize-front-photo");
+  });
   const [message, setMessage] = useState("");
   const [addedToCart, setAddedToCart] = useState(false);
   const [cartBusy, setCartBusy] = useState(false);
@@ -357,6 +361,22 @@ export default function CustomizeBookPage({
     category === "birthday" ? BIRTHDAY_TEMPLATES : NATURE_TEMPLATES;
   const activeOverlayTemplateId =
     category === "birthday" ? birthdayTemplateId : natureTemplateId;
+
+  useEffect(() => {
+    if (uploadedImage) {
+      sessionStorage.setItem("dwarkadhish-customize-front-photo", uploadedImage);
+    } else {
+      sessionStorage.removeItem("dwarkadhish-customize-front-photo");
+    }
+  }, [uploadedImage]);
+
+  useEffect(() => {
+    if (backUploadedImage) {
+      sessionStorage.setItem("dwarkadhish-customize-back-photo", backUploadedImage);
+    } else {
+      sessionStorage.removeItem("dwarkadhish-customize-back-photo");
+    }
+  }, [backUploadedImage]);
 
   useEffect(() => {
     if (isLoaded && isSignedIn) {
