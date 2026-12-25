@@ -166,6 +166,32 @@ export default function SiteFooter() {
         </nav>
       </div>
 
+      <div className="mx-auto max-w-[1240px] border-t border-[#eee7e2] py-5">
+        <p className="mb-3 text-[11px] font-extrabold tracking-[0.15em] text-[#c9232b]">
+          BUILT BY
+        </p>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="space-y-1">
+            <p className="text-sm font-bold text-[#202b3c]">Vivek Pankhaniya</p>
+            <a className="block text-xs text-slate-500 transition hover:text-[#c9232b]" href="tel:+919327370047">
+              +91 93273 70047
+            </a>
+            <a className="block break-all text-xs text-slate-500 transition hover:text-[#c9232b]" href="mailto:vivekpankhaniya43@gmail.com">
+              vivekpankhaniya43@gmail.com
+            </a>
+          </div>
+          <div className="space-y-1">
+            <p className="text-sm font-bold text-[#202b3c]">Kedar Thakar</p>
+            <a className="block text-xs text-slate-500 transition hover:text-[#c9232b]" href="tel:+919662955278">
+              +91 96629 55278
+            </a>
+            <a className="block break-all text-xs text-slate-500 transition hover:text-[#c9232b]" href="mailto:kedarthakar5278@gmail.com">
+              kedarthakar5278@gmail.com
+            </a>
+          </div>
+        </div>
+      </div>
+
       <div className="mx-auto flex min-h-[68px] max-w-[1240px] flex-col items-start justify-center gap-3 py-4 text-[12px] text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
         <span>© 2026 Dwarkadhish Paper Products. All rights reserved.</span>
         <strong className="text-[10px] font-extrabold tracking-[0.1em] text-[#a8792b]">
