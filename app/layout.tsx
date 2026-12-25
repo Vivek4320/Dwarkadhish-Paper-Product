@@ -6,15 +6,10 @@ import MobileBottomNav from "../components/MobileBottomNav";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  manifest: "/manifest.webmanifest",
-  appleWebApp: {
-    capable: true,
-    title: "Dwarkadhish",
-    statusBarStyle: "default",
-  },
-  title: "Dwarkadhish Paper Products | Custom Notebooks & Stationery",
+  metadataBase: new URL("https://www.dwarkadhishpaperproducts.com"),
+  title: "Dwarkadhish Paper Products | Custom Notebooks in Jamnagar",
   description:
-    "Explore quality notebooks, customized paper products and stationery from Dwarkadhish Paper Products, Jamnagar, Gujarat.",
+    "Custom and bulk notebooks made in Jamnagar, Gujarat. Add your photo or logo. Minimum order 10 books.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
