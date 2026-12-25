@@ -798,7 +798,11 @@ export default function CustomizeBookPage({
             <div className="flex justify-center">
               <SignIn
                 routing="hash"
-                forceRedirectUrl={typeof window !== "undefined" ? window.location.href : "/customize-book"}
+                forceRedirectUrl={
+                  typeof window !== "undefined"
+                    ? window.location.href
+                    : "/customize-book"
+                }
               />
             </div>
           </section>
