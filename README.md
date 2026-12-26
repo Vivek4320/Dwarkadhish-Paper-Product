@@ -19,16 +19,16 @@ Dwarkadhish Paper Products is a stationery and paper-products brand based in Jam
 
 ## Technology Stack
 
-| Technology | Purpose |
-| --- | --- |
-| Next.js 16 | React framework and application routing |
-| React 19 | User interface |
-| TypeScript | Type-safe development |
-| Tailwind CSS 4 | Styling and responsive layouts |
-| Clerk | Customer authentication |
-| Neon PostgreSQL | Relational database |
-| S3-compatible object storage | Customer-uploaded images and assets |
-| Razorpay | Online payment processing |
+| Technology                   | Purpose                                 |
+| ---------------------------- | --------------------------------------- |
+| Next.js 16                   | React framework and application routing |
+| React 19                     | User interface                          |
+| TypeScript                   | Type-safe development                   |
+| Tailwind CSS 4               | Styling and responsive layouts          |
+| Clerk                        | Customer authentication                 |
+| Neon PostgreSQL              | Relational database                     |
+| S3-compatible object storage | Customer-uploaded images and assets     |
+| Razorpay                     | Online payment processing               |
 
 ## Why Choose Dwarkadhish Paper Products?
 
@@ -40,14 +40,14 @@ Dwarkadhish Paper Products is a stationery and paper-products brand based in Jam
 
 ## Available Scripts
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the local development server |
-| `npm run build` | Create an optimized production build |
-| `npm run start` | Run the production server |
-| `npm run lint` | Run ESLint |
+| Command                | Description                                |
+| ---------------------- | ------------------------------------------ |
+| `npm run dev`          | Start the local development server         |
+| `npm run build`        | Create an optimized production build       |
+| `npm run start`        | Run the production server                  |
+| `npm run lint`         | Run ESLint                                 |
 | `npm run test:backend` | Run backend rule and template-design tests |
-| `npm run doctor` | Run React Doctor |
+| `npm run doctor`       | Run React Doctor                           |
 
 ## Deployment
 
