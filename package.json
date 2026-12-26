@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:backend": "node --experimental-strip-types --test tests/order-rules.test.ts tests/template-design.test.ts"
+    "test:backend": "node --experimental-strip-types --test tests/order-rules.test.ts tests/template-design.test.ts",
+    "doctor": "npx react-doctor@latest"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1197.0",
@@ -30,6 +31,8 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.5.1",
+    "react-doctor": "^0.9.23",
+    "react-scan": "^0.5.7",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
