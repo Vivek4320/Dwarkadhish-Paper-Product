@@ -76,53 +76,28 @@ export default function CustomizePopup() {
         >
           ×
         </button>
-
-        <div className="relative h-48 overflow-hidden bg-[linear-gradient(180deg,#FFF7CF_0%,#FFD34F_100%)]">
-          {covers.map((cover) => (
-            <div
-              key={cover.src}
-              className={`absolute h-36 w-24 drop-shadow-xl ${cover.position}`}
-            >
-              <Image src={cover.src} alt="" fill sizes="96px" className="rounded-md object-cover" />
-            </div>
-          ))}
-        </div>
-
-        <div className="px-6 pb-6 pt-5 sm:px-8">
-          <p className="text-[10px] font-extrabold tracking-[0.22em] text-[#D71920]">
-            MADE JUST FOR YOU
-          </p>
-          <h2 id="customize-popup-title" className="mt-2 text-2xl font-extrabold leading-tight">
-            Design your own notebook
-          </h2>
-          <p className="mt-2 text-sm leading-6 text-[#77716E]">
-            Add your photo or name and see a live preview before you order.
-          </p>
-
-          <div className="mt-4 flex flex-wrap justify-center gap-2 text-[11px] font-semibold text-[#514B47]">
-            {["📷 Your photo", "👀 Live preview", "📦 From 10 books"].map((point) => (
-              <span key={point} className="rounded-full bg-[#F5F2ED] px-3 py-1.5">
-                {point}
-              </span>
-            ))}
-          </div>
-
-          <Link
-            href="/customize-book"
-            onClick={() => setOpen(false)}
-            className="mt-5 flex min-h-12 items-center justify-center rounded-full bg-[#D71920] text-sm font-bold shadow-[0_10px_22px_-8px_rgba(215,25,32,0.7)] transition active:scale-95"
-            style={{ color: "#fff" }}
-          >
-            Start designing →
-          </Link>
-          <button
-            type="button"
-            onClick={() => setOpen(false)}
-            className="mt-3 text-xs font-semibold text-[#8A817A] underline"
-          >
-            Maybe later
-          </button>
-        </div>
+        <p aria-hidden="true" className="text-4xl">📒</p>
+        <h2 id="customize-popup-title" className="mt-3 text-2xl font-bold">
+          Start your customised notebook
+        </h2>
+        <p className="mt-2 text-sm leading-6 text-[#77716E]">
+          Add your photo or name and see a live preview. Order from just 10 books.
+        </p>
+        <Link
+          href="/customize-book"
+          onClick={() => setOpen(false)}
+          className="mt-5 flex min-h-12 items-center justify-center rounded-full bg-[#D71920] px-6 text-sm font-bold"
+          style={{ color: "#fff" }}
+        >
+          Start designing →
+        </Link>
+        <button
+          type="button"
+          onClick={() => setOpen(false)}
+          className="mt-3 text-xs font-semibold text-[#8A817A] underline"
+        >
+          Maybe later
+        </button>
       </div>
     </div>
   );
