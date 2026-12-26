@@ -19,66 +19,35 @@ Dwarkadhish Paper Products is a stationery and paper-products brand based in Jam
 
 ## Technology Stack
 
-| Technology                   | Purpose                                 |
-| ---------------------------- | --------------------------------------- |
-| Next.js 16                   | React framework and application routing |
-| React 19                     | User interface                          |
-| TypeScript                   | Type-safe development                   |
-| Tailwind CSS 4               | Styling and responsive layouts          |
-| Clerk                        | Customer authentication                 |
-| Neon PostgreSQL              | Relational database                     |
-| S3-compatible object storage | Customer-uploaded images and assets     |
-| Razorpay                     | Online payment processing               |
+| Technology | Purpose |
+| --- | --- |
+| Next.js 16 | React framework and application routing |
+| React 19 | User interface |
+| TypeScript | Type-safe development |
+| Tailwind CSS 4 | Styling and responsive layouts |
+| Clerk | Customer authentication |
+| Neon PostgreSQL | Relational database |
+| S3-compatible object storage | Customer-uploaded images and assets |
+| Razorpay | Online payment processing |
 
-## Getting Started
+## Why Choose Dwarkadhish Paper Products?
 
-### Prerequisites
-
-Make sure the following are installed:
-
-- Node.js (LTS version recommended)
-- npm
-- Git
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/Vivek4320/Dwarkadhish-Paper-Product.git
-cd Dwarkadhish-Paper-Product
-```
-
-### 2. Install dependencies
-
-```bash
-npm install
-```
-
-### 3. Configure environment variables
-
-Create a `.env.local` file in the project root and add the environment variables required by the services you enable.
-
-Use `.env.example` as the reference for the required variable names and formats. Configure your own Clerk, Razorpay, database, and object-storage credentials. Optional email, error-reporting, Telegram, and browser-push integrations can be configured when needed.
-
-**Important:** Keep all secret keys private. Never commit `.env.local` or expose secret credentials in client-side code.
-
-### 4. Start the development server
-
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+- **Quality-focused production** – We focus on dependable paper quality and a neat finish for everyday writing and professional stationery.
+- **Personalized designs** – Create notebooks that reflect your style with customizable cover themes and personal photos.
+- **Creative choices** – Explore different design categories and templates to find a look that suits your needs.
+- **Convenient online experience** – Browse products, personalize your notebook, preview your design, and continue to checkout in one place.
+- **Made for everyday use** – Our notebooks and stationery are intended for students, professionals, businesses, and personal gifting.
 
 ## Available Scripts
 
-| Command                | Description                                |
-| ---------------------- | ------------------------------------------ |
-| `npm run dev`          | Start the local development server         |
-| `npm run build`        | Create an optimized production build       |
-| `npm run start`        | Run the production server                  |
-| `npm run lint`         | Run ESLint                                 |
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the local development server |
+| `npm run build` | Create an optimized production build |
+| `npm run start` | Run the production server |
+| `npm run lint` | Run ESLint |
 | `npm run test:backend` | Run backend rule and template-design tests |
-| `npm run doctor`       | Run React Doctor                           |
+| `npm run doctor` | Run React Doctor |
 
 ## Deployment
 
