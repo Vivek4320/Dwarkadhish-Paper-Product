@@ -61,12 +61,15 @@ export default function CustomizePopup() {
         >
           ×
         </button>
-        <p aria-hidden="true" className="text-4xl">📒</p>
+        <p aria-hidden="true" className="text-4xl">
+          📒
+        </p>
         <h2 id="customize-popup-title" className="mt-3 text-2xl font-bold">
           Start your customised notebook
         </h2>
         <p className="mt-2 text-sm leading-6 text-[#77716E]">
-          Add your photo or name and see a live preview. Order from just 10 books.
+          Add your photo or name and see a live preview. Order from just 10
+          books.
         </p>
         <Link
           href="/customize-book"
