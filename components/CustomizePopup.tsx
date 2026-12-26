@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-const DELAY_MS = 12000;
+const DELAY_MS = 8000;
 const STORAGE_KEY = "dwp-customize-popup-seen";
 const HIDDEN_PREFIXES = [
   "/customize-book",
