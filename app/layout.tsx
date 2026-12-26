@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import CookieConsent from "../components/CookieConsent";
 import MobileBottomNav from "../components/MobileBottomNav";
+import CustomizePopup from "../components/CustomizePopup";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
           <Suspense fallback={null}>
             <MobileBottomNav />
+            <CustomizePopup />
           </Suspense>
           <CookieConsent />
         </ClerkProvider>
