@@ -50,16 +50,33 @@ export default function CustomizePopup() {
     <aside className="dwp-toast" aria-label="Customise notebook offer">
       <style>{css}</style>
       <div className="dwp-thumb">
-        <Image src="/classic-krishna.png" alt="" fill sizes="64px" style={{ objectFit: "cover" }} />
+        <Image
+          src="/classic-krishna.png"
+          alt=""
+          fill
+          sizes="64px"
+          style={{ objectFit: "cover" }}
+        />
       </div>
       <div className="dwp-body">
         <p className="dwp-title">Start your customised notebook</p>
-        <p className="dwp-text">Add your photo and see a live preview. From just 10 books.</p>
-        <Link href="/customize-book" className="dwp-btn" onClick={() => setOpen(false)}>
+        <p className="dwp-text">
+          Add your photo and see a live preview. From just 10 books.
+        </p>
+        <Link
+          href="/customize-book"
+          className="dwp-btn"
+          onClick={() => setOpen(false)}
+        >
           Start designing →
         </Link>
       </div>
-      <button type="button" className="dwp-close" aria-label="Close" onClick={() => setOpen(false)}>
+      <button
+        type="button"
+        className="dwp-close"
+        aria-label="Close"
+        onClick={() => setOpen(false)}
+      >
         ×
       </button>
     </aside>
