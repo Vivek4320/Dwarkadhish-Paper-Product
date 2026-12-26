@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-const DELAY_MS = 8000;
+const DELAY_MS = 12000;
 const STORAGE_KEY = "dwp-customize-popup-seen";
 const HIDDEN_PREFIXES = [
   "/customize-book",
@@ -17,14 +17,18 @@ const HIDDEN_PREFIXES = [
   "/sign-up",
 ];
 
-const covers = [
-  { src: "/nature-mountain.png", position: "left-[18%] top-7 -rotate-12" },
-  { src: "/birthday-cover.png", position: "right-[18%] top-7 rotate-12" },
-  {
-    src: "/classic-krishna.png",
-    position: "left-1/2 top-4 z-10 -translate-x-1/2",
-  },
-];
+const css = `
+.dwp-toast{position:fixed;z-index:110;right:20px;bottom:20px;width:360px;box-sizing:border-box;display:flex;gap:14px;padding:16px;background:#fff;color:#211f1f;border:1px solid #eee5d8;border-left:4px solid #d71920;border-radius:16px;box-shadow:0 18px 45px rgba(33,31,31,.2);animation:dwp-in .5s cubic-bezier(.22,1,.36,1) both}
+.dwp-thumb{position:relative;flex:none;width:64px;height:92px;border-radius:6px;overflow:hidden}
+.dwp-body{flex:1;min-width:0}
+.dwp-title{margin:0;padding:0 24px 0 0;font-size:15px;line-height:1.35;font-weight:800}
+.dwp-text{margin:4px 0 0;font-size:12px;line-height:1.5;color:#77716e}
+.dwp-toast .dwp-btn{display:inline-block;margin-top:10px;padding:9px 16px;border-radius:999px;background:#d71920;color:#fff;font-size:12px;font-weight:700;text-decoration:none}
+.dwp-close{position:absolute;top:8px;right:8px;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:#f5f2ed;font-size:18px;line-height:1;cursor:pointer}
+@keyframes dwp-in{from{opacity:0;transform:translateX(110%)}to{opacity:1;transform:none}}
+@media (max-width:1023px){.dwp-toast{left:12px;right:12px;width:auto;bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+@media (prefers-reduced-motion:reduce){.dwp-toast{animation:none}}
+`;
 
 export default function CustomizePopup() {
   const pathname = usePathname();
@@ -40,71 +44,24 @@ export default function CustomizePopup() {
     return () => window.clearTimeout(timer);
   }, [blocked]);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
-
   if (!open || blocked) return null;
 
   return (
-    <div
-      className="fixed inset-0 z-[110] flex items-end justify-center bg-black/60 backdrop-blur-sm sm:items-center sm:p-4"
-      style={{ animation: "dwp-fade .3s ease both" }}
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="customize-popup-title"
-      onClick={() => setOpen(false)}
-    >
-      <style>{`
-        @keyframes dwp-fade { from { opacity: 0 } to { opacity: 1 } }
-        @keyframes dwp-up { from { opacity: 0; transform: translateY(40px) scale(.96) } to { opacity: 1; transform: none } }
-        @media (prefers-reduced-motion: reduce) { .dwp-card { animation: none !important } }
-      `}</style>
-
-      <div
-        className="dwp-card relative max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-[28px] bg-white text-center text-[#211F1F] shadow-2xl sm:rounded-[28px]"
-        style={{ animation: "dwp-up .45s cubic-bezier(.22,1,.36,1) both" }}
-        onClick={(event) => event.stopPropagation()}
-      >
-        <button
-          type="button"
-          onClick={() => setOpen(false)}
-          aria-label="Close"
-          className="absolute right-3 top-3 z-20 h-9 w-9 rounded-full bg-white/90 text-xl shadow"
-        >
-          ×
-        </button>
-        <p aria-hidden="true" className="text-4xl">
-          📒
-        </p>
-        <h2 id="customize-popup-title" className="mt-3 text-2xl font-bold">
-          Start your customised notebook
-        </h2>
-        <p className="mt-2 text-sm leading-6 text-[#77716E]">
-          Add your photo or name and see a live preview. Order from just 10
-          books.
-        </p>
-        <Link
-          href="/customize-book"
-          onClick={() => setOpen(false)}
-          className="mt-5 flex min-h-12 items-center justify-center rounded-full bg-[#D71920] px-6 text-sm font-bold"
-          style={{ color: "#fff" }}
-        >
+    <aside className="dwp-toast" aria-label="Customise notebook offer">
+      <style>{css}</style>
+      <div className="dwp-thumb">
+        <Image src="/classic-krishna.png" alt="" fill sizes="64px" style={{ objectFit: "cover" }} />
+      </div>
+      <div className="dwp-body">
+        <p className="dwp-title">Start your customised notebook</p>
+        <p className="dwp-text">Add your photo and see a live preview. From just 10 books.</p>
+        <Link href="/customize-book" className="dwp-btn" onClick={() => setOpen(false)}>
           Start designing →
         </Link>
-        <button
-          type="button"
-          onClick={() => setOpen(false)}
-          className="mt-3 text-xs font-semibold text-[#8A817A] underline"
-        >
-          Maybe later
-        </button>
       </div>
-    </div>
+      <button type="button" className="dwp-close" aria-label="Close" onClick={() => setOpen(false)}>
+        ×
+      </button>
+    </aside>
   );
 }
