@@ -1,37 +1,60 @@
 import { query } from "./db";
 
-type RateBucket = { count: number; resetAt: number };
-const memoryBuckets = new Map<string, RateBucket>();
+/**
+ * Shared, atomic PostgreSQL rate limiter.
+ *
+ * Unlike an in-memory Map, counters are shared by all serverless instances.
+ * The api_rate_limits table is created by the existing idempotent schema.
+ */
+let rateLimitCleanupCounter = 0;
 
-function pruneExpiredBuckets(now: number) {
-  if (memoryBuckets.size < 500) return;
-  for (const [bucketKey, entry] of memoryBuckets) {
-    if (entry.resetAt <= now) {
-      memoryBuckets.delete(bucketKey);
-    }
-  }
-}
-
-/** Fast in-memory limiter (0 database queries). */
 export async function rateLimit(
   key: string,
   limit: number,
   windowSeconds: number,
 ) {
-  const now = Date.now();
-  const windowMs = windowSeconds * 1000;
-  const bucket = `${key}:${Math.floor(now / windowMs)}`;
-
-  pruneExpiredBuckets(now);
-
-  const existing = memoryBuckets.get(bucket);
-  if (!existing || existing.resetAt <= now) {
-    memoryBuckets.set(bucket, { count: 1, resetAt: now + windowMs });
-    return true;
+  if (!key || !Number.isSafeInteger(limit) || limit < 1 ||
+      !Number.isSafeInteger(windowSeconds) || windowSeconds < 1) {
+    return false;
   }
 
-  existing.count += 1;
-  return existing.count <= limit;
+  const now = Date.now();
+  const windowMs = windowSeconds * 1000;
+  const windowStart = Math.floor(now / windowMs) * windowMs;
+  const resetAt = windowStart + windowMs;
+  // Hash caller identifiers so raw user IDs/IP-derived keys are not stored.
+  const bucketId = createHash("sha256")
+    .update(key)
+    .digest("hex");
+  const bucket = `${bucketId}:${windowStart}`;
+
+  const result = await query<{ count: number }>(
+    `INSERT INTO api_rate_limits(bucket, count, reset_at)
+     VALUES ($1, 1, to_timestamp($2 / 1000.0))
+     ON CONFLICT (bucket) DO UPDATE
+       SET count = CASE
+             WHEN api_rate_limits.reset_at <= now() THEN 1
+             ELSE api_rate_limits.count + 1
+           END,
+           reset_at = CASE
+             WHEN api_rate_limits.reset_at <= now()
+               THEN to_timestamp($2 / 1000.0)
+             ELSE api_rate_limits.reset_at
+           END
+     RETURNING count`,
+    [bucket, resetAt],
+  );
+
+  // Opportunistically remove old buckets without adding a cleanup query
+  // to every request. Counters remain shared and atomic across instances.
+  rateLimitCleanupCounter += 1;
+  if (rateLimitCleanupCounter % 100 === 0) {
+    void query(
+      "DELETE FROM api_rate_limits WHERE reset_at < now() - interval '1 day'",
+    ).catch((error) => console.error("Rate-limit cleanup failed:", error));
+  }
+
+  return Number(result.rows[0]?.count ?? limit + 1) <= limit;
 }
 
 export async function audit(
