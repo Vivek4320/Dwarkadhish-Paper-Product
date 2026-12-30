@@ -14,8 +14,13 @@ export async function rateLimit(
   limit: number,
   windowSeconds: number,
 ) {
-  if (!key || !Number.isSafeInteger(limit) || limit < 1 ||
-      !Number.isSafeInteger(windowSeconds) || windowSeconds < 1) {
+  if (
+    !key ||
+    !Number.isSafeInteger(limit) ||
+    limit < 1 ||
+    !Number.isSafeInteger(windowSeconds) ||
+    windowSeconds < 1
+  ) {
     return false;
   }
 
@@ -24,9 +29,7 @@ export async function rateLimit(
   const windowStart = Math.floor(now / windowMs) * windowMs;
   const resetAt = windowStart + windowMs;
   // Hash caller identifiers so raw user IDs/IP-derived keys are not stored.
-  const bucketId = createHash("sha256")
-    .update(key)
-    .digest("hex");
+  const bucketId = createHash("sha256").update(key).digest("hex");
   const bucket = `${bucketId}:${windowStart}`;
 
   const result = await query<{ count: number }>(
