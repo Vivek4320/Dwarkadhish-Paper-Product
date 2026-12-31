@@ -294,7 +294,10 @@ function OverlaySpreadPreview({
       />
 
       {/* Customer text is clipped to the clear photo area, between the template's decorative bands. */}
-      <div ref={textAreaRef} className="pointer-events-none absolute bottom-[17%] right-0 top-[24%] z-30 w-[48.423%] overflow-hidden">
+      <div
+        ref={textAreaRef}
+        className="pointer-events-none absolute bottom-[17%] right-0 top-[24%] z-30 w-[48.423%] overflow-hidden"
+      >
         {uploadedImage && coverText && (
           <span
             onPointerDown={(event) => {
