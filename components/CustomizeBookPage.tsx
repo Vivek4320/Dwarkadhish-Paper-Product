@@ -156,6 +156,7 @@ function OverlaySpreadPreview({
   imageAccept?: string;
 }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const textAreaRef = useRef<HTMLDivElement | null>(null);
   const dragRef = useRef<{
     startX: number;
     startY: number;
@@ -215,7 +216,7 @@ function OverlaySpreadPreview({
       className="relative aspect-[888/590] w-full overflow-hidden rounded-[3px] bg-white"
       onPointerMove={(event) => {
         if (!textDragRef.current || !onChangeTextPosition) return;
-        const rect = containerRef.current?.getBoundingClientRect();
+        const rect = textAreaRef.current?.getBoundingClientRect();
         if (!rect || !rect.width || !rect.height) return;
         const x = ((event.clientX - rect.left) / rect.width) * 100;
         const y = ((event.clientY - rect.top) / rect.height) * 100;
@@ -293,7 +294,7 @@ function OverlaySpreadPreview({
       />
 
       {/* Customer text is clipped to the clear photo area, between the template's decorative bands. */}
-      <div className="pointer-events-none absolute bottom-[17%] right-0 top-[24%] z-30 w-[48.423%] overflow-hidden">
+      <div ref={textAreaRef} className="pointer-events-none absolute bottom-[17%] right-0 top-[24%] z-30 w-[48.423%] overflow-hidden">
         {uploadedImage && coverText && (
           <span
             onPointerDown={(event) => {
