@@ -292,9 +292,9 @@ function OverlaySpreadPreview({
         className="pointer-events-none absolute right-[2.8%] top-[3.2%] z-20 w-[11.5%] select-none"
       />
 
-      {/* Customer text is clipped to the uploaded front-photo panel only. */}
-      <div className="pointer-events-none absolute bottom-0 right-0 top-0 z-30 w-[48.423%] overflow-hidden">
-        {coverText && (
+      {/* Customer text is clipped to the clear photo area, between the template's decorative bands. */}
+      <div className="pointer-events-none absolute bottom-[17%] right-0 top-[24%] z-30 w-[48.423%] overflow-hidden">
+        {uploadedImage && coverText && (
           <span
             onPointerDown={(event) => {
               if (!interactive || !onChangeTextPosition) return;
