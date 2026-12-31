@@ -128,10 +128,24 @@ function OverlaySpreadPreview({
   onPickFrontPhoto,
   onRemoveFrontPhoto,
   onChangeFrontPhotoPosition,
+  coverText,
+  textColor,
+  textSize,
+  textBold,
+  textItalic,
+  textPosition,
+  onChangeTextPosition,
   imageAccept = ".jpg,.jpeg,.png",
 }: {
   template: OverlayTemplate;
   uploadedImage?: string | null;
+  coverText?: string;
+  textColor?: string;
+  textSize?: number;
+  textBold?: boolean;
+  textItalic?: boolean;
+  textPosition?: { x: number; y: number };
+  onChangeTextPosition?: (pos: { x: number; y: number }) => void;
   frontZoom?: number;
   frontPhotoFit?: PhotoFitMode;
   frontPhotoPosition?: { x: number; y: number };
@@ -149,6 +163,9 @@ function OverlaySpreadPreview({
     origY: number;
   } | null>(null);
   const [dragging, setDragging] = useState(false);
+  const [draggingText, setDraggingText] = useState(false);
+  const textDragRef = useRef(false);
+  const textPos = textPosition ?? { x: 50, y: 50 };
 
   const posX = frontPhotoPosition?.x ?? 50;
   const posY = frontPhotoPosition?.y ?? 50;
@@ -188,11 +205,26 @@ function OverlaySpreadPreview({
 
   function handlePointerEnd() {
     dragRef.current = null;
+    textDragRef.current = false;
     setDragging(false);
+    setDraggingText(false);
   }
 
   return (
-    <div className="relative aspect-[888/590] w-full overflow-hidden rounded-[3px] bg-white">
+    <div
+      className="relative aspect-[888/590] w-full overflow-hidden rounded-[3px] bg-white"
+      onPointerMove={(event) => {
+        if (!textDragRef.current || !onChangeTextPosition) return;
+        const rect = event.currentTarget.getBoundingClientRect();
+        const frontStart = 51.577;
+        const x = ((event.clientX - rect.left) / rect.width * 100 - frontStart) / (100 - frontStart) * 100;
+        const y = (event.clientY - rect.top) / rect.height * 100;
+        onChangeTextPosition({ x: clamp(x, 5, 95), y: clamp(y, 5, 95) });
+      }}
+      onPointerUp={handlePointerEnd}
+      onPointerCancel={handlePointerEnd}
+      onPointerLeave={handlePointerEnd}
+    >
       {/* Right side (Front cover) — user photo sits underneath the overlay */}
       <div
         ref={containerRef}
@@ -252,6 +284,31 @@ function OverlaySpreadPreview({
         alt="Dwarkadhish Product Label"
         className="pointer-events-none absolute bottom-0 left-0 z-20 w-[48.423%] select-none"
       />
+
+      {coverText && (
+        <span
+          onPointerDown={(event) => {
+            if (!interactive || !onChangeTextPosition) return;
+            event.preventDefault();
+            event.currentTarget.setPointerCapture(event.pointerId);
+            textDragRef.current = true;
+            setDraggingText(true);
+          }}
+          className={"absolute z-30 max-w-[42%] -translate-x-1/2 -translate-y-1/2 break-words text-center " +
+            (interactive ? "cursor-move touch-none select-none " : "pointer-events-none ") +
+            (textBold === false ? "font-medium " : "font-extrabold ") +
+            (textItalic ? "italic" : "")}
+          style={{
+            left: `calc(51.577% + ${(textPos.x / 100) * 48.423}% )`,
+            top: `${textPos.y}%`,
+            color: textColor || "#FFFFFF",
+            fontSize: `${(textSize || 24) / 666 * 100}cqw`,
+            lineHeight: 1.2,
+          }}
+        >
+          {coverText}
+        </span>
+      )}
 
       {/* Fixed Front Cover Warrior Logo (Top-Right) */}
       <img
@@ -1116,9 +1173,59 @@ export default function CustomizeBookPage({
                       onPickFrontPhoto={(event) => handleUpload(event, "front")}
                       onRemoveFrontPhoto={() => removeImage("front")}
                       onChangeFrontPhotoPosition={setFrontPhotoPosition}
+                      coverText={coverText}
+                      textColor={frontTextColor}
+                      textSize={frontTextSize}
+                      textBold={frontBold}
+                      textItalic={frontItalic}
+                      textPosition={frontTextPosition}
+                      onChangeTextPosition={setFrontTextPosition}
                     />
                   )}
                   <div className="pointer-events-none absolute -bottom-2 left-[3%] right-[3%] h-3 rounded-b-full bg-[#a99b8a]/70 blur-[2px]" />
+                </div>
+
+                {/* Text editor — available for every notebook category */}
+                <div className="mt-5 rounded-xl border border-[#E5DDD3] bg-white p-4 shadow-sm">
+                  <div className="flex items-center justify-between gap-3">
+                    <p className="text-xs font-bold text-[#211F1F]">Cover text customization</p>
+                    <span className="text-[10px] text-[#77716E]">{category === "classic" && activeCover === "back" ? "Back cover" : "Front cover"}</span>
+                  </div>
+                  <label className="mt-3 block text-[11px] font-semibold text-[#514B47]">
+                    {category === "classic" && activeCover === "back" ? "Back cover text" : "Front cover text"}
+                    <input
+                      value={category === "classic" && activeCover === "back" ? backCoverText : coverText}
+                      onChange={(event) => {
+                        const value = event.target.value.slice(0, 32);
+                        if (category === "classic" && activeCover === "back") setBackCoverText(value);
+                        else setCoverText(value);
+                      }}
+                      maxLength={32}
+                      placeholder="Enter your custom text"
+                      className="mt-2 h-11 w-full rounded-lg border border-[#E9E3DD] px-3 text-sm font-normal outline-none focus:border-[#D71920]"
+                    />
+                  </label>
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
+                    <button type="button" onClick={() => category === "classic" && activeCover === "back" ? setBackBold(v => !v) : setFrontBold(v => !v)}
+                      className={"rounded-md border px-3 py-2 text-xs font-bold " + ((category === "classic" && activeCover === "back" ? backBold : frontBold) ? "border-[#D71920] bg-[#FFF0F0] text-[#D71920]" : "border-[#E9E3DD]")}>B Bold</button>
+                    <button type="button" onClick={() => category === "classic" && activeCover === "back" ? setBackItalic(v => !v) : setFrontItalic(v => !v)}
+                      className={"rounded-md border px-3 py-2 text-xs italic " + ((category === "classic" && activeCover === "back" ? backItalic : frontItalic) ? "border-[#D71920] bg-[#FFF0F0] text-[#D71920]" : "border-[#E9E3DD]")}>I Italic</button>
+                    <label className="flex h-9 cursor-pointer items-center gap-2 rounded-md border border-[#E9E3DD] px-2 text-xs font-semibold">
+                      <input type="color" aria-label="Text colour" value={category === "classic" && activeCover === "back" ? backTextColor : frontTextColor}
+                        onChange={(event) => category === "classic" && activeCover === "back" ? setBackTextColor(event.target.value) : setFrontTextColor(event.target.value)}
+                        className="h-6 w-6 cursor-pointer border-0 bg-transparent p-0" />
+                      Text colour
+                    </label>
+                  </div>
+                  <div className="mt-4 flex items-center justify-between text-[11px]">
+                    <label className="font-semibold text-[#514B47]">Text size</label>
+                    <span className="font-bold text-[#D71920]">{category === "classic" && activeCover === "back" ? backTextSize : frontTextSize}px</span>
+                  </div>
+                  <input type="range" min="12" max="48" step="1"
+                    value={category === "classic" && activeCover === "back" ? backTextSize : frontTextSize}
+                    onChange={(event) => category === "classic" && activeCover === "back" ? setBackTextSize(Number(event.target.value)) : setFrontTextSize(Number(event.target.value))}
+                    className="mt-2 w-full accent-[#D71920]" aria-label="Text size" />
+                  <p className="mt-2 text-[10px] text-[#77716E]">Drag the text directly on the notebook preview to change its position.</p>
                 </div>
 
                 {/* Photo Zoom & Horizontal / Vertical Position Controls */}
