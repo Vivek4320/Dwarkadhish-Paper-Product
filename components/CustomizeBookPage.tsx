@@ -215,12 +215,9 @@ function OverlaySpreadPreview({
       className="relative aspect-[888/590] w-full overflow-hidden rounded-[3px] bg-white"
       onPointerMove={(event) => {
         if (!textDragRef.current || !onChangeTextPosition) return;
-        const rect = event.currentTarget.getBoundingClientRect();
-        const frontStart = 51.577;
-        const x =
-          ((((event.clientX - rect.left) / rect.width) * 100 - frontStart) /
-            (100 - frontStart)) *
-          100;
+        const rect = containerRef.current?.getBoundingClientRect();
+        if (!rect || !rect.width || !rect.height) return;
+        const x = ((event.clientX - rect.left) / rect.width) * 100;
         const y = ((event.clientY - rect.top) / rect.height) * 100;
         onChangeTextPosition({ x: clamp(x, 5, 95), y: clamp(y, 5, 95) });
       }}
@@ -288,41 +285,43 @@ function OverlaySpreadPreview({
         className="pointer-events-none absolute bottom-0 left-0 z-20 w-[48.423%] select-none"
       />
 
-      {coverText && (
-        <span
-          onPointerDown={(event) => {
-            if (!interactive || !onChangeTextPosition) return;
-            event.preventDefault();
-            event.currentTarget.setPointerCapture(event.pointerId);
-            textDragRef.current = true;
-            setDraggingText(true);
-          }}
-          className={
-            "absolute z-30 max-w-[42%] -translate-x-1/2 -translate-y-1/2 break-words text-center " +
-            (interactive
-              ? "cursor-move touch-none select-none "
-              : "pointer-events-none ") +
-            (textBold === false ? "font-medium " : "font-extrabold ") +
-            (textItalic ? "italic" : "")
-          }
-          style={{
-            left: `calc(51.577% + ${(textPos.x / 100) * 48.423}% )`,
-            top: `${textPos.y}%`,
-            color: textColor || "#FFFFFF",
-            fontSize: `${((textSize || 24) / 666) * 100}cqw`,
-            lineHeight: 1.2,
-          }}
-        >
-          {coverText}
-        </span>
-      )}
-
       {/* Fixed Front Cover Warrior Logo (Top-Right) */}
       <img
         src="/branding/warrior-logo-web.webp"
         alt="Warrior"
         className="pointer-events-none absolute right-[2.8%] top-[3.2%] z-20 w-[11.5%] select-none"
       />
+
+      {/* Customer text is clipped to the uploaded front-photo panel only. */}
+      <div className="pointer-events-none absolute bottom-0 right-0 top-0 z-30 w-[48.423%] overflow-hidden">
+        {coverText && (
+          <span
+            onPointerDown={(event) => {
+              if (!interactive || !onChangeTextPosition) return;
+              event.preventDefault();
+              event.stopPropagation();
+              event.currentTarget.setPointerCapture(event.pointerId);
+              textDragRef.current = true;
+              setDraggingText(true);
+            }}
+            className={
+              "pointer-events-auto absolute max-w-[90%] -translate-x-1/2 -translate-y-1/2 break-words text-center " +
+              (interactive ? "cursor-move touch-none select-none " : "pointer-events-none ") +
+              (textBold === false ? "font-medium " : "font-extrabold ") +
+              (textItalic ? "italic" : "")
+            }
+            style={{
+              left: `${textPos.x}%`,
+              top: `${textPos.y}%`,
+              color: textColor || "#FFFFFF",
+              fontSize: `${((textSize || 24) / 666) * 100}cqw`,
+              lineHeight: 1.2,
+            }}
+          >
+            {coverText}
+          </span>
+        )}
+      </div>
 
       {/* Front photo quick actions when interactive and photo is uploaded */}
       {interactive && uploadedImage && (
