@@ -306,7 +306,9 @@ function OverlaySpreadPreview({
             }}
             className={
               "pointer-events-auto absolute max-w-[90%] -translate-x-1/2 -translate-y-1/2 break-words text-center " +
-              (interactive ? "cursor-move touch-none select-none " : "pointer-events-none ") +
+              (interactive
+                ? "cursor-move touch-none select-none "
+                : "pointer-events-none ") +
               (textBold === false ? "font-medium " : "font-extrabold ") +
               (textItalic ? "italic" : "")
             }
